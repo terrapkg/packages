@@ -28,7 +28,7 @@ jobs:
     # the diff instead
     if: |
       !startsWith(github.event.head_commit.message, 'style: format spec') &&
-      (github.event_name != 'pull_request' || github.event.pull_request.maintainer_can_modify)
+      (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository || github.event.pull_request.maintainer_can_modify)
     runs-on: arc-runner-set
     container:
       image: ghcr.io/terrapkg/builder:frawhide
@@ -91,7 +91,7 @@ jobs:
 
   check:
     name: Report formatting for a fork PR
-    if: github.event_name == 'pull_request' && !github.event.pull_request.maintainer_can_modify
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && !github.event.pull_request.maintainer_can_modify
     runs-on: arc-runner-set
     container:
       image: ghcr.io/terrapkg/builder:frawhide

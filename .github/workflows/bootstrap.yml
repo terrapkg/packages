@@ -85,6 +85,9 @@ jobs:
       - name: Build oglyad
         run: anda build -D "vendor Terra" -rrpmbuild anda/terra/oglyad/pkg
 
+      - name: Build rpmspecfmt
+        run: anda build -D "vendor Terra" -rrpmbuild anda/terra/rpmspecfmt/pkg
+
       - name: Build Subatomic
         run: anda build -D "vendor Terra" -rrpmbuild anda/tools/subatomic/pkg
       - name: Install Subatomic
