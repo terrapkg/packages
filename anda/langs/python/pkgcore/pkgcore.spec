@@ -2,8 +2,8 @@
 %global _desc A framework for package management.
 
 Name:			python-%{pypi_name}
-Version:		0.12.50
-Release:		2%{?dist}
+Version:		0.12.51
+Release:		1%{?dist}
 Summary:		A framework for package management
 License:		BSD-3-Clause
 URL:			https://pkgcore.github.io/pkgcore
