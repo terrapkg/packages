@@ -1,5 +1,6 @@
 %define debug_package %{nil}
 # no matter what i did build makes no debug info
+%global waywallen_plugin_summary %{summary} (waywallen plugin)
 
 Name:           open-wallpaper-engine
 Version:        0.4.1
@@ -41,12 +42,12 @@ Packager:       L1oly <lid2011@ukr.net>
 %{summary}.
 
 %package -n      waywallen-%{name}
-Summary:         %{summary} (waywallen plugin)
+Summary:         %{waywallen_plugin_summary}
 Requires:        %{name}%{?_isa} = %{evr}
 Requires:        waywallen
 Supplements:     (%{name} and waywallen)
 %description -n  waywallen-%{name}
-%{description}
+%{waywallen_plugin_summary}.
 
 %prep
 %autosetup
