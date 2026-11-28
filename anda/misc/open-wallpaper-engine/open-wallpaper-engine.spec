@@ -42,7 +42,7 @@ Packager:       L1oly <lid2011@ukr.net>
 
 %package -n      waywallen-%{name}
 Summary:         %{summary} (waywallen plugin)
-Requires:        %{name}%{?_isa} = %{version}-%{release}
+Requires:        %{name}%{?_isa} = %{evr}
 Requires:        waywallen
 Supplements:     (%{name} and waywallen)
 %description -n  waywallen-%{name}
