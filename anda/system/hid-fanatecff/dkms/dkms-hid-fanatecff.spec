@@ -1,7 +1,7 @@
-%global commit 13340fc8af6fa9e005469d6a801e7ddb246425b2
+%global commit 60e2053feb7c529e5774176beae0fd4daa400828
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global commitdate 20261124
-%global ver 0.2.3
+%global commitdate 20261129
+%global ver 0.3.0
 %global debug_package %{nil}
 %global modulename hid-fanatecff
 
