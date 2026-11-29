@@ -6,7 +6,7 @@ Release:        1%{?dist}
 Summary:        Identify SPDX licenses by their text
 SourceLicense:  GPL-3.0-or-later AND CC-BY-3.0
 License:        (%sourcelicense) AND BSD-2-Clause AND BSD-3-Clause AND GPL-3.0-or-later AND ISC AND MIT
-URL:            https://github.com/terrapkg/tavro
+URL:            https://github.com/FyraLabs/tavro
 Source0:        https://hackage.haskell.org/package/%{name}-%{version}/%{name}-%{version}.tar.gz
 Source1:        cabal.project.freeze
 Packager:       Cypress Reed <cypress@fyralabs.com>
