@@ -67,7 +67,7 @@ update-desktop-database -q
 %{_bindir}/flatpost
 %{_datadir}/applications/com.flatpost.flatpostapp.desktop
 %{_datadir}/flatpost/collections_data.json
-%{_scalableiconsdir}/com.flatpost.flatpostapp.png
+%{_scalableiconsdir}/com.flatpost.flatpostapp.svg
 %{_datadir}/mime/packages/flatpost.xml
 %license %{_datadir}/licenses/flatpost/LICENSE
 
