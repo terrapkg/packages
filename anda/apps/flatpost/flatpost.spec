@@ -1,3 +1,5 @@
+%global appid com.flatpost.flatpostapp
+
 Name:          flatpost
 Version:       1.2.0
 Release:       2%?dist
@@ -30,44 +32,32 @@ Requires: gtk3
 Requires: gtk4
 Requires: xdg-utils
 
-Requires(post):      shared-mime-info
-Requires(postun):    shared-mime-info
-Requires(posttrans): shared-mime-info
-
 %description
 Desktop environment agnostic Flathub software center. Allows for browsing,
 installation, removal, updating, and permission management of flatpak packages and repositories.
 
 %prep
 %autosetup -p1
+sed -i 's/^Version .*/Version %{version}/' src/flatpost.py
 
 %build
-make all DESTDIR=%{buildroot}
+
+%install
+install -Dm644 src/fp_turbo.py -t %{buildroot}%{python3_sitelib}/flatpost
+install -Dm755 src/flatpost.py %{buildroot}%{_bindir}/flatpost
+install -Dm644 data%{_appsdir}/%{appid}.desktop -t %{buildroot}%{_appsdir}
+install -Dm644 data%{_datadir}/mime/packages/%{name}.xml -t %{buildroot}%{_datadir}/mime/packages
+install -Dm644 data%{_datadir}/%{name}/collections_data.json -t %{buildroot}%{_datadir}/%{name}
+install -Dm644 data%{_hicolordir}/64x64/apps/%{appid}.svg -t %{buildroot}%{_scalableiconsdir}
 
 %check
-desktop-file-validate %{buildroot}%{_datadir}/applications/com.flatpost.flatpostapp.desktop
-
-%post
-xdg-icon-resource forceupdate --theme hicolor &>/dev/null
-update-mime-database usr/share/mime &>/dev/null
-update-desktop-database -q
-
-%postun
-xdg-icon-resource forceupdate --theme hicolor &>/dev/null
-update-mime-database usr/share/mime &>/dev/null
-update-desktop-database -q
-
-%posttrans
-xdg-icon-resource forceupdate --theme hicolor &>/dev/null
-update-mime-database usr/share/mime &>/dev/null
-update-desktop-database -q
+%desktop_file_validate %{buildroot}%{_appdir}/%{appid}.desktop
 
 %files
-%{python3_sitelib}/flatpost/
-%{_bindir}/flatpost
-%{_datadir}/applications/com.flatpost.flatpostapp.desktop
-%{_datadir}/flatpost/collections_data.json
-%{_scalableiconsdir}/com.flatpost.flatpostapp.svg
-%{_datadir}/mime/packages/flatpost.xml
-%license %{_datadir}/licenses/flatpost/LICENSE
-
+%license data%{_defaultlicensedir}/%{name}/LICENSE
+%{python3_sitelib}/%{name}/
+%{_bindir}/%{name}
+%{_appdir}/%{appid}.desktop
+%{_datadir}/%{name}/collections_data.json
+%{_scalableiconsdir}/%{appid}.svg
+%{_datadir}/mime/packages/%{name}.xml
