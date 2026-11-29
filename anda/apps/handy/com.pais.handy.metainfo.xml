@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.pais.handy</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <icon type="stock">handy</icon>
+
+  <name>Handy</name>
+  <summary>A free, open source, and extensible speech-to-text application that works completely offline</summary>
+
+  <developer id="com.pais">
+    <name translate="no">CJ Pais</name>
+  </developer>
+
+  <description>
+    <p>
+      Handy is a cross-platform desktop application that provides simple,
+      privacy-focused speech transcription. Press a shortcut, speak, and have
+      your words appear in any text field. This happens on your own computer
+      without sending any information to the cloud.
+    </p>
+  </description>
+
+  <launchable type="desktop-id">handy.desktop</launchable>
+  <provides>
+    <binary>handy</binary>
+  </provides>
+
+  <categories>
+    <category>Accessibility</category>
+    <category>Utility</category>
+  </categories>
+
+  <keywords>
+    <keyword>speech-to-text</keyword>
+    <keyword>transcription</keyword>
+    <keyword>dictation</keyword>
+    <keyword>voice</keyword>
+    <keyword translate="no">Whisper</keyword>
+    <keyword>offline</keyword>
+  </keywords>
+
+  <screenshots>
+    <screenshot type="default">
+      <caption>Choosing a transcription model</caption>
+      <image>https://raw.githubusercontent.com/cjpais/Handy/v0.10.2/public/release-notes/0.10.0/model-picker.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Transcribing an audio file</caption>
+      <image>https://raw.githubusercontent.com/cjpais/Handy/v0.10.2/public/release-notes/0.10.0/transcribe-file.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Recording overlay</caption>
+      <image>https://raw.githubusercontent.com/cjpais/Handy/v0.10.2/public/release-notes/0.9.0/overlay.png</image>
+    </screenshot>
+  </screenshots>
+
+  <url type="homepage">https://handy.computer</url>
+  <url type="bugtracker">https://github.com/cjpais/Handy/issues</url>
+  <url type="vcs-browser">https://github.com/cjpais/Handy</url>
+
+  <content_rating type="oars-1.1" />
+
+  <releases>
+    <release version="0.10.2" date="2026-11-24" />
+  </releases>
+</component>
