@@ -51,7 +51,7 @@ install -Dm644 data%{_datadir}/%{name}/collections_data.json -t %{buildroot}%{_d
 install -Dm644 data%{_hicolordir}/64x64/apps/%{appid}.svg -t %{buildroot}%{_scalableiconsdir}
 
 %check
-%desktop_file_validate %{buildroot}%{_appdir}/%{appid}.desktop
+%desktop_file_validate %{buildroot}%{_appsdir}/%{appid}.desktop
 
 %files
 %license data%{_defaultlicensedir}/%{name}/LICENSE
