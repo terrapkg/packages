@@ -57,7 +57,7 @@ install -Dm644 data%{_hicolordir}/64x64/apps/%{appid}.svg -t %{buildroot}%{_scal
 %license data%{_defaultlicensedir}/%{name}/LICENSE
 %{python3_sitelib}/%{name}/
 %{_bindir}/%{name}
-%{_appdir}/%{appid}.desktop
+%{_appsdir}/%{appid}.desktop
 %{_datadir}/%{name}/collections_data.json
 %{_scalableiconsdir}/%{appid}.svg
 %{_datadir}/mime/packages/%{name}.xml
