@@ -36,7 +36,7 @@ This package contains documentation files for properties-cpp-devel.
 %autosetup -n properties-cpp-%commit -p1
 
 %build
-%cmake
+%cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5
 
 %cmake_build
 
