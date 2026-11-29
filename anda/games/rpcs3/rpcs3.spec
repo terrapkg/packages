@@ -2,15 +2,15 @@
 %global toolchain clang
 # Define which LLVM/Clang version RPCS3 needs
 %if 0%{?fedora} >= 45
-%global llvm_major 22
+%global llvm_major 23
 %global __cc clang-%{llvm_major}
 %global __cxx clang++-%{llvm_major}
 %endif
 # GLIBCXX_ASSERTIONS is known to break RPCS3
 %global build_cflags %(echo "%{__build_flags_lang_c}" | sed 's|-Wp,-D_GLIBCXX_ASSERTIONS ||g') %{?_distro_extra_cflags}
 %global build_cxxflags %(echo "%{__build_flags_lang_cxx}" | sed 's|-Wp,-D_GLIBCXX_ASSERTIONS ||g') %{?_distro_extra_cflags}
-%global commit 37ef930888784724fbf59a77efe4139c2ef523af
-%global ver 0.0.43-20671
+%global commit 4421bdee3e4584e51d389183eb236b8090a1bcdf
+%global ver 0.0.43-20673
 
 Name:           rpcs3
 Version:        %(echo %{ver} | sed 's/-/^/g')
