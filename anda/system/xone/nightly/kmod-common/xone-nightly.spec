@@ -1,6 +1,6 @@
-%global commit 30317da0e6ddedefdedde780d8b40be0dc7118ce
+%global commit 2604e1ac510e17ca33ca415631be5e0089d86052
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global commitdate 20261116
+%global commitdate 20261129
 %global ver 0.5.8
 %global modulename xone
 %global _dracutconfdir %{_prefix}/lib/dracut/dracut.conf.d
