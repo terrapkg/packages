@@ -26,8 +26,7 @@ export STARDUST_RES_PREFIXES=%_datadir
 %cargo_build
 
 %install
-export STARDUST_RES_PREFIXES=%_datadir
-%cargo_install
+%terra_cargo_install
 install -Dm644 data/org.stardustxr.SolarSailer.desktop -t %buildroot%_datadir/applications/
 install -Dm644 data/org.stardustxr.SolarSailer.metainfo.xml -t %buildroot%_metainfodir/
 install -Dm644 data/org.stardustxr.SolarSailer/* -t %buildroot%_datadir/org.stardustxr.SolarSailer/
