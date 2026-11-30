@@ -150,7 +150,7 @@ It combines native format parsers with an extensible DiE-JS analysis layer,
 supporting both compact signatures and multi-stage static analysis across Windows, Linux, and MacOS.
 
 %prep
-%autosetup -n DIE-engine-%{version}
+%autosetup -N -n DIE-engine-%{version}
 %submodule_setup dep/Controls
 %submodule_setup dep/Detect-It-Easy
 %submodule_setup dep/FormatDialogs
