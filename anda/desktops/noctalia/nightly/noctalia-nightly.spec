@@ -2,7 +2,7 @@
 
 %global ver 5.6.0
 
-%global commit          3344e3df6f36c1926763cd13ebfb07d3d01f9f55
+%global commit          9821cc37407a6e74579c0dd99533aa8d6d11740e
 %global shortcommit     %(c=%{commit}; echo ${c:0:7})
 %global commitdate      20261130
 
