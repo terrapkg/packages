@@ -29,7 +29,7 @@ Summary:        %{summary}
 
 %prep
 %autosetup -n museval-%{version}
-sed -i '/SourceFileLoader(/,/load_module()/c\import runpy, types\nversion = types.SimpleNamespace(**runpy.run_path("musdb/version.py"))' setup.py
+sed -i '/SourceFileLoader(/,/load_module()/c\import runpy, types\nversion = types.SimpleNamespace(**runpy.run_path("museval/version.py"))' setup.py
 
 %build
 %pyproject_wheel
