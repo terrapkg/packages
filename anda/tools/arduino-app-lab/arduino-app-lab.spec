@@ -52,7 +52,7 @@ pushd standalone-apps/app-lab-desktop/internal/lsp/scripts
 ./download_lsps.sh linux_amd64
 popd
 pushd standalone-apps/app-lab-desktop
-wails build -tags webkit2_41
+%wails_build -tags webkit2_41
 popd
 
 %install
