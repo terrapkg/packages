@@ -26,7 +26,7 @@
 
 Name:           librewolf
 Version:        161.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Custom version of Firefox focused on privacy, security and freedom
 
 License:        MPL-2.0
@@ -196,9 +196,13 @@ EOF
 echo "mk_add_options MOZ_MAKE_FLAGS=\"-j%{_smp_build_ncpus}\"" >> mozconfig
 
 ./mach build
+./mach package-multi-locale --locales $(cat browser/locales/shipped-locales)
 
 %install
+export MOZ_CHROME_MULTILOCALE="$(grep -vx en-US browser/locales/shipped-locales | sort | xargs)"
 DESTDIR=%{buildroot} ./mach install
+
+unzip -p %{buildroot}%{lwdir}/omni.ja res/multilocale.txt | grep -qw de
 
 test -f %{buildroot}%{lwdir}/librewolf.cfg
 test -f %{buildroot}%{lwdir}/distribution/policies.json
