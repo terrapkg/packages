@@ -199,14 +199,18 @@ export LLVM_DIR=%{_libdir}/llvm%{?llvm_major}/%{_lib}/cmake
 %files
 %doc README.md
 %license LICENSE
-%_bindir/rpcs3
-%_datadir/applications/rpcs3.desktop
-%_datadir/metainfo/rpcs3.metainfo.xml
-%_datadir/rpcs3/
-%_iconsdir/hicolor/48x48/apps/rpcs3.png
-%_iconsdir/hicolor/scalable/apps/rpcs3.svg
+%{_bindir}/%{name}
+%{_appsdir}/%{name}.desktop
+%{_metainfodir}/%{name}.metainfo.xml
+%{_datadir}/%{name}/
+%{_hicolordir}/48x48/apps/%{name}.png
+%{_hicolordir}/scalable/apps/%{name}.svg
 
 %changelog
+* Mon Nov 30 2026 Gilver E. <roachy@fyralabs.com> - 0.0.43^20680-1
+- Updated for LLVM 23
+- Updated build to bundle submodule dependencies into source RPM
+- Updated source license for submodule dependencies
 * Mon Jul 20 2026 Gilver E. <roachy@fyralabs.com> - 0.0.41^19600
 - Updated build for libxkbcommon-x11 dependency
 - Added packager
