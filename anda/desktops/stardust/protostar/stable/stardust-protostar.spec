@@ -43,7 +43,6 @@ cp -r res/* %buildroot%_datadir/
 %license LICENSE
 %license LICENSE.dependencies
 %_bindir/hexagon_launcher
-%_bindir/single
 %_bindir/sirius
 %_datadir/protostar/
 
