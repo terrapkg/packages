@@ -1,8 +1,8 @@
 %global metainfo_commit 31ee8db2fb1778f2a2a71d3f87ddbdd0c367dd8e
 
 Name:			proton-vpn-gtk-app
-Version:		4.19.1
-Release:		4%{?dist}
+Version:		4.20.0
+Release:		1%{?dist}
 Summary:		Official ProtonVPN Linux app
 License:		GPL-3.0-only
 URL:			https://protonvpn.com/download-linux
