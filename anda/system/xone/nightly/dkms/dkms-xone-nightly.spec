@@ -1,6 +1,6 @@
-%global commit 2604e1ac510e17ca33ca415631be5e0089d86052
+%global commit 62b42ed95944578c5c52912436259eec57b490e7
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global commitdate 20261129
+%global commitdate 20261130
 %global ver 0.5.8
 %global debug_package %{nil}
 %global modulename xone
