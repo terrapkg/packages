@@ -276,6 +276,22 @@ Summary:        A tool to get VideoCore 'assert' or 'msg' logs with optional -f 
 %{_bindir}/rp1sm
 %{_bindir}/blink
 %{_bindir}/mirror
+%{_bindir}/blockingtest
+%{_bindir}/dpi_csync
+%{_bindir}/irqhog
+%{_bindir}/irqtest
+%{_bindir}/irqtest2
+%{_bindir}/piopwm
+%{_bindir}/pioseq
+%{_bindir}/piotest
+%{_bindir}/piows2812
+%{_bindir}/rxsource
+%{_bindir}/txcount
+%{_bindir}/txsink
+%{_bindir}/quadenc
+%{_bindir}/rp1sm
+%{_bindir}/blink
+%{_bindir}/mirror
 %{_libdir}/libpio.so.0
 
 %files piolib-devel
