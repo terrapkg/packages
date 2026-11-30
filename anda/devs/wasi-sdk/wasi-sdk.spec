@@ -6,6 +6,9 @@
 %global debug_package   %{nil}
 %undefine _package_note_flags
 %global _package_note_status 0
+%global build_cflags   %{nil}
+%global build_cxxflags %{nil}
+%global build_ldflags  %{nil}
 
 Name:           wasi-sdk
 Version:        34
@@ -57,10 +60,8 @@ else:
     print("%{version}.0")
 PY
 
-%build
-unset CFLAGS CXXFLAGS FFLAGS FCFLAGS LDFLAGS RUSTFLAGS VALAFLAGS LT_SYS_LIBRARY_PATH
-
-cmake -G "Unix Makefiles" -B build -S . \
+%conf
+%cmake -G "Unix Makefiles" -B build -S . \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_INSTALL_PREFIX=%{_prefix} \
     -DCMAKE_C_COMPILER=clang \
@@ -73,6 +74,8 @@ cmake -G "Unix Makefiles" -B build -S . \
     -DWASI_SDK_TARGETS="wasm32-wasi;wasm32-wasip1;wasm32-wasip1-threads" \
     -DWASI_SDK_LTO=OFF \
     -DWASI_SDK_INSTALL_TO_CLANG_RESOURCE_DIR=ON
+
+%build
 %make_build -C build
 
 %install
