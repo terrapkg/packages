@@ -1,4 +1,6 @@
-%global llvm_commit     895aa2c896ada719451be2e3673c83da8ddf1141
+%global submodule_src_llvm_project 895aa2c896ada719451be2e3673c83da8ddf1141
+%global submodule_src_wasi_libc    2e6fb9d8ee0cdf9e431fbcabe8af3115de000a13
+
 %global sysrootdir      %{_datadir}/wasi-sysroot
 
 %global debug_package   %{nil}
@@ -9,11 +11,12 @@ Name:           wasi-sdk
 Version:        34
 Release:        1%{?dist}
 Summary:        WASI sysroot and compiler-rt builtins for the system Clang
-License:        Apache-2.0 WITH LLVM-exception AND (Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT) AND MIT AND BSD-2-Clause AND BSD-3-Clause AND CC0-1.0
+SourceLicense:  Apache-2.0 WITH LLVM-exception AND (Apache-2.0 WITH LLVM-exception OR NCSA) AND (Apache-2.0 WITH LLVM-exception OR MIT) AND (Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT) AND MIT AND BSD-2-Clause AND BSD-3-Clause AND CC0-1.0
+License:        (Apache-2.0 WITH LLVM-exception OR MIT) AND (Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT) AND MIT AND BSD-2-Clause AND BSD-3-Clause AND CC0-1.0
 URL:            https://github.com/WebAssembly/wasi-sdk
 Source0:        %{url}/archive/refs/tags/wasi-sdk-%{version}.tar.gz
-Source1:        https://github.com/WebAssembly/wasi-libc/archive/refs/tags/wasi-sdk-%{version}.tar.gz#/wasi-libc-%{version}.tar.gz
-Source2:        https://github.com/llvm/llvm-project/archive/%{llvm_commit}.tar.gz#/llvm-project-%{llvm_commit}.tar.gz
+Source1:        https://github.com/llvm/llvm-project/archive/%{submodule_src_llvm_project}.tar.gz
+Source2:        https://github.com/WebAssembly/wasi-libc/archive/%{submodule_src_wasi_libc}.tar.gz
 
 BuildArch:      noarch
 
@@ -40,16 +43,16 @@ WebAssembly out of the box, and the sysroot is installed to %{sysrootdir}.
 
 %prep
 %autosetup -n wasi-sdk-wasi-sdk-%{version}
-%{__tar} -xf %{S:1} -C src/wasi-libc --strip-components=1
-%{__tar} -xf %{S:2} -C src/llvm-project --strip-components=1
+%submodule_setup src/llvm-project
+%submodule_setup src/wasi-libc
 git -C src/llvm-project apply "$PWD"/src/llvm-*.patch
 
 cat > version.py <<'PY'
 import sys
 if sys.argv[1:2] == ["dump"]:
     print("%{version}.0")
-    print("wasi-libc: wasi-sdk-%{version}")
-    print("llvm: %{llvm_commit}")
+    print("wasi-libc: %{submodule_src_wasi_libc}")
+    print("llvm: %{submodule_src_llvm_project}")
 else:
     print("%{version}.0")
 PY
@@ -94,7 +97,7 @@ for target in wasm32-wasi wasm32-wasip1; do
 done
 
 %files
-%license LICENSE src/wasi-libc/LICENSE*
+%license src/wasi-libc/LICENSE* src/llvm-project/libcxx/LICENSE.TXT
 %doc README.md
 %{sysrootdir}/
 %{clang_resource_dir}/lib/wasm32-unknown-wasi*/
