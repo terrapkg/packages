@@ -266,9 +266,10 @@ install -p -m 0755 -D nvidia-pcc %{buildroot}%{_bindir}/nvidia-pcc
 %endif
 
 # Unique libraries
-mkdir -p %{buildroot}%{_libdir}/vdpau/
-cp -a lib*GL*_nvidia.so* libcuda*.so* libnv*.so* %{buildroot}%{_libdir}/
-cp -a libvdpau_nvidia.so* %{buildroot}%{_libdir}/vdpau/
+install -Dpm755 lib*GL*_nvidia.so* %{buildroot}%{_libdir}/
+install -Dpm755 libcuda*.so* %{buildroot}%{_libdir}/
+install -Dpm755 libnv*.so* %{buildroot}%{_libdir}/
+install -Dpm755 libvdpau_nvidia.so* %{buildroot}%{_libdir}/vdpau/
 
 %if 0%{?fedora} || 0%{?rhel} >= 9
 # GBM loader
@@ -279,9 +280,8 @@ ln -sf ../libnvidia-allocator.so.%{version} %{buildroot}%{_libdir}/gbm/nvidia-dr
 %ifarch x86_64
 
 # NGX Proton/Wine library
-mkdir -p %{buildroot}%{_libdir}/nvidia/wine/ngx-builtins/
-cp -a *.dll *.exe %{buildroot}%{_libdir}/nvidia/wine/
-cp -a ngx-builtins/*.dll %{buildroot}%{_libdir}/nvidia/wine/ngx-builtins/
+install -Dpm644 *.dll *.exe %{buildroot}%{_libdir}/nvidia/wine/
+install -Dpm644 ngx-builtins/*.dll %{buildroot}%{_libdir}/nvidia/wine/ngx-builtins/
 
 %endif
 
