@@ -18,9 +18,9 @@
   <icon type="local">/usr/share/icons/hicolor/128x128/apps/librewolf.png</icon>
 
   <url type="homepage">https://librewolf.net</url>
-  <url type="bugtracker">https://codeberg.org/librewolf/issues/issues</url>
+  <url type="bugtracker">https://librewolf.dev/librewolf/issues/issues</url>
   <url type="help">https://librewolf.net/docs/faq/</url>
-  <url type="vcs-browser">https://codeberg.org/librewolf/source</url>
+  <url type="vcs-browser">https://librewolf.dev/librewolf/source</url>
 
   <categories>
     <category>Network</category>
