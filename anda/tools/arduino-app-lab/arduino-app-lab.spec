@@ -2,8 +2,8 @@
 %define debug_package %{nil}
 
 Name:           arduino-app-lab
-Version:        0.10.0
-Release:        2%?dist
+Version:        0.12.0
+Release:        2%{?dist}
 Summary:        A powerful visual environment for managing the Arduino UNO Q
 
 Provides:       arduino-app-lab
