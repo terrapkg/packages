@@ -32,7 +32,7 @@
 
 Name:           zen-browser
 Version:        1.25
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Calm and private web browser that is built on Firefox
 
 License:        MPL-2.0
@@ -257,9 +257,13 @@ echo 'ac_add_options --enable-eme=widevine' >> .mozconfig
 echo "mk_add_options MOZ_MAKE_FLAGS=\"-j%{_smp_build_ncpus}\"" >> .mozconfig
 
 ./mach build
+./mach package-multi-locale --locales $(find browser/locales -mindepth 1 -maxdepth 1 -type d ! -name en-US -printf '%%f\n' | sort)
 
 %install
+export MOZ_CHROME_MULTILOCALE="$(find browser/locales -mindepth 1 -maxdepth 1 -type d ! -name en-US -printf '%%f\n' | sort | xargs)"
 DESTDIR=%{buildroot} ./mach install
+
+unzip -p %{buildroot}%{zendir}/omni.ja res/multilocale.txt | grep -qw de
 
 # Strip internal updater - Terra manages updates.
 %{__rm} -f %{buildroot}%{zendir}/updater \
