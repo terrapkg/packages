@@ -35,6 +35,8 @@ Provides:       python3-pymusiclooper
 %prep
 %autosetup -n pymusiclooper-%{version}
 
+sed -i 's/^requires-python = .*/requires-python = ">=3.10"/' pyproject.toml
+
 %pyproject_patch_dependency pytaglib:drop_constraints
 
 %build
