@@ -30,7 +30,7 @@
 # RPCS3 builds often break with GCC
 %global toolchain clang
 # Define which LLVM/Clang version RPCS3 needs
-%if 0%{?fedora} >= 46
+%if 0%{?fedora} >= 47
 %global llvm_major 23
 %global __cc clang-%{llvm_major}
 %global __cxx clang++-%{llvm_major}
