@@ -2,7 +2,7 @@
 %global _desc Send usage data from your Python code to PostHog.
 
 Name:			python-%{pypi_name}
-Version:		8.5.0
+Version:		8.6.0
 Release:		1%{?dist}
 Summary:		Send usage data from your Python code to PostHog
 License:		MIT
