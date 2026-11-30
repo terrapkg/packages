@@ -1,11 +1,11 @@
-%global commit ad6748ac8b2ebbfae7d0c5608434f60592d61edc
+%global commit 476e2d56b0374c643c50bc37ab5cfee3012e2144
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global commit_date 20250303
+%global commit_date 20261130
 %global ver 0.2.1
 
 Name:       libfreeaptx
 Version:    %{ver}^%{commit_date}git.%{shortcommit}
-Release:    2%?dist
+Release:    1%{?dist}
 Summary:    Free implementation of Audio Processing Technology codec (aptX)
 License:    LGPLv2+
 URL:        https://github.com/iamthehorker/libfreeaptx
