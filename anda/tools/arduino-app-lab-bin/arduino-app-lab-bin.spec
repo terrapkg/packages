@@ -41,7 +41,7 @@ install -p -m644 arduino-app-lab-%{version}/ui-packages/images/assets/round-ardu
 install -dm755 %{buildroot}%{_appsdir}/
 install -p -m644 %{SOURCE2} %{buildroot}%{_appsdir}/%{appid}.desktop
 
-cp arduino-app-lab-al-%{version}/LICENSE -t .
+cp arduino-app-lab-%{version}/LICENSE -t .
 
 %terra_appstream -o %{SOURCE3}
 
