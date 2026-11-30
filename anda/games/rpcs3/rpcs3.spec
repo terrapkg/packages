@@ -1,3 +1,17 @@
+# RPCS3 builds often break with GCC
+%global toolchain clang
+# Define which LLVM/Clang version RPCS3 needs
+%if 0%{?fedora} >= 47
+%global llvm_major 23
+%global __cc clang-%{llvm_major}
+%global __cxx clang++-%{llvm_major}
+%endif
+# GLIBCXX_ASSERTIONS is known to break RPCS3
+%global build_cflags %(echo "%{__build_flags_lang_c}" | sed 's|-Wp,-D_GLIBCXX_ASSERTIONS ||g') %{?_distro_extra_cflags}
+%global build_cxxflags %(echo "%{__build_flags_lang_cxx}" | sed 's|-Wp,-D_GLIBCXX_ASSERTIONS ||g') %{?_distro_extra_cflags}
+%global commit 46be76f751026674bd5dd0b0842ab9d9656c5538
+%global ver 0.0.43-20680
+# Submodule sources
 %global submodule_3rdparty_7zip_7zip                         d3296e39e1f1f92c7b41c0c3848e65640428d42d
 %global submodule_3rdparty_FAudio                            0c423758079863fc3044ba26dd00fc89c41f469e
 %global submodule_3rdparty_GPUOpen_VulkanMemoryAllocator     0f1a757da579831283413295cc7f3b47eb521c77
@@ -26,20 +40,6 @@
 %global submodule_3rdparty_yaml_cpp_yaml_cpp                 51a5d623e3fde1f58829a56ba910f1cb33596222
 %global submodule_3rdparty_zlib_zlib                         99623ef7097352da7993ba614161fd6a311e046e
 %global submodule_3rdparty_zstd_zstd                         916e8e70b33317d469a41ee837e47317807815c8
-
-# RPCS3 builds often break with GCC
-%global toolchain clang
-# Define which LLVM/Clang version RPCS3 needs
-%if 0%{?fedora} >= 47
-%global llvm_major 23
-%global __cc clang-%{llvm_major}
-%global __cxx clang++-%{llvm_major}
-%endif
-# GLIBCXX_ASSERTIONS is known to break RPCS3
-%global build_cflags %(echo "%{__build_flags_lang_c}" | sed 's|-Wp,-D_GLIBCXX_ASSERTIONS ||g') %{?_distro_extra_cflags}
-%global build_cxxflags %(echo "%{__build_flags_lang_cxx}" | sed 's|-Wp,-D_GLIBCXX_ASSERTIONS ||g') %{?_distro_extra_cflags}
-%global commit 46be76f751026674bd5dd0b0842ab9d9656c5538
-%global ver 0.0.43-20680
 
 Name:           rpcs3
 Version:        %(echo %{ver} | sed 's/-/^/g')
