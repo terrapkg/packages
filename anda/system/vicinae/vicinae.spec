@@ -1,7 +1,7 @@
 Name:           vicinae
 License:        GPL-3.0-or-later
-Version:        0.30.1
-Release:        2%{?dist}
+Version:        0.31.0
+Release:        1%{?dist}
 URL:            https://docs.vicinae.com
 Source:         https://github.com/vicinaehq/%{name}/archive/refs/tags/v%{version}.tar.gz
 Summary:        A high-performance, native launcher for Linux
