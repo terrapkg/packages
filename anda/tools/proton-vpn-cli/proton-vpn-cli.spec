@@ -3,8 +3,8 @@
 %global __requires_exclude ^python3\\.14dist\\(proton-vpn-local-agent\\)$
 
 Name:			python-proton-vpn-cli
-Version:		1.1.1
-Release:		2%{?dist}
+Version:		1.1.2
+Release:		1%{?dist}
 Summary:		Official ProtonVPN CLI Linux app
 License:		GPL-3.0-only
 URL:			https://github.com/ProtonVPN/proton-vpn-cli
