@@ -1,5 +1,5 @@
-%global commit db0583a456fab7b0488c92fd471e6a260e08b995
-%global commit_date 20261107
+%global commit c15f79f705c463b8c7656731b42379019ebaffe8
+%global commit_date 20261129
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 
 Name:           spotx-bash

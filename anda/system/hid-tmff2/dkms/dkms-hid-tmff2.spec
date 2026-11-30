@@ -1,6 +1,6 @@
-%global commit d890a93105a0aa52028ac49282fa1b579e12566e
+%global commit de19c2c3a18e9d1d3dc4e89eae13d8413e3353d2
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global commitdate 20260826
+%global commitdate 20261128
 %global ver 0.83
 
 # Pinned to the hid-tminit submodule commit of the hid-tmff2 commit above
@@ -12,7 +12,7 @@
 
 Name:           dkms-%{modulename}
 Version:        %{ver}^%{commitdate}git.%{shortcommit}
-Release:        3%{?dist}
+Release:        1%{?dist}
 Summary:        Thrustmaster Force Feedback kernel module (DKMS)
 License:        GPL-2.0-only
 URL:            https://github.com/Kimplul/%{modulename}

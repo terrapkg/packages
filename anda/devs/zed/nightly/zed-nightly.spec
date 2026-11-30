@@ -1,7 +1,7 @@
-%global commit f0d896f2c18a543335eb155f729d36b624695591
+%global commit a36d4850f3c087bfef8a3552e2e15d72d97efdf4
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global commit_date 20261110
-%global ver 1.29.0
+%global commit_date 20261130
+%global ver 1.32.0
 
 %bcond_with check
 %bcond_with debug_no_build
@@ -63,6 +63,8 @@ BuildRequires:  rustup
 BuildRequires:  vulkan-loader
 Requires: (%name-cli-compat-zfs if zfs else %name-cli)
 Suggests: %name-cli
+
+Packager:       Terra Packaging Team <terra@fyralabs.com>
 
 %description
 Code at the speed of thought - Zed is a high-performance, multiplayer code editor from the creators of Atom and Tree-sitter.

@@ -1,4 +1,4 @@
-%global commit de70b9f476c39ce3f5b293ecba813b674f037a80
+%global commit 4344d66ff2b8c9d865bc648d5ae4f96abed3757a
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 %global public_key RWQlAjJC23149WL2sEpT/l0QKy7hMIFhYdQOFy0Z7z7PbneUgvlsnYcV
 %global ver 1.4.1
@@ -6,7 +6,7 @@
 %global appid com.mitchellh.%{base_name}
 
 Name:           %{base_name}-tip
-Version:        202611101623
+Version:        202611300340
 Release:        1%{?dist}
 %if 0%{?fedora} <= 46
 Epoch:          1
@@ -206,7 +206,7 @@ Obsoletes:      libghostty-vt-nightly <= 1.3.2~tip^20260812gitc54ec80
 %endif
 
 %description -n libghostty-vt-tip
-This package contains the libghostty-vt libraries, the first of many libghostty libaries in development.
+This package contains the libghostty-vt libraries, the first of many libghostty libraries in development.
 
 %package -n     libghostty-vt-tip-devel
 Summary:        Development files for libghostty-vt

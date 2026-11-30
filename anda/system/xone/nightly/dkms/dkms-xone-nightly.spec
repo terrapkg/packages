@@ -1,13 +1,13 @@
-%global commit f2aa9fe01103d7600553b505b298ff0bd47ff280
+%global commit 62b42ed95944578c5c52912436259eec57b490e7
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global commitdate 20260314
-%global ver 0.5.7
+%global commitdate 20261130
+%global ver 0.5.8
 %global debug_package %{nil}
 %global modulename xone
 
 Name:           dkms-%{modulename}-nightly
 Version:        %{ver}^%{commitdate}git.%{shortcommit}
-Release:        2%{?dist}
+Release:        1%{?dist}
 %if 0%{?fedora} <= 43 || 0%{?rhel} <= 10
 Epoch:          1
 %endif

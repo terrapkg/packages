@@ -1,9 +1,9 @@
 %global __brp_mangle_shebangs %{nil}
 
-%global commit 6aca9202fb8dfd6f31241c3f98b72df4a775c1a1
-%global commit_date 20261109
+%global commit 0f4b1995e9427463ac8af68ddcf316d07ca8a4dd
+%global commit_date 20261120
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global ver v0.84.0
+%global ver v0.85.0
 
 Name:           inputplumber-nightly
 Version:        %{ver}^%{commit_date}git.%{shortcommit}
@@ -14,10 +14,9 @@ URL:            https://github.com/ShadowBlip/InputPlumber
 Source0:        %{url}/archive/%{commit}/InputPlumber-%{commit}.tar.gz
 Patch0:         make-install-dont-build.patch
 Patch1:         gpd_fixup.patch
-Patch2:         generic-hidraw.patch
-Patch3:         legion-go2-gyro.patch
-Patch4:         evdev-capability-translations.patch
-Patch5:         udev-device-lifecycle.patch
+Patch2:         legion-go2-gyro.patch
+Patch3:         evdev-capability-translations.patch
+Patch4:         udev-device-lifecycle.patch
 BuildRequires:  libevdev-devel libiio-devel git make cargo libudev-devel llvm-devel clang-devel
 BuildRequires:  rust-packaging cargo-rpm-macros rpm_macro(cargo_prep_online) systemd-rpm-macros
 Requires:       libevdev libiio
