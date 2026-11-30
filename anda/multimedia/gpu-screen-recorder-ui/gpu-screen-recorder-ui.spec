@@ -32,6 +32,11 @@ BuildRequires:  pkgconfig(libdrm)
 BuildRequires:  pkgconfig(dbus-1)
 BuildRequires:  pkgconfig(pango)
 BuildRequires:  pkgconfig(libcap)
+BuildRequires:  pkgconfig(libavcodec)
+BuildRequires:  pkgconfig(libavformat)
+BuildRequires:  pkgconfig(libavfilter)
+BuildRequires:  pkgconfig(libswscale)
+BuildRequires:  pkgconfig(libva)
 BuildRequires:  rpm_macro(buildsystem_meson_conf)
 BuildSystem:    meson
 
