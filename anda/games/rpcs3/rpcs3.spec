@@ -211,6 +211,7 @@ export LLVM_DIR=%{_libdir}/llvm%{?llvm_major}/%{_lib}/cmake
 - Updated for LLVM 23
 - Updated build to bundle submodule dependencies into source RPM
 - Updated source license for submodule dependencies
+- Swapped to the RPCS3 homepage for the URL field
 * Mon Jul 20 2026 Gilver E. <roachy@fyralabs.com> - 0.0.41^19600
 - Updated build for libxkbcommon-x11 dependency
 - Added packager
