@@ -3,13 +3,13 @@
 
 Name:			python-%{pypi_name}
 Version:		1.2.2
-Release:		3%?dist
+Release:		4%{?dist}
 Summary:		Python functions for encoding and decoding COBS
 License:		MIT
 URL:			https://pypi.org/project/cobs/
 Source0:		%{pypi_source}
-BuildArch:      noarch
 
+BuildRequires:  gcc
 BuildRequires:  python3-devel
 BuildRequires:  python3-pip
 BuildRequires:  python3-setuptools
