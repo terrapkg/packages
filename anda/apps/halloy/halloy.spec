@@ -49,7 +49,7 @@ cp -r assets/linux/icons -t %{buildroot}%{_datadir}
 
 %files
 %license LICENSE
-%license wix/license.rtf
+%license inno/license.rtf
 %license LICENSE.dependencies
 %doc CHANGELOG.md
 %doc README.md
