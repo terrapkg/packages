@@ -14,7 +14,7 @@
 %endif
 
 Name:           nvidia-driver
-Version:        620.73.04
+Version:        620.85.02
 Release:        1%{?dist}
 Summary:        NVIDIA's proprietary display driver for NVIDIA graphic cards
 Epoch:          3
