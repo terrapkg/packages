@@ -66,7 +66,7 @@ nox -s tests
 %files -n python3-%{real_name}
 %doc     PKG-INFO
 %doc     README.md
-%license LICENSE
+%license LICENSE.rst
 %{python3_sitelib}/sphinxcontrib/moderncmakedomain
 %{python3_sitelib}/%{pypi_name}-%{version}.dist-info/
 
