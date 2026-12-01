@@ -5,8 +5,8 @@
 %global ver 0.1.14
 %global commit 0fcd5f90611451cca842689faea53b5450c022da
 %global date 20261201
-%global run 5530
-%global tag 0.1.14-nightly.20261201.5530
+%global run 5550
+%global tag 0.1.14-nightly.20261201.5550
 %global electron_version %{ver}-nightly.%{date}.%{run}
 
 Name:           t3code-nightly
