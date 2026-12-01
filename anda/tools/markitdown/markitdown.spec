@@ -65,6 +65,7 @@ Requires:   python3-%{pypi_name} = %{evr}
 
 %prep
 %autosetup -n markitdown-%{version}
+sed -i 's/<3\.15/<3.16/' packages/markitdown/pyproject.toml
 
 %build
 pushd packages/%{pypi_name}
