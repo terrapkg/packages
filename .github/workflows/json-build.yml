@@ -116,7 +116,7 @@ jobs:
         run: |
           subrepo="${{ matrix.pkg.labels.subrepo }}"
           staging="${{ matrix.staging == 'staging' && 'staging-' || '' }}"
-          satm repo upload \
+          subatomic repo upload \
             ${staging}terra${{ matrix.version }}${{ matrix.pkg.labels['subrepo'] && '-$subrepo' || '' }} \
             anda-build/rpm/rpms/*
         env:
@@ -128,7 +128,7 @@ jobs:
         run: |
           subrepo="${{ matrix.pkg.labels.subrepo }}"
           staging="${{ matrix.staging == 'staging' && 'staging-' || '' }}"
-          satm repo upload \
+          subatomic repo upload \
             ${staging}terra${{ matrix.version }}${{ matrix.pkg.labels['subrepo'] && '-$subrepo' || '' }}-source \
             anda-build/rpm/srpm/*
         env:
