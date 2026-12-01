@@ -4,7 +4,7 @@
 %global real_name sphinxcontrib-moderncmakedomain
 
 # Tests fail on EL even with Pytest due to the package versions
-%if 0%{?rhel}
+%if 0%{?fedora} < 45
 %bcond test 0
 %else
 %bcond test 1
@@ -20,8 +20,14 @@ Source0:        %{pypi_source}
 BuildRequires:  pyproject-rpm-macros
 BuildRequires:  python3-devel
 BuildRequires:  python3dist(hatchling)
-%if 0%{?fedora}
+%if %{with test}
 BuildRequires:  python3dist(nox)
+BuildRequires:  python3.10
+BuildRequires:  python3.11
+BuildRequires:  python3.12
+BuildRequires:  python3.13
+BuildRequires:  python3.14
+BuildRequires:  python3.15
 %endif
 BuildRequires:  python3dist(pip)
 BuildRequires:  python3dist(pytest)
@@ -60,7 +66,7 @@ nox -s tests
 %files -n python3-%{real_name}
 %doc     PKG-INFO
 %doc     README.md
-%license LICENSE
+%license LICENSE.rst
 %{python3_sitelib}/sphinxcontrib/moderncmakedomain
 %{python3_sitelib}/%{pypi_name}-%{version}.dist-info/
 
