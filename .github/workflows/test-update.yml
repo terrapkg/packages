@@ -32,7 +32,7 @@ jobs:
       - name: Find changed projects with update scripts
         id: changed
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.TEST_UPDATE_GH_TOKEN }}
           REPO: ${{ github.repository }}
           HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
           HEAD_REF: ${{ github.event.pull_request.head.ref }}
@@ -93,7 +93,7 @@ jobs:
       - name: Run update scripts
         if: steps.changed.outputs.projects != ''
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.TEST_UPDATE_GH_TOKEN }}
           PROJECTS: ${{ steps.changed.outputs.projects }}
           BRANCH: ${{ github.base_ref }}
           NO_COLOR: "1"
