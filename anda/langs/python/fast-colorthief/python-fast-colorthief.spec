@@ -1,11 +1,6 @@
 %global pypi_name fast-colorthief
 %global debug_package %{nil}
-# Fedora doesn't ship sphinxcontrib-moderncmakedomain on 45+
-%if 0%{?fedora} >= 45 || %{defined rhel}
-%bcond docs 0
-%else
 %bcond docs 1
-%endif
 # Fedora packages pybind11 but not the test module kill me
 %bcond test 0
 
