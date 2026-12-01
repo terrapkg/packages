@@ -3,6 +3,8 @@ name: Report
 # a nightly oglyad health report on every maintained release branch, posted
 # to the run's job summary and kept as an artifact
 on:
+  schedule:
+    - cron: "17 6 * * *"
   workflow_dispatch:
 
 permissions:
@@ -28,11 +30,16 @@ jobs:
       - name: Set up git repository
         run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
 
-      - name: Install packages
+      # meson's macros are needed just to parse specs using its declarative
+      # BuildSystem, and the builder image doesn't ship them
+      - name: Install oglyad
         run: |
           dnf5 -y -q install oglyad meson
           oglyad --version
 
+      # spec evaluations, repodata and upstream answers carry over between
+      # runs. extracted release branches are left out because they're faster to
+      # extract than to restore
       - name: Restore cache
         id: cache
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
