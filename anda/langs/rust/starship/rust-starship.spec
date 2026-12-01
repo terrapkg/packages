@@ -143,7 +143,7 @@ use the "starship-battery" feature of the "%{crate}" crate.
 %prep
 %autosetup -n %{crate}-%{version} -p1
 cargo add log@=0.4.22
-%cargo_prep_online
+%cargo_prep_online -u
 
 %build
 %dnl %cargo_build
