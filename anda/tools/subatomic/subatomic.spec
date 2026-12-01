@@ -40,7 +40,7 @@ Summary:        Next-generation modern RPM repository metadata generator
 Next-generation modern RPM repository metadata generator
 
 %prep
-%autosetup
+%autosetup -n subatomic-%{version}
 %rustup_nightly
 
 for crate in kiritan libsubatomic satm; do
