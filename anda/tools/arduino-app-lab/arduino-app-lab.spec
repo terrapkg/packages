@@ -10,7 +10,7 @@ Provides:       arduino-app-lab
 URL:            https://www.arduino.cc/en/software
 License:        GPL-3.0-or-later AND GPL-2.0-or-later AND LGPL-3.0-or-later AND BSD-3-Clause AND Apache-2.0 AND MIT AND ISC AND BSD-2-Clause AND 0BSD AND AGPL-3.0-or-later AND BlueOak-1.0.0 AND Python-2.0 AND CC0-1.0 AND CC-BY-SA-4.0 AND Unlicense
 
-Source0:        https://github.com/arduino/arduino-app-lab/archive/refs/tags/al-%{version}.tar.gz
+Source0:        https://github.com/arduino/arduino-app-lab/archive/refs/tags/%{version}.tar.gz
 Source1:        cc.arduino.AppLab.desktop
 Source2:        cc.arduino.AppLab.metainfo.xml
 
@@ -37,7 +37,7 @@ Packager:       Jaiden Riordan <jade@fyralabs.com>, Owen Zimmerman <owen@fyralab
 %{summary}.
 
 %prep
-%autosetup -n %{name}-al-%{version}
+%autosetup -n %{name}-%{version}
 touch .env
 
 %build
@@ -46,8 +46,13 @@ touch .env
 go get -u golang.org/x/net
 go mod tidy
 pushd standalone-apps/app-lab-desktop/internal/board/
-./download_resources.sh
+./download_resources.sh linux_amd64
 popd
+
+%dnl pushd standalone-apps/app-lab-desktop/internal/board/
+%dnl ./download_resources.sh
+%dnl popd
+
 pushd standalone-apps/app-lab-desktop/internal/lsp/scripts
 ./download_lsps.sh linux_amd64
 popd
