@@ -1,6 +1,6 @@
 %global pypi_name fast-colorthief
 %global debug_package %{nil}
-%bcond docs 1
+%bcond docs %{undefined rhel}
 # Fedora packages pybind11 but not the test module kill me
 %bcond test 0
 
@@ -27,7 +27,7 @@ BuildRequires:  python3dist(pillow)
 BuildRequires:  python3dist(pip)
 BuildRequires:  python3dist(pybind11)
 BuildRequires:  python3dist(setuptools)
-%if %{with docs} && %{undefined rhel}
+%if %{with docs}
 BuildRequires:  doxygen
 # This package is not buildable on EL due to this dep. There's unfortunately not much I can do about this.
 BuildRequires:  python3-sphinxcontrib-rsvgconverter
@@ -77,7 +77,7 @@ export CMAKE_POLICY_VERSION_MINIMUM=3.5
 %pyproject_wheel
 %endif
 
-%if %{with docs} && %{undefined rhel}
+%if %{with docs}
 # Generate docs
 # Only works in English currently. Sad.
 PYTHONPATH=${PWD} sphinx-build pybind11/docs html -D language=en
