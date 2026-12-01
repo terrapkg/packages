@@ -1,12 +1,12 @@
-%global commit 7aab0a0392369613472bd5dcfd66bef58e78c3ec
+%global commit a3d8530d2fb3d4ccef551cd92f2267d2daa0c267
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 %global public_key RWQlAjJC23149WL2sEpT/l0QKy7hMIFhYdQOFy0Z7z7PbneUgvlsnYcV
-%global ver 1.3.2
+%global ver 1.4.1
 %global base_name ghostty
 %global appid com.mitchellh.%{base_name}
 
 Name:           %{base_name}-tip
-Version:        202609131627
+Version:        202611302119
 Release:        1%{?dist}
 %if 0%{?fedora} <= 46
 Epoch:          1
@@ -32,6 +32,7 @@ BuildRequires:  zig
 BuildRequires:  zig-rpm-macros
 BuildRequires:  pkgconfig(blueprint-compiler)
 BuildRequires:  pkgconfig(bzip2)
+BuildRequires:  pkgconfig(egl)
 BuildRequires:  pkgconfig(freetype2)
 BuildRequires:  pkgconfig(fontconfig)
 BuildRequires:  pkgconfig(gtk4)
@@ -205,7 +206,7 @@ Obsoletes:      libghostty-vt-nightly <= 1.3.2~tip^20260812gitc54ec80
 %endif
 
 %description -n libghostty-vt-tip
-This package contains the libghostty-vt libraries, the first of many libghostty libaries in development.
+This package contains the libghostty-vt libraries, the first of many libghostty libraries in development.
 
 %package -n     libghostty-vt-tip-devel
 Summary:        Development files for libghostty-vt
@@ -226,7 +227,7 @@ This package contains the static files that are used for developing with libghos
 
 %prep
 /usr/bin/minisign -V -m %{SOURCE0} -x %{SOURCE1} -P %{public_key}
-%setup -qn %{base_name}-%{ver}-main-+%{shortcommit}
+%setup -qn %{base_name}-%{ver}-main+%{shortcommit}
 
 %zig_prep
 ZIG_GLOBAL_CACHE_DIR="%{_zig_cache_dir}" ./nix/build-support/fetch-zig-cache.sh

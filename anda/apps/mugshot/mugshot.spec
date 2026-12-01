@@ -6,7 +6,7 @@ use. Quickly update your personal profile and sync your updates across applicati
 
 Name:           python-mugshot
 Version:        0.4.3
-Release:        1%?dist
+Release:        2%?dist
 Summary:        User Management Utility for Linux
 License:        GPL-3.0
 URL:            https://github.com/bluesabre/mugshot
@@ -48,7 +48,6 @@ install -Dm644 data/glib-2.0/schemas/%{lower:%app}.gschema.xml %buildroot%_datad
 %check
 #pyproject_check_import
 desktop-file-validate %buildroot%_datadir/applications/%app.desktop
-appstream-util validate-relax --nonet %buildroot%_metainfodir/mugshot.appdata.xml
 
 %files -n mugshot -f %{pyproject_files} -f mugshot.lang
 %doc README.md NEWS

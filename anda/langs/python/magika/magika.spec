@@ -4,8 +4,8 @@
 %undefine __brp_mangle_shebangs %{python3_sitelib}/magika/cli/
 
 Name:			python-%{pypi_name}
-Version:		cli/v1.1.0
-Release:		1%{?dist}
+Version:		1.1.0
+Release:		2%{?dist}
 Summary:		A tool to determine the content type of a file with deep learning
 License:		Apache-2.0
 URL:			https://securityresearch.google/magika/introduction/overview

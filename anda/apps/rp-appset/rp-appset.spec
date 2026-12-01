@@ -1,5 +1,5 @@
-%global commit 26d1e16e08cb66e8ec561d0a016ffddfc3c37043
-%global commit_date 20260829
+%global commit 033080da5a072f0f5c2f4c405784af9688dffd78
+%global commit_date 20261110
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 
 Name:           appset
@@ -45,9 +45,9 @@ Provides:       rp-appset
 %license debian/copyright
 %{_datadir}/rpcc/ui/pipanel.ui
 %{_libdir}/rpcc/librpcc_pipanel.so
-%{_iconsdir}/hicolor/*x*/apps/appset-taskbar.png
-%{_iconsdir}/hicolor/*x*/apps/appset-desktop.png
-
+%{_hicolordir}/*x*/apps/appset-taskbar.png
+%{_hicolordir}/*x*/apps/appset-desktop.png
+%{_hicolordir}/*x*/apps/appset-dock.png
 %{_scalableiconsdir}/appset-desktop.svg
 %{_scalableiconsdir}/appset-taskbar.svg
 

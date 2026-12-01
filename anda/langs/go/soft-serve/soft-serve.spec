@@ -5,7 +5,7 @@
 %global cmd_name soft
 
 %global goipath github.com/charmbracelet/soft-serve
-Version:        0.12.2
+Version:        0.12.4
 
 %gometa -f
 
@@ -44,4 +44,4 @@ install -Dm755 %{gobuilddir}/bin/%{cmd_name} %{buildroot}%{_bindir}/%{cmd_name}
 - Refactor to use go rpm macros
 
 * Fri Dec 12 2025 arbormoss <arbormoss@woodsprite.dev>
-- Intial Commit
+- Initial Commit

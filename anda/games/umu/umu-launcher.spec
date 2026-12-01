@@ -1,6 +1,6 @@
 Name:           umu-launcher
 Version:        1.4.4
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        A tool for launching non-steam games with proton
 
 License:        GPL-3.0-only
@@ -38,8 +38,6 @@ Requires:       python3-cbor2
 
 AutoReqProv:    no
 %endif
-
-BuildArch:      x86_64
 
 %description
 %summary.

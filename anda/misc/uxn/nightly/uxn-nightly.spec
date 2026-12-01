@@ -1,5 +1,5 @@
-%global commit db2132a8a0f0885bc0b7c2470daf457cf9dd758c
-%global commit_date 20260903
+%global commit e2ba3392804262c14bab8172f994be23ce2f96aa
+%global commit_date 20261021
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 
 Name:           uxn-nightly
@@ -48,4 +48,4 @@ install -Dm755 bin/uxnasm %{buildroot}%{_bindir}/uxnasm
 - Adopt nightly package
 
 * Sun Dec 21 2025 arbormoss <arbormoss@woodsprite.dev>
-- Intial Commit
+- Initial Commit

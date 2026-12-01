@@ -2,8 +2,8 @@
 %global _desc Spotify Web API client for Python 3.
 
 Name:			python-%{pypi_name}
-Version:		6.2.0
-Release:		1%{?dist}
+Version:		7.0.0
+Release:		2%{?dist}
 Summary:		Spotify Web API client for Python 3
 License:		MIT
 URL:			https://tekore.readthedocs.io/en/stable/

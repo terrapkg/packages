@@ -1,5 +1,5 @@
 Name:           butler-bin
-Version:        15.31.0
+Version:        15.32.0
 Release:        1%{?dist}
 Summary:        Command-line itch.io helper.
 URL:            https://itch.io/docs/butler
@@ -34,4 +34,4 @@ install -Dm644 %{S:2} %{buildroot}%{_docdir}/butler-bin/README.md
 
 %changelog
 * Sat Nov 22 2025 arbormoss <arbormoss@woodsprite.dev>
-- Intial Commit
+- Initial Commit

@@ -2,10 +2,10 @@
 %global appstream_component desktop-application
 %global name_pretty Chatterino7
 
-%global ver 7.5.5
-%global commit 67d14125bf7bd7125d16c3e12936328a5e6c51b6
+%global ver 2.5.6
+%global commit ba4488329222edcb1ae39bc3518fb1c846e014e9
 %global shortcommit %{sub %{commit} 1 7}
-%global commit_date 20260911
+%global commit_date 20261201
 
 Name:           chatterino7-nightly
 Version:        %{ver}^%{commit_date}git.%{shortcommit}

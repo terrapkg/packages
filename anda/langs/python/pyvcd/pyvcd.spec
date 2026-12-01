@@ -2,8 +2,8 @@
 %global _desc Python package for writing Value Change Dump (VCD) files.
 
 Name:			python-%{pypi_name}
-Version:		0.5.0
-Release:		1%{?dist}
+Version:		0.5.1
+Release:		2%{?dist}
 Summary:		Python package for writing Value Change Dump (VCD) files
 License:		MIT
 URL:			https://github.com/SanDisk-Open-Source/pyvcd

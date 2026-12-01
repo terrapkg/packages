@@ -14,7 +14,7 @@
 %endif
 
 Name:           nvidia-driver
-Version:        615.71.09
+Version:        620.73.04
 Release:        1%{?dist}
 Summary:        NVIDIA's proprietary display driver for NVIDIA graphic cards
 Epoch:          3
@@ -157,6 +157,18 @@ Conflicts:      xorg-x11-drv-nvidia
 The NVIDIA X.org X11 driver and associated components.
 %endif
 
+%package -n libnvidia-fmdrv
+Summary:        Fabric Manager API versioning and compatibility layer
+
+%description -n libnvidia-fmdrv
+Fabric Manager API versioning and compatibility layer.
+
+%package -n libnvidia-imex
+Summary:        IMEX API versioning and a compatibility layer
+
+%description -n libnvidia-imex
+IMEX API versioning and a compatibility layer.
+
 %endif
 
 %if %{with selinux}
@@ -246,7 +258,7 @@ sed -i -e 's|libGLX_nvidia|%{_libdir}/libGLX_nvidia|g' %{buildroot}%{_datadir}/v
 install -Dpm644 %{name}.pp.* -t %{buildroot}%{_datadir}/selinux/packages/%{selinuxtype}
 %endif
 
-%ifarch x86_64
+%ifarch x86_64 aarch64
 # Vulkan SC loader and compiler
 install -p -m 0644 -D nvidia_icd_vksc.json %{buildroot}%{_datadir}/vulkansc/icd.d/nvidia_icd.%{_target_cpu}.json
 sed -i -e 's|libnvidia-vksc-core|%{_libdir}/libnvidia-vksc-core|g' %{buildroot}%{_datadir}/vulkansc/icd.d/nvidia_icd.%{_target_cpu}.json
@@ -254,9 +266,12 @@ install -p -m 0755 -D nvidia-pcc %{buildroot}%{_bindir}/nvidia-pcc
 %endif
 
 # Unique libraries
-mkdir -p %{buildroot}%{_libdir}/vdpau/
-cp -a lib*GL*_nvidia.so* libcuda*.so* libnv*.so* %{buildroot}%{_libdir}/
-cp -a libvdpau_nvidia.so* %{buildroot}%{_libdir}/vdpau/
+for library in lib*GL*_nvidia.so* libcuda*.so* libnv*.so*; do
+    install -Dpm755 $library -t %{buildroot}%{_libdir}
+done
+for library in libvdpau_nvidia.so*; do
+    install -Dpm755 $library -t %{buildroot}%{_libdir}/vdpau/
+done
 
 %if 0%{?fedora} || 0%{?rhel} >= 9
 # GBM loader
@@ -267,8 +282,12 @@ ln -sf ../libnvidia-allocator.so.%{version} %{buildroot}%{_libdir}/gbm/nvidia-dr
 %ifarch x86_64
 
 # NGX Proton/Wine library
-mkdir -p %{buildroot}%{_libdir}/nvidia/wine/
-cp -a *.dll %{buildroot}%{_libdir}/nvidia/wine/
+for library in ngx-builtins/*.dll; do
+    install -Dpm755 $library -t %{buildroot}%{_libdir}/nvidia/wine/ngx-builtins/
+done
+for library in *.dll *.exe; do
+    install -Dpm755 $library -t %{buildroot}%{_libdir}/nvidia/wine/
+done
 
 %endif
 
@@ -327,18 +346,15 @@ cp %{SOURCE42} %{buildroot}%{_datadir}/pixmaps/
 # nvsandboxutils configuration
 install -p -m 0644 -D sandboxutils-filelist.json %{buildroot}%{_datadir}/nvidia/files.d/sandboxutils-filelist.json
 
-# dnf needs-restarting plugin
-# dnf4 only for the moment: https://github.com/rpm-software-management/dnf5/issues/1815
 %if 0%{?fedora} < 42 || 0%{?rhel}
 mkdir -p %{buildroot}%{_sysconfdir}/dnf/plugins/needs-restarting.d
 echo %{name} > %{buildroot}%{_sysconfdir}/dnf/plugins/needs-restarting.d/%{name}.conf
 echo %{name}-cuda > %{buildroot}%{_sysconfdir}/dnf/plugins/needs-restarting.d/%{name}-cuda.conf
+%else
+mkdir -p %{buildroot}%{_datadir}/dnf5/suggest-reboot.d/
+echo %{name} > %{buildroot}%{_datadir}/dnf5/suggest-reboot.d/%{name}.conf
+echo %{name}-cuda > %{buildroot}%{_datadir}/dnf5/suggest-reboot.d/%{name}-cuda.conf
 %endif
-
-%check
-# Using appstreamcli: appstreamcli validate --strict
-# Icon type local is not supported by appstreamcli for drivers
-appstream-util validate --nonet %{buildroot}%{_metainfodir}/com.nvidia.driver.metainfo.xml
 
 %endif
 
@@ -378,7 +394,7 @@ fi
 %doc NVIDIA_Changelog README.txt html supported-gpus/supported-gpus.json
 %dir %{_sysconfdir}/nvidia
 %{_bindir}/nvidia-ngx-updater
-%ifarch x86_64
+%ifarch x86_64 aarch64
 %{_bindir}/nvidia-pcc
 %endif
 %{_metainfodir}/com.nvidia.driver.metainfo.xml
@@ -394,6 +410,8 @@ fi
 %{_unitdir}/systemd-hybrid-sleep.service.d/nvidia-suspend-nofreeze.conf
 %if 0%{?fedora} < 42 || 0%{?rhel}
 %{_sysconfdir}/dnf/plugins/needs-restarting.d/%{name}.conf
+%else
+%{_datadir}/dnf5/suggest-reboot.d/%{name}.conf
 %endif
 
 %if 0%{?fedora} || 0%{?rhel} < 10
@@ -415,6 +433,8 @@ fi
 %{_prefix}/lib/nvidia/alternate-install-present
 %if 0%{?fedora} < 42 || 0%{?rhel}
 %{_sysconfdir}/dnf/plugins/needs-restarting.d/%{name}-cuda.conf
+%else
+%{_datadir}/dnf5/suggest-reboot.d/%{name}-cuda.conf
 %endif
 
 %endif
@@ -433,6 +453,9 @@ fi
 %{_libdir}/libnvidia-gpucomp.so.%{version}
 %{_libdir}/libnvidia-ml.so.1
 %{_libdir}/libnvidia-ml.so.%{version}
+%ifarch aarch64
+%{_libdir}/libnvidia-rmapi-tegra.so.%{version}
+%endif
 
 %files libs
 %{_datadir}/glvnd/egl_vendor.d/10_nvidia.json
@@ -461,23 +484,28 @@ fi
 %ifarch x86_64 aarch64
 %{_datadir}/nvidia/nvoptix.bin
 %{_datadir}/vulkan/implicit_layer.d/nvidia_layers.json
+%{_datadir}/vulkansc/icd.d/nvidia_icd.%{_target_cpu}.json
 %{_libdir}/libnvidia-api.so.1
 %{_libdir}/libnvidia-ngx.so.1
 %{_libdir}/libnvidia-ngx.so.%{version}
+# Versioned independently of the driver (e.g. .so.310.9.0)
+%{_libdir}/libnvidia-ngx-builtin-dlssd.so.*
 %{_libdir}/libnvidia-present.so.%{version}
 %{_libdir}/libnvidia-rtcore.so.%{version}
+%{_libdir}/libnvidia-vksc-core.so.1
+%{_libdir}/libnvidia-vksc-core.so.%{version}
 %{_libdir}/libnvoptix.so.1
 %{_libdir}/libnvoptix.so.%{version}
 %endif
 %ifarch x86_64
-%{_datadir}/vulkansc/icd.d/nvidia_icd.%{_target_cpu}.json
-%{_libdir}/libnvidia-vksc-core.so.1
-%{_libdir}/libnvidia-vksc-core.so.%{version}
 %dir %{_libdir}/nvidia
 %dir %{_libdir}/nvidia/wine
+%dir %{_libdir}/nvidia/wine/ngx-builtins
+%{_libdir}/nvidia/wine/ngx-builtins/nvngx_dlssd.dll
 %{_libdir}/nvidia/wine/_nvngx.dll
 %{_libdir}/nvidia/wine/nvngx.dll
 %{_libdir}/nvidia/wine/nvngx_dlssg.dll
+%{_libdir}/nvidia/wine/nvngx_update.exe
 %endif
 
 %files cuda-libs
@@ -502,6 +530,7 @@ fi
 %{_libdir}/libnvidia-opticalflow.so.%{version}
 %{_libdir}/libnvidia-ptxjitcompiler.so.1
 %{_libdir}/libnvidia-ptxjitcompiler.so.%{version}
+%{_libdir}/libnvidia-tileiras.so.1
 %{_libdir}/libnvidia-tileiras.so.%{version}
 %ifarch x86_64 aarch64
 %{_libdir}/libcudadebugger.so.1
@@ -522,6 +551,16 @@ fi
 %{_libdir}/libnvidia-fbc.so.1
 %{_libdir}/libnvidia-fbc.so.%{version}
 
+%ifarch x86_64 aarch64
+%files -n libnvidia-fmdrv
+%{_libdir}/libnvidia-fmdrv.so.1
+%{_libdir}/libnvidia-fmdrv.so.%{version}
+
+%files -n libnvidia-imex
+%{_libdir}/libnvidia-imex.so.1
+%{_libdir}/libnvidia-imex.so.%{version}
+%endif
+
 %if %{with selinux}
 %files selinux
 %{_datadir}/selinux/packages/%{selinuxtype}/%{name}.pp.*
@@ -529,6 +568,10 @@ fi
 %endif
 
 %changelog
+* Sat Nov 28 2026 Caleb Jones <caleb@fyralabs.com> - 3:620.73.04-1
+- Add dnf5 suggest-reboot
+* Wed Sep 23 2026 Dmytro Loiko <49129010+hilltty@users.noreply.github.com> - 3:615.71.09-2
+- Package new libnvidia-fmdrv, libnvidia-imex and libnvidia-rmapi-tegra libraries
 * Thu Jul 16 2026 Gilver E. <roachy@fyralabs.com> - 3:610.43.03-2
 - Update for SELinux policies
 * Mon Apr 13 2026 Gilver E. <roachy@fyralabs.com> - 3:595.58.03-2

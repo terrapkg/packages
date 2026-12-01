@@ -1,6 +1,6 @@
-%global commit 09d2a9d20ee878c7e665c87964beea35e0660b62
+%global commit 051c0748ee7efc14a0e7d0c06a7308ff507b10da
 %global shortcommit %{sub %{commit} 0 7}
-%global commitdate 20260911
+%global commitdate 20261031
 
 %global steamos_manager_systemd_user_units steamos-manager.service steamos-manager-configure-cecd.service steamos-manager-session-cleanup.service
 
@@ -18,7 +18,6 @@ BuildRequires:    anda-srpm-macros
 BuildRequires:    cargo-rpm-macros
 BuildRequires:    clang-devel
 BuildRequires:    rust
-BuildRequires:    mold
 BuildRequires:    glib2-devel
 BuildRequires:    speech-dispatcher-devel
 BuildRequires:    pkgconfig(libudev)
@@ -44,7 +43,7 @@ and OGC gamescope-sessions.
 %prep
 %autosetup -n steamos-manager-%{commit}
 install -Dp -m644 -t data/selinux %{SOURCE1} %{SOURCE2} %{SOURCE3}
-%cargo_prep_online
+%cargo_prep_online -u
 
 %build
 %cargo_build
@@ -106,4 +105,4 @@ fi
 - Properly handle wants for various gamescope-session-plus services
 
 * Wed Mar 18 2026 Kyle Gospodnetich <me@kylegospodneti.ch> - 26.0.1-1
-- Intial Commit
+- Initial Commit

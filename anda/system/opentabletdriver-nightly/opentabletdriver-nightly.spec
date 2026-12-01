@@ -1,7 +1,7 @@
-%global commit fdeaa7b0c6d6f5260f511f19fb693ed33524af4e
+%global commit d4be35a0e3b9f14d1cc38824f8cbe62d8a6b4514
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global commit_date 20260901
-%global ver 0.6.7
+%global commit_date 20261128
+%global ver 0.6.8.1
 
 # We aren't using Mono but RPM expected Mono
 %global __requires_exclude_from ^/usr/lib/opentabletdriver/.*$

@@ -1,6 +1,6 @@
 %global _udevrulesdir /usr/lib/udev/rules.d
 
-%global commit      ca98ed4ebfa3a2b2013401b99aeff4e7fe2e5f2a
+%global commit      bfe7376734bf996b23afdd3dad536b7216c04b1a
 %global commitdate  20251121
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 

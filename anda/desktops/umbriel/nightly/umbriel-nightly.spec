@@ -1,8 +1,8 @@
 %global debug_package   %{nil}
 
-%global commit          cc3e32fd72115817a515d14cc6c0d0becce116bc
+%global commit          9c2197db7d1fe9f7b0638f0e35397f046cfe7a33
 %global shortcommit     %(c=%{commit}; echo ${c:0:7})
-%global commitdate      20260913
+%global commitdate      20261129
 
 Name:   	umbriel-nightly
 Version:	0^%{commitdate}git.%{shortcommit}
@@ -22,7 +22,6 @@ BuildRequires:  pkgconfig(sdbus-c++)
 BuildRequires:  pkgconfig(tomlplusplus)
 BuildRequires:  pkgconfig(nlohmann_json)
 BuildRequires:  pkgconfig(md4c)
-BuildRequires:  stb-devel
 BuildRequires:  pkgconfig(glib-2.0)
 BuildRequires:  pkgconfig(jemalloc)
 BuildRequires:  pkgconfig(wayland-client)
@@ -30,6 +29,9 @@ BuildRequires:  pkgconfig(wayland-protocols)
 BuildRequires:  pkgconfig(xkbcommon)
 BuildRequires:  pkgconfig(cairo)
 BuildRequires:  pkgconfig(pangocairo)
+BuildRequires:  pkgconfig(libdisplay-info)
+BuildRequires:  pkgconfig(libeis-1.0)
+BuildRequires:  pkgconfig(libei-1.0)
 
 Requires:       xwayland-satellite
 Requires:       xdg-desktop-portal-umbriel-nightly
@@ -70,8 +72,28 @@ Packager:       Cypress Reed <cypress@fyralabs.com>
 %{_userunitdir}/umbriel.service
 %{_userunitdir}/umbriel-session.target
 %{_userunitdir}/umbriel-shutdown.target
-%{_datadir}/umbriel/shaders/reveal.glsl
-%{_datadir}/umbriel/shaders/squash.glsl
+%{_datadir}/umbriel/effects/animation/reveal/effect.toml
+%{_datadir}/umbriel/effects/animation/reveal/shader.glsl
+%{_datadir}/umbriel/effects/animation/squash/effect.toml
+%{_datadir}/umbriel/effects/animation/squash/shader.glsl
+%{_datadir}/umbriel/effects/border/pulse/effect.toml
+%{_datadir}/umbriel/effects/border/pulse/shader.glsl
+%{_datadir}/umbriel/effects/cursor/glow/effect.toml
+%{_datadir}/umbriel/effects/cursor/glow/shader.glsl
+%{_datadir}/umbriel/effects/screen/vignette/effect.toml
+%{_datadir}/umbriel/effects/screen/vignette/shader.glsl
+%{_datadir}/umbriel/effects/window/scanlines/effect.toml
+%{_datadir}/umbriel/effects/window/scanlines/shader.glsl
+%{_datadir}/umbriel/effects/animation/workspace_wipe/effect.toml
+%{_datadir}/umbriel/effects/animation/workspace_wipe/shader.glsl
+%{_datadir}/umbriel/effects/border/audio/effect.toml
+%{_datadir}/umbriel/effects/border/audio/shader.glsl
+%{_datadir}/umbriel/effects/cursor/trail-path/effect.toml
+%{_datadir}/umbriel/effects/cursor/trail-path/shader.glsl
+%{_datadir}/umbriel/effects/cursor/trail/effect.toml
+%{_datadir}/umbriel/effects/cursor/trail/shader.glsl
+%{_prefix}/lib/dinit.d/user/umbriel
+%{_prefix}/lib/dinit.d/user/umbriel-session
 
 %changelog
 * Mon Sep 07 2026 Cypress Reed <cypress@fyralabs.com>

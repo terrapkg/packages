@@ -1,8 +1,13 @@
 %global crate tauri-cli
 %undefine __brp_mangle_shebangs
 
+# rustix 0.37.x enables the obsolete rustc_attrs cfg when RUSTC_BOOTSTRAP=1.
+# The cargo macros set that variable for -Z avoid-dev-deps, which is not
+# needed here and is incompatible with the system compiler.
+%global __cargo_common_opts %{?_smp_mflags}
+
 Name:           rust-tauri
-Version:        2.11.4
+Version:        2.13.0
 Release:        1%{?dist}
 Summary:        Command line interface for building Tauri apps
 License:        Apache-2.0 OR MIT
@@ -10,7 +15,6 @@ URL:            https://crates.io/crates/create-tauri-app
 Source:         %{terra_crates_source}
 BuildRequires:  anda-srpm-macros
 BuildRequires:  cargo-rpm-macros
-BuildRequires:  mold
 Suggests:       libayatana-appindicator-gtk3
 Packager:       Gilver E. <roachy@fyralabs.com>
 
@@ -24,27 +28,31 @@ License:       ((Apache-2.0 OR MIT) AND BSD-3-Clause) AND ((MIT OR Apache-2.0) A
 %description -n tauri
 Build smaller, faster, and more secure desktop and mobile applications with a web frontend.
 
-%pkg_completion -n tauri -fz
+%pkg_completion -n tauri -Bfz
 
 %prep
 %autosetup -n %{crate}-%{version} -p1
 %cargo_prep_online
 
 %build
+%global __cargo /usr/bin/env CARGO_HOME=%{_cargo_home} RUSTFLAGS='%{build_rustflags}' /usr/bin/cargo
 %cargo_build
 
 %install
 install -Dpm755 target/rpm/cargo-tauri %{buildroot}%{_bindir}/tauri
+
+# cargo_license_online uses -Z avoid-dev-deps and needs bootstrap.
+%global __cargo /usr/bin/env CARGO_HOME=%{_cargo_home} RUSTC_BOOTSTRAP=1 RUSTFLAGS='%{build_rustflags}' /usr/bin/cargo
 %{cargo_license_online} > LICENSE.dependencies
 mkdir -p %{buildroot}{%{bash_completions_dir},%{fish_completions_dir},%{zsh_completions_dir}}
 
-#target/rpm/cargo-tauri completions --shell bash --output %{buildroot}%{bash_completions_dir}/tauri || :
+target/rpm/cargo-tauri completions --shell bash --output %{buildroot}%{bash_completions_dir}/tauri
 target/rpm/cargo-tauri completions --shell fish --output %{buildroot}%{fish_completions_dir}/tauri.fish
 target/rpm/cargo-tauri completions --shell zsh --output %{buildroot}%{zsh_completions_dir}/_tauri
 
 %files -n tauri
-%license LICENSE_APACHE-2.0
-%license LICENSE_MIT
+%license LICENSE-APACHE-2.0
+%license LICENSE-MIT
 %license LICENSE.dependencies
 %doc README.md
 %{_bindir}/tauri

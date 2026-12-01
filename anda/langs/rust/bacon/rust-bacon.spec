@@ -5,8 +5,8 @@
 %global features "sound,clipboard"
 
 Name:           rust-bacon
-Version:        3.25.0
-Release:        2%{?dist}
+Version:        3.26.0
+Release:        1%{?dist}
 Summary:        Background rust compiler
 Packager:       Olivia <git@olivia.sh>
 
@@ -15,7 +15,6 @@ URL:            https://crates.io/crates/bacon
 Source:         %{terra_crates_source}
 
 BuildRequires:  anda-srpm-macros
-BuildRequires:  mold
 BuildRequires:  cargo-rpm-macros >= 24
 BuildRequires:  alsa-lib-devel
 

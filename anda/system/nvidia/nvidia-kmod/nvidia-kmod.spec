@@ -7,7 +7,7 @@
 %undefine _auto_set_build_flags
 
 Name:           nvidia-kmod
-Version:        610.57.04
+Version:        620.73.04
 Release:        1%{?dist}
 Summary:        NVIDIA display driver kernel module
 Epoch:          3

@@ -3,8 +3,8 @@
 %global appid com.mitchellh.ghostty
 
 Name:           ghostty
-Version:        1.3.1
-Release:        3%{?dist}
+Version:        t.1.0.0
+Release:        1%{?dist}
 Summary:        A fast, native terminal emulator written in Zig.
 License:        MIT AND MPL-2.0 AND OFL-1.1 AND (WTFPL OR CC0-1.0) AND Apache-2.0
 URL:            https://ghostty.org/
@@ -21,7 +21,7 @@ BuildRequires:  ncurses-devel
 BuildRequires:  pandoc-cli
 BuildRequires:  systemd-rpm-macros
 BuildRequires:  zig0.15
-BuildRequires:  zig-rpm-macros
+BuildRequires:  zig0.15-rpm-macros
 BuildRequires:  pkgconfig(blueprint-compiler)
 BuildRequires:  pkgconfig(bzip2)
 BuildRequires:  pkgconfig(freetype2)
@@ -156,7 +156,7 @@ Ghostty's terminfo. Needed for basic terminal function.
 Summary:        The libghostty-vt libraries
 
 %description -n libghostty-vt
-This package contains the libghostty-vt libraries, the first of many libghostty libaries in development.
+This package contains the libghostty-vt libraries, the first of many libghostty libraries in development.
 
 %package -n     libghostty-vt-devel
 Summary:        Development files for libghostty-vt
@@ -170,8 +170,6 @@ This package contains the libraries and header files that are needed for develop
 %autosetup
 
 ZIG_GLOBAL_CACHE_DIR="%{_zig_cache_dir}" ./nix/build-support/fetch-zig-cache.sh
-# Workaround for 0.16 macros working around zig problem
-mv "%{_zig_cache_dir}/p" "zig-pkg"
 
 %build
 

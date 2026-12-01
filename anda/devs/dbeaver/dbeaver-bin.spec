@@ -2,8 +2,13 @@
 %global appid io.dbeaver.DBeaver
 %global appstream_component desktop-application
 
+# The application bundles a private Java runtime; do not expose its libraries as system Provides.
+%global __provides_exclude_from ^%{_datadir}/dbeaver-bin/.*$
+# The application has a bundled version of libfreetype and bundled Java libraries
+%global __requires_exclude libfreetype\.so.*|libj.*\.so.*|libawt.*\.so.*|libnet\.so.*
+
 Name:           dbeaver-bin
-Version:        26.2.0
+Version:        26.3.0
 Release:        1%{?dist}
 Summary:        Free universal database tool and SQL client
 License:        Apache-2.0
@@ -16,6 +21,7 @@ Source0:        https://github.com/dbeaver/dbeaver/releases/download/%version/db
 Packager:       madonuko <mado@fyralabs.com>
 ExclusiveArch:  x86_64 aarch64
 Provides:       dbeaver = %evr
+Provides:       bundled(libfreetype)
 Conflicts:      dbeaver
 
 %description
@@ -29,13 +35,14 @@ tar xf %{S:0}
 %build
 
 %install
+%global thisdir %_datadir/dbeaver-ce
 mkdir -p %buildroot{%_datadir,%_licensedir,%_bindir,%_hicolordir/256x256/apps,%_appsdir}
-cp -r . %buildroot%_datadir/dbeaver-bin/
-mv %buildroot%_datadir/%name/licenses %buildroot%_licensedir/%name
-ln -s %_datadir/%name/dbeaver %buildroot%_bindir/dbeaver
-ln -s %_datadir/%name/dbeaver.png %buildroot%_hicolordir/256x256/apps/dbeaver.png
-mv %buildroot{%_datadir/%name,%_appsdir}/dbeaver-ce.desktop
-mv %buildroot%_datadir/%name/readme.txt .
+cp -r . %buildroot%thisdir
+mv %buildroot%thisdir/licenses %buildroot%_licensedir/%name
+ln -s %thisdir/dbeaver %buildroot%_bindir/dbeaver
+ln -s %thisdir/dbeaver.png %buildroot%_hicolordir/256x256/apps/dbeaver.png
+mv %buildroot{%thisdir,%_appsdir}/dbeaver-ce.desktop
+mv %buildroot%thisdir/readme.txt .
 
 %terra_appstream
 
@@ -44,10 +51,13 @@ mv %buildroot%_datadir/%name/readme.txt .
 %license %_licensedir/%name
 %_appsdir/dbeaver-ce.desktop
 %_bindir/dbeaver
-%_datadir/%name/
+%thisdir
 %_hicolordir/256x256/apps/dbeaver.png
 %_metainfodir/%appid.metainfo.xml
 
 %changelog
+* Mon Oct 05 2026 Cypress Reed <cypress@fyralabs.com> - 26.2.2-2
+- Exclude binary directory from provides detection
+
 * Mon Aug 17 2026 madonuko <mado@fyralabs.com> - 26.1.5-1
 - Initial package

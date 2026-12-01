@@ -1,7 +1,7 @@
 %define debug_package %{nil}
 
 Name:           newsraft
-Version:        0.37
+Version:        0.38
 Release:        1%{?dist}
 Summary:        Newsraft is a feed reader with text-based user interface.
 
@@ -58,4 +58,4 @@ install -Dm644 doc/%{name}.desktop %{buildroot}%{_datadir}/applications/
 
 %changelog
 * Wed Dec 10 2025 arbormoss <arbormoss@woodsprite.dev>
-- Intial Commit
+- Initial Commit

@@ -1,5 +1,5 @@
-%global commit 6a64f12674824eec54f9978a0812ed18c9c65836
-%global commit_date 20260913
+%global commit 42a84e0ff3d99cb5beb283389c9274a393779900
+%global commit_date 20261031
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 
 Name:           libsingularity
@@ -13,6 +13,7 @@ BuildRequires:  meson
 BuildRequires:  cmake
 BuildRequires:  gcc
 BuildRequires:  vala
+BuildRequires:  vala-extra-vapis
 BuildRequires:  sassc
 BuildRequires:  pkgconfig(gtk4)
 BuildRequires:  pkgconfig(gtk4-layer-shell-0)
@@ -25,6 +26,12 @@ BuildRequires:  pkgconfig(libpulse)
 BuildRequires:  pkgconfig(gudev-1.0)
 BuildRequires:  pkgconfig(upower-glib)
 BuildRequires:  pkgconfig(libnm)
+BuildRequires:  pkgconfig(enchant-2)
+BuildRequires:  pkgconfig(gstreamer-1.0)
+BuildRequires:  pkgconfig(gstreamer-video-1.0)
+BuildRequires:  pkgconfig(cups)
+BuildRequires:  pkgconfig(lcms2)
+BuildRequires:  pkgconfig(xkbcommon)
 
 Packager:       Owen Zimmerman <owen@fyralabs.com>
 
@@ -33,6 +40,7 @@ A GTK4 application and widget framework for the Singularity Desktop Environment.
 
 %prep
 %autosetup -n libsingularity-%{commit}
+sed -i 's/Gtk\.DragIcon\.get_for_drag(drag) as Gtk\.DragIcon/new Gtk.DragIcon.get_for_drag(drag)/' src/animation/drag_lift.vala
 
 %package devel
 %pkg_devel_files
@@ -60,9 +68,18 @@ A GTK4 application and widget framework for the Singularity Desktop Environment.
 %{_datadir}/vala/vapi/singularity-1.0.deps
 %{_datadir}/vala/vapi/singularity-system-1.0.deps
 %{_datadir}/vala/vapi/singularity-system-1.0.vapi
+%{_datadir}/vala/vapi/upower-glib.vapi
 %{_datadir}/themes/Singularity/
 %{_datadir}/singularity
+%{_datadir}/dbus-1/interfaces/dev.sinty.UpdateProvider1.xml
+%{_datadir}/glib-2.0/schemas/dev.sinty.toolbar.gschema.xml
+%{_sysconfdir}/xdg/singularity/text-recognition.conf
 
 %changelog
+* Tue Oct 13 2026 Owen Zimmerman <owen@fyralabs.com>
+- Update for new deps
+- Update for new files
+- Patch DragIcon issue for newer vala versions
+
 * Sat May 16 2026 Owen Zimmerman <owen@fyralabs.com>
 - Initial commit

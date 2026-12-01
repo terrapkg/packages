@@ -1,5 +1,5 @@
-%global commit f9f1d845153b4f3bc23a5e11d87ecde2e36d6479
-%global commit_date 20260901
+%global commit 4ebe1a3849c8098b87e7ef9436d9d2f875df8e46
+%global commit_date 20261123
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 
 %define _python_dist_allow_version_zero 1
@@ -9,7 +9,7 @@
 
 Name:			python-%{real_name}
 Version:		0~%{commit_date}git.%{shortcommit}
-Release:		1%{?dist}
+Release:		2%{?dist}
 Summary:		CLI for sidepulse
 License:		MIT
 URL:			https://github.com/inteliwear/sidepulse
@@ -49,7 +49,7 @@ Provides:       sidepulse
 %license LICENSE
 %{python3_sitelib}/agent_monitor/*
 %{python3_sitelib}/sidepulse_cli/*
-%{_bindir}/agent-monitor
+%{_bindir}/sp
 # macOS only
 %ghost %{_bindir}/agent-status-bar
 %{_bindir}/sidepulse

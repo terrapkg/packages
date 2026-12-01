@@ -12,8 +12,8 @@
 
 # Naming variable as something other than "commit" is necessary
 # to stop %%gometa from putting commit hash in release
-%global commit_hash 6b197985358b4887d42d86f8867a296214e28ab5
-%global commit_date 20260913
+%global commit_hash fbbc7cc94e3ccea3b81035a89e5faf05ca6b129f
+%global commit_date 20261128
 %global shortcommit %{sub %{commit_hash} 1 7}
 %global ver 2.0.15
 
@@ -34,7 +34,7 @@ micro is a terminal-based text editor that aims to be easy to use and intuitive,
                         runtime/help/tutorial.md
 
 Name:           micro.nightly
-Release:        3%{?dist}
+Release:        1%{?dist}
 Summary:        A modern and intuitive terminal-based text editor
 
 License:        MIT

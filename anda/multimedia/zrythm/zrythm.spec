@@ -1,8 +1,8 @@
-%global v v2.0.0-alpha.3
+%global v v2.0.0-alpha.10
 
 Name:           zrythm
 Version:        %(echo %v | sed 's@-@~@g' | sed 's@^v@@')
-Release:        2%?dist
+Release:        1%{?dist}
 Summary:        Highly automated and intuitive digital audio workstation
 License:        AGPL-3.0-or-later
 Packager:       madonuko <mado@fyralabs.com>
@@ -13,7 +13,6 @@ Source0:        https://gitlab.zrythm.org/zrythm/zrythm/-/archive/%v/zrythm-%v.t
 
 BuildRequires: automake
 BuildRequires: libappstream-glib
-BuildRequires: mold
 BuildRequires: git
 BuildRequires: gettext
 BuildRequires: python
@@ -104,8 +103,8 @@ various plugin and file formats.
 
 
 %build
-CFLAGS=$(echo "$CFLAGS -fuse-ld=mold -Wno-incompatible-pointer-types" | sed -E "s@\b-Werror\b@@")
-CXXFLAGS=$(echo "$CFLAGS -fuse-ld=mold" | sed -E "s@\b-Werror\b@@")
+CFLAGS=$(echo "$CFLAGS -fuse-ld=lld -Wno-incompatible-pointer-types" | sed -E "s@\b-Werror\b@@")
+CXXFLAGS=$(echo "$CFLAGS -fuse-ld=lld" | sed -E "s@\b-Werror\b@@")
 
 %meson \
        -Drtmidi=enabled \

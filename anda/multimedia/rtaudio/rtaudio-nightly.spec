@@ -1,12 +1,12 @@
 #? https://src.fedoraproject.org/rpms/rtaudio/blob/db1aa72863ccbfd480e22c2f7aefb41ebb8e2360/f/rtaudio.spec
-%global commit c0a533d7bb16e8ca0d96cdb2e3fcfb6d1d095df4
+%global commit f028430d7356fd98bd478a7f1316bdb728e607e5
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global commit_date 20260913
-%global ver .0.1
+%global commit_date 20261201
+%global ver 6.0.1
 
 Name:           rtaudio-nightly
 Version:        %{ver}^%{commit_date}.git.%{shortcommit}
-Release:        1%?dist
+Release:        1%{?dist}
 Summary:        Real-time Audio I/O Library
 License:        MIT
 URL:            https://github.com/thestk/rtaudio
@@ -180,7 +180,7 @@ NOCONFIGURE=1 ./autogen.sh
 - Update source comments
 
 * Sun Oct 28 2012 Brendan Jones <brendan.jones.it@gmail.com> 4.0.11-2
-- Add pulse dependancies
+- Add pulse dependencies
 
 * Sun Oct 14 2012 Brendan Jones <brendan.jones.it@gmail.com> 4.0.11-1
 - Update to 4.011

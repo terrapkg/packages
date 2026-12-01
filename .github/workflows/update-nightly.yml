@@ -3,18 +3,50 @@ permissions:
   contents: read
 
 concurrency:
-  group: update-nightly
-  cancel-in-progress: true
+  group: update-nightly-quaterdaily
+  cancel-in-progress: false
 
 on:
   schedule:
-    - cron: "0 0 * * *"
+    - cron: "0 0,6,12,18 * * *"
   workflow_dispatch:
 
 jobs:
-  autoupdate:
+  recent-dispatch:
+    if: github.event_name == 'schedule'
+    runs-on: arc-runner-set
     permissions:
-      contents: write
+      actions: read
+    outputs:
+      found: ${{ steps.check.outputs.found }}
+    steps:
+      - name: Check for a recent dispatched run
+        id: check
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const windowHours = 5;
+            const since = new Date(Date.now() - windowHours * 60 * 60 * 1000).toISOString();
+            const { data: thisRun } = await github.rest.actions.getWorkflowRun({
+              ...context.repo,
+              run_id: context.runId,
+            });
+            const { data: dispatched } = await github.rest.actions.listWorkflowRuns({
+              ...context.repo,
+              workflow_id: thisRun.workflow_id,
+              event: 'workflow_dispatch',
+              created: `>=${since}`,
+              per_page: 1,
+            });
+            const found = dispatched.total_count > 0;
+            if (found) {
+              core.notice(`skipping, already dispatched at ${dispatched.workflow_runs[0].created_at}`);
+            }
+            core.setOutput('found', found);
+
+  autoupdate-nightly:
+    needs: recent-dispatch
+    if: ${{ !cancelled() && needs.recent-dispatch.outputs.found != 'true' }}
     runs-on: arc-runner-set
     container:
       image: ghcr.io/terrapkg/builder:frawhide
@@ -34,7 +66,7 @@ jobs:
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
 
       - name: Run Nightly Update
-        run: anda update --filters nightly=1
+        run: anda update --filters nightly=$((10#$(date -u +%H) / 6 + 1))
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           RUST_BACKTRACE: full
@@ -46,18 +78,18 @@ jobs:
             git config user.email "raboneko@fyralabs.com"
             git config gpg.format "ssh"
             git config user.signingkey "${{ runner.temp }}/signing_key"
+            patch="${{ runner.temp }}/nightly.patch"
+            git diff --binary > "$patch"
             msg="bump(nightly): $(anda run andax/ci/update_commit_message.rhai)"
-            git commit -S -a -m "$msg"
-            git format-patch HEAD^
-            copy_over () {
-              git checkout $1
-              git apply *.patch || true
-              git add anda
-              git commit -S -a -m "$msg"
-            }
-            copy_over f45 || true
-            copy_over f44 || true
-            copy_over f43 || true
-            copy_over el10 || true
+            git add anda
+            git commit -S -m "$msg"
+            for branch in f45 f44 f43 el10; do
+              git checkout "$branch"
+              if git apply "$patch"; then
+                git add anda
+                git commit -S -m "$msg"
+              fi
+            done
+            git checkout frawhide
             git push -u origin --all
           fi

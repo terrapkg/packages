@@ -1,7 +1,7 @@
-%global commit 9aa168edc5540da58f8f176282792167a7fa1e76
+%global commit 8a09ebca4c42d321945f47cd6b9dffe90671e10f
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global commitdate 20260910
-%global ver 0.10.4
+%global commitdate 20261129
+%global ver 0.10.5
 %global appid io.github.atar_axis.xpadneo
 
 Name:           xpadneo-nightly

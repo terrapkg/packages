@@ -1,5 +1,5 @@
-%global commit 0a7bd367676f67e1c15a304ba135fe6fecdbc604
-%global commit_date 20260605
+%global commit 8f205d2d521b1a9d12a741fd16ff8b81fe675df2
+%global commit_date 20261127
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 
 %global goipath github.com/singularityos-lab/vetro
