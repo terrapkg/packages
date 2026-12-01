@@ -88,7 +88,9 @@ jobs:
           dnf5 install -y ./anda-build/rpm/rpms/ghc-rozbir*.rpm
 
       - name: Build oglyad
-        run: anda build -D "vendor Terra" -rrpmbuild anda/terra/oglyad/pkg
+        run: |
+          dnf5 builddep -y anda/terra/oglyad/*.spec
+          anda build -D "vendor Terra" -rrpmbuild anda/terra/oglyad/pkg
 
       - name: Build Subatomic
         run: anda build -D "vendor Terra" -rrpmbuild anda/tools/subatomic/pkg
