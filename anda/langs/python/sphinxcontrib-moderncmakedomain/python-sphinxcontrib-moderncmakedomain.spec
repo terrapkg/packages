@@ -4,7 +4,7 @@
 %global real_name sphinxcontrib-moderncmakedomain
 
 # Tests fail on EL even with Pytest due to the package versions
-%if 0%{?rhel}
+%if 0%{?fedora} < 45
 %bcond test 0
 %else
 %bcond test 1
