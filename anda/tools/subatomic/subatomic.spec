@@ -2,7 +2,7 @@
 %global satm_version 1.2.0
 %global kiritan_version 1.1.2
 
-Name:           subatomic-server
+Name:           subatomic
 Version:        1.1.7
 Release:        1%{?dist}
 Summary:        A modern package delivery system
@@ -10,7 +10,6 @@ SourceLicense:  AGPL-3.0-or-later
 License:        (ISC AND (Apache-2.0 OR ISC)) AND (BSD-3-Clause OR MIT OR Apache-2.0) AND bzip2-1.0.6 AND (Apache-2.0 OR MIT) AND (Apache-2.0 OR BSL-1.0) AND (MIT OR Apache-2.0 OR Zlib) AND AGPL-3.0-or-later AND (0BSD OR MIT OR Apache-2.0) AND Zlib AND (ISC AND (Apache-2.0 OR ISC) AND Apache-2.0 AND MIT AND BSD-3-Clause AND (Apache-2.0 OR ISC OR MIT) AND (Apache-2.0 OR ISC OR MIT-0)) AND MIT AND (MIT OR Apache-2.0 OR BSD-1-Clause) AND ((MIT OR Apache-2.0) AND Unicode-3.0) AND (Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT) AND Apache-2.0 AND Unicode-3.0 AND MPL-2.0+ AND (BSD-2-Clause OR Apache-2.0 OR MIT) AND (Apache-2.0 OR BSL-1.0 OR MIT) AND MIT AND BSD-3-Clause AND ISC AND ((Apache-2.0 OR MIT) AND BSD-3-Clause) AND BSD-3-Clause AND (MIT OR Apache-2.0 OR LGPL-2.1-or-later) AND (Unlicense OR MIT)
 URL:            https://github.com/FyraLabs/subatomic
 Source0:        %{url}/archive/refs/tags/v%{version}.tar.gz
-Obsoletes:      subatomic < 1.1.7-1
 
 BuildRequires:  rustup
 BuildRequires:  cargo-rpm-macros
@@ -24,12 +23,11 @@ Subatomic is a package delivery system which supports multiple package formats.
 It manages a repository of packages, handling updating, signing, and other
 tasks.
 
-%package -n     subatomic
+%package        cli
 Version:        %{satm_version}
 Summary:        CLI web client for subatomic-server
-Obsoletes:      subatomic-cli < 1.2.0-1
 
-%description -n subatomic
+%description    cli
 CLI web client for subatomic-server.
 
 %package -n kiritan
@@ -40,7 +38,7 @@ Summary:        Next-generation modern RPM repository metadata generator
 Next-generation modern RPM repository metadata generator
 
 %prep
-%autosetup -n subatomic-%{version}
+%autosetup
 %rustup_nightly
 
 for crate in kiritan libsubatomic satm; do
@@ -63,9 +61,10 @@ popd
 done
 
 %install
-install -Dm 755 target/rpm/subatomic    %{buildroot}%{_bindir}/subatomic
-install -Dm 755 target/rpm/satm         %{buildroot}%{_bindir}/satm
+install -Dm 755 target/rpm/subatomic    %{buildroot}%{_bindir}/subatomic-server
+install -Dm 755 target/rpm/satm         %{buildroot}%{_bindir}/subatomic
 install -Dm 755 target/rpm/kiritan      %{buildroot}%{_bindir}/kiritan
+ln -s subatomic %{buildroot}%{_bindir}/satm
 %{cargo_license_online} > LICENSE.dependencies
 pushd crates/libsubatomic
 %{cargo_license_online} > ../../LICENSE-libsubatomic.dependencies
@@ -80,11 +79,12 @@ done
 %files
 %doc README.md docs/*
 %license LICENSE LICENSE.dependencies LICENSE-libsubatomic.dependencies
-%{_bindir}/subatomic
+%{_bindir}/subatomic-server
 
 %files -n subatomic
 %license LICENSE license_satm/LICENSE.dependencies
 %{_bindir}/satm
+%{_bindir}/subatomic
 
 %files -n kiritan
 %license LICENSE license_kiritan/LICENSE.dependencies
