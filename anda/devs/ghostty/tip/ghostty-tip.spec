@@ -1,4 +1,4 @@
-%global commit 7c727a2563c0f343ba6fc9a026b9cd73ba69d9f3
+%global commit 357d2dae4e87ea9f50349b607a65ca52a8ae1aef
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 %global public_key RWQlAjJC23149WL2sEpT/l0QKy7hMIFhYdQOFy0Z7z7PbneUgvlsnYcV
 %global ver 1.4.1
@@ -6,7 +6,7 @@
 %global appid com.mitchellh.%{base_name}
 
 Name:           %{base_name}-tip
-Version:        202612010904
+Version:        202612011454
 Release:        1%{?dist}
 %if 0%{?fedora} <= 46
 Epoch:          1
