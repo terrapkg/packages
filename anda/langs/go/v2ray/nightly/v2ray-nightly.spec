@@ -1,7 +1,7 @@
-%global commit  1a3ef0d307ce17fddafda88be5f24cc8c4d1c009
+%global commit  1d5839f89560ae1fab46679f029f092511660d24
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 %global ver v5.53.0
-%global commit_date 20261126
+%global commit_date 20261201
 
 %global goipath         github.com/v2fly/v2ray-core
 Version:                %(echo %ver | sed -E 's/^v//')^%{commit_date}git.%{shortcommit}
