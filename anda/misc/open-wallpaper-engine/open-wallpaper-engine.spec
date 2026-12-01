@@ -3,7 +3,7 @@
 %global waywallen_plugin_summary %{summary} (waywallen plugin)
 
 Name:           open-wallpaper-engine
-Version:        0.4.1
+Version:        0.4.2
 Release:        1%{?dist}
 License:        GPL-2.0-only
 Summary:        Open source wallpaper engine implement mostly for linux
