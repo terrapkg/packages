@@ -81,7 +81,7 @@ done
 %license LICENSE LICENSE.dependencies LICENSE-libsubatomic.dependencies
 %{_bindir}/subatomic-server
 
-%files -n subatomic
+%files cli
 %license LICENSE license_satm/LICENSE.dependencies
 %{_bindir}/satm
 %{_bindir}/subatomic
