@@ -95,4 +95,4 @@ done
 - Convert to rust format
 
 * Fri Sep 30 2022 Cappy Ishihara <cappy@cappuchino.xyz> - 0.1.0.200283ccd3cf7c90b6a9be565ce6ff52bdec977e-1
-- Intial release
+- Initial release
