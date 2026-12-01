@@ -20,8 +20,14 @@ Source0:        %{pypi_source}
 BuildRequires:  pyproject-rpm-macros
 BuildRequires:  python3-devel
 BuildRequires:  python3dist(hatchling)
-%if 0%{?fedora}
+%if %{with test}
 BuildRequires:  python3dist(nox)
+BuildRequires:  python3.10
+BuildRequires:  python3.11
+BuildRequires:  python3.12
+BuildRequires:  python3.13
+BuildRequires:  python3.14
+BuildRequires:  python3.15
 %endif
 BuildRequires:  python3dist(pip)
 BuildRequires:  python3dist(pytest)
