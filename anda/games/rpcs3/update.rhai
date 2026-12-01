@@ -6,8 +6,8 @@ if !release.name.is_empty() {
 
 if rpm.changed() {
   let c = release.tag_name;
-  rpm.submodules("RPCS3/rpcs3", c);
   c.crop(6);
+  rpm.submodules(gh_submodules("RPCS3/rpcs3", c));
   rpm.global("commit", c);
   rpm.global("llvm_major", find(`LLVM_COMPILER_VER: '([\d.]+)'`, gh_rawfile("RPCS3/rpcs3", "master", ".github/workflows/rpcs3.yml"), 1));
   rpm.release();
