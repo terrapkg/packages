@@ -2,7 +2,7 @@
 %define debug_package %{nil}
 
 Name:           typos
-Version:        1.52.2
+Version:        1.53.0
 Release:        1%{?dist}
 Summary:        Source Code Spelling Correction
 
