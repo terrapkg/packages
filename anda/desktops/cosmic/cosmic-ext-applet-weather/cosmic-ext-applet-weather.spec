@@ -1,5 +1,5 @@
-%global commit_date 20261031
-%global commit 363cbea8ed31345743504cfe53edc7d7fd3b16a4
+%global commit_date 20261201
+%global commit 55530caf0d9cdcd06138f34114b6868c7c4ba9f1
 %global shortcommit %{sub %{commit} 0 7}
 %global appid io.github.cosmic_utils.weather-applet
 
