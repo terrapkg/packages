@@ -15,6 +15,11 @@ jobs:
     container:
       image: quay.io/almalinuxorg/almalinux:${{ matrix.version }}
       options: --cap-add=SYS_ADMIN --privileged
+    defaults:
+      run:
+        shell: bash
+    env:
+      GLOBIGNORE: "*-debuginfo-*.rpm:*-debugsource-*.rpm"
     steps:
 
       - name: Install repositories
