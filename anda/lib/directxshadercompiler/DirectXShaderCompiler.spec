@@ -27,12 +27,12 @@ Requires:       %{name}-libs
 # Sub-packages.
 
 %package devel
-Summary: Development files for %{name}.
+Summary: Development files for %{name}
 Requires: %{name}-libs
 Requires: %{name}-static
 
 %package libs
-Summary: Runtime shared libraries for %{name}.
+Summary: Runtime shared libraries for %{name}
 
 %package static
 Summary: Static libraries for %{name}.
