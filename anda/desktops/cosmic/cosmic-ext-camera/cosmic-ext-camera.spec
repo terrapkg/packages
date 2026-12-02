@@ -1,5 +1,7 @@
 %global appid io.github.cosmic_utils.camera
 
+%undefine __brp_mangle_shebangs
+
 Name:           cosmic-ext-camera
 Version:        1.12.0
 Release:        1%{?dist}
