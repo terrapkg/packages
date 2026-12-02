@@ -5,7 +5,7 @@
 
 # Metadata.
 Name:           DirectXShaderCompiler
-Version:        1.10.2605.37
+Version:        1.10.2611
 Release:        1%{?dist}
 Summary:        A Direct X Shader compiler.
 License:        MIT
