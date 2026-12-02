@@ -1,1 +1,1 @@
-rpm.version(crates("kanata"));
+rpm.version(gh("jtroo/kanata"));
