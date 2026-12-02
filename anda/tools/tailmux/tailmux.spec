@@ -7,7 +7,7 @@
 %global appid com.github.GrowlyX.tailmux
 
 %global goipath github.com/GrowlyX/tailmux
-Version:        1.9.0
+Version:        1.9.1
 
 %gometa -f
 
