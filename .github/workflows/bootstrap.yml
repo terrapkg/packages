@@ -62,7 +62,7 @@ jobs:
           anda build -D "vendor Terra" -rrpmbuild anda/terra/mock-configs/pkg
 
       - name: Build cargo4rpm
-        run: anda build -D "vendor Terra" -rrpmbuild anda/tools/cargo4rpm
+        run: anda build -D "vendor Terra" -rrpmbuild anda/tools/cargo4rpm/pkg
 
       - name: Build terra-cli-tools
         run: anda build -D "vendor Terra" -rrpmbuild anda/terra/cli-tools/pkg
