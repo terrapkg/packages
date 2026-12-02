@@ -2,8 +2,8 @@
 %global _desc Tools for handling multimodal data in machine learning projects.
 
 Name:			python-%{pypi_name}
-Version:		1.33.0
-Release:		3%{?dist}
+Version:		2.0.0
+Release:		1%{?dist}
 Summary:		Tools for handling multimodal data in machine learning projects
 License:        Apache-2.0
 URL:			https://lhotse.readthedocs.io/en/latest/
