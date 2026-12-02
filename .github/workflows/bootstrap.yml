@@ -102,9 +102,6 @@ jobs:
       - name: Install satm
         run: dnf5 install -y ./anda-build/rpm/rpms/subatomic-cli-1*.rpm
 
-      - name: Tidy up output directory
-        run: rmdir anda-build/rpm/rpms/{noarch,aarch64,x86_64} | true
-
       - name: Upload packages to subatomic
         run: |
           staging="${{ matrix.staging == 'staging' && 'staging-' || '' }}"
