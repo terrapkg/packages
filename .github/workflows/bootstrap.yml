@@ -55,7 +55,6 @@ jobs:
         run: dnf5 builddep -y anda/terra/{mock-configs,srpm-macros,appstream-helper,cli-tools}/*.spec anda/{buildsys/anda,tools/subatomic,tools/cargo4rpm}/*.spec anda/langs/haskell/ghc-rozbir/*.spec
 
       - name: Install Anda
-        shell: bash
         run: |
           rpmbuild -bb anda/buildsys/anda/*.spec --undefine=_disable_source_fetch -D "_sourcedir $(pwd)/anda/buildsys/anda/" -D "_rpmdir $(pwd)/anda-build/rpm/rpms/"
           mv ./anda-build/rpm/rpms/*/anda-*.rpm ./anda-build/rpm/rpms/
@@ -89,7 +88,6 @@ jobs:
         run: anda build -D "vendor Terra" -rrpmbuild anda/terra/cli-tools/pkg
 
       - name: Build and install rozbir
-        shell: bash
         run: |
           anda build -D "vendor Terra" -rrpmbuild anda/langs/haskell/ghc-rozbir/pkg
           dnf5 install -y ./anda-build/rpm/rpms/ghc-rozbir*.rpm
@@ -102,7 +100,6 @@ jobs:
       - name: Build Subatomic
         run: anda build -D "vendor Terra" -rrpmbuild anda/tools/subatomic/pkg
       - name: Install satm
-        shell: bash
         run: dnf5 install -y ./anda-build/rpm/rpms/subatomic-cli*.rpm
 
       - name: Tidy up output directory
