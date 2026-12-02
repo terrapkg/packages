@@ -1,7 +1,7 @@
-%global commit  29a76535ca8bce3932a621bbed1ed0c93d01c5fb
+%global commit  b18519b7912328459702aa67c164d57ff9d6e202
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 %global ver v2.5.16
-%global commit_date 20261201
+%global commit_date 20261202
 
 %global goipath         github.com/v2rayA/v2rayA
 Version:                %{ver}^%{commit_date}git.%{shortcommit}
