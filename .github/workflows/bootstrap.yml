@@ -23,7 +23,7 @@ jobs:
       run:
         shell: bash
     env:
-      GLOBIGNORE: *-debuginfo-*.rpm:*-debugsource-*.rpm
+      GLOBIGNORE: "*-debuginfo-*.rpm:*-debugsource-*.rpm"
     steps:
       - name: Install repositories
         run: |
