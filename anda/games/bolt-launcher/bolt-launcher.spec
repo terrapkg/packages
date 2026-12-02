@@ -7,7 +7,7 @@
 %global appid com.adamcake.Bolt
 
 Name:       bolt-launcher
-Version:    0.24.0
+Version:    0.25.0
 Release:    1%{?dist}
 Summary:    A third-party, free-software launcher for your favourite MMORPG
 License:    AGPL-3.0-or-later
