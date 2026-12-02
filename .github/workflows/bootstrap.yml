@@ -78,8 +78,8 @@ jobs:
       - name: Build terra-appstream-helper
         run: anda build -D "vendor Terra" -rrpmbuild anda/terra/appstream-helper/pkg
 
-      - name: Build terra-scripts
-        run: anda build -D "vendor Terra" -rrpmbuild anda/terra/terra-scripts/pkg
+      - name: Build terra-cli-tools
+        run: anda build -D "vendor Terra" -rrpmbuild anda/terra/cli-tools/pkg
 
       - name: Build and install rozbir
         run: |
