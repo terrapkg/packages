@@ -4,8 +4,8 @@
 %global crate kanata
 
 Name:           rust-kanata
-Version:        1.11.0
-Release:        1%?dist
+Version:        1.12.0
+Release:        1%{?dist}
 Summary:        Multi-layer keyboard customization
 
 License:        LGPL-3.0-only
