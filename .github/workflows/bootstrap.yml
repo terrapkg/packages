@@ -84,7 +84,7 @@ jobs:
 
       - name: Build and install rozbir
         run: |
-          anda build -D "vendor Terra" -rrpmbuild anda/langs/haskell/rozbir/pkg
+          anda build -D "vendor Terra" -rrpmbuild anda/langs/haskell/ghc-rozbir/pkg
           dnf5 install -y ./anda-build/rpm/rpms/ghc-rozbir*.rpm
 
       - name: Build oglyad
