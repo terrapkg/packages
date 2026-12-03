@@ -1,8 +1,8 @@
-%global llvm_version 23.1.6
+%global llvm_version 23.1.7
 
 Name:           bpf-linker-rust-stable
 Version:        0.13.0
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        BPF static linker
 URL:            https://github.com/aya-rs/bpf-linker
 Source0:        %{url}/archive/refs/tags/v%{version}.tar.gz
