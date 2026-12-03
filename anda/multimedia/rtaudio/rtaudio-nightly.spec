@@ -1,7 +1,7 @@
 #? https://src.fedoraproject.org/rpms/rtaudio/blob/db1aa72863ccbfd480e22c2f7aefb41ebb8e2360/f/rtaudio.spec
-%global commit f028430d7356fd98bd478a7f1316bdb728e607e5
+%global commit 8dff74cc3f4056f1c147aec85fc95272a1792486
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global commit_date 20261201
+%global commit_date 20261203
 %global ver 6.0.1
 
 Name:           rtaudio-nightly
