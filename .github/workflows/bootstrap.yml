@@ -19,11 +19,6 @@ jobs:
     container:
       image: registry.fedoraproject.org/fedora-minimal:${{ matrix.version }}
       options: --cap-add=SYS_ADMIN --privileged
-    defaults:
-      run:
-        shell: bash
-    env:
-      GLOBIGNORE: "*-debuginfo-*.rpm:*-debugsource-*.rpm"
     steps:
       - name: Install repositories
         run: |
@@ -87,20 +82,32 @@ jobs:
       - name: Build terra-cli-tools
         run: anda build -D "vendor Terra" -rrpmbuild anda/terra/cli-tools/pkg
 
-      - name: Build and install rozbir
+      - name: Build rozbir
+        run: anda build -D "vendor Terra" -rrpmbuild anda/langs/haskell/ghc-rozbir/pkg
+
+      - name: Install rozbir
+        shell: bash
         run: |
-          anda build -D "vendor Terra" -rrpmbuild anda/langs/haskell/ghc-rozbir/pkg
+          export GLOBIGNORE="*debuginfo*:*debugsource*"
           dnf5 install -y ./anda-build/rpm/rpms/ghc-rozbir*.rpm
 
+      - name: Install oglyad build depdendencies
+        run: dnf5 builddep -y anda/terra/oglyad/*.spec
+
       - name: Build oglyad
-        run: |
-          dnf5 builddep -y anda/terra/oglyad/*.spec
-          anda build -D "vendor Terra" -rrpmbuild anda/terra/oglyad/pkg
+        run: anda build -D "vendor Terra" -rrpmbuild anda/terra/oglyad/pkg
 
       - name: Build Subatomic
         run: anda build -D "vendor Terra" -rrpmbuild anda/tools/subatomic/pkg
-      - name: Install satm
-        run: dnf5 install -y ./anda-build/rpm/rpms/subatomic-cli-1*.rpm
+        
+      - name: Install Subatomic
+        shell: bash
+        run: |
+          export GLOBIGNORE="*debuginfo*:*debugsource*"
+          dnf5 install -y ./anda-build/rpm/rpms/subatomic-cli-1*.rpm
+
+      - name: Tidy up output directory
+        run: rmdir anda-build/rpm/rpms/{noarch,aarch64,x86_64} | true
 
       - name: Upload packages to subatomic
         run: |
