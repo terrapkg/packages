@@ -3,7 +3,7 @@
 %bcond test 0
 
 Name:          nodejs-%{npm_name}
-Version:       13.3.3
+Version:       14.0.0
 Release:       1%{?dist}
 Summary:       Backport GitHub commits
 SourceLicense: Apache-2.0
