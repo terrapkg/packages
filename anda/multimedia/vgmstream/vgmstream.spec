@@ -1,6 +1,6 @@
-%global commit      5bc6ae578876b1e75bec581c8eb264b2cc8a9c66
+%global commit      977457a734190091b9374984a79808195f117326
 %global shortcommit %{sub %{commit} 1 7}
-%global commit_date 20261128
+%global commit_date 20261203
 
 Name:			vgmstream
 Version:		0~%{commit_date}git.%shortcommit
