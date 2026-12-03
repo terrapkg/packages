@@ -1,5 +1,5 @@
 Name:           discord-canary
-Version:        1.0.2528
+Version:        1.0.2529
 Release:        1%{?dist}
 Summary:        Free Voice and Text Chat for Gamers
 URL:            discord.com
