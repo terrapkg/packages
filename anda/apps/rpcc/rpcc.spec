@@ -1,5 +1,5 @@
-%global commit 7a921e5662f880a400189d683ac427cc3ac72810
-%global commit_date 20261202
+%global commit cfffbb32933aaaab5299e3ab77e1c0bfc8acd582
+%global commit_date 20261203
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 
 Name:           rpcc
