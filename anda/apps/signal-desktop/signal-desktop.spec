@@ -112,7 +112,7 @@ test -f sticker-creator/dist/index.html
 %changelog
 * Thu Dec 03 2026 Owen Zimmerman <owen@fyralabs.com> - 8.37.0-2
 - Fix sticker-creator and add a test
-- Install polkit file
+- Install polkit files
 - Use pnpm11 from 45 repos
 
 * Thu Oct 29 2026 Owen Zimmerman <owen@fyralabs.com> - 8.33.0-2
