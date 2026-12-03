@@ -1,3 +1,4 @@
+
 %global toolchain clang
 %global _pkg_extra_ldflags -fuse-ld=lld
 # Disable in-source build.
@@ -6,8 +7,8 @@
 # Metadata.
 Name:           DirectXShaderCompiler
 Version:        1.10.2611
-Release:        1%{?dist}
-Summary:        A Direct X Shader compiler.
+Release:        2%{?dist}
+Summary:        A Direct X Shader compiler
 License:        MIT
 Packager:       libffi <contact@ffi.lol>
 
@@ -26,12 +27,12 @@ Requires:       %{name}-libs
 # Sub-packages.
 
 %package devel
-Summary: Development files for %{name}.
+Summary: Development files for %{name}
 Requires: %{name}-libs
 Requires: %{name}-static
 
 %package libs
-Summary: Runtime shared libraries for %{name}.
+Summary: Runtime shared libraries for %{name}
 
 %package static
 Summary: Static libraries for %{name}.
@@ -69,7 +70,7 @@ for %{name}.
 # Build.
 # Attribution: https://github.com/gentoo/guru/blob/master/dev-util/DirectXShaderCompiler/DirectXShaderCompiler-1.8.2407.ebuild
 # Attribution: https://github.com/negativo17/DirectXShaderCompiler/blob/master/DirectXShaderCompiler.spec
-%build
+%conf
 %cmake \
     -C ./cmake/caches/PredefinedParams.cmake \
     -DCMAKE_C_COMPILER=%{__cc} \
@@ -78,6 +79,7 @@ for %{name}.
     -DBUILD_SHARED_LIBS=OFF \
     -DCMAKE_BUILD_TYPE=Fedora
 
+%build
 %cmake_build
  
 # Install.
@@ -103,11 +105,9 @@ mkdir -p %{buildroot}%{_includedir}/dxc
 install -m644 include/dxc/*.h \
     %{buildroot}%{_includedir}/dxc/
 
-# Test.
 %check
 %ctest
  
-# Files.
 %files
 %license LICENSE.TXT
 %doc CONTRIBUTING.md README.md SECURITY.md ThirdPartyNotices.txt
