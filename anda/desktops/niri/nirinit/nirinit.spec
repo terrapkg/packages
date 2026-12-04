@@ -12,6 +12,7 @@ License:        %{sourcelicense} AND (MIT OR Apache-2.0) AND MIT AND GPL-3.0-or-
 BuildSystem:    terra_cargo
 BuildRequires:  cargo-rpm-macros
 BuildRequires:  systemd-rpm-macros
+BuildRequires:  cargo4rpm
 Packager:       Its-J <jonah@fyralabs.com>
 
 %description
@@ -19,6 +20,7 @@ Packager:       Its-J <jonah@fyralabs.com>
 
 %install -a
 cp %{S:1} .
+mkdir -p %{buildroot}%{_userunitdir}/
 install nirinit.service %{buildroot}%{_userunitdir}/nirinit.service
 
 %post

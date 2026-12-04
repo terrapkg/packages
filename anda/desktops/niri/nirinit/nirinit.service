@@ -1,14 +1,11 @@
 [Unit]
-Description=Nirinit
-PartOf=graphical-session.target
-Wants=graphical-session.target
-After=graphical-session.target
+Description=Session manager for niri
+After=niri.service
+PartOf=niri.service
 
 [Service]
-Type=simple
-Restart=always
 ExecStart=/usr/bin/nirinit
-PrivateTmp=true
+Restart=on-failure
 
 [Install]
-WantedBy=graphical-session.target
+WantedBy=niri.service
