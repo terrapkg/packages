@@ -1,5 +1,5 @@
-%global commit 1e74e1b445b111cdbdd8de9edf907e4202375da1
-%global commit_date 20261203
+%global commit 2f356eaa912bf3c3304463725174492cadfacf45
+%global commit_date 20261204
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 
 %global ver v26.11.0
