@@ -20,5 +20,5 @@ Packager:               Owen Zimmerman <owen@fyralabs.com>
 %{_bindir}/niri-shot
 
 %changelog
-* Thu Dec 03 2026 Owen Zimmerman <owen@fyralabs.com> - 0.2.0
+* Thu Dec 03 2026 Owen Zimmerman <owen@fyralabs.com> - 0.2.0-1
 - Initial commit
