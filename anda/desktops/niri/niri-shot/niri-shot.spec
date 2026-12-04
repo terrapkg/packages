@@ -9,6 +9,12 @@ Source0:                %{url}/archive/refs/tags/v%{version}.tar.gz
 BuildSystem:            terra_cargo
 BuildRequires:          cargo-rpm-macros
 BuildRequires:          cargo4rpm
+BuildRequires:          pkgconfig(cairo)
+BuildRequires:          pkgconfig(cairo-gobject)
+BuildRequires:          pkgconfig(glib-2.0)
+BuildRequires:          pkgconfig(graphene-gobject-1.0)
+BuildRequires:          pkgconfig(gtk4)
+BuildRequires:          pkgconfig(pango)
 Packager:               Owen Zimmerman <owen@fyralabs.com>
 
 %description
