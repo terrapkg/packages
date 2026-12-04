@@ -13,15 +13,17 @@ BuildSystem:    terra_cargo
 BuildRequires:  cargo-rpm-macros
 BuildRequires:  systemd-rpm-macros
 BuildRequires:  cargo4rpm
+
+Enhances:       niri
+
 Packager:       Its-J <jonah@fyralabs.com>
 
 %description
 %{summary}.
 
 %install -a
-cp %{S:1} .
 mkdir -p %{buildroot}%{_userunitdir}/
-install nirinit.service %{buildroot}%{_userunitdir}/nirinit.service
+install -Dm644 %{S:1} %{buildroot}%{_userunitdir}/nirinit.service
 
 %post
 %systemd_user_post nirinit.service
@@ -30,7 +32,7 @@ install nirinit.service %{buildroot}%{_userunitdir}/nirinit.service
 %systemd_user_preun nirinit.service
 
 %postun
-%systemd_user_postun_with_restart nirinit.service
+%systemd_user_postun nirinit.service
 
 %files
 %{_bindir}/%{name}
