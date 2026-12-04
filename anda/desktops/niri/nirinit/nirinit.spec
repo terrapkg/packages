@@ -22,7 +22,6 @@ Packager:       Its-J <jonah@fyralabs.com>
 %{summary}.
 
 %install -a
-mkdir -p %{buildroot}%{_userunitdir}/
 install -Dm644 %{S:1} %{buildroot}%{_userunitdir}/nirinit.service
 
 %post
