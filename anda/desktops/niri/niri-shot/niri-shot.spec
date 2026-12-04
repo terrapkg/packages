@@ -3,7 +3,7 @@ Version:                0.2.0
 Release:                1%{?dist}
 Summary:                Screenshot tool for Niri Wayland compositor with annotation support
 SourceLicense:          MIT
-License:                (Apache-2.0 OR MIT) AND (Apache-2.0 OR BSL-1.0) AND MIT AND ((MIT OR Apache-2.0) AND Unicode-3.0) AND (Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT) AND MPL-2.0 AND (Unlicense OR MIT)
+License:                %{sourcelicense} AND (Apache-2.0 OR MIT) AND (Apache-2.0 OR BSL-1.0) AND ((MIT OR Apache-2.0) AND Unicode-3.0) AND (Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT) AND MPL-2.0 AND (Unlicense OR MIT)
 URL:                    https://github.com/otaviosoaresp/niri-shot
 Source0:                %{url}/archive/refs/tags/v%{version}.tar.gz
 BuildSystem:            terra_cargo
