@@ -1,6 +1,6 @@
 Name:           falcond
 Version:        2.0.14
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Advanced Linux Gaming Performance Daemon
 License:        MIT
 URL:            https://git.pika-os.com/general-packages/falcond
@@ -11,6 +11,7 @@ BuildRequires:  zig >= 0.16.0
 BuildRequires:  zig-rpm-macros
 Requires:       %{name}-profiles
 Requires:       (scx-scheds or scx-scheds-nightly)
+Recommends:     scx-scheds
 Suggests:       %{name}-gui
 Conflicts:      gamemode
 Provides:       group(falcond)
