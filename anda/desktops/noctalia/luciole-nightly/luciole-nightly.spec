@@ -2,10 +2,10 @@
 
 %global ver 0
 
-%global commit          d3072d8ac9ddc6a02dd9c5bc911a40f1acd5b090
+%global commit          0c276c85a07aad54c3bae41800bb303b201f97b0
 %global shortcommit     %(c=%{commit}; echo ${c:0:7})
 %global buildrevision   %(c=%{commit}; echo ${c:0:9})
-%global commitdate      20261203
+%global commitdate      20261204
 
 Name:   	luciole-nightly
 Version:	%{ver}^%{commitdate}git.%{shortcommit}
