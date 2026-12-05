@@ -3,7 +3,7 @@
 %global appstream_component desktop-application
 
 # The application bundles a private Java runtime; do not expose its libraries as system Provides.
-%global __provides_exclude_from ^%{_datadir}/dbeaver-bin/.*$
+%global __provides_exclude_from ^%{_datadir}/dbeaver-bin-ce/.*$
 # The application has a bundled version of libfreetype and bundled Java libraries
 %global __requires_exclude libfreetype\.so.*|libj.*\.so.*|libawt.*\.so.*|libnet\.so.*
 
