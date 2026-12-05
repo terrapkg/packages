@@ -6,7 +6,7 @@
 # The application bundles a private Java runtime; do not expose its libraries as system Provides.
 %global __provides_exclude_from ^%{_dbeaver_dir}/.*$
 # The application has a bundled version of libfreetype and bundled Java libraries
-%global __requires_exclude libfreetype\.so.*|libj.*\.so.*|libawt.*\.so.*|libnet\.so.*
+%global __requires_exclude_from ^%{_dbeaver_dir}/.*$
 
 Name:           dbeaver-bin
 Version:        26.3.0
