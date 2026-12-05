@@ -2,7 +2,7 @@
 
 %global crate zellij
 
-Name:           rust-zellij
+Name:           zellij
 Version:        0.46.1
 Release:        1%{?dist}
 Summary:        Terminal workspace with batteries included
@@ -37,7 +37,7 @@ Terminal workspace with batteries included.
 %files
 %license LICENSE.md
 %doc README.md
-%{_bindir}/zellij
+%{_bindir}/%{name}
 
 %changelog
 * Sat Dec 5 2026 Gilver E. <roachy@fyralabs.com> 0.46.1-1
