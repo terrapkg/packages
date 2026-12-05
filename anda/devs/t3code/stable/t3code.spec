@@ -6,7 +6,7 @@
 
 Name:           t3code
 %electronmeta -aD
-Version:        0.1.13
+Version:        0.1.14
 Release:        1%{?dist}
 Summary:        Minimal web GUI for coding agents
 License:        MIT AND %{electron_license}
