@@ -6,7 +6,7 @@
 %define         llvm_compat 23
 %endif
 %global         llvm_version 23.0.0
-%global         ver 0.18.0-dev.1399+c621b773a
+%global         ver 0.18.0-dev.1452+1261d08ff
 %bcond bootstrap 1
 %bcond docs      %{without bootstrap}
 %bcond test      1
