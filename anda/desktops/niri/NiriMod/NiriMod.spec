@@ -9,9 +9,17 @@ Summary:		A visual, interactive configuration interface for the niri Wayland com
 License:		MIT
 URL:			https://github.com/srinivasr/NiriMod
 Source0:		%{url}/archive/%{commit}/NiriMod-%{commit}.tar.gz
+Source1:        NiriMod.desktop
 
 BuildRequires:  python3-devel
 BuildRequires:  python3-hatchling
+BuildRequires:  python3-pip
+
+Requires:       gtk4
+Requires:       libadwaita
+Requires:       hicolor-icon-theme
+
+Enhances:       niri
 
 Provides:       nirimod
 
@@ -31,11 +39,15 @@ BuildArch:      noarch
 %install
 %pyproject_install
 %pyproject_save_files nirimod
+install -Dm644 data/nirimod.svg %{buildroot}%{_scalableiconsdir}/nirimod.svg
+install -Dm644 %{S:1}           %{buildroot}%{_appsdir}/nirimod.desktop
 
 %files -f %{pyproject_files}
 %doc README.md
 %license LICENSE
 %{_bindir}/nirimod
+%{_scalableiconsdir}/nirimod.svg
+%{_appsdir}/nirimod.desktop
 
 %changelog
 * Fri Dec 04 2026 Owen Zimmerman <owen@fyralabs.com>

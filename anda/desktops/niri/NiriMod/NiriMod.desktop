@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=NiriMod
+Exec=/usr/bin/nirimod
+Icon=nirimod
+Type=Application
+StartupWMClass=nirimod
