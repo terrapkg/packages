@@ -26,15 +26,10 @@ on:
         required: false
         type: boolean
         default: false
-      driver_group:
-        description: "Build as part of the gated NVIDIA workflow; do not publish individually"
-        required: false
-        type: boolean
-        default: false
   workflow_dispatch:
     inputs:
       packages:
-        description: "Packages as JSON; use NVIDIA Build for driver folders (this workflow will not publish them)"
+        description: "Packages to Build"
         required: true
         type: string
       publish:
@@ -45,7 +40,6 @@ on:
 
 jobs:
   build:
-    if: inputs.packages != '[]'
     strategy:
       matrix:
         pkg: ${{ fromJson(inputs.packages) }}
@@ -107,13 +101,8 @@ jobs:
         run: |
           NAME=${{ matrix.pkg.pkg }}-${{ matrix.pkg.arch }}-${{ matrix.version }}
           x=${NAME//\//@}
-          if [[ "${{ inputs.driver_group }}" == "true" ]]; then
-            case "${{ matrix.pkg.pkg }}" in
-              anda/system/nvidia/*) x="driver-nvidia-$x" ;;
-              anda/system/nvidia-580/*) x="driver-nvidia-580-$x" ;;
-            esac
-          fi
-          echo "name=$x" >> $GITHUB_OUTPUT
+          group="${{ matrix.pkg.labels.group }}"
+          echo "name=${group:+group-$group--}$x" >> $GITHUB_OUTPUT
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -124,7 +113,7 @@ jobs:
             anda-build/rpm/srpm/*
 
       - name: Upload packages to subatomic
-        if: inputs.publish && !inputs.driver_group && !startsWith(matrix.pkg.pkg, 'anda/system/nvidia/') && !startsWith(matrix.pkg.pkg, 'anda/system/nvidia-580/')
+        if: inputs.publish && !matrix.pkg.labels.group
         run: |
           subrepo="${{ matrix.pkg.labels.subrepo }}"
           staging="${{ matrix.staging == 'staging' && 'staging-' || '' }}"
@@ -136,7 +125,7 @@ jobs:
           SUBATOMIC_API_TOKEN: ${{ secrets.KIRITANPO_TOKEN }}
 
       - name: Upload source packages to subatomic
-        if: inputs.publish && !inputs.driver_group && !startsWith(matrix.pkg.pkg, 'anda/system/nvidia/') && !startsWith(matrix.pkg.pkg, 'anda/system/nvidia-580/') && matrix.pkg.labels['no_upload_srpms'] != '1'
+        if: inputs.publish && !matrix.pkg.labels.group && matrix.pkg.labels['no_upload_srpms'] != '1'
         run: |
           subrepo="${{ matrix.pkg.labels.subrepo }}"
           staging="${{ matrix.staging == 'staging' && 'staging-' || '' }}"
@@ -165,15 +154,3 @@ jobs:
         run: |
           staging="${{ matrix.staging == 'staging' && 'staging-' || '' }}"
           ./.github/workflows/mg.sh false "${{matrix.pkg.pkg}}" "${staging}terra${{matrix.version}}" "${{matrix.pkg.arch}}" "${{github.run_id}}" "${{secrets.MADOGUCHI_JWT}}" "$GITHUB_SHA"
-
-      - name: Create NVIDIA build success marker
-        if: inputs.driver_group && success()
-        run: touch nvidia-build-success
-
-      - name: Upload NVIDIA build success marker
-        if: inputs.driver_group && success()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: ready-${{ steps.art.outputs.name }}
-          path: nvidia-build-success
-          if-no-files-found: error
