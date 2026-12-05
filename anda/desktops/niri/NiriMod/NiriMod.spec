@@ -4,7 +4,7 @@
 
 Name:			NiriMod
 Version:		0~%{commit_date}git.%{shortcommit}
-Release:		1%{?dist}
+Release:		2%{?dist}
 Summary:		A visual, interactive configuration interface for the niri Wayland compositor
 License:		MIT
 URL:			https://github.com/srinivasr/NiriMod
@@ -28,7 +28,7 @@ Packager:	    Owen Zimmerman <owen@fyralabs.com>
 BuildArch:      noarch
 
 %description
-%_desc
+%{summary}.
 
 %prep
 %autosetup -C
