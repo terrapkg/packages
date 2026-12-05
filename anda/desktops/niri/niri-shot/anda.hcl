@@ -1,5 +1,5 @@
 project pkg {
 	rpm {
-		spec = "subatomic.spec"
+		spec = "niri-shot.spec"
 	}
 }
