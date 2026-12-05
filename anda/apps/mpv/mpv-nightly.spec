@@ -1,9 +1,9 @@
 # Disable X11 for RHEL 10+
 %bcond x11 %[%{undefined rhel} || 0%{?rhel} < 10]
 
-%global commit 97f1d50712d2f1256a6a99a5031a91ba9804e65b
+%global commit fada47d1580c5a3dce64c19ddeb5393b1757cd24
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global commit_date 20261204
+%global commit_date 20261205
 %global ver 0.42.0
 
 Name:           mpv-nightly
