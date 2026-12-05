@@ -6,6 +6,6 @@ project "pkg" {
     labels = {
         group = "nvidia"
         subrepo = "nvidia"
-        updbranch = 1
+        weekly = 3
     }
 }

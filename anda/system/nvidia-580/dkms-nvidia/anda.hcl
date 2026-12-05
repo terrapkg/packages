@@ -5,7 +5,7 @@ project pkg {
 	labels {
 		group = "nvidia-580"
 		subrepo = "nvidia"
-		updbranch = 1
+		weekly = 4
 		mock = 1
 	}
 }

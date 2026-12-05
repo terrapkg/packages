@@ -6,6 +6,6 @@ project "pkg" {
         group = "nvidia-580"
         mock = 1
         subrepo = "nvidia"
-        updbranch = 1
+        weekly = 4
     }
 }
