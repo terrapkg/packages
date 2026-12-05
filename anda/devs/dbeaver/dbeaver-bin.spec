@@ -2,14 +2,15 @@
 %global appid io.dbeaver.DBeaver
 %global appstream_component desktop-application
 
+%global _dbeaver_dir %{_datadir}/dbeaver-ce
 # The application bundles a private Java runtime; do not expose its libraries as system Provides.
-%global __provides_exclude_from ^%{_datadir}/dbeaver-bin/.*$
+%global __provides_exclude_from ^%{_dbeaver_dir}/.*$
 # The application has a bundled version of libfreetype and bundled Java libraries
-%global __requires_exclude libfreetype\.so.*|libj.*\.so.*|libawt.*\.so.*|libnet\.so.*
+%global __requires_exclude_from ^%{_dbeaver_dir}/.*$
 
 Name:           dbeaver-bin
 Version:        26.3.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Free universal database tool and SQL client
 License:        Apache-2.0
 URL:            https://dbeaver.io
@@ -35,14 +36,13 @@ tar xf %{S:0}
 %build
 
 %install
-%global thisdir %_datadir/dbeaver-ce
 mkdir -p %buildroot{%_datadir,%_licensedir,%_bindir,%_hicolordir/256x256/apps,%_appsdir}
-cp -r . %buildroot%thisdir
-mv %buildroot%thisdir/licenses %buildroot%_licensedir/%name
-ln -s %thisdir/dbeaver %buildroot%_bindir/dbeaver
-ln -s %thisdir/dbeaver.png %buildroot%_hicolordir/256x256/apps/dbeaver.png
-mv %buildroot{%thisdir,%_appsdir}/dbeaver-ce.desktop
-mv %buildroot%thisdir/readme.txt .
+cp -r . %buildroot%{_dbeaver_dir}
+mv %buildroot%{_dbeaver_dir}/licenses %buildroot%_licensedir/%name
+ln -s %{_dbeaver_dir}/dbeaver %buildroot%_bindir/dbeaver
+ln -s %{_dbeaver_dir}/dbeaver.png %buildroot%_hicolordir/256x256/apps/dbeaver.png
+mv %buildroot{%{_dbeaver_dir},%_appsdir}/dbeaver-ce.desktop
+mv %buildroot%{_dbeaver_dir}/readme.txt .
 
 %terra_appstream
 
@@ -51,7 +51,7 @@ mv %buildroot%thisdir/readme.txt .
 %license %_licensedir/%name
 %_appsdir/dbeaver-ce.desktop
 %_bindir/dbeaver
-%thisdir
+%{_dbeaver_dir}
 %_hicolordir/256x256/apps/dbeaver.png
 %_metainfodir/%appid.metainfo.xml
 
