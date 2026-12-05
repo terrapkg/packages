@@ -1,8 +1,8 @@
 %global debug_package   %{nil}
 
-%global commit          a8bfb699c2fcb190e64c2f7a4747984915f0c2dc
+%global commit          b08b9745655d717acbbee7de2b148b11ef232ac4
 %global shortcommit     %(c=%{commit}; echo ${c:0:7})
-%global commitdate      20261010
+%global commitdate      20261205
 
 Name:   	umbriel-nightly
 Version:	0^%{commitdate}git.%{shortcommit}
@@ -22,7 +22,6 @@ BuildRequires:  pkgconfig(sdbus-c++)
 BuildRequires:  pkgconfig(tomlplusplus)
 BuildRequires:  pkgconfig(nlohmann_json)
 BuildRequires:  pkgconfig(md4c)
-BuildRequires:  stb-devel
 BuildRequires:  pkgconfig(glib-2.0)
 BuildRequires:  pkgconfig(jemalloc)
 BuildRequires:  pkgconfig(wayland-client)
@@ -30,6 +29,9 @@ BuildRequires:  pkgconfig(wayland-protocols)
 BuildRequires:  pkgconfig(xkbcommon)
 BuildRequires:  pkgconfig(cairo)
 BuildRequires:  pkgconfig(pangocairo)
+BuildRequires:  pkgconfig(libdisplay-info)
+BuildRequires:  pkgconfig(libeis-1.0)
+BuildRequires:  pkgconfig(libei-1.0)
 
 Requires:       xwayland-satellite
 Requires:       xdg-desktop-portal-umbriel-nightly
@@ -82,6 +84,16 @@ Packager:       Cypress Reed <cypress@fyralabs.com>
 %{_datadir}/umbriel/effects/screen/vignette/shader.glsl
 %{_datadir}/umbriel/effects/window/scanlines/effect.toml
 %{_datadir}/umbriel/effects/window/scanlines/shader.glsl
+%{_datadir}/umbriel/effects/animation/workspace_wipe/effect.toml
+%{_datadir}/umbriel/effects/animation/workspace_wipe/shader.glsl
+%{_datadir}/umbriel/effects/border/audio/effect.toml
+%{_datadir}/umbriel/effects/border/audio/shader.glsl
+%{_datadir}/umbriel/effects/cursor/trail-path/effect.toml
+%{_datadir}/umbriel/effects/cursor/trail-path/shader.glsl
+%{_datadir}/umbriel/effects/cursor/trail/effect.toml
+%{_datadir}/umbriel/effects/cursor/trail/shader.glsl
+%{_prefix}/lib/dinit.d/user/umbriel
+%{_prefix}/lib/dinit.d/user/umbriel-session
 
 %changelog
 * Mon Sep 07 2026 Cypress Reed <cypress@fyralabs.com>

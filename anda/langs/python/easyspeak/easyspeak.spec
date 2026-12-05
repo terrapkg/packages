@@ -4,8 +4,8 @@
 %define _python_dist_allow_version_zero 1
 
 Name:			python-%{pypi_name}
-Version:		0.12.0
-Release:		1%{?dist}
+Version:		0.15.0
+Release:		2%{?dist}
 Summary:		Voice control for Linux desktops. Fully local, no cloud, Wayland-native
 License:		GPL-3.0-or-later
 URL:			https://github.com/ctsdownloads/easyspeak

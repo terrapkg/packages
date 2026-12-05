@@ -2,8 +2,8 @@
 %global _desc RAW image processing for Python, a wrapper for libraw.
 
 Name:			python-%{pypi_name}
-Version:		0.27.1
-Release:		1%{?dist}
+Version:		0.28.0
+Release:		2%{?dist}
 Summary:		RAW image processing for Python, a wrapper for libraw
 License:		MIT AND LGPL-2.1-or-later
 URL:			https://pypi.python.org/pypi/rawpy

@@ -3,7 +3,7 @@
 %global appid com.atlauncher.atlauncher
 
 Name:           atlauncher
-Version:        3.4.41.3
+Version:        3.4.43.0
 Release:        1%{?dist}
 Summary:        A launcher for Minecraft which integrates multiple different modpacks
 
@@ -22,8 +22,8 @@ BuildRequires:  appstream
 Requires:       java >= 1.8.0
 Requires:       alsa-lib
 Requires:       libglvnd
-Requires:       libpulseaudio
-Requires:       libudev
+Requires:       pulseaudio-libs
+Requires:       systemd-libs
 Requires:       libX11
 Requires:       libXcursor
 Requires:       libXxf86vm

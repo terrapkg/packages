@@ -1,5 +1,5 @@
-%global commit 0d9b1926fc75ea33c643171b83cea73e3dd9990c
-%global commit_date 20261009
+%global commit 51211f2b386582c0e718e0eaf6b8d540bd74a0ca
+%global commit_date 20261205
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 
 %global pypi_name types-colorama
@@ -24,7 +24,7 @@ Packager:	    Owen Zimmerman <owen@fyralabs.com>
 Summary:        %{summary}
 Provides:       types-colorama
 Provides:       python%{python3_pkgversion}dist(types-colorama)
-Provides:       python3.13dist(types-colorama)
+Provides:       python%{python3_version}dist(types-colorama)
 %{?python_provide:%python_provide python3-%{pypi_name}}
 
 %description -n python3-%{pypi_name}
@@ -42,7 +42,7 @@ install -Dm755 stubs/colorama/colorama/*.pyi          %{buildroot}%{python3_site
 install -Dm755 stubs/colorama/METADATA.toml         %{buildroot}%{python3_sitelib}/colorama-stubs/METADATA.toml
 
 %files -n python3-%{pypi_name}
-%doc README.md MAINTAINERS.md CONTRIBUTING.md
+%doc README.md CONTRIBUTING.md
 %license LICENSE
 %python3_sitelib/colorama-stubs/METADATA.toml
 %{python3_sitelib}/colorama-stubs/*.pyi

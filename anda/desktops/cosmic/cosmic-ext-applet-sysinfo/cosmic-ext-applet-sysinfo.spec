@@ -1,6 +1,6 @@
-%global ver 0.4.0
-%global commit_date 20260930
-%global commit b9b0ae281f52dad040c263df85cbeeb0b6aac0b0
+%global ver 0.5.0
+%global commit_date 20261130
+%global commit 63a524754dfaa563e9a982bb7c0a2661e7cefad5
 %global shortcommit %{sub %{commit} 0 7}
 %global appid io.github.cosmic_utils.sysinfo-applet
 

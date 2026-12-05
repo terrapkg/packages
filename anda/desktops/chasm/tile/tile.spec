@@ -8,7 +8,7 @@ License:        Unlicense
 URL:            https://github.com/isene/tile
 Source:         %{url}/archive/refs/tags/v%{version}.tar.gz
 BuildRequires:  nasm
-BuildRequires:  gcc mold
+BuildRequires:  gcc
 Packager:       Owen Zimmerman <owen@fyralabs.com>
 ExclusiveArch:  x86_64
 
@@ -20,10 +20,10 @@ x86_64 Linux, no libc, X11 wire protocol, single static binary.
 %autosetup -C
 
 %build
-nasm -g -f elf64 tile.asm -o tile.o
-%{__cc} -nostdlib -fuse-ld=mold -Wl,-z,muldefs %build_ldflags tile.o -o tile
-nasm -g -f elf64 strip.asm -o strip.o
-%{__cc} -nostdlib -fuse-ld=mold -Wl,-z,muldefs %build_ldflags strip.o -o strip
+%{__nasm} -g -f elf64 tile.asm -o tile.o
+%{__cc} -nostdlib -fuse-ld=lld -Wl,-z,muldefs %build_ldflags tile.o -o tile
+%{__nasm} -g -f elf64 strip.asm -o strip.o
+%{__cc} -nostdlib -fuse-ld=lld -Wl,-z,muldefs %build_ldflags strip.o -o strip
 
 
 %install

@@ -1,5 +1,5 @@
 Name:           youki
-Version:        0.7.0
+Version:        0.8.0
 Release:        1%{?dist}
 Summary:        A container runtime written in Rust
 
@@ -17,7 +17,6 @@ BuildRequires:  libseccomp-devel
 BuildRequires:  elfutils-libelf-devel
 BuildRequires:  binutils
 BuildRequires:  fdupes
-BuildRequires:  mold
 
 %description
 youki is an implementation of the OCI runtime-spec in Rust, similar to runc.

@@ -1,5 +1,5 @@
 %global commitdate 20260608
-%global commit 4734fed61bd10241fc79aee6e36a0ba624fe7721
+%global commit ac5e39f2778d8e236125d1555cd16933de84d886
 %global shortcommit %{sub %{commit} 0 7}
 %global appid org.codeberg.wfx.Noctua
 

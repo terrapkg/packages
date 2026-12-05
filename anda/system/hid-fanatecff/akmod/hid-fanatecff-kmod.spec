@@ -1,14 +1,14 @@
-%global commit bc2601ba230bae3bcc33f1ca51d722569b588d16
+%global commit 60e2053feb7c529e5774176beae0fd4daa400828
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global commitdate 20260927
-%global ver 0.2.3
+%global commitdate 20261129
+%global ver 0.3.0
 %define buildforkernels akmod
 %global debug_package %{nil}
 %global modulename hid-fanatecff
 
 Name:           %{modulename}-kmod
 Version:        %{ver}^%{commitdate}git.%{shortcommit}
-Release:        2%{?dist}
+Release:        1%{?dist}
 Summary:        Fanatec force feedback kernel module
 License:        GPL-2.0-only
 URL:            https://github.com/gotzl/%{modulename}

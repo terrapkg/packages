@@ -1,40 +1,42 @@
 %global pypi_name fast-colorthief
 %global debug_package %{nil}
-%bcond docs 1
+%bcond docs %{undefined rhel}
 # Fedora packages pybind11 but not the test module kill me
 %bcond test 0
 
 Name:           python-%{pypi_name}
 Version:        0.0.5
-Release:        3%{?dist}
+Release:        5%{?dist}
 Summary:        Faster version of Colorthief
 License:        MIT
 URL:            https://github.com/bedapisl/fast-colorthief
 Source0:        %{pypi_source}
 BuildRequires:  cmake
-BuildRequires:  doxygen
 BuildRequires:  gcc
 BuildRequires:  gcc-c++
 BuildRequires:  pybind11-devel
 BuildRequires:  pyproject-rpm-macros
 BuildRequires:  python3-devel
-# This package is not buildable on EL due to this dep. There's unfortunately not much I can do about this.
-BuildRequires:  python3-sphinxcontrib-rsvgconverter
-BuildRequires:  python3dist(breathe)
 %if %{with test}
 BuildRequires:  python3dist(colorthief)
 BuildRequires:  python3dist(pytest)
 BuildRequires:  python3dist(pybind11-tests)
 %endif
-BuildRequires:  python3dist(furo)
 BuildRequires:  python3dist(numpy)
 BuildRequires:  python3dist(pillow)
 BuildRequires:  python3dist(pip)
 BuildRequires:  python3dist(pybind11)
 BuildRequires:  python3dist(setuptools)
+%if %{with docs}
+BuildRequires:  doxygen
+# This package is not buildable on EL due to this dep. There's unfortunately not much I can do about this.
+BuildRequires:  python3-sphinxcontrib-rsvgconverter
+BuildRequires:  python3dist(breathe)
+BuildRequires:  python3dist(furo)
 BuildRequires:  python3dist(sphinx)
-BuildRequires:  python3dist(sphinxcontrib-moderncmakedomain)
 BuildRequires:  python3dist(sphinx-copybutton)
+BuildRequires:  python3dist(sphinxcontrib-moderncmakedomain)
+%endif
 Packager:       Gilver E. <roachy@fyralabs.com>
 
 %description

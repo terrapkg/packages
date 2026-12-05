@@ -1,8 +1,8 @@
 #? https://src.fedoraproject.org/rpms/rtaudio/blob/db1aa72863ccbfd480e22c2f7aefb41ebb8e2360/f/rtaudio.spec
-%global commit ea2c88c7c8cf71e82b73a54a0e405df9215c35ae
+%global commit 8dff74cc3f4056f1c147aec85fc95272a1792486
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global commit_date 20261002
-%global ver .0.1
+%global commit_date 20261203
+%global ver 6.0.1
 
 Name:           rtaudio-nightly
 Version:        %{ver}^%{commit_date}.git.%{shortcommit}
@@ -180,7 +180,7 @@ NOCONFIGURE=1 ./autogen.sh
 - Update source comments
 
 * Sun Oct 28 2012 Brendan Jones <brendan.jones.it@gmail.com> 4.0.11-2
-- Add pulse dependancies
+- Add pulse dependencies
 
 * Sun Oct 14 2012 Brendan Jones <brendan.jones.it@gmail.com> 4.0.11-1
 - Update to 4.011

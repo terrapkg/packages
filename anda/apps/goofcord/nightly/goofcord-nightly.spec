@@ -1,14 +1,14 @@
-%global commit 5925c5eb82a456b8f33273b90c52c5360decd188
+%global commit 657dfd667942b48d711d22cc24d22fd0ec7c68f2
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global commit_date 20261001
-%global ver 2.3.1^
+%global commit_date 20261202
+%global ver 2.3.2^
 %global base_name goofcord
 %global git_name GoofCord
 %global appid io.github.milkshiift.GoofCord
 
 Name:          %{base_name}-nightly
 Version:       %{ver}%{commit_date}.git.%{shortcommit}
-Release:       3%{?dist}
+Release:       1%{?dist}
 License:       OSL-3.0
 Summary:       A privacy-minded Legcord fork.
 Group:         Applications/Internet

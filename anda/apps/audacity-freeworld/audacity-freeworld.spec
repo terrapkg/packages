@@ -1,7 +1,7 @@
 %global __requires_exclude ^lib-.*.so            
 %global __provides_exclude ^lib-.*.so
 
-%global ver Audacity-4.0.1
+%global ver Audacity-4.0.2
 %global sanitized_ver %(echo %{ver} | sed 's/Audacity-//g')
 
 Name:    audacity-freeworld
@@ -385,7 +385,7 @@ rm -f %{buildroot}%{_prefix}/%{realname}
 * Thu Feb 22 2018 Sérgio Basto <sergio@serjux.com> - 2.2.2-1
 - Update to 2.2.2
 - Readd no-local-includes.patch
-- Reorganize conditonal with_mp3, now have twolame, lame and libmad
+- Reorganize conditional with_mp3, now have twolame, lame and libmad
 - Readd desktop.in.patch
 - Add to configure --with-lv2 --with-midi --with-portmidi with some commentaries
 - Temporary fix to portaudio became permanent (--with-portaudio=local)

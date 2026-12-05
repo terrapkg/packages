@@ -2,8 +2,8 @@
 %global _desc A simple S-expression parser.
 
 Name:			python-%{pypi_name}
-Version:		0.3.1
-Release:		1%{?dist}
+Version:		0.3.2
+Release:		2%{?dist}
 Summary:		A simple S-expression parser
 License:		MIT
 URL:			https://github.com/devbisme/simp_sexp

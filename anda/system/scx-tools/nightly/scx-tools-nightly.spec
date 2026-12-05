@@ -1,7 +1,7 @@
-%global commit 247fd055eac75a376258a274c52c8b05819657c8
+%global commit ab63397c80df471c67c5d769128dc48e69d3f2f8
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global commitdate 20260924
-%global ver 1.1.3
+%global commitdate 20261127
+%global ver 1.2.0
 %global appid com.sched_ext.scx
 %global developer "sched-ext Contributors"
 %global org "com.sched_ext"
@@ -24,7 +24,6 @@ BuildRequires:  git
 BuildRequires:  libseccomp-devel
 BuildRequires:  lld >= 17
 BuildRequires:  llvm >= 17
-BuildRequires:  mold
 BuildRequires:  python3
 BuildRequires:  rust
 BuildRequires:  systemd

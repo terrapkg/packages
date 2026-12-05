@@ -1,7 +1,7 @@
 %global forgeurl https://gitlab.com/ubports/development/core/lomiri-system-settings
 
 Name:       lomiri-system-settings
-Version:    1.4.0
+Version:    1.5.0
 
 %forgemeta
 Release:    1%{?dist}
@@ -37,7 +37,7 @@ Requires:      ayatana-indicator-datetime
 Requires:      lomiri-settings-components
 
 %description
-The system settings application (and library) for the Lomiri desktop enviroment.
+The system settings application (and library) for the Lomiri desktop environment.
 
 %package devel
 Summary: Development files for %{name}

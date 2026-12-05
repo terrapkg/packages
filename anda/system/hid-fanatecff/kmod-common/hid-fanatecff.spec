@@ -1,7 +1,7 @@
-%global commit bc2601ba230bae3bcc33f1ca51d722569b588d16
+%global commit 60e2053feb7c529e5774176beae0fd4daa400828
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global commitdate 20260927
-%global ver 0.2.3
+%global commitdate 20261129
+%global ver 0.3.0
 
 Name:           hid-fanatecff
 Version:        %{ver}^%{commitdate}git.%{shortcommit}

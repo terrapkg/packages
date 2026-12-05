@@ -1,6 +1,6 @@
 %global _qt_major_version 6
-%global ver v6.7.91
-%global commit 7b7be28c41ba02ea20bbcc6fa8a8455925e3bea4
+%global ver v6.8.4
+%global commit 59d6f1e2b10372e06035a7d336ee8c1b24f8f210
 
 Name:			kup
 Version:		%(echo %ver | sed -E 's/^kup-//')

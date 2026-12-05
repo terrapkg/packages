@@ -2,22 +2,51 @@
 
 %global appid gg.ping.T3Code
 
+%global pnpm_major 11
+
 Name:           t3code
-%electronmeta -D
-Version:        0.0.45
-Release:        2%{?dist}
+%electronmeta -aD
+Version:        0.1.14
+Release:        1%{?dist}
 Summary:        Minimal web GUI for coding agents
 License:        MIT AND %{electron_license}
 URL:            https://github.com/pingdotgg/t3code
 Source0:        %{url}/archive/refs/tags/v%{version}.tar.gz
 Source1:        %{name}.desktop
 Source2:        %{appid}.metainfo.xml
+Patch0:         glibc-ceiling.patch
 
 BuildRequires:  cargo
 BuildRequires:  ImageMagick
-BuildRequires:  pnpm
+%if 0%{?fedora} >= 45
+BuildRequires:	pnpm%{pnpm_major}
+%endif
 BuildRequires:  pkgconfig(libsecret-1)
 BuildRequires:  desktop-file-utils
+# Electron runtime libs: upstream runs the packaged binary during the build
+BuildRequires:  alsa-lib
+BuildRequires:  at-spi2-atk
+BuildRequires:  at-spi2-core
+BuildRequires:  atk
+BuildRequires:  cairo
+BuildRequires:  cups-libs
+BuildRequires:  dbus-libs
+BuildRequires:  expat
+BuildRequires:  glib2
+BuildRequires:  gtk3
+BuildRequires:  libX11
+BuildRequires:  libXcomposite
+BuildRequires:  libXdamage
+BuildRequires:  libXext
+BuildRequires:  libXfixes
+BuildRequires:  libXrandr
+BuildRequires:  libxcb
+BuildRequires:  libxkbcommon
+BuildRequires:  mesa-libgbm
+BuildRequires:  nspr
+BuildRequires:  nss
+BuildRequires:  nss-util
+BuildRequires:  pango
 
 Requires:       git-core
 Suggests:       azure-cli
@@ -33,12 +62,15 @@ T3 Code is a minimal web GUI for coding agents such as Codex, Claude Code,
 Cursor, and OpenCode.
 
 %prep
-%autosetup -n %{name}-%{version}
+%autosetup -p1 -n %{name}-%{version} -Sgit
 for manifest in apps/server/package.json apps/desktop/package.json apps/web/package.json packages/contracts/package.json; do
   node -e 'const fs = require("fs"); const [file, version] = process.argv.slice(1); const pkg = JSON.parse(fs.readFileSync(file, "utf8")); pkg.version = version; fs.writeFileSync(file, JSON.stringify(pkg, null, 2) + "\n");' "$manifest" %{version}
 done
 
 %build
+%if 0%{?fedora} < 45 || %{defined rhel}
+%vendor_pnpm -v %{pnpm_major}
+%endif
 export T3CODE_DESKTOP_VERSION=%{version}
 export T3CODE_DESKTOP_PLATFORM=linux
 export T3CODE_DESKTOP_TARGET=tar.xz
@@ -90,6 +122,12 @@ chmod 644 %{buildroot}%{_hicolordir}/512x512/apps/%{name}.png
 %{_metainfodir}/%appid.metainfo.xml
 
 %changelog
+* Wed Dec 02 2026 Owen Zimmerman <owen@fyralabs.com> - 0.1.13-1
+- Switch to pnpm11
+
+* Thu Nov 12 2026 Zeeshan Ahmad <itexpert120@outlook.com>
+- Add Electron runtime libraries as build dependencies for upstream's afterPack hook
+
 * Fri Oct 02 2026 Cypress Reed <cypress@fyralabs.com> - 0.0.45-1
 - use separate desktop file and add appstream metainfo
 

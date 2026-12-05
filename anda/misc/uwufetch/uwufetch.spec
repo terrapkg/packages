@@ -1,6 +1,6 @@
-%global commit 712a9a171897b9ba6e92356b4d2975660f14ecbf
+%global commit 65aaed1489acf6094636d983b8531873ed78412a
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global fulldate 2026-09-23
+%global fulldate 2026-11-18
 %global commit_date %(echo %{fulldate} | sed 's/-//g')
 %global ver 2.1
 %global debug_package %{nil}

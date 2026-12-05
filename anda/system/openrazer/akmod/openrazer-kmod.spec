@@ -3,7 +3,7 @@
 %global modulename openrazer
 
 Name:           %{modulename}-kmod
-Version:        3.12.4
+Version:        3.12.5
 Release:        1%{?dist}
 Summary:        Kernel modules (kmod) for Razer devices
 License:        GPL-2.0-or-later

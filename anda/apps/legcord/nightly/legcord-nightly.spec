@@ -1,5 +1,5 @@
-%global commit b750f1e7f6c20858511125e02d1bef36c5438c85
-%global commit_date 20261002
+%global commit d6095250200bbdb5064d55c344acae35283bb927
+%global commit_date 20261111
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 # terrible evil no good very bad hack
 # fix one day

@@ -1,5 +1,5 @@
 Name:           terra-mock-configs
-Version:        2.5.0
+Version:        2.6.1
 Release:        1%{?dist}
 Epoch:          1
 Summary:        Mock configs for Terra repos
@@ -66,4 +66,4 @@ install -Dpm644 *.cfg -t %{buildroot}%{_sysconfdir}/mock/
 - Rename to terra-mock-configs and rename files to terra
 
 * Mon Oct 03 2022 Cappy Ishihara <cappy@cappuchino.xyz>
-- Intial Release
+- Initial Release

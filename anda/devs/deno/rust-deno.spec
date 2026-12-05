@@ -9,7 +9,7 @@
 %undefine _debugsource_packages
 
 Name:           rust-deno
-Version:        2.9.7
+Version:        2.9.8
 Release:        1%{?dist}
 Summary:        Deno executable
 
@@ -52,7 +52,7 @@ License:        ((Apache-2.0 OR MIT) AND BSD-3-Clause) AND ((MIT OR Apache-2.0) 
 %doc README.md
 %{_metainfodir}/%{appid}.metainfo.xml
 %{_bindir}/deno
-%{_bindir}/dx
+%{_bindir}/denox
 
 %pkg_completion -Bfzn %crate
 
@@ -70,7 +70,7 @@ cp %{S:2} gcc
 %build
 %{cargo_license_summary_online}
 %{cargo_license_online} > LICENSE.dependencies
-%{cargo_build} --locked
+%{cargo_build}
 
 %install
 %crate_install_bin
@@ -80,7 +80,7 @@ target/rpm/deno completions bash > %buildroot%bash_completions_dir/deno
 target/rpm/deno completions fish > %buildroot%fish_completions_dir/deno.fish
 target/rpm/deno completions zsh > %buildroot%zsh_completions_dir/_deno
 pushd %{buildroot}%{_bindir}
-./deno x --install-alias
+./deno x --install-alias denox
 popd
 %terra_appstream -o %{SOURCE3}
 

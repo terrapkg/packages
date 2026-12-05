@@ -1,9 +1,11 @@
 %global pypi_name mlx-lm
 %global _desc Run LLMs with MLX.
 
+%global _python_dist_allow_version_zero 1
+
 Name:			python-%{pypi_name}
-Version:		0.32.0
-Release:		1%{?dist}
+Version:		0.32.2
+Release:		2%{?dist}
 Summary:		Run LLMs with MLX
 License:		MIT
 URL:			https://github.com/ml-explore/mlx-lm

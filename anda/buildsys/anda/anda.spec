@@ -3,7 +3,7 @@
 %global crate anda
 
 Name:           anda
-Version:        0.8.13
+Version:        0.8.17
 Release:        1%{?dist}
 Summary:        Andaman Build toolchain
 SourceLicense:  AGPL-3.0-or-later
@@ -21,14 +21,12 @@ BuildRequires:  openssl-devel
 BuildRequires:  git-core
 BuildRequires:  pkgconfig(libgit2)
 BuildRequires:  libssh2-devel
-BuildRequires:  mold
 Requires:       mock
 Requires:       rpm-build
 Requires:       createrepo_c
 Requires:       git-core
 %if 0%{?fedora} >= 42
 Requires:       mock-filesystem
-Requires:       util-linux-script
 %endif
 Packager:       Terra Packaging Team <terra@fyralabs.com>
 
@@ -40,10 +38,9 @@ Andaman Build toolchain.
 %prep
 %autosetup -n %{crate}-%{version}
 %cargo_prep_online
-%{__cargo} fetch --locked
 
 %build
-%{cargo_build} --frozen
+%cargo_build
 %{cargo_license_online} > LICENSE.dependencies
 %{__cargo} run --release -p xtask -- manpage
 %{__cargo} run --release -p xtask -- completion
