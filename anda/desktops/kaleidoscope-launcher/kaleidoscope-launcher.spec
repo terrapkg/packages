@@ -4,6 +4,7 @@ Release:        1%{?dist}
 Summary:        Control-center popup for KDE Plasma 6 with search, themes, quick controls and a system monitor
 License:        MIT
 URL:            https://github.com/SuicideFromVenus/Kaleidoscope-Launcher
+Packager:       SuicideFromVenus <j99618618@gmail.com>
 Source0:        %{url}/archive/refs/tags/v%{version}.tar.gz
 
 BuildRequires:  cmake
@@ -67,5 +68,5 @@ cp -a package/. %{buildroot}%{_datadir}/plasma/plasmoids/org.kaleidoscope.plasmo
 %{_datadir}/plasma/plasmoids/org.kaleidoscope.plasmoid/
 
 %changelog
-* Sun Dec 06 2026 SuicideFromVenus <mars@example.com> - 1-1
+* Sun Dec 06 2026 SuicideFromVenus <j99618618@gmail.com> - 1-1
 - Initial package
