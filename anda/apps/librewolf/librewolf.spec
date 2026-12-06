@@ -26,7 +26,7 @@
 
 Name:           librewolf
 Version:        161.0.1
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Custom version of Firefox focused on privacy, security and freedom
 
 License:        MPL-2.0
@@ -53,6 +53,7 @@ BuildRequires:  llvm-devel
 BuildRequires:  lld
 BuildRequires:  compiler-rt
 BuildRequires:  rust
+BuildRequires:  wasi-sdk
 BuildRequires:  cargo
 BuildRequires:  cbindgen
 BuildRequires:  nasm >= 2.14
@@ -178,7 +179,7 @@ ac_add_options --enable-alsa
 ac_add_options --enable-pulseaudio
 ac_add_options --enable-necko-wifi
 
-ac_add_options --without-wasm-sandboxed-libraries
+ac_add_options --with-wasi-sysroot=%{_datadir}/wasi-sysroot
 ac_add_options --without-sysroot
 
 ac_add_options --enable-linker=lld
