@@ -43,9 +43,11 @@ This package ships the plasmoid and its helper QML plugin (org.kaleidoscope.audi
 %prep
 %autosetup -n Kaleidoscope-Launcher-%{version}
 
-%build
+%conf
 %global _vpath_srcdir plugin
 %cmake -DCMAKE_BUILD_TYPE=Release
+
+%build
 %cmake_build
 
 %install
