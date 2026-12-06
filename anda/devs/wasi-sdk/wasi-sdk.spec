@@ -9,7 +9,6 @@
 %global build_cflags   %{nil}
 %global build_cxxflags %{nil}
 %global build_ldflags  %{nil}
-%global _cmake_generator 'Unix Makefiles'
 
 Name:           wasi-sdk
 Version:        34
@@ -30,7 +29,7 @@ BuildRequires:  cmake >= 3.26
 BuildRequires:  git-core
 BuildRequires:  lld
 BuildRequires:  llvm
-BuildRequires:  make
+BuildRequires:  ninja-build
 BuildRequires:  python3
 
 Requires:       clang
@@ -62,7 +61,7 @@ else:
 PY
 
 %conf
-%cmake -G "Unix Makefiles" -B build -S . \
+%cmake -G Ninja -B build -S . \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_INSTALL_PREFIX=%{_prefix} \
     -DCMAKE_C_COMPILER=clang \
@@ -77,7 +76,7 @@ PY
     -DWASI_SDK_INSTALL_TO_CLANG_RESOURCE_DIR=ON
 
 %build
-%make_build -C build
+%ninja_build -C build
 
 %install
 DESTDIR=%{buildroot} cmake --install build
