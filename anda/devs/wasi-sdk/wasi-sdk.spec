@@ -9,6 +9,7 @@
 %global build_cflags   %{nil}
 %global build_cxxflags %{nil}
 %global build_ldflags  %{nil}
+%global _cmake_generator 'Unix Makefiles'
 
 Name:           wasi-sdk
 Version:        34
