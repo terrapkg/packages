@@ -1,6 +1,6 @@
 %global appid dev.noctalia.luciole
 
-%global ver 0
+%global ver 1.0.0
 
 %global commit          793ec86fee62f35a057785e106a3e7b38516ff5d
 %global shortcommit     %(c=%{commit}; echo ${c:0:7})
@@ -9,7 +9,7 @@
 
 Name:   	luciole-nightly
 Version:	%{ver}^%{commitdate}git.%{shortcommit}
-Release:	1%{?dist}
+Release:	2%{?dist}
 Summary:	A native file manager with list, grid, and Miller column support for Wayland
 
 License:	MIT
