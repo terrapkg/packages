@@ -102,6 +102,7 @@ This package provides the Haskell %{pkg_name} profiling library.
 %prep
 # Begin cabal-rpm setup:
 %setup -q -n %{pkgver}
+cabal-tweak-dep-ver hedgehog '<1.6' '<1.8'
 # End cabal-rpm setup
 
 
