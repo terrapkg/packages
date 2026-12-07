@@ -1,8 +1,8 @@
 %global debug_package   %{nil}
 
-%global commit          ed91d04331b03257d5bd58a075b9cd6743d3efb2
+%global commit          62bb04560bd8a073049259c130533ac8d3126607
 %global shortcommit     %(c=%{commit}; echo ${c:0:7})
-%global commitdate      20261118
+%global commitdate      20261207
 
 Name:   	xdg-desktop-portal-umbriel-nightly
 Version:	0^%{commitdate}git.%{shortcommit}
@@ -28,6 +28,10 @@ BuildRequires:  pkgconfig(gbm)
 BuildRequires:  pkgconfig(nlohmann_json)
 BuildRequires:  pkgconfig(gtk4)
 BuildRequires:  pkgconfig(libei-1.0)
+BuildRequires:  pkgconfig(epoxy)
+BuildRequires:  pkgconfig(xkbcommon)
+BuildRequires:  dbus-daemon
+BuildRequires:  stb_image_resize2-devel
 BuildRequires:  systemd-rpm-macros
 
 Packager:       Cypress Reed <cypress@fyralabs.com>
@@ -67,6 +71,7 @@ sed -i "s/'unknown'/'%{shortcommit}'/g" meson.build
 %{_libexecdir}/xdg-desktop-portal-umbriel
 %{_datadir}/dbus-1/services/org.freedesktop.impl.portal.desktop.umbriel.service
 %{_datadir}/xdg-desktop-portal/portals/umbriel.portal
+%{_datadir}/xdg-desktop-portal-umbriel/assets/fonts/
 %config %{_datadir}/xdg-desktop-portal/umbriel-portals.conf
 
 %changelog

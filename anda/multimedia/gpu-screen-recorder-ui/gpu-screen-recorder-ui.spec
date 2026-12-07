@@ -1,5 +1,5 @@
 Name:           gpu-screen-recorder-ui
-Version:        1.15.1
+Version:        2.0.1
 Release:        1%{?dist}
 Summary:        A fullscreen overlay UI for GPU Screen Recorder in the style of ShadowPlay
 
@@ -32,6 +32,11 @@ BuildRequires:  pkgconfig(libdrm)
 BuildRequires:  pkgconfig(dbus-1)
 BuildRequires:  pkgconfig(pango)
 BuildRequires:  pkgconfig(libcap)
+BuildRequires:  pkgconfig(libavcodec)
+BuildRequires:  pkgconfig(libavformat)
+BuildRequires:  pkgconfig(libavfilter)
+BuildRequires:  pkgconfig(libswscale)
+BuildRequires:  pkgconfig(libva)
 BuildRequires:  rpm_macro(buildsystem_meson_conf)
 BuildSystem:    meson
 
