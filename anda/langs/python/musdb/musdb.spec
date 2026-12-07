@@ -3,7 +3,7 @@
 
 Name:			python-%{pypi_name}
 Version:		0.4.3
-Release:		2%?dist
+Release:		4%?dist
 Summary:		Python parser and tools for MUSDB18 Music Separation Dataset
 License:		MIT
 URL:			https://github.com/sigsep/sigsep-mus-db
@@ -29,6 +29,7 @@ Summary:        %{summary}
 
 %prep
 %autosetup -n musdb-%{version}
+sed -i '/SourceFileLoader(/,/load_module()/c\import runpy, types\nversion = types.SimpleNamespace(**runpy.run_path("musdb/version.py"))' setup.py
 
 %build
 %pyproject_wheel

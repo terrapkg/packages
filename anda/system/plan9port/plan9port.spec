@@ -1,5 +1,5 @@
-%global commit 1f1396913fb5372408f442ed26933f5ae4b399cd
-%global commit_date 20261021
+%global commit d24644de9760ccebcbefad65b99ce32cde18646f
+%global commit_date 20261128
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 
 Name:           plan9port
@@ -275,7 +275,7 @@ install -Dm755 bin/stats                    %{buildroot}%{_bindir}/stats
 install -Dm755 bin/statusbar                %{buildroot}%{_bindir}/statusbar
 install -Dm755 bin/tcolors                  %{buildroot}%{_bindir}/tcolors
 install -Dm755 bin/tweak                    %{buildroot}%{_bindir}/tweak
-install -Dm755 bin/eqn                      %{buildroot}%{_bindir}/9eqn
+%dnl install -Dm755 bin/eqn                      %{buildroot}%{_bindir}/9eqn
 install -Dm755 bin/fontsrv                  %{buildroot}%{_bindir}/fontsrv
 install -Dm755 bin/grap                     %{buildroot}%{_bindir}/grap
 install -Dm755 bin/graph                    %{buildroot}%{_bindir}/graph
@@ -384,7 +384,7 @@ install -Dm644 man/man1/diff.1            %{buildroot}%{_mandir}/man1/9diff.1
 install -Dm644 man/man1/doctype.1         %{buildroot}%{_mandir}/man1/9doctype.1
 install -Dm644 man/man1/echo.1            %{buildroot}%{_mandir}/man1/9echo.1
 install -Dm644 man/man1/ed.1              %{buildroot}%{_mandir}/man1/9ed.1
-install -Dm644 man/man1/eqn.1             %{buildroot}%{_mandir}/man1/9eqn.1
+%dnl install -Dm644 man/man1/eqn.1             %{buildroot}%{_mandir}/man1/9eqn.1
 install -Dm644 man/man1/factor.1          %{buildroot}%{_mandir}/man1/9factor.1
 install -Dm644 man/man1/fmt.1             %{buildroot}%{_mandir}/man1/9fmt.1
 install -Dm644 man/man1/fortune.1         %{buildroot}%{_mandir}/man1/9fortune.1
@@ -913,7 +913,7 @@ install -Dm644 lib/*.a                   -t %{buildroot}%{_libdir}/
 %{_bindir}/statusbar
 %{_bindir}/tcolors
 %{_bindir}/tweak
-%{_bindir}/9eqn
+%dnl %{_bindir}/9eqn
 %{_bindir}/fontsrv
 %{_bindir}/grap
 %{_bindir}/graph
@@ -1021,7 +1021,7 @@ install -Dm644 lib/*.a                   -t %{buildroot}%{_libdir}/
 %{_mandir}/man1/9doctype.1.*
 %{_mandir}/man1/9echo.1.*
 %{_mandir}/man1/9ed.1.*
-%{_mandir}/man1/9eqn.1.*
+%dnl %{_mandir}/man1/9eqn.1.*
 %{_mandir}/man1/9factor.1.*
 %{_mandir}/man1/9fmt.1.*
 %{_mandir}/man1/9fortune.1.*

@@ -1,7 +1,7 @@
 %global appid io.github.rfrench3.controllable
 
 Name:           qt6-controllable
-Version:        0.2.1
+Version:        0.3.0
 Release:        1%{?dist}
 Summary:        QML module for controller support
 
