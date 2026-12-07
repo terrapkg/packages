@@ -7,7 +7,7 @@
 %global appid com.adamcake.Bolt
 
 Name:       bolt-launcher
-Version:    0.24.0
+Version:    0.25.1
 Release:    1%{?dist}
 Summary:    A third-party, free-software launcher for your favourite MMORPG
 License:    AGPL-3.0-or-later
@@ -81,7 +81,7 @@ export LD_LIBRARY_PATH="%{_libdir}/cef${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}"
 
 %changelog
 * Fri Sep 11 2026 Caleb Jones <caleb@fyralabs.com> - 0.24.0-1
-- Change CEF root so it works with various cef versons.
+- Change CEF root so it works with various cef versions.
 - Various improvements
 
 * Fri Sep 04 2026 Caleb Jones <caleb@fyralabs.com> - 0.23.2-2
