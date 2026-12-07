@@ -1,6 +1,6 @@
 Name:           terra-cli-tools
 Version:        0.3.8
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Helpful scripts for contributing to Terra
 License:        AGPL-3.0-or-later
 URL:            https://github.com/terrapkg/cli-tools
@@ -38,6 +38,20 @@ Requires:   jq
 %description -n terra-maintainer-cli-tools
 %{summary}.
 
+%package -n terra-cabal-freeze
+Summary:    Freeze a Terra project's cabal dependencies
+Requires:   %{name} = %{evr}
+Requires:   cabal-install
+Requires:   ghc9.12
+Requires:   rpmdevtools
+Requires:   dnf5
+Requires:   jq
+Requires:   rpm-build
+Requires:   anda-srpm-macros
+
+%description -n terra-cabal-freeze
+%{summary}.
+
 %prep
 %autosetup -n cli-tools-%{version}
 
@@ -49,7 +63,6 @@ install -Dm 755 getcommit.sh            %{buildroot}%{_bindir}/getcommit
 install -Dm 755 panda.sh                %{buildroot}%{_bindir}/panda
 install -Dm 755 icedtea-fetch.sh        %{buildroot}%{_bindir}/icedtea-fetch
 install -Dm 644 changelog.conf          %{buildroot}%{_sysconfdir}/xdg/terra-scripts/changelog.conf
-install -Dm 755 cabalfreeze.sh          %{buildroot}%{_bindir}/cabalfreeze
 
 # Maintainer scripts
 install -Dm 755 satm-grepdel.fish       %{buildroot}%{_bindir}/satm-grepdel
@@ -60,6 +73,9 @@ install -Dm 755 terra_mass_rebuild.py   %{buildroot}%{_bindir}/terra_mass_rebuil
 install -Dm 755 check-fedora-overlaps.py %{buildroot}%{_bindir}/check-fedora-overlaps
 install -Dm 755 backports.sh            %{buildroot}%{_bindir}/backports
 
+# Cabal freeze
+install -Dm 755 cabalfreeze.sh          %{buildroot}%{_bindir}/cabalfreeze
+
 %files
 %doc README.md
 %license LICENSE
@@ -69,7 +85,6 @@ install -Dm 755 backports.sh            %{buildroot}%{_bindir}/backports
 %{_bindir}/getcommit
 %{_bindir}/panda
 %{_bindir}/icedtea-fetch
-%{_bindir}/cabalfreeze
 %{_sysconfdir}/xdg/terra-scripts/changelog.conf
 
 %files -n terra-maintainer-cli-tools
@@ -81,7 +96,13 @@ install -Dm 755 backports.sh            %{buildroot}%{_bindir}/backports
 %{_bindir}/terra_mass_rebuild
 %{_bindir}/check-fedora-overlaps
 
+%files -n terra-cabal-freeze
+%{_bindir}/cabalfreeze
+
 %changelog
+* Mon Dec 07 2026 Cypress Reed <cypress@fyralabs.com>
+- Move cabalfreeze to subpackage
+
 * Mon Dec 07 2026 Cypress Reed <cypress@fyralabs.com>
 - Add cabalfreeze.sh
 
