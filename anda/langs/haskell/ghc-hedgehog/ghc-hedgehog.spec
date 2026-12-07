@@ -9,7 +9,7 @@
 
 Name:           ghc-%{pkg_name}
 Version:        1.7
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Release with confidence
 
 License:        BSD-3-Clause
