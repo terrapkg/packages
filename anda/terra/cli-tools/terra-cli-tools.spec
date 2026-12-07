@@ -69,13 +69,13 @@ install -Dm 755 backports.sh            %{buildroot}%{_bindir}/backports
 %{_bindir}/getcommit
 %{_bindir}/panda
 %{_bindir}/icedtea-fetch
+%{_bindir}/cabalfreeze
 %{_sysconfdir}/xdg/terra-scripts/changelog.conf
 
 %files -n terra-maintainer-cli-tools
 %{_bindir}/backports
 %{_bindir}/satm-grepdel
 %{_bindir}/satm-rm-stdin
-%{_bindir}/sync-branches-ssh
 %{_bindir}/sync-branches
 %{_bindir}/terra-subtree-build
 %{_bindir}/terra_mass_rebuild
