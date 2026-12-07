@@ -1,5 +1,5 @@
-%global commit d2b5045774f021013ce4ab9e0df5e6a53c70d646
-%global commit_date 20260930
+%global commit 7575ca31666c194289d4a3a62291be4450e51d66
+%global commit_date 20261117
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 
 Name:           envision-nightly
@@ -37,7 +37,7 @@ Conflicts:      envision
 %autosetup -n envision-%commit
 %cargo_prep_online
 
-%build
+%conf
 # generate constants.rs from constants.rs.in
 %meson
 
@@ -45,6 +45,8 @@ Conflicts:      envision
 sed -E "/^subdir\('src'\)/d" -i meson.build
 
 %meson --reconfigure
+
+%build
 %meson_build
 
 %install

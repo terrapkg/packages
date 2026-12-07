@@ -1,5 +1,5 @@
 Name:           uwsm
-Version:        0.27.2
+Version:        0.27.3
 Release:        1%{?dist}
 Summary:        Universal Wayland Session Manager
 URL:            https://github.com/Vladimir-csp/uwsm

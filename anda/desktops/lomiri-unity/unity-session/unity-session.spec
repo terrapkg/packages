@@ -3,7 +3,7 @@
 Name:    unity-session
 Summary: Lightdm profile for Unity 7
 Version: 47.0.1
-Release: 1%?dist
+Release: 1%{?dist}
 
 License:   GPL-2.0
 URL:       https://packages.ubuntu.com/jammy/unity-session
