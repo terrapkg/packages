@@ -54,6 +54,7 @@ BuildRequires:  ghc-websockets-prof
 %endif
 # End cabal-rpm deps
 %if %{with tests}
+BuildRequires:  nodejs
 BuildRequires:  ghc-hspec-devel
 BuildRequires:  ghc-lens-devel
 %endif
