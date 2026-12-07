@@ -7,7 +7,7 @@
 %global major_package_version 13-1
 
 Name:           %(echo %real_name | tr '_' '-')
-Version:        13.5.37
+Version:        13.5.79
 Release:        1%{?dist}
 Summary:        CUDA NVVM
 License:        CUDA Toolkit
