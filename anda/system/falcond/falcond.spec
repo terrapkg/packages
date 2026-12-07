@@ -1,4 +1,4 @@
-%global __urlhelper_localopts --user-agent rpmdev-spectool
+%global __urlhelper_localopts --user-agent "rpmdev-spectool"
 
 Name:           falcond
 Version:        2.0.14
