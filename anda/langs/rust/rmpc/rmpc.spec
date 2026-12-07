@@ -1,8 +1,8 @@
 %undefine __brp_mangle_shebangs
 
 Name:           rmpc
-Version:        0.11.0
-Release:        1%?dist
+Version:        0.12.0
+Release:        1%{?dist}
 Summary:        A modern, configurable, terminal based MPD Client with album art support via various terminal image protocols
 URL:            https://rmpc.mierak.dev/
 Source0:        https://github.com/mierak/rmpc/archive/refs/tags/v%version.tar.gz
