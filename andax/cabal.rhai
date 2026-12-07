@@ -1,3 +1,5 @@
+// andax only puts __script_path in the calling script's scope, and Rhai functions can't see scope variables,
+// not even through global::, so update.rhai has to pass it in
 fn freeze(spec, script_path) {
     let pkg_dir = sub(`/[^/]+$`, "", script_path);
     let workdir = sh("mktemp -d", #{ "stdout": "piped" }).ctx.stdout;
