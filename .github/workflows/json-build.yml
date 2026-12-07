@@ -92,7 +92,8 @@ jobs:
         run: |
           NAME=${{ matrix.pkg.pkg }}-${{ matrix.pkg.arch }}-${{ matrix.version }}
           x=${NAME//\//@}
-          echo "name=$x" >> $GITHUB_OUTPUT
+          group="${{ matrix.pkg.labels.group }}"
+          echo "name=${group:+group-$group--}$x" >> $GITHUB_OUTPUT
 
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
@@ -103,7 +104,7 @@ jobs:
             anda-build/rpm/srpm/*
 
       - name: Upload packages to subatomic
-        if: inputs.publish
+        if: inputs.publish && !matrix.pkg.labels.group
         run: |
           subatomic-cli upload --prune \
             --server https://subatomic.fyralabs.com \
@@ -111,7 +112,7 @@ jobs:
             terrael${{ matrix.version }} anda-build/rpm/rpms/*
 
       - name: Upload source packages to subatomic
-        if: inputs.publish && matrix.pkg.labels['no_upload_srpms'] != '1'
+        if: inputs.publish && !matrix.pkg.labels.group && matrix.pkg.labels['no_upload_srpms'] != '1'
         run: |
           subatomic-cli upload --prune \
             --server https://subatomic.fyralabs.com \
