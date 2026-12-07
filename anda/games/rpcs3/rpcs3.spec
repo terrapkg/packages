@@ -9,11 +9,11 @@
 # GLIBCXX_ASSERTIONS is known to break RPCS3
 %global build_cflags %(echo "%{__build_flags_lang_c}" | sed 's|-Wp,-D_GLIBCXX_ASSERTIONS ||g') %{?_distro_extra_cflags}
 %global build_cxxflags %(echo "%{__build_flags_lang_cxx}" | sed 's|-Wp,-D_GLIBCXX_ASSERTIONS ||g') %{?_distro_extra_cflags}
-%global commit ee50b804ac62483b452daa1e6df80ffed1e72c99
-%global ver 0.0.44-20691
+%global commit 22cd02d67cdbf9ad204a6b89f90e83d2dd4d0594
+%global ver 0.0.44-20696
 # Submodule sources
 %global submodule_3rdparty_7zip_7zip                         d3296e39e1f1f92c7b41c0c3848e65640428d42d
-%global submodule_3rdparty_FAudio                            0c423758079863fc3044ba26dd00fc89c41f469e
+%global submodule_3rdparty_FAudio                            fc207d37223bc93d8e00e0db6f679b289d08e8e3
 %global submodule_3rdparty_GPUOpen_VulkanMemoryAllocator     0f1a757da579831283413295cc7f3b47eb521c77
 %global submodule_3rdparty_OpenAL_openal_soft                96c394c825beb5984264530106f1298083713b32
 %global submodule_3rdparty_OpenXR_OpenXR_SDK                 24a1f2b92d212501a2b1b8d30ffd53abf55fcfa8
@@ -24,13 +24,13 @@
 %global submodule_3rdparty_discord_rpc_discord_rpc           fb04b1766bbbe7d2f47985b8b82fded0366efdf9
 %global submodule_3rdparty_feralinteractive_feralinteractive c54d6d4243b0dd0afcb49f2c9836d432da171a2b
 %global submodule_3rdparty_ffmpeg                            649d9d9353184a17ae78d9df4a6fbbe7456f0428
-%global submodule_3rdparty_fusion_fusion                     9325424011892abacc0ce42b8bb1a8ae20264b9b
+%global submodule_3rdparty_fusion_fusion                     1c688c3e924e22b3173c4475b334a9f2cf48f551
 %global submodule_3rdparty_glslang_glslang                   f0bd0257c308b9a26562c1a30c4748a0219cc951
 %global submodule_3rdparty_hidapi_hidapi                     750c87abb03282a237297052b84522e6bb3c0616
 %global submodule_3rdparty_libpng_libpng                     cd952f49f95bb27154ae77dbb103032d95f6e580
-%global submodule_3rdparty_libsdl_org_SDL                    f00dc919ca35b9756316e86c4777392de442f9b2
+%global submodule_3rdparty_libsdl_org_SDL                    4efb4a0d95e8187a77f2574d197e6843e483c5bf
 %global submodule_3rdparty_libusb_libusb                     87a55632db62c9bdc58cd31d3ccfa673f1bb017f
-%global submodule_3rdparty_llvm_llvm                         0d261d1ca552c95a8f007e061c787ac7132fbcbc
+%global submodule_3rdparty_llvm_llvm                         5b10d2d74929eae78912771222c9855af97496f4
 %global submodule_3rdparty_miniupnp_miniupnp                 d66872e34d9ff83a07f8b71371b13419b2089953
 %global submodule_3rdparty_protobuf_protobuf                 edaa823d8b36a8656d7b2b9241b7d0bfe50af878
 %global submodule_3rdparty_pugixml                           c8033ce9d039e7f9d134877c363397b3cfe20816
