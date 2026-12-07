@@ -1,0 +1,76 @@
+name: Group Build
+permissions:
+  contents: read
+  attestations: write
+  artifact-metadata: write
+  id-token: write
+on:
+  workflow_call:
+    inputs:
+      group:
+        description: "Value of the group label shared by every package in this unit"
+        required: true
+        type: string
+      packages:
+        description: "Every build entry in the group as JSON"
+        required: true
+        type: string
+      publish:
+        description: "Whether the group should be published once all of it builds"
+        required: false
+        type: boolean
+        default: true
+      bust_cache:
+        description: "Whether to bust the cache"
+        required: false
+        type: boolean
+        default: false
+
+env:
+  VERSION: rawhide
+  STAGING: ""
+
+jobs:
+  versions:
+    runs-on: arc-runner-set
+    container:
+      image: ghcr.io/terrapkg/builder:frawhide
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check that the group shares one version
+        env:
+          GROUP: ${{ inputs.group }}
+          PACKAGES: ${{ inputs.packages }}
+          PUBLISH: ${{ inputs.publish }}
+        run: bash .github/scripts/check-group-versions.sh
+
+  build:
+    uses: ./.github/workflows/json-build.yml
+    secrets: inherit
+    with:
+      packages: ${{ inputs.packages }}
+      publish: ${{ inputs.publish }}
+      bust_cache: ${{ inputs.bust_cache }}
+
+  publish:
+    needs: [versions, build]
+    if: inputs.publish
+    runs-on: arc-runner-set
+    container:
+      image: ghcr.io/terrapkg/builder:frawhide
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Download group artifacts
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: group-${{ inputs.group }}--*
+          path: ./artifacts
+      - name: Upload group to subatomic
+        env:
+          GROUP: ${{ inputs.group }}
+          PACKAGES: ${{ inputs.packages }}
+          SUBATOMIC_API_URL: https://kiritanpo.fyralabs.com
+          SUBATOMIC_API_TOKEN: ${{ secrets.KIRITANPO_TOKEN }}
+        run: bash .github/scripts/publish-group.sh
