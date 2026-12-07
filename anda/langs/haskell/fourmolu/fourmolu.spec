@@ -7,7 +7,7 @@
 %global subpkgs %{choice} %{thenv} %{cabalsyntax}
 
 Name:           fourmolu
-Version:        0.19.0.1
+Version:        0.21.0.0
 Release:        1%{?dist}
 Summary:        A formatter for Haskell source code
 
