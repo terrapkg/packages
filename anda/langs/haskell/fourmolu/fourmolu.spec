@@ -11,7 +11,7 @@ Version:        0.19.0.1
 Release:        1%{?dist}
 Summary:        A formatter for Haskell source code
 
-SourceLicense:  BSD-3-Clause AND BSD-2-Clause AND ISC AND MIT
+License:        BSD-3-Clause AND BSD-2-Clause AND ISC AND MIT
 URL:            https://hackage.haskell.org/package/fourmolu
 Source0:        https://hackage.haskell.org/package/%{name}-%{version}/%{name}-%{version}.tar.gz
 Source1:        https://hackage.haskell.org/package/%{choice}/%{choice}.tar.gz
