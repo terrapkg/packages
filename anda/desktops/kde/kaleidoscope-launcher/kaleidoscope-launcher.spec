@@ -4,7 +4,6 @@ Release:        1%{?dist}
 Summary:        Control-center popup for KDE Plasma 6 with search, themes, quick controls and a system monitor
 License:        MIT
 URL:            https://github.com/SuicideFromVenus/Kaleidoscope-Launcher
-Packager:       SuicideFromVenus <j99618618@gmail.com>
 Source0:        %{url}/archive/refs/tags/v%{version}.tar.gz
 
 BuildRequires:  cmake
@@ -30,6 +29,8 @@ Recommends:     pulseaudio-utils
 Recommends:     kf6-kconfig
 Recommends:     systemd
 Suggests:       power-profiles-daemon
+
+Packager:       SuicideFromVenus <j99618618@gmail.com>
 
 %description
 Kaleidoscope is a Plasma 6 control-center popup widget. It has a KRunner-backed
