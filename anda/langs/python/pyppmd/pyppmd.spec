@@ -4,8 +4,8 @@
 %define _python_dist_allow_version_zero 1
 
 Name:			python-%{pypi_name}
-Version:		1.3.1
-Release:		2%{?dist}
+Version:		1.3.3
+Release:		1%{?dist}
 Summary:		PPMd compression/decompression library
 License:		LGPL-2.1-or-later
 URL:			https://pyppmd.readthedocs.io/

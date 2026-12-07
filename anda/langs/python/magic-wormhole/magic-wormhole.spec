@@ -46,7 +46,7 @@ install -Dm644 wormhole_complete.zsh %{buildroot}%{zsh_completions_dir}/_wormhol
 install -Dm644 docs/wormhole.1 %{buildroot}%{_mandir}/man1/wormhole.1
 %pyproject_install
 %pyproject_save_files wormhole
-rm %{buildroot}%{_usr}/wormhole_complete.*
+rm %{buildroot}%{zsh_completions_dir}/wormhole_complete.zsh
 
 %files -n python3-%{pypi_name} -f %{pyproject_files}
 %doc README.md docs/*.rst

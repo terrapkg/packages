@@ -4,7 +4,7 @@
 %global crate starship
 
 Name:           rust-starship
-Version:        1.27.0
+Version:        1.28.0
 Release:        1%{?dist}
 Summary:        Minimal, blazing-fast, and infinitely customizable prompt for any shell! ☄🌌️
 
@@ -32,6 +32,7 @@ shell! ☄🌌️.}
 %package     -n %{crate}
 Summary:        %{summary}
 License:        ((Apache-2.0 OR MIT) AND BSD-3-Clause) AND (0BSD OR MIT OR Apache-2.0) AND Apache-2.0 AND (Apache-2.0 OR BSL-1.0) AND (Apache-2.0 OR BSL-1.0 OR MIT) AND (Apache-2.0 OR MIT) AND (Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT) AND (BSD-2-Clause OR Apache-2.0 OR MIT) AND (BSD-2-Clause OR MIT OR Apache-2.0) AND BSD-3-Clause AND (CC0-1.0 OR MIT-0 OR Apache-2.0) AND ISC AND MIT AND (MIT AND Apache-2.0) AND (MIT OR Apache-2.0) AND (MIT OR Apache-2.0 OR Zlib) AND (MIT OR Zlib OR Apache-2.0) AND MPL-2.0 AND Unicode-3.0 AND Unlicense AND (Unlicense OR MIT) AND Zlib AND (Zlib OR Apache-2.0 OR MIT)
+Recommends:     (lilex-nerd-fonts or nerd-font)
 
 %description -n %{crate} %{_description}
 
@@ -142,7 +143,7 @@ use the "starship-battery" feature of the "%{crate}" crate.
 %prep
 %autosetup -n %{crate}-%{version} -p1
 cargo add log@=0.4.22
-%cargo_prep_online
+%cargo_prep_online -u
 
 %build
 %dnl %cargo_build

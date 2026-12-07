@@ -1,5 +1,5 @@
-%global commit e1e5ebe3e9fb96771673b7fecd983d80587a07bb
-%global commit_date 20261126
+%global commit fe84050f284b1bd931e3e5045cd9e4c86ce825e2
+%global commit_date 20261205
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 
 %global pypi_name glasgow
@@ -10,7 +10,7 @@
 
 Name:			python-%{pypi_name}
 Version:		0~%{commit_date}git.%{shortcommit}
-Release:		2%{?dist}
+Release:		1%{?dist}
 Summary:		Scots Army Knife for electronics
 License:		0BSD AND Apache-2.0
 URL:			https://github.com/GlasgowEmbedded/glasgow

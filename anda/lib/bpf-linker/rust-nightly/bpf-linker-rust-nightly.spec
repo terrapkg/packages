@@ -1,10 +1,10 @@
 %global crate bpf-linker
-%global llvm_version 23.1.6
+%global llvm_version 23.1.7
 %bcond check 0
 
 Name:           bpf-linker-rust-nightly
 Version:        0.13.0
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        BPF static linker built with Rust nightly
 URL:            https://github.com/aya-rs/bpf-linker
 Source0:        %{url}/archive/refs/tags/v%{version}.tar.gz

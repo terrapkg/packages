@@ -3,8 +3,8 @@
 
 Name:			signal-desktop
 %electronmeta -aD
-Version:		8.36.0
-Release:		1%{?dist}
+Version:		8.37.0
+Release:		2%{?dist}
 Summary:		A private messenger for Windows, macOS, and Linux
 URL:			https://signal.org
 Source0:		https://github.com/signalapp/Signal-Desktop/archive/refs/tags/v%{version}.tar.gz
@@ -15,7 +15,7 @@ License:		AGPL-3.0-only AND %{electron_license}
 BuildRequires:	pulseaudio-libs-devel
 BuildRequires:  libX11-devel
 BuildRequires:	git-lfs
-%if 0%{?fedora} > 45
+%if 0%{?fedora} >= 45
 BuildRequires:	pnpm%{pnpm_major}
 %else
 BuildRequires:  libatomic
@@ -48,6 +48,7 @@ Requires:		at-spi2-atk
 Requires:		expat
 Requires:		alsa-lib
 Requires:       minizip
+Requires:       polkit
 
 Provides:       signal
 Provides:       Signal
@@ -65,13 +66,14 @@ sed -i 's/--config.directories.output=release//g' package.json
 sed -i '/"target": "deb",/{N;s/"arch": "x64"/"arch": "%{_electron_cpu}"/}' package.json
 
 %build
-%if 0%{?fedora} <= 45 || %{defined rhel}
+%if 0%{?fedora} < 45 || %{defined rhel}
 %vendor_pnpm -v %{pnpm_major}
 %endif
 export SIGNAL_ENV=production
 export SOURCE_DATE_EPOCH="$(date +"%s")"
+%{__pnpm} install --frozen-lockfile
+%{__pnpm} -C sticker-creator run build
 %pnpm_build -F -r clean-transpile,generate,build:policy-files,generate,build:esbuild:prod
-%pnpm_build -F -r build -- --dir sticker-creator
 
 %install
 mv ./packages/mute-state-change/LICENSE ./packages/mute-state-change/LICENSE.mute-state-change
@@ -81,6 +83,10 @@ mv ./packages/lame/LICENSE ./packages/lame/LICENSE.lame
 mv ./packages/mock-server/LICENSE ./packages/mock-server/LICENSE.mock-server
 mv LICENSE LICENSE.signal-desktop
 %electron_install -l -I build/icons/png
+install -Dm644 build/org.signalapp.enable-backups.policy    %{buildroot}%{_datadir}/polkit-1/actions/org.signalapp.enable-backups.policy
+install -Dm644 build/org.signalapp.link-device.policy       %{buildroot}%{_datadir}/polkit-1/actions/org.signalapp.link-device.policy
+install -Dm644 build/org.signalapp.plaintext-export.policy  %{buildroot}%{_datadir}/polkit-1/actions/org.signalapp.plaintext-export.policy
+install -Dm644 build/org.signalapp.view-aep.policy          %{buildroot}%{_datadir}/polkit-1/actions/org.signalapp.view-aep.policy
 
 %desktop_file_install %{SOURCE1}
 
@@ -88,18 +94,27 @@ mv LICENSE LICENSE.signal-desktop
 
 %check
 %desktop_file_validate %{buildroot}%{_appsdir}/signal.desktop
+test -f sticker-creator/dist/index.html
 
 %files
-%license LICENSE.signal-desktop
+%license LICENSE.signal-desktop bundled_licenses/*
 %doc README.md CONTRIBUTING.md ACKNOWLEDGMENTS.md
-%license bundled_licenses/*
 %{_bindir}/signal-desktop
 %{_libdir}/signal-desktop/
 %{_appsdir}/signal.desktop
 %{_hicolordir}/*x*/apps/signal-desktop.png
 %{_metainfodir}/org.signal.Signal.metainfo.xml
+%{_datadir}/polkit-1/actions/org.signalapp.enable-backups.policy
+%{_datadir}/polkit-1/actions/org.signalapp.link-device.policy
+%{_datadir}/polkit-1/actions/org.signalapp.plaintext-export.policy
+%{_datadir}/polkit-1/actions/org.signalapp.view-aep.policy
 
 %changelog
+* Thu Dec 03 2026 Owen Zimmerman <owen@fyralabs.com> - 8.37.0-2
+- Fix sticker-creator and add a test
+- Install polkit files
+- Use pnpm11 from 45 repos
+
 * Thu Oct 29 2026 Owen Zimmerman <owen@fyralabs.com> - 8.33.0-2
 - Update icon name to respect global themes
 
