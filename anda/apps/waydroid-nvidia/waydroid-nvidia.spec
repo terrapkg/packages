@@ -13,7 +13,7 @@
 %global __provides_exclude_from ^%{_prefix}/lib/waydroid-nvidia/.*$
 
 Name:           waydroid-nvidia
-Version:        0.2.0
+Version:        0.4.0
 %global tag v%{version}
 
 Release:        1%{?dist}
@@ -35,8 +35,6 @@ Source10:       %{url}/releases/download/%{tag}/waydroid-nvidia-vendor-ota-%{tag
 
 Patch0:         %{url}/raw/%{tag}/patches/waydroid/0001-nvidia-integration.patch
 Patch1:         %{url}/raw/%{tag}/waydroid/0001-lxc-nvidia-native-mounts.patch
-# Backport of Shiro836/waydroid-nvidia#46; drop when v0.2.1 ships.
-Patch2:         0001-source-native-execstartpre.patch
 
 
 ExclusiveArch:  x86_64
@@ -62,6 +60,8 @@ Requires:       nftables
 Requires:       iproute
 Requires:       dnsmasq
 Requires:       binutils
+Requires:       e2fsprogs
+Requires:       util-linux
 Requires:       libepoxy
 Requires:       libdrm
 Requires:       mesa-libgbm
@@ -72,9 +72,10 @@ Provides:       waydroid = %{waydroid_version}
 Conflicts:      waydroid
 
 %description
-Waydroid with NVIDIA GPU acceleration through Mesa Venus and a host-side
-renderer. This package replaces the stock Waydroid package and requires the
-NVIDIA open kernel modules with nvidia-drm.modeset=1.
+Waydroid with NVIDIA GPU acceleration, replacing the stock Waydroid package. It ships three driver
+modes: nvidia-prolapse (the default), glibc-shim (NVIDIA's own driver runs inside Android) and
+venus (the vendor image renders through a host-side server, which needs the open kernel modules).
+Requires nvidia-drm.modeset=1. Re-run waydroid-nvidia-setup after a driver or package update.
 
 %package selinux
 Summary:        SELinux policy module for Waydroid
@@ -87,10 +88,6 @@ This package contains the SELinux policy module necessary to run Waydroid.
 
 %prep
 %setup -q -n waydroid-nvidia-%{version} -a 1
-
-# Patch2 touches dev/source-native at the top of the release tarball; the Waydroid patches
-# live inside waydroid-<commit>, so each group gets its own %%autopatch range.
-%autopatch -m2 -M2 -p1
 
 pushd waydroid-%{waydroid_commit}
 %autopatch -m0 -M1 -p1
@@ -183,6 +180,13 @@ packaging/native/install-native.sh "$PWD" %{SOURCE8} %{SOURCE9} %{SOURCE10} %{bu
 test -x %{buildroot}%{_prefix}/lib/waydroid-nvidia/virgl_test_server
 test -f %{buildroot}%{_prefix}/lib/waydroid-nvidia/guest/vendor/lib/hw/vulkan.virtio.so
 test -f %{buildroot}%{_prefix}/lib/waydroid-nvidia/guest/vendor/lib64/hw/vulkan.virtio.so
+# The nvidia-prolapse and glibc-shim modes only work if install-native.sh ran:
+# without the bundle and the driver-mode helper the setup aborts on its first run.
+test -f %{buildroot}%{_prefix}/lib/waydroid-nvidia/native/release/BUILD-RECORD.json
+test -x %{buildroot}%{_prefix}/lib/waydroid-nvidia/native/dev/driver-mode
+test -x %{buildroot}%{_prefix}/lib/waydroid-nvidia/wd-native
+test -f %{buildroot}%{_prefix}/lib/waydroid-nvidia/vendor/waydroid-nvidia-vendor-x86_64-%{tag}.zip
+test -f %{buildroot}%{_prefix}/lib/waydroid-nvidia/vendor/waydroid-nvidia-vendor-ota-%{tag}.json
 
 %pre selinux
 %selinux_relabel_pre -s %{selinuxtype}
@@ -247,6 +251,11 @@ udevadm trigger --subsystem-match=drm > /dev/null 2>&1 || :
 %{_datadir}/selinux/%{selinuxtype}/waydroid-nvidia.pp
 
 %changelog
+* Mon Dec 07 2026 nklowns <nklowns@users.noreply.github.com> - 0.4.0-1
+- Bump to v0.4.0: nvidia-prolapse is the default mode, with glibc-shim and venus selectable
+- Drop 0001-source-native-execstartpre.patch (fixed upstream in #46)
+- Require e2fsprogs (debugfs) and util-linux (unshare) for the driver gates
+- Assert the native bundle, wd-native and the vendor image in %check
 * Mon Nov 09 2026 nklowns <nklowns@users.noreply.github.com> - 0.2.0-1
 - Package the nvidia-prolapse default mode: native bundle, vendor image, OTA channel
 - Apply waydroid/0001-lxc-nvidia-native-mounts.patch and install the nvidia_native helper
