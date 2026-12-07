@@ -2,7 +2,7 @@
 %global _desc Blazingly-fast, rock-solid, local application development with Kubernetes.
 
 Name:			python-%{pypi_name}
-Version:		2.5.9
+Version:		2.5.11
 Release:		1%{?dist}
 Summary:		Blazingly-fast, rock-solid, local application development with Kubernetes.
 License:		Apache-2.0

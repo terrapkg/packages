@@ -1,6 +1,6 @@
 Name:           anda-srpm-macros
-Version:        0.4.14
-Release:        2%{?dist}
+Version:        0.4.17
+Release:        1%{?dist}
 Summary:        SRPM macros for extra Fedora packages
 
 License:        GPL-3.0-or-later
@@ -38,9 +38,11 @@ install -Dpm755 *.sh -t %buildroot%_libexecdir/%name/
 %license LICENSE
 %{_rpmmacrodir}/macros.anda
 %{_rpmmacrodir}/macros.asm
+%{_rpmmacrodir}/macros.cabal
 %{_rpmmacrodir}/macros.caching
 %{_rpmmacrodir}/macros.cargo_extra
 %{_rpmmacrodir}/macros.electron
+%{_rpmmacrodir}/macros.kf6_extra
 %{_rpmmacrodir}/macros.go_extra
 %{_rpmmacrodir}/macros.nim_extra
 %{_rpmmacrodir}/macros.nodejs_extra
@@ -51,6 +53,9 @@ install -Dpm755 *.sh -t %buildroot%_libexecdir/%name/
 %{_rpmmacrodir}/macros.holyc
 
 %changelog
+* Mon Dev 07 2026 Cypress Reed <cypress@fyralabs.com> - 0.4.17-1
+- add macros.cabal
+
 * Tue Oct 20 2026 Owen Zimmerman <owen@fyralabs.com> - 0.3.27-1 
 - Add macros.terra-buildsys file
 

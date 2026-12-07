@@ -1,10 +1,10 @@
-%global xurl https://files.pythonhosted.org/packages/a8/2f/fa6729c444057645049f4c6bc2457f25d8c06895075cf73dd53825a579c8/anki-26.9.4-cp310-abi3-manylinux_2_35_x86_64.whl
-%global aurl https://files.pythonhosted.org/packages/1f/db/2b9b5c20947ad88ef56be9594406d31d5c6aaa73b49e82861af1da21f592/anki-26.9.4-cp310-abi3-manylinux_2_35_aarch64.whl
-%global qurl https://files.pythonhosted.org/packages/94/0b/0da26e147a726e911203e8ac828cd89464d2238df37b38f8646243b34cae/aqt-26.9.4-py3-none-any.whl
+%global xurl https://files.pythonhosted.org/packages/f3/70/01b9c4363eb4ec184c479379624a90a756e35e329ce4e040bc607fbdaad4/anki-26.9.5-cp310-abi3-manylinux_2_35_x86_64.whl
+%global aurl https://files.pythonhosted.org/packages/47/00/7a75bfccd11e708829331fb04d786c028633ac921163b5eaa8559d17038d/anki-26.9.5-cp310-abi3-manylinux_2_35_aarch64.whl
+%global qurl https://files.pythonhosted.org/packages/f1/18/d4e4dbd3bbdf12dd7c67fe251a01e07f92e06d9b0e66ac5ec0664f6aa93e/aqt-26.9.5-py3-none-any.whl
 %global appid net.ankiweb.Anki
 
 Name:			anki-bin
-Version:		26.09.4
+Version:		26.09.5
 Release:		1%{?dist}
 Summary:		Flashcard program for using space repetition learning (Installed with wheel)
 License:		AGPL-3.0-or-later AND GPL-3.0-or-later AND LGPL-3.0-or-later AND MIT AND BSD-3-Clause AND CC-BY-SA-3.0 AND CC-BY-3.0 AND Apache-2.0 AND CC-BY-2.5

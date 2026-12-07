@@ -3,7 +3,7 @@
 %define debug_package %{nil}
 
 Name:			python-%{pypi_name}
-Version:		0.8.1
+Version:		0.8.2
 Release:		1%{?dist}
 Summary:		Core dependency for cx_Freeze
 License:		MIT

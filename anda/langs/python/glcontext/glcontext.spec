@@ -2,7 +2,7 @@
 %global _desc a library providing OpenGL implementation for ModernGL on multiple platforms.
 
 Name:           python-%{pypi_name}
-Version:        3.1.0
+Version:        3.2.0
 Release:        1%{?dist}
 Summary:        a library providing OpenGL implementation for ModernGL on multiple platforms.
 License:        MIT

@@ -1,5 +1,5 @@
-%global commit 75a7dfaca5bc27cf285b886826c52e47006a194c
-%global commit_date 20261015
+%global commit 680b81eaf28eb568425516f4f19d702bf5ec4837
+%global commit_date 20261201
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 
 Name:           singularity-authenticator
