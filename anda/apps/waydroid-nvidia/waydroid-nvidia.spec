@@ -8,7 +8,7 @@
 %global __provides_exclude_from ^%{_prefix}/lib/waydroid-nvidia/.*$
 
 Name:           waydroid-nvidia
-Version:        0.3.0
+Version:        0.4.0
 %global tag v%{version}
 
 Release:        1%{?dist}
