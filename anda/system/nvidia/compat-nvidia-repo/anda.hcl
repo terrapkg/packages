@@ -4,6 +4,7 @@ project pkg {
 		spec = "compat-nvidia-repo.spec"
 	}
 	labels {
+	   group = "nvidia"
 	   subrepo = "nvidia"
 	   weekly = 3
     }
