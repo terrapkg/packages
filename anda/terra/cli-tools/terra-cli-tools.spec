@@ -54,7 +54,6 @@ install -Dm 755 cabalfreeze.sh          %{buildroot}%{_bindir}/cabalfreeze
 # Maintainer scripts
 install -Dm 755 satm-grepdel.fish       %{buildroot}%{_bindir}/satm-grepdel
 install -Dm 755 satm-rm-stdin.sh        %{buildroot}%{_bindir}/satm-rm-stdin
-install -Dm 755 sync-branches-ssh.sh    %{buildroot}%{_bindir}/sync-branches-ssh
 install -Dm 755 sync-branches.sh        %{buildroot}%{_bindir}/sync-branches
 install -Dm 755 terra-subtree-build.sh  %{buildroot}%{_bindir}/terra-subtree-build
 install -Dm 755 terra_mass_rebuild.py   %{buildroot}%{_bindir}/terra_mass_rebuild
