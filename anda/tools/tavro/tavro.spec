@@ -1,7 +1,7 @@
 %global __tavro_bin %{buildroot}%{_bindir}/tavro
 
 Name:           tavro
-Version:        0.1.0.2
+Version:        0.1.1.1
 Release:        1%{?dist}
 Summary:        Identify SPDX licenses by their text
 SourceLicense:  GPL-3.0-or-later AND CC-BY-3.0
