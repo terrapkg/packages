@@ -41,12 +41,6 @@ Next-generation modern RPM repository metadata generator
 %autosetup
 %rustup_nightly
 
-for crate in kiritan libsubatomic satm; do
-pushd crates/$crate
-%cargo_fetch
-popd
-done
-
 %cargo_prep_online
 %cargo_license_summary_online
 
