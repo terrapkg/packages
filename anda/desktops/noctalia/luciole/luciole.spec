@@ -2,12 +2,12 @@
 
 %global ver 0
 
-%global commit          793ec86fee62f35a057785e106a3e7b38516ff5d
+%global commit          cee9d89f85be28be2a7439f300edaccf13da9454
 %global buildrevision   %(c=%{commit}; echo ${c:0:9})
 
 Name:       luciole
-Version:    1.0.0
-Release:    1%{?dist}
+Version:    1.1.0
+Release:    2%{?dist}
 Summary:    A native file manager with list, grid, and Miller column support for Wayland
 
 License:    MIT
@@ -56,6 +56,8 @@ Recommends:     7zip
 Recommends:     gvfs-smb
 Recommends:     xdg-terminal-exec
 Recommends:     xdg-desktop-portal
+Recommends:     gvfs-mtp
+Recommends:     gvfs-afc
 
 BuildSystem:    meson
 BuildOption:    --buildtype=release

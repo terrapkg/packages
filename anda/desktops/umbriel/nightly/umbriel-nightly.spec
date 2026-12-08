@@ -1,57 +1,74 @@
 %global debug_package   %{nil}
 
-%global commit          5114dc8a6b7ee019d6c63eb275ba574b2a36717e
+%global commit          391da163701401aecde16d0af65610069dd90aa4
 %global shortcommit     %(c=%{commit}; echo ${c:0:7})
-%global commitdate      20261207
+%global commitdate      20261208
+
+%global ver 1.0.0
 
 Name:   	umbriel-nightly
-Version:	0^%{commitdate}git.%{shortcommit}
+Version:	%{ver}^%{commitdate}git.%{shortcommit}
 Release:	1%{?dist}
-Summary:	A work-in-progress Wayland compositor designed for daily use, with scrolling and dwindle layouts, per-output workspaces, window rules, blur, shadows, and fluid animations
+Summary:	A Wayland compositor built on wlroots
 
 License:	MIT
 URL:		https://github.com/noctalia-dev/umbriel
 Source0:    https://github.com/noctalia-dev/umbriel/archive/%{commit}.tar.gz
 
-BuildRequires:  wlroots-devel >= 0.20
 BuildRequires:  meson
-BuildRequires:  cmake
 BuildRequires:  gcc-c++
-BuildRequires:  git
-BuildRequires:  pkgconfig(sdbus-c++)
+BuildRequires:  anda-srpm-macros
+BuildRequires:  systemd-rpm-macros
+BuildRequires:  pkgconfig(wlroots-0.20) >= 0.20.1
+BuildRequires:  pkgconfig(wayland-server) >= 1.24
+BuildRequires:  pkgconfig(wayland-client)
+BuildRequires:  pkgconfig(wayland-protocols) >= 1.47
+BuildRequires:  pkgconfig(xkbcommon) >= 1.10.0
+BuildRequires:  pkgconfig(libinput) >= 1.29
+BuildRequires:  pkgconfig(libeis-1.0) >= 1.3
+BuildRequires:  pkgconfig(pixman-1) >= 0.43.0
+BuildRequires:  pkgconfig(libdrm) >= 2.4.129
+BuildRequires:  pkgconfig(libdisplay-info) >= 0.3.0
+BuildRequires:  pkgconfig(libudev)
+BuildRequires:  pkgconfig(libsystemd) >= 243
+BuildRequires:  pkgconfig(lcms2)
+BuildRequires:  pkgconfig(jemalloc)
 BuildRequires:  pkgconfig(tomlplusplus)
 BuildRequires:  pkgconfig(nlohmann_json)
-BuildRequires:  pkgconfig(md4c)
-BuildRequires:  pkgconfig(glib-2.0)
-BuildRequires:  pkgconfig(jemalloc)
-BuildRequires:  pkgconfig(wayland-client)
-BuildRequires:  pkgconfig(wayland-protocols)
-BuildRequires:  pkgconfig(xkbcommon)
 BuildRequires:  pkgconfig(cairo)
 BuildRequires:  pkgconfig(pangocairo)
-BuildRequires:  pkgconfig(libdisplay-info)
-BuildRequires:  pkgconfig(libeis-1.0)
-BuildRequires:  pkgconfig(libei-1.0)
+BuildRequires:  pkgconfig(xcb)
+BuildRequires:  pkgconfig(xcb-icccm)
+BuildRequires:  pkgconfig(xcb-ewmh)
+BuildRequires:  pkgconfig(xcb-shape)
+BuildRequires:  pkgconfig(xcb-randr)
+BuildRequires:  pkgconfig(egl)
+BuildRequires:  pkgconfig(glesv2)
+BuildRequires:  pkgconfig(gbm)
 
-Requires:       xwayland-satellite
+BuildSystem:           meson
+BuildOption:           -Dtests=disabled -Dharness=disabled
+BuildOption:           --buildtype=release
+BuildOption(install):  --skip-subprojects
+
+Requires:       xorg-x11-server-Xwayland
+Requires:       systemd >= 254
 Requires:       xdg-desktop-portal-umbriel-nightly
+
+Conflicts:      umbriel
 
 Packager:       Cypress Reed <cypress@fyralabs.com>
 
 %description
-%{summary}.
+A work-in-progress Wayland compositor designed for daily use, with scrolling
+and dwindle layouts, per-output workspaces, window rules, blur, shadows, and
+fluid animations.
 
-%prep
-%autosetup -n umbriel-%{commit}
-
-%conf
-%meson --buildtype=release
-
-%build
-%meson_build
-
-%install
-%meson_install --skip-subprojects
+%install -a
+install -d %{buildroot}%{bash_completions_dir} %{buildroot}%{zsh_completions_dir} %{buildroot}%{fish_completions_dir}
+%{_vpath_builddir}/umbriel completions bash > %{buildroot}%{bash_completions_dir}/umbriel
+%{_vpath_builddir}/umbriel completions zsh > %{buildroot}%{zsh_completions_dir}/_umbriel
+%{_vpath_builddir}/umbriel completions fish > %{buildroot}%{fish_completions_dir}/umbriel.fish
 
 %post
 %systemd_user_post umbriel.service
@@ -65,37 +82,18 @@ Packager:       Cypress Reed <cypress@fyralabs.com>
 %files
 %doc README.md
 %license LICENSE
-%{_bindir}/umbriel
-%{_bindir}/start-umbriel
-%config %{_datadir}/umbriel/config.toml
+%{_bindir}/{,start-}umbriel
+%{_datadir}/umbriel/
 %{_datadir}/wayland-sessions/umbriel.desktop
-%{_userunitdir}/umbriel.service
-%{_userunitdir}/umbriel-session.target
-%{_userunitdir}/umbriel-shutdown.target
-%{_datadir}/umbriel/effects/animation/reveal/effect.toml
-%{_datadir}/umbriel/effects/animation/reveal/shader.glsl
-%{_datadir}/umbriel/effects/animation/squash/effect.toml
-%{_datadir}/umbriel/effects/animation/squash/shader.glsl
-%{_datadir}/umbriel/effects/border/pulse/effect.toml
-%{_datadir}/umbriel/effects/border/pulse/shader.glsl
-%{_datadir}/umbriel/effects/cursor/glow/effect.toml
-%{_datadir}/umbriel/effects/cursor/glow/shader.glsl
-%{_datadir}/umbriel/effects/screen/vignette/effect.toml
-%{_datadir}/umbriel/effects/screen/vignette/shader.glsl
-%{_datadir}/umbriel/effects/window/scanlines/effect.toml
-%{_datadir}/umbriel/effects/window/scanlines/shader.glsl
-%{_datadir}/umbriel/effects/animation/workspace_wipe/effect.toml
-%{_datadir}/umbriel/effects/animation/workspace_wipe/shader.glsl
-%{_datadir}/umbriel/effects/border/audio/effect.toml
-%{_datadir}/umbriel/effects/border/audio/shader.glsl
-%{_datadir}/umbriel/effects/cursor/trail-path/effect.toml
-%{_datadir}/umbriel/effects/cursor/trail-path/shader.glsl
-%{_datadir}/umbriel/effects/cursor/trail/effect.toml
-%{_datadir}/umbriel/effects/cursor/trail/shader.glsl
-%{_prefix}/lib/dinit.d/user/umbriel
-%{_prefix}/lib/dinit.d/user/umbriel-session
+%{_userunitdir}/umbriel{.service,-session.target,-shutdown.target}
+%{_prefix}/lib/dinit.d/
+
+%pkg_completion -Bfz umbriel
 
 %changelog
+* Tue Dec 08 2026 Cypress Reed <cypress@fyralabs.com>
+- Follow upstream packaging guidelines, add shell completions
+
 * Mon Sep 07 2026 Cypress Reed <cypress@fyralabs.com>
 - No more submodule needed, remove system scenefx requirement
 
