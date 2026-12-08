@@ -47,7 +47,6 @@ BuildRequires:  pkgconfig(glesv2)
 BuildRequires:  pkgconfig(gbm)
 
 BuildSystem:           meson
-BuildOption(prep):     -n umbriel-%{commit}
 BuildOption:           -Dtests=disabled -Dharness=disabled
 BuildOption:           --buildtype=release
 BuildOption(install):  --skip-subprojects
