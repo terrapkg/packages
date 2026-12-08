@@ -1,5 +1,5 @@
-%global commit 4287e50578f5a4af135ef683781c975cb6369788
-%global commit_date 20260928
+%global commit 9fe2e4520d155986bdab8f2fc0c788b3dcc15d7b
+%global commit_date 20261208
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 
 Name:           raindrop
