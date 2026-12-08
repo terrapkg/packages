@@ -1,6 +1,6 @@
-%global commit a755839ad738a58224fc40b855de59d497d3f2ad
+%global commit 7a7f1c7375a08efeba9398f5535fb77b23b3b96e
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global commit_date 20261206
+%global commit_date 20261208
 %global ver 0.6.8.1
 
 # We aren't using Mono but RPM expected Mono
