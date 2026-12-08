@@ -72,7 +72,7 @@
     --prefix "%{_prefix}" \
 }
 
-Name:           zig
+Name:           zig0.16
 Version:        0.16.0
 Release:        1%{?dist}
 Summary:        Programming language for maintaining robust, optimal, and reusable software
