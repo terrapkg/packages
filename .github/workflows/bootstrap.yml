@@ -47,7 +47,7 @@ jobs:
           dnf5 install -y ./anda-build/rpm/rpms/anda-*.rpm
 
       - name: Install build dependencies
-        run: dnf5 builddep -y anda/terra/{mock-configs,srpm-macros,appstream-helper,cli-tools}/*.spec anda/{buildsys/anda,tools/subatomic,tools/cargo4rpm}/*.spec anda/langs/haskell/ghc-rozbir/*.spec
+        run: dnf5 builddep -y anda/terra/{mock-configs,srpm-macros,appstream-helper,cli-tools}/*.spec anda/{buildsys/anda,tools/subatomic,tools/cargo4rpm}/*.spec anda/langs/haskell/ghc-rozbir/*.spec anda/tools/tavro/*.spec
 
       - name: Install Anda
         run: |
@@ -81,6 +81,12 @@ jobs:
 
       - name: Build terra-cli-tools
         run: anda build -D "vendor Terra" -rrpmbuild anda/terra/cli-tools/pkg
+
+      - name: Build tavro
+        run: anda build -D "vendor Terra" -rrpmbuild anda/tools/tavro/pkg
+
+      - name: Install tavro
+        run: dnf5 install -y ./anda-build/rpm/rpms/tavro*.rpm
 
       - name: Build rozbir
         run: anda build -D "vendor Terra" -rrpmbuild anda/langs/haskell/ghc-rozbir/pkg
