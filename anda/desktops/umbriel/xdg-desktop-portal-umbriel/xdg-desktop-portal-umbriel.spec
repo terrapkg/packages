@@ -1,0 +1,75 @@
+%global debug_package   %{nil}
+
+Name:   	xdg-desktop-portal-umbriel
+Version:	1.0.0
+Release:	1%{?dist}
+Summary:    An xdg-desktop-portal backend for the Umbriel compositor
+
+License:	MIT
+URL:		https://github.com/noctalia-dev/xdg-desktop-portal-umbriel
+Source0:	%{url}/archive/refs/tags/v%{version}.tar.gz
+
+BuildRequires:  meson
+BuildRequires:  gcc-c++
+BuildRequires:  pkgconfig(sdbus-c++) >= 2.0
+BuildRequires:  pkgconfig(wayland-client)
+BuildRequires:  pkgconfig(wayland-server)
+BuildRequires:  pkgconfig(wayland-egl)
+BuildRequires:  pkgconfig(wayland-protocols) >= 1.39
+BuildRequires:  pkgconfig(libdrm)
+BuildRequires:  pkgconfig(libpipewire-0.3)
+BuildRequires:  pkgconfig(cairo)
+BuildRequires:  pkgconfig(pango) >= 1.50
+BuildRequires:  pkgconfig(pangocairo)
+BuildRequires:  pkgconfig(freetype2)
+BuildRequires:  pkgconfig(fontconfig)
+BuildRequires:  pkgconfig(harfbuzz)
+BuildRequires:  pkgconfig(glib-2.0)
+BuildRequires:  pkgconfig(tomlplusplus)
+BuildRequires:  pkgconfig(gbm)
+BuildRequires:  pkgconfig(egl)
+BuildRequires:  pkgconfig(glesv2)
+BuildRequires:  pkgconfig(nlohmann_json)
+BuildRequires:  pkgconfig(gtk4)
+BuildRequires:  pkgconfig(epoxy)
+BuildRequires:  pkgconfig(xkbcommon)
+BuildRequires:  stb_image_resize2-devel
+BuildRequires:  systemd-rpm-macros
+
+BuildSystem:    meson
+BuildOption:    --buildtype=release
+BuildOption:    -Dtests=false
+
+Requires:       xdg-desktop-portal
+
+Conflicts:      xdg-desktop-portal-umbriel-nightly
+
+Packager:       Cypress Reed <cypress@fyralabs.com>
+
+%description
+%{summary}.
+
+%post
+%systemd_user_post xdg-desktop-portal-umbriel.service
+
+%preun
+%systemd_user_preun xdg-desktop-portal-umbriel.service
+
+%postun
+%systemd_user_postun xdg-desktop-portal-umbriel.service
+
+%files
+%doc README.md
+%license LICENSE
+%{_bindir}/umbriel-global-shortcuts-editor
+%{_userunitdir}/xdg-desktop-portal-umbriel.service
+%{_libexecdir}/umbriel-share-picker
+%{_libexecdir}/xdg-desktop-portal-umbriel
+%{_datadir}/dbus-1/services/org.freedesktop.impl.portal.desktop.umbriel.service
+%{_datadir}/xdg-desktop-portal/portals/umbriel.portal
+%{_datadir}/xdg-desktop-portal/umbriel-portals.conf
+%{_datadir}/xdg-desktop-portal-umbriel/
+
+%changelog
+* Tue Dec 08 2026 Cypress Reed <cypress@fyralabs.com>
+- Initial package
