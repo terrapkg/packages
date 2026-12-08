@@ -37,7 +37,7 @@
 
 # build conditionals
 
-%bcond bootstrap 0
+%bcond bootstrap 1
 %bcond docs      %{without bootstrap}
 %bcond macro     1
 %bcond test      1
