@@ -182,7 +182,7 @@ This package contains common RPM macros for %{name}.
 %prep
 minisign -V -m %{SOURCE0} -x %{SOURCE1} -P %{public_key} -Q | grep -F "file:%{archive_name}"
 
-%autosetup -N
+%autosetup -N -n zig-%{version}
 %patch 0 -p1
 %if 0%{?rhel}
 %patch 1 -p1
