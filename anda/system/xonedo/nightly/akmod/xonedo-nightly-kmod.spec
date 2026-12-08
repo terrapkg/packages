@@ -1,7 +1,7 @@
-%global commit 982cbcb019ae4d2bee5ae69385223409ee555c88
+%global commit 36a2a87d9d3604a8ee61f50d846cdb72d96c9f7a
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global commitdate 20260314
-%global relver 0.5.7-ogc1
+%global commitdate 20261208
+%global relver 0.5.8-ogc1
 %global ver %(echo %{relver} | sed 's/-/~/g')
 %define buildforkernels akmod
 %global debug_package %{nil}
@@ -9,7 +9,7 @@
 
 Name:           %{modulename}-nightly-kmod
 Version:        %{ver}^%{commitdate}git.%{shortcommit}
-Release:        6%{?dist}
+Release:        1%{?dist}
 %if 0%{?fedora} <= 46 || 0%{?rhel} <= 10
 Epoch:          2
 %endif
