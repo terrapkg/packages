@@ -6,7 +6,7 @@
 
 Name:           libcudla
 Epoch:          1
-Version:        13.5.25
+Version:        13.5.76
 Release:        1%{?dist}
 Summary:        NVIDIA CUDA Deep Learning Accelerator (DLA) engines (Jetson Xavier + Orin)
 License:        CUDA Toolkit

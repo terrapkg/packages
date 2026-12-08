@@ -7,6 +7,7 @@ project "pkg" {
     }
     arches = ["x86_64", "aarch64", "i386"]
     labels = {
+        group = "nvidia-580"
         subrepo = "nvidia"
         mock = 1
         weekly = 4
