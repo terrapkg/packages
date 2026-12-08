@@ -1,5 +1,5 @@
-%global commit 5361825e8b35c6e95e8d3dc69aa4459ee8654195
-%global commit_date 20261203
+%global commit a853ff81969c290d09506c134f5b984588b3a580
+%global commit_date 20261207
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 
 Name:           rasputin
