@@ -1,5 +1,5 @@
-%global commit 82b4fce10ac78ca11567e822b678ee50f463b2fa
-%global commit_date 20261118
+%global commit 7bc64cb5db32fba0ab1e6f9879c430a73b80befa
+%global commit_date 20261208
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 %global ver 2.0.0.0
 
@@ -8,7 +8,7 @@
 
 %global cabal_targets leksah:exes
 
-%global submodule_vendor_reflex_dom e57a114c5121b8fecf9eece3ee196d28120e908a
+%global submodule_vendor_reflex_dom 6cc7db71ebf11c96230b191562156578f4265303
 %global submodule_vendor_ffcabal ad54e7188587423e60d34b76334b526f5e36deed
 
 Name:           leksah
