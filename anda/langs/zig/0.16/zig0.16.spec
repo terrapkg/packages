@@ -39,7 +39,7 @@
 
 %bcond bootstrap 1
 %bcond docs      %{without bootstrap}
-%bcond macro     1
+%bcond macro     %{without bootstrap}
 %bcond test      1
 
 
