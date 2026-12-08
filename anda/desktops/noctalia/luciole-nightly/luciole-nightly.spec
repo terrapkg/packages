@@ -9,7 +9,7 @@
 
 Name:   	luciole-nightly
 Version:	%{ver}^%{commitdate}git.%{shortcommit}
-Release:	1%{?dist}
+Release:	2%{?dist}
 Summary:	A native file manager with list, grid, and Miller column support for Wayland
 
 License:	MIT
@@ -58,6 +58,8 @@ Recommends:     7zip
 Recommends:     gvfs-smb
 Recommends:     xdg-terminal-exec
 Recommends:     xdg-desktop-portal
+Recommends:     gvfs-mtp
+Recommends:     gvfs-afc
 
 BuildSystem:    meson
 BuildOption:    --buildtype=release
