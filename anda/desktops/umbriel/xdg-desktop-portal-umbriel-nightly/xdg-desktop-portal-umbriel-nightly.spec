@@ -43,7 +43,6 @@ BuildRequires:  stb_image_resize2-devel
 BuildRequires:  systemd-rpm-macros
 
 BuildSystem:    meson
-BuildOption(prep):  -n xdg-desktop-portal-umbriel-%{commit}
 BuildOption:    --buildtype=release
 BuildOption:    -Dtests=false
 
