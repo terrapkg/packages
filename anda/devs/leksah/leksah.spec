@@ -30,7 +30,9 @@ BuildRequires:  desktop-file-utils
 BuildRequires:  terra-appstream-helper
 BuildRequires:  anda-srpm-macros
 BuildRequires:  %{cabal_buildrequires}
+BuildRequires:  pkgconfig(gobject-introspection-1.0)
 BuildRequires:  pkgconfig(gtk4)
+BuildRequires:  pkgconfig(javascriptcoregtk-6.0)
 BuildRequires:  pkgconfig(webkitgtk-6.0)
 
 BuildSystem:    terra_cabal
