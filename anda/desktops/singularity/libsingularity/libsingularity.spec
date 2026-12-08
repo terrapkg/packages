@@ -1,5 +1,5 @@
-%global commit b448549a4e8bcd713be936236ccecf6abda45fb2
-%global commit_date 20261207
+%global commit f426d429c58ceeaae291ffd89b3c57d3bcb31f81
+%global commit_date 20261208
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 
 Name:           libsingularity
