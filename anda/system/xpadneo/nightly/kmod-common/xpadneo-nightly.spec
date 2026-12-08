@@ -1,6 +1,6 @@
-%global commit 56b538d951300bf804f6631738603c5eb14c04f0
+%global commit c7d0e53376ae4dd6a2e385e12dcbb0f0702c4785
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global commitdate 20261108
+%global commitdate 20261207
 %global ver 0.10.5
 %global appid io.github.atar_axis.xpadneo
 

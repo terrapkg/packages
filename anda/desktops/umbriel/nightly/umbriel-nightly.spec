@@ -1,8 +1,8 @@
 %global debug_package   %{nil}
 
-%global commit          7d8a05c4242fa15a911c3a96a057dffb8e4b95da
+%global commit          5114dc8a6b7ee019d6c63eb275ba574b2a36717e
 %global shortcommit     %(c=%{commit}; echo ${c:0:7})
-%global commitdate      20261115
+%global commitdate      20261207
 
 Name:   	umbriel-nightly
 Version:	0^%{commitdate}git.%{shortcommit}
@@ -92,6 +92,8 @@ Packager:       Cypress Reed <cypress@fyralabs.com>
 %{_datadir}/umbriel/effects/cursor/trail-path/shader.glsl
 %{_datadir}/umbriel/effects/cursor/trail/effect.toml
 %{_datadir}/umbriel/effects/cursor/trail/shader.glsl
+%{_prefix}/lib/dinit.d/user/umbriel
+%{_prefix}/lib/dinit.d/user/umbriel-session
 
 %changelog
 * Mon Sep 07 2026 Cypress Reed <cypress@fyralabs.com>

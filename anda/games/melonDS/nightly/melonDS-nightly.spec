@@ -1,7 +1,7 @@
 %define debug_package %{nil}
 
-%global commit 497aa6cdd26f45f8064b78916b00a773eab4ded7
-%global commit_date 20261105
+%global commit 8818c4fe2c48790c94bf84d49e91bbd82efe5ebc
+%global commit_date 20261203
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 
 %global ver 1.1

@@ -1,8 +1,8 @@
 %global pypi_name spec-cleaner
 
 Name:			%{pypi_name}
-Version:		1.3.1
-Release:		1%{?dist}
+Version:		1.3.2
+Release:		2%{?dist}
 Summary:		Tool that cleans the given RPM spec file according to the style guide
 License:		BSD-3-Clause
 URL:			https://github.com/rpm-software-management/spec-cleaner
