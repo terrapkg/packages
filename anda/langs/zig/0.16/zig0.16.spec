@@ -113,7 +113,7 @@ BuildRequires:  help2man
 BuildRequires:  minisign
 
 %if %{without bootstrap}
-BuildRequires:  (zig >= 0.16 with zig < 0.17)
+BuildRequires:  %{name} >= %{version}
 %endif
 
 %if %{with test}
