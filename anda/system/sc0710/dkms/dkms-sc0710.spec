@@ -1,6 +1,6 @@
-%global commit 64b1fbeba7259863ac1f898b92c30a3f4644dc8d
+%global commit 73fbf2e7f0f1e0384c920a30a4ad75bfa392dd13
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global commitdate 20261206
+%global commitdate 20261208
 %global ver 0
 %global debug_package %{nil}
 %global modulename sc0710
