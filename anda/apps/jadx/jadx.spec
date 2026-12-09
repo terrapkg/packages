@@ -10,6 +10,7 @@ Source1:	%appid.metainfo.xml
 License:	Apache-2.0
 BuildRequires:	java-25-openjdk-devel
 BuildRequires:	terra-appstream-helper
+Buildrequires:	desktop-file-utils
 Requires:	java-25-openjdk
 ExclusiveArch:	x86_64 aarch64
 Packager:	Arrow <heyaitsarrow@icloud.com>
@@ -74,7 +75,7 @@ echo "Done! :D"
 mv contrib/%{name}-gui.desktop contrib/com.github.skylot.jadx.desktop
 # ...does renaming even matter here..??
 %desktop_file_install contrib/com.github.skylot.jadx.desktop
-%terra_appstream -o %{Source1}
+%terra_appstream -o %{SOURCE1}
 
 %files
 %license build/jadx/LICENSE
