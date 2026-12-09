@@ -1,9 +1,9 @@
 %undefine __brp_mangle_shebangs
-%global satm_version 1.2.0
-%global kiritan_version 1.1.2
+%global satm_version 1.2.1
+%global kiritan_version 1.1.3
 
 Name:           subatomic
-Version:        1.1.7
+Version:        1.1.8
 Release:        1%{?dist}
 Summary:        A modern package delivery system
 SourceLicense:  AGPL-3.0-or-later
@@ -40,12 +40,6 @@ Next-generation modern RPM repository metadata generator
 %prep
 %autosetup
 %rustup_nightly
-
-for crate in kiritan libsubatomic satm; do
-pushd crates/$crate
-%cargo_fetch
-popd
-done
 
 %cargo_prep_online
 %cargo_license_summary_online

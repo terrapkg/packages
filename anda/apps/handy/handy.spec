@@ -1,13 +1,13 @@
 %define __brp_mangle_shebangs %{nil}
-%global ggml_ver 0.26.0
+%global ggml_ver 1.1.0
 %global __provides_exclude_from ^%{_prefix}/lib/Handy/.*$
 %global __requires_exclude ^lib(transcribe|ggml.*)\.so.*$
 
 %global appid com.pais.handy
 
 Name:           handy
-Version:        0.10.2
-Release:        3%{?dist}
+Version:        0.10.3
+Release:        1%{?dist}
 Summary:        A free, open source, and extensible speech-to-text application that works completely offline
 SourceLicense:  MIT
 License:        %{sourcelicense} AND (BSD-3-Clause OR MIT OR Apache-2.0) AND (Apache-2.0 OR ISC OR MIT) AND Apache-2.0 AND MIT AND (0BSD OR Apache-2.0) AND (Apache-2.0 OR BSL-1.0) AND (MIT OR Apache-2.0 OR Zlib) AND (0BSD OR MIT OR Apache-2.0) AND CDLA-Permissive-2.0 AND Zlib AND MIT AND ((MIT OR Apache-2.0) AND Unicode-3.0) AND (Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT) AND Apache-2.0 AND MPL-2.0 AND Unicode-3.0 AND (CC0-1.0 OR MIT-0 OR Apache-2.0) AND (BSD-2-Clause OR Apache-2.0 OR MIT) AND Apache-2.0 AND ISC AND (BSD-3-Clause OR Apache-2.0) AND BSD-3-Clause AND MIT AND BSL-1.0 AND ISC AND ((Apache-2.0 OR MIT) AND BSD-3-Clause) AND BSD-3-Clause AND (MIT OR Apache-2.0 OR LGPL-2.1-or-later) AND (Unlicense OR MIT)

@@ -1,4 +1,4 @@
-%global commit e92100b9874c33aa8a1d6b27304a19758ca42e04
+%global commit e1435a3e1d80f13f0d6c9a17167d8df2e8d1510c
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 %global public_key RWQlAjJC23149WL2sEpT/l0QKy7hMIFhYdQOFy0Z7z7PbneUgvlsnYcV
 %global ver 1.4.1
@@ -6,18 +6,17 @@
 %global appid com.mitchellh.%{base_name}
 
 Name:           %{base_name}-tip
-Version:        202612070331
+Version:        202612091049
 Release:        1%{?dist}
 %if 0%{?fedora} <= 46
 Epoch:          1
 %endif
-Summary:        A fast, native terminal emulator written in Zig; this is the Tip (nightly) build.
+Summary:        A fast, native terminal emulator written in Zig; this is the Tip (nightly) build
 License:        MIT AND MPL-2.0 AND OFL-1.1 AND (WTFPL OR CC0-1.0) AND Apache-2.0
 URL:            https://%{base_name}.org
 Source0:        https://github.com/%{base_name}-org/%{base_name}/releases/download/tip/%{base_name}-source.tar.gz
 Source1:        https://github.com/%{base_name}-org/%{base_name}/releases/download/tip/%{base_name}-source.tar.gz.minisig
 Source2:        strip.sh
-Patch0:         %{base_name}-translate.patch
 BuildRequires:  anda-srpm-macros >= 0.2.15
 BuildRequires:  gettext
 BuildRequires:  gtk4-devel
@@ -54,11 +53,12 @@ Conflicts:      %{base_name}
 %if 0%{?fedora} <= 46
 Obsoletes:      %{base_name}-nightly <= 1.3.2~tip^20260812gitc54ec80
 %endif
+Obsoletes:      %{name}-devel < 202612090528-1
 Packager:       Gilver E. <roachy@fyralabs.com>
 
 # Work around a Zig 0.16.0 mislinking bug
 # I <3 Zig
-%global __strip %{S:2}
+%dnl %global __strip %{S:2}
 
 %description
 👻 Ghostty is a fast, feature-rich, and cross-platform terminal emulator that uses platform-native UI and GPU acceleration.
@@ -101,13 +101,6 @@ BuildArch:      noarch
 
 %description    zsh-completion
 Zsh shell completion for Ghostty.
-
-%package        devel
-Summary:        Development files for Ghostty.
-Requires:       %{name} = %{evr}
-
-%description    devel
-This package includes the development files for Ghostty.
 
 %package        kio
 Summary:        KIO support for Ghostty
@@ -199,43 +192,12 @@ BuildArch:      noarch
 %description    terminfo
 Ghostty's terminfo. Needed for basic terminal function.
 
-%package -n     libghostty-vt-tip
-Summary:        The libghostty-vt libraries
-%if 0%{?fedora} <= 46
-Obsoletes:      libghostty-vt-nightly <= 1.3.2~tip^20260812gitc54ec80
-%endif
-
-%description -n libghostty-vt-tip
-This package contains the libghostty-vt libraries, the first of many libghostty libraries in development.
-
-%package -n     libghostty-vt-tip-devel
-Summary:        Development files for libghostty-vt
-Requires:       libghostty-vt-tip = %{evr}
-%if 0%{?fedora} <= 46
-Obsoletes:      libghostty-vt-nightly-devel <= 1.3.2~tip^20260812gitc54ec80
-%endif
-
-%description -n libghostty-vt-tip-devel
-This package contains the libraries and header files that are needed for developing with libghostty-vt.
-
-%package -n     libghostty-vt-tip-static
-Summary:        Static files for libghostty-vt
-Requires:       libghostty-vt-tip = %{evr}
-
-%description -n libghostty-vt-tip-static
-This package contains the static files that are used for developing with libghostty-vt.
-
 %prep
 /usr/bin/minisign -V -m %{SOURCE0} -x %{SOURCE1} -P %{public_key}
 %setup -qn %{base_name}-%{ver}-main+%{shortcommit}
 
 %zig_prep
 ZIG_GLOBAL_CACHE_DIR="%{_zig_cache_dir}" ./nix/build-support/fetch-zig-cache.sh
-
-# Patch Ghostty's broken translate_c fork
-pushd zig-pkg/translate_c*
-%autopatch -p1
-popd
 
 %build
 
@@ -287,9 +249,6 @@ rm -rf %{buildroot}%{_datadir}/terminfo/g/%{base_name}
 %files zsh-completion
 %{zsh_completions_dir}/_%{base_name}
 
-%files devel
-%{_includedir}/ghostty/
-
 %files kio
 %{_datadir}/kio/servicemenus/%{appid}.desktop
 
@@ -319,17 +278,6 @@ rm -rf %{buildroot}%{_datadir}/terminfo/g/%{base_name}
 %{_datadir}/terminfo/g/%{base_name}
 %endif
 %{_datadir}/terminfo/x/xterm-%{base_name}
-
-%files -n libghostty-vt-tip
-%{_libdir}/libghostty-vt.so.*
-
-%files -n libghostty-vt-tip-devel
-%{_libdir}/libghostty-vt.so
-%{_datadir}/pkgconfig/libghostty-vt.pc
-
-%files -n libghostty-vt-tip-static
-%{_libdir}/libghostty-vt.a
-%{_datadir}/pkgconfig/libghostty-vt-static.pc
 
 %post
 %systemd_user_post app-%{appid}.service
