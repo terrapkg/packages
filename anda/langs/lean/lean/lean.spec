@@ -5,7 +5,7 @@
 %endif
 
 %global _cmake_generator 'Unix Makefiles'
-%global __cmake_builddir redhat-linux-build
+%global __cmake_builddir redhat-linux-build/stage1
 
 Name:           lean
 Summary:        Lean 4 programming language and theorem prover
@@ -32,6 +32,12 @@ Provides:       lean4
 
 %description
 %{summary}.
+
+%build -a
+%{__cmake} --build %{__cmake_builddir} --target stage2 %{?_smp_mflags}
+
+%install -a
+DESTDIR=%{buildroot} %{__cmake} --install %{__cmake_builddir}/stage2
 
 %files
 %doc README.md RELEASES.md
