@@ -30,6 +30,9 @@ BuildRequires: gcc-c++
 
 Provides:       lean4
 
+%description
+%{summary}.
+
 %files
 %doc README.md RELEASES.md
 %license LICENSE LICENSES
