@@ -4,7 +4,7 @@
 
 Name:           gale
 Version:        1.24.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        A modern mod manager for Thunderstore
 Packager:       Jan200101 <sentrycraft123@gmail.com>
 
@@ -25,7 +25,7 @@ A powerful mod manager for Thunderstore, built with Svelte and Tauri.
 
 %prep
 %autosetup -n %{name}-%{version}
-%tauri_prep
+%tauri_prep -u
 
 %build
 %{__pnpm} install --frozen-lockfile
@@ -69,6 +69,9 @@ rm -rf %{buildroot}%{_datadir}/cargo/registry
 %{_hicolordir}/*/apps/gale.png
 
 %changelog
+* Wed Dec 09 2026 Jan200101 <sentrycraft123@gmail.com> - 1.24.0-2
+- add locked cargo flag
+
 * Sat Aug 22 2026 Jan200101 <sentrycraft123@gmail.com> - 1.21.0-1
 - initial package
 
