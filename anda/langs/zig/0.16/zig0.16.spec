@@ -72,19 +72,19 @@
     --prefix "%{_prefix}" \
 }
 
-Name:           zig
+Name:           zig0.16
 Version:        0.16.0
 Release:        1%{?dist}
 Summary:        Programming language for maintaining robust, optimal, and reusable software
 
 # The minisign file references a specific archive name so we store for ease of use
-%global         archive_name %{name}-%{version}.tar.xz
+%global         archive_name zig-%{version}.tar.xz
 
 License:        MIT AND NCSA AND LGPL-2.1-or-later AND LGPL-2.1-or-later WITH GCC-exception-2.0 AND GPL-2.0-or-later AND GPL-2.0-or-later WITH GCC-exception-2.0 AND BSD-3-Clause AND Inner-Net-2.0 AND ISC AND LicenseRef-Fedora-Public-Domain AND GFDL-1.1-or-later AND ZPL-2.1
 URL:            https://ziglang.org
 Source0:        %{archive_name}
 Source1:        %{archive_name}.minisig
-Source2:        macros.%{name}
+Source2:        macros.zig
 
 # Remove native lib directories from rpath
 # this is unlikely to be upstreamed in its current state because upstream
@@ -182,7 +182,7 @@ This package contains common RPM macros for %{name}.
 %prep
 minisign -V -m %{SOURCE0} -x %{SOURCE1} -P %{public_key} -Q | grep -F "file:%{archive_name}"
 
-%autosetup -N
+%autosetup -N -n zig-%{version}
 %patch 0 -p1
 %if 0%{?rhel}
 %patch 1 -p1
@@ -250,7 +250,7 @@ install -D -pv -m 0644 -t %{buildroot}%{_mandir}/man1/ zig.1
 
 
 %if %{with macro}
-install -D -pv -m 0644 %{SOURCE2} %{buildroot}%{_rpmmacrodir}/macros.%{name}
+install -D -pv -m 0644 %{SOURCE2} %{buildroot}%{_rpmmacrodir}/macros.zig
 %endif
 
 %if %{with test}
@@ -263,11 +263,11 @@ install -D -pv -m 0644 %{SOURCE2} %{buildroot}%{_rpmmacrodir}/macros.%{name}
 %license LICENSE
 %{_bindir}/zig
 %if %{without bootstrap}
-%{_mandir}/man1/%{name}.1.*
+%{_mandir}/man1/zig.1.*
 %endif
 
 %files libs
-%{_prefix}/lib/%{name}
+%{_prefix}/lib/zig
 
 %if %{with docs}
 %files doc
@@ -278,7 +278,7 @@ install -D -pv -m 0644 %{SOURCE2} %{buildroot}%{_rpmmacrodir}/macros.%{name}
 
 %if %{with macro}
 %files rpm-macros
-%{_rpmmacrodir}/macros.%{name}
+%{_rpmmacrodir}/macros.zig
 %endif
 
 %changelog
