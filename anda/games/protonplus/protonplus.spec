@@ -1,7 +1,7 @@
 %define appid com.vysp3r.ProtonPlus
 
 Name:           protonplus
-Version:        0.6.9
+Version:        0.6.10
 Release:        1%{?dist}
 Summary:        A modern compatibility tools manager
 License:        GPL-3.0-or-later
@@ -23,6 +23,7 @@ BuildRequires:  pkgconfig(libarchive)
 BuildRequires:  pkgconfig(sdl3)
 BuildRequires:  pkgconfig(libnotify)
 BuildRequires:  pkgconfig(appstream)
+BuildRequires:  pkgconfig(yaml-0.1)
 BuildRequires:  desktop-file-utils
 
 Provides:       ProtonPlus

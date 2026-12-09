@@ -5,7 +5,7 @@
 %global zen_app_name    zen
 %global zendir          %{_libdir}/%{zen_app_name}
 %global brandingdir     browser/branding/release
-%global download_ver    1.25b
+%global download_ver    1.25.1b
 
 # Fedora rustc gives more than one valid target triple.
 # `x86_64-oe-linux-gnu` and `x86_64-unknown-linux-gnu` both agree with
@@ -31,8 +31,8 @@
 %global toolchain clang
 
 Name:           zen-browser
-Version:        1.25
-Release:        2%{?dist}
+Version:        1.25.1
+Release:        1%{?dist}
 Summary:        Calm and private web browser that is built on Firefox
 
 License:        MPL-2.0
@@ -45,6 +45,12 @@ Source3:        zen-browser-default-prefs.js
 Source4:        distribution.ini
 Source5:        policies.json
 Source6:        %{appid}.metainfo.xml
+
+# Fedora NSS disallows SHA-1, and some extenstions use SHA-1 for their PKCS#7 
+# signature. Official builds ship their own NSS with SHA-1 enabled, so this 
+# hack isn't an issue. 
+# More: https://bugzilla.redhat.com/show_bug.cgi?id=1908018
+Patch0:         firefox-nss-addon-hack.patch
 
 ExclusiveArch:  x86_64 aarch64
 
@@ -130,7 +136,7 @@ Welcome to a calmer internet.
 
 %prep
 
-%autosetup -c -n %{name}-%{version}
+%autosetup -c -p1 -n %{name}-%{version}
 
 %build
 export MOZBUILD_STATE_PATH="%{rpmbuilddir}/mozbuild"
@@ -317,5 +323,8 @@ done
 %{_metainfodir}/%{appid}.metainfo.xml
 
 %changelog
+* Fri Dec 4 2026 Riley Loo <dev@zackerthescar.com> - 1.25b
+- Apply NSS patch to allow some extensions that use SHA-1 signatures
+
 * Thu Sep 7 2026 Riley Loo <dev@zackerthescar.com> - 1.21.16b-1
 - Initial package

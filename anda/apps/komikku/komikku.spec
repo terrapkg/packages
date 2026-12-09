@@ -5,7 +5,7 @@
 %global pure_protobuf_version 2.0.0
 
 Name:           komikku
-Version:        51.5.0
+Version:        51.6.0
 %forgemeta
 Release:        1%{?dist}
 Summary:        A manga reader for GNOME
@@ -23,6 +23,7 @@ BuildRequires:  meson >= 0.59.0
 BuildRequires:  python3-devel >= 3.8
 BuildRequires:  blueprint-compiler
 BuildRequires:  cmake
+BuildRequires:  appstream
 
 BuildRequires:  pkgconfig(gobject-introspection-1.0) >= 1.35.9
 BuildRequires:  pkgconfig(gtk4) >= %{gtk4_version}

@@ -2,7 +2,7 @@
 %global npm_name @devcontainers/cli
 
 Name:           devcontainer
-Version:        0.91.0
+Version:        0.92.0
 Release:        1%{?dist}
 Summary:        Dev Containers CLI
 SourceLicense:  MIT

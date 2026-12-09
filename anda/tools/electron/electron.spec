@@ -1,6 +1,6 @@
 Name:			electron
 %electronmeta
-Version:		45.5.0
+Version:		45.7.0
 Release:		1%{?dist}
 Summary:		Build cross platform desktop apps with web technologies
 License:		%{electron_license}

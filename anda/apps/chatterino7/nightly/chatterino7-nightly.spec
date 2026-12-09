@@ -3,9 +3,9 @@
 %global name_pretty Chatterino7
 
 %global ver 2.5.6
-%global commit 910b01dd428c4ac042028708704278b93227491b
+%global commit 4858b0317ce7afe0145c20f57cbb462d93fe705a
 %global shortcommit %{sub %{commit} 1 7}
-%global commit_date 20261102
+%global commit_date 20261209
 
 Name:           chatterino7-nightly
 Version:        %{ver}^%{commit_date}git.%{shortcommit}

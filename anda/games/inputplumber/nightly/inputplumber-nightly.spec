@@ -1,9 +1,9 @@
 %global __brp_mangle_shebangs %{nil}
 
-%global commit 0f4b1995e9427463ac8af68ddcf316d07ca8a4dd
-%global commit_date 20261120
+%global commit 400d42c39fef529f5608fc16525f17314f74429d
+%global commit_date 20261208
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global ver v0.85.0
+%global ver v0.86.0
 
 Name:           inputplumber-nightly
 Version:        %{ver}^%{commit_date}git.%{shortcommit}

@@ -4,8 +4,8 @@
 %global ogcversion 1
 
 Name:           %{modulename}-kmod
-Version:        0.5.7
-Release:        5%{?dist}
+Version:        0.5.8
+Release:        1%{?dist}
 %if 0%{?fedora} <= 43 || 0%{?rhel} <= 10
 Epoch:          2
 %endif

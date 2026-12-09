@@ -11,8 +11,8 @@ the best option for high-fidelity document conversions for human consumption.
 }
 
 Name:			python-%{pypi_name}
-Version:		0.1.9
-Release:		2%{?dist}
+Version:		0.1.10
+Release:		1%{?dist}
 Summary:		Python tool for converting files to Markdown
 License:		MIT
 URL:			https://github.com/microsoft/markitdown
@@ -65,6 +65,7 @@ Requires:   python3-%{pypi_name} = %{evr}
 
 %prep
 %autosetup -n markitdown-%{version}
+sed -i 's/<3\.15/<3.16/' packages/markitdown/pyproject.toml
 
 %build
 pushd packages/%{pypi_name}

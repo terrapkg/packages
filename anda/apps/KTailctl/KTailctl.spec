@@ -1,5 +1,5 @@
 Name:       ktailctl
-Version:    0.22.4
+Version:    0.23.1
 Release:    1%{?dist}
 Summary:    A GUI to monitor and manage Tailscale on your Linux desktop
 License:    GPL-3.0-only
@@ -22,6 +22,7 @@ BuildRequires:  kf6-kirigami-addons-devel
 BuildRequires:  kf6-kirigami-devel
 BuildRequires:  kf6-knotifications-devel
 BuildRequires:  kf6-kwindowsystem-devel
+BuildRequires:  kf6-threadweaver-devel
 BuildRequires:  cmake(KF6IconThemes)
 BuildRequires:  qt6-qtbase-devel
 BuildRequires:  qt6-qtdeclarative-devel

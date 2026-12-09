@@ -8,7 +8,7 @@
 %bcond tests 1
 
 Name:           ghc-%{pkg_name}
-Version:        1.14.3.0
+Version:        1.14.4.0
 Release:        1%{?dist}
 Summary:        ExactPrint for GHC
 

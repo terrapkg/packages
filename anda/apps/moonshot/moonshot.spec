@@ -2,8 +2,8 @@
 %define appid com.fyralabs.moonshot
 
 Name:           moonshot
-Version:        1.0.2
-Release:        1%?dist
+Version:        1.0.3
+Release:        1%{?dist}
 Summary:        A beautiful cross-platform flashing tool
 License:        GPL-3.0-or-later
 URL:            https://github.com/FyraLabs/moonshot

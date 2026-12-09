@@ -1,7 +1,7 @@
-%global commit a36d4850f3c087bfef8a3552e2e15d72d97efdf4
+%global commit 9c4be0217f90527a842a388200f8ef0bd88dacdd
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global commit_date 20261130
-%global ver 1.32.0
+%global commit_date 20261209
+%global ver 1.33.0
 
 %bcond_with check
 %bcond_with debug_no_build
