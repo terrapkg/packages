@@ -198,32 +198,6 @@ BuildArch:      noarch
 %description    terminfo
 Ghostty's terminfo. Needed for basic terminal function.
 
-%package -n     libghostty-vt-tip
-Summary:        The libghostty-vt libraries
-%if 0%{?fedora} <= 46
-Obsoletes:      libghostty-vt-nightly <= 1.3.2~tip^20260812gitc54ec80
-%endif
-
-%description -n libghostty-vt-tip
-This package contains the libghostty-vt libraries, the first of many libghostty libraries in development.
-
-%package -n     libghostty-vt-tip-devel
-Summary:        Development files for libghostty-vt
-Requires:       libghostty-vt-tip = %{evr}
-%if 0%{?fedora} <= 46
-Obsoletes:      libghostty-vt-nightly-devel <= 1.3.2~tip^20260812gitc54ec80
-%endif
-
-%description -n libghostty-vt-tip-devel
-This package contains the libraries and header files that are needed for developing with libghostty-vt.
-
-%package -n     libghostty-vt-tip-static
-Summary:        Static files for libghostty-vt
-Requires:       libghostty-vt-tip = %{evr}
-
-%description -n libghostty-vt-tip-static
-This package contains the static files that are used for developing with libghostty-vt.
-
 %prep
 /usr/bin/minisign -V -m %{SOURCE0} -x %{SOURCE1} -P %{public_key}
 %setup -qn %{base_name}-%{ver}-main+%{shortcommit}
@@ -313,17 +287,6 @@ rm -rf %{buildroot}%{_datadir}/terminfo/g/%{base_name}
 %{_datadir}/terminfo/g/%{base_name}
 %endif
 %{_datadir}/terminfo/x/xterm-%{base_name}
-
-%files -n libghostty-vt-tip
-%{_libdir}/libghostty-vt.so.*
-
-%files -n libghostty-vt-tip-devel
-%{_libdir}/libghostty-vt.so
-%{_datadir}/pkgconfig/libghostty-vt.pc
-
-%files -n libghostty-vt-tip-static
-%{_libdir}/libghostty-vt.a
-%{_datadir}/pkgconfig/libghostty-vt-static.pc
 
 %post
 %systemd_user_post app-%{appid}.service
