@@ -1,7 +1,7 @@
-%global commit 136cb2d65ae3db0f1ad75d4f6d6a688d8688699c
+%global commit 22b21121e66f34140002a9d8651dbe0a684d3ac3
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global commitdate 20261107
-%global ver 0.2.3
+%global commitdate 20261209
+%global ver 0.3.0
 %define buildforkernels akmod
 %global debug_package %{nil}
 %global modulename hid-fanatecff

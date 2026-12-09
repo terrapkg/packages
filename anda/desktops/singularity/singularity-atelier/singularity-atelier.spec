@@ -1,5 +1,5 @@
-%global commit 4e7356a43481ff41b287556906aac0c7e5111535
-%global commit_date 20261015
+%global commit 3bd7b235e6965c33ad4b311260d9e70d68a85f12
+%global commit_date 20261209
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 
 Name:           singularity-atelier

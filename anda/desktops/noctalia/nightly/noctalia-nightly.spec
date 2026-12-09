@@ -1,10 +1,10 @@
 %global debug_package   %{nil}
 
-%global ver 5.5.0
+%global ver 5.7.0
 
-%global commit          b2a278271b2bbd4267ce4d16f3c38cc09a81029e
+%global commit          6465dad5b0eaf93e0c3f7150446a0994469ecdb8
 %global shortcommit     %(c=%{commit}; echo ${c:0:7})
-%global commitdate      20261117
+%global commitdate      20261209
 
 Name:   	noctalia-nightly
 Version:	%{ver}^%{commitdate}git.%{shortcommit}
@@ -137,7 +137,7 @@ done
 - Add wireplumber build requirement
 
 * Tue Jun 30 2026 Cypress Reed <cypress@fyralabs.com>
-- Add tomlplusplus as a sytem library
+- Add tomlplusplus as a system library
 
 * Wed Jun 24 2026 Cypress Reed <cypress@fyralabs.com>
 - Add desktop file and icon

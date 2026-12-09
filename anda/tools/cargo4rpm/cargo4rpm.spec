@@ -1,5 +1,5 @@
 Name:          cargo4rpm
-Version:       0.1.0
+Version:       0.1.1
 Release:       1%{?dist}
 Summary:       A cargo2rpm-like tool that works with Cargo instead of against it
 SourceLicense: EUPL-1.2
@@ -17,6 +17,8 @@ BuildRequires:  gcc
 %if %{defined rhel} && 0%{?rhel} <= 10
 BuildRequires:  rustup
 %endif
+BuildRequires:  pkgconfig(libcurl)
+BuildRequires:  pkgconfig(libgit2)
 BuildRequires:  pkgconfig(openssl)
 Packager:       Gilver E. <roachy@fyralabs.com>
 

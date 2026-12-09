@@ -1,8 +1,8 @@
 %global toolchain clang
 %global _pkg_extra_ldflags -fuse-ld=lld
-%global commit 03220f6b3043c6fd7785fbf0901d63f19ad19974
-%global ver 1.8.70
-%global commit_date 20261117
+%global commit 13dc0eb1222c037858df722cb0141ec436bb23b2
+%global ver 1.8.72
+%global commit_date 20261209
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 
 Name:          tdlib-nightly

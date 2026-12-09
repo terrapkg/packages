@@ -5,7 +5,7 @@
 %global zen_app_name    zen
 %global zendir          %{_libdir}/%{zen_app_name}
 %global brandingdir     browser/branding/release
-%global download_ver    1.24.2b
+%global download_ver    1.25.1b
 
 # Fedora rustc gives more than one valid target triple.
 # `x86_64-oe-linux-gnu` and `x86_64-unknown-linux-gnu` both agree with
@@ -31,7 +31,7 @@
 %global toolchain clang
 
 Name:           zen-browser
-Version:        1.24.2
+Version:        1.25.1
 Release:        1%{?dist}
 Summary:        Calm and private web browser that is built on Firefox
 
@@ -45,6 +45,12 @@ Source3:        zen-browser-default-prefs.js
 Source4:        distribution.ini
 Source5:        policies.json
 Source6:        %{appid}.metainfo.xml
+
+# Fedora NSS disallows SHA-1, and some extenstions use SHA-1 for their PKCS#7 
+# signature. Official builds ship their own NSS with SHA-1 enabled, so this 
+# hack isn't an issue. 
+# More: https://bugzilla.redhat.com/show_bug.cgi?id=1908018
+Patch0:         firefox-nss-addon-hack.patch
 
 ExclusiveArch:  x86_64 aarch64
 
@@ -130,7 +136,7 @@ Welcome to a calmer internet.
 
 %prep
 
-%autosetup -c -n %{name}-%{version}
+%autosetup -c -p1 -n %{name}-%{version}
 
 %build
 export MOZBUILD_STATE_PATH="%{rpmbuilddir}/mozbuild"
@@ -257,9 +263,13 @@ echo 'ac_add_options --enable-eme=widevine' >> .mozconfig
 echo "mk_add_options MOZ_MAKE_FLAGS=\"-j%{_smp_build_ncpus}\"" >> .mozconfig
 
 ./mach build
+./mach package-multi-locale --locales $(find browser/locales -mindepth 1 -maxdepth 1 -type d ! -name en-US -printf '%%f\n' | sort)
 
 %install
+export MOZ_CHROME_MULTILOCALE="$(find browser/locales -mindepth 1 -maxdepth 1 -type d ! -name en-US -printf '%%f\n' | sort | xargs)"
 DESTDIR=%{buildroot} ./mach install
+
+unzip -p %{buildroot}%{zendir}/omni.ja res/multilocale.txt | grep -qw de
 
 # Strip internal updater - Terra manages updates.
 %{__rm} -f %{buildroot}%{zendir}/updater \
@@ -313,5 +323,8 @@ done
 %{_metainfodir}/%{appid}.metainfo.xml
 
 %changelog
+* Fri Dec 4 2026 Riley Loo <dev@zackerthescar.com> - 1.25b
+- Apply NSS patch to allow some extensions that use SHA-1 signatures
+
 * Thu Sep 7 2026 Riley Loo <dev@zackerthescar.com> - 1.21.16b-1
 - Initial package

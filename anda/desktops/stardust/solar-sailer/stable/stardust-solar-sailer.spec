@@ -2,8 +2,8 @@
 %global __brp_mangle_shebangs_exclude_from ^/usr/src/.*$
 
 Name:           stardust-xr-solar-sailer
-Version:        0.53.0.rc.1
-Release:        1%{?dist}
+Version:        0.52.0
+Release:        2%{?dist}
 Summary:        Glide through space! This play space mover allows you to fly by dragging the space with momentum!
 URL:            https://github.com/StardustXR/solar-sailer
 Source0:        %url/archive/refs/tags/%version.tar.gz
@@ -22,12 +22,14 @@ Packager:       Owen Zimmerman <owen@fyralabs.com>
 %cargo_prep_online
 
 %build
+export STARDUST_RES_PREFIXES=%_datadir
 %cargo_build
 
 %install
-mkdir -p %{buildroot}%{_datadir}/%{name}/solar_sailer
-%cargo_install
-install -Dm644 res/solar_sailer/move_icon.glb %{buildroot}%{_datadir}/%{name}/solar_sailer/move_icon.glb
+%terra_cargo_install
+install -Dm644 data/org.stardustxr.SolarSailer.desktop -t %buildroot%_datadir/applications/
+install -Dm644 data/org.stardustxr.SolarSailer.metainfo.xml -t %buildroot%_metainfodir/
+install -Dm644 data/org.stardustxr.SolarSailer/* -t %buildroot%_datadir/org.stardustxr.SolarSailer/
 %{cargo_license_online} > LICENSE.dependencies
 
 %files
@@ -35,7 +37,9 @@ install -Dm644 res/solar_sailer/move_icon.glb %{buildroot}%{_datadir}/%{name}/so
 %license LICENSE
 %license LICENSE.dependencies
 %_bindir/solar-sailer
-%{_datadir}/%{name}/solar_sailer/move_icon.glb
+%_datadir/org.stardustxr.SolarSailer/
+%_datadir/applications/org.stardustxr.SolarSailer.desktop
+%_metainfodir/org.stardustxr.SolarSailer.metainfo.xml
 
 %changelog
 * Sat Jan 03 2026 Owen Zimmerman <owen@fyralabs.com>

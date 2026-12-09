@@ -5,9 +5,9 @@
 %global _version 0.14.0b2
 
 Name:			python-%{pypi_name}
-Version:		0.17.0
+Version:		0.17.1
 Release:		1%{?dist}
-Summary:		Python binding for curl-impersonate fork via cffi..
+Summary:		Python binding for curl-impersonate fork via cffi
 License:		MIT
 URL:			https://github.com/lexiforest/curl_cffi
 Source0:                %{pypi_source}
@@ -32,6 +32,7 @@ Provides:       %{pypi_name}
 
 %prep
 %autosetup -n %{pypi_name}-%{version}
+%pyproject_patch_dependency certifi:drop_constraints
 
 %build
 %pyproject_wheel

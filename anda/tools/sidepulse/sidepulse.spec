@@ -1,5 +1,5 @@
-%global commit 1e60d9164a46a49f23370987388824caf73ebbdf
-%global commit_date 20261117
+%global commit 43d01f2c0adccfbbbfb4eacc5ec067fef537cd77
+%global commit_date 20261208
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 
 %define _python_dist_allow_version_zero 1
