@@ -61,9 +61,9 @@ ls -al
 ls
 ls # For good measure...
 echo "Copying over files..."
-install -Dpm755 build/jadx/bin/jadx -t %{buildroot}%{_datadir}/java/%{name}/bin
-install -Dpm755 build/jadx/bin/jadx-gui -t %{buildroot}%{_datadir}/java/%{name}/bin
-install -Dpm644 build/jadx/lib/jadx-%{version}-all.jar %{buildroot}%{_datadir}/java/%{name}/lib
+install -Dpm755 build/jadx/bin/jadx -t %{buildroot}%{_datadir}/java/%{name}/bin/jadx
+install -Dpm755 build/jadx/bin/jadx-gui -t %{buildroot}%{_datadir}/java/%{name}/bin/jadx-gui
+install -Dpm644 build/jadx/lib/jadx-%{version}-all.jar %{buildroot}%{_datadir}/java/%{name}/lib/jadx-%{version}-all.jar
 install -Dpm644 jadx-gui/src/main/resources/logos/jadx-logo.svg %{buildroot}%{_datadir}/icons/hicolor/scalable/apps/jadx.svg
 install -Dpm644 jadx-gui/src/main/resources/logos/jadx-logo-16px.png %{buildroot}%{_datadir}/icons/hicolor/16x16/apps/jadx.png
 install -Dpm644 jadx-gui/src/main/resources/logos/jadx-logo-32px.png %{buildroot}%{_datadir}/icons/hicolor/32x32/apps/jadx.png
@@ -76,6 +76,8 @@ mv contrib/%{name}-gui.desktop contrib/com.github.skylot.jadx.desktop
 # ...does renaming even matter here..??
 %desktop_file_install contrib/com.github.skylot.jadx.desktop
 %terra_appstream -o %{SOURCE1}
+echo "Heyyyyyyyyyyyyyyyy buddyyyy"
+ls -al /builddir/build/BUILD/jadx-1.5.7-build/BUILDROOT/usr/share/java/jadx/lib/
 
 %files
 %license build/jadx/LICENSE
