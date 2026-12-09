@@ -35,16 +35,31 @@ Provides:       lean4
 %description
 %{summary}.
 
+%package devel
+%pkg_devel_files
+
 %build -a
 %{__cmake} --build %{__cmake_builddir} --target stage2 %{?_smp_mflags}
 
 %install
 DESTDIR=%{buildroot} %{__cmake} --install %{__cmake_builddir}/stage2 --prefix %{_prefix}
+rm -rf %{buildroot}/usr/LICENSE
+rm -rf %{buildroot}/usr/LICENSES
 
 %files
 %doc README.md RELEASES.md
 %license LICENSE LICENSES
-%dnl %{_bindir}/lean
+%{_bindir}/lean
+%{_bindir}/cadical
+%{_bindir}/lake
+%{_bindir}/leanc
+%{_bindir}/leanchecker
+%{_bindir}/leanexport
+%{_bindir}/leanir
+%{_bindir}/leanmake
+%{_bindir}/leantar
+%{_prefix}/src/lean/
+%{_prefix}/lib/lean/
 
 %changelog
 * Tue Dec 08 2026 Owen Zimmerman <owen@fyralabs.com> - 4.36.0-1
