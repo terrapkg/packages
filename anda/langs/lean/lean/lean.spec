@@ -58,7 +58,7 @@ rm -rf %{buildroot}/usr/LICENSES
 %{_bindir}/leanir
 %{_bindir}/leanmake
 %{_bindir}/leantar
-%{_prefix}/src/lean/
+%{_usrsrc}/lean/
 %{_prefix}/lib/lean/
 
 %changelog
