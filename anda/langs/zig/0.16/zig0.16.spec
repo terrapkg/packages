@@ -84,7 +84,7 @@ License:        MIT AND NCSA AND LGPL-2.1-or-later AND LGPL-2.1-or-later WITH GC
 URL:            https://ziglang.org
 Source0:        %{archive_name}
 Source1:        %{archive_name}.minisig
-Source2:        macros.%{name}
+Source2:        macros.zig
 
 # Remove native lib directories from rpath
 # this is unlikely to be upstreamed in its current state because upstream
