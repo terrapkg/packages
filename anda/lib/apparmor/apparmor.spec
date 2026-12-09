@@ -1,6 +1,6 @@
 %{?python_enable_dependency_generator}
 
-%global normver v6.0.0-alpha4
+%global normver v6.0.0-alpha5
 %global __arch_install_post /bin/true
 %global _sbindir /usr/sbin
 
@@ -14,8 +14,8 @@
 %bcond_with tests
 
 Name:           apparmor
-Version:        6.0.0~alpha4
-Release:        2%{?dist}
+Version:        6.0.0~alpha5
+Release:        1%{?dist}
 Summary:        AppArmor userspace components
 
 %define baseversion %(echo %{version} | cut -d. -f-2)
