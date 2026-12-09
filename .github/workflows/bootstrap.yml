@@ -18,6 +18,11 @@ jobs:
     container:
       image: registry.fedoraproject.org/fedora-minimal:${{ matrix.version }}
       options: --cap-add=SYS_ADMIN --privileged
+    defaults:
+      run:
+        shell: bash
+    env:
+      GLOBIGNORE: "*-debuginfo-*.rpm:*-debugsource-*.rpm"
     steps:
       - name: Install repositories
         run: |
@@ -45,7 +50,7 @@ jobs:
           dnf5 install -y ./anda-build/rpm/rpms/anda-*.rpm
 
       - name: Install build dependencies
-        run: dnf5 builddep -y anda/terra/{mock-configs,srpm-macros,appstream-helper,cli-tools}/*.spec anda/{buildsys/anda,tools/subatomic,tools/cargo4rpm}/*.spec
+        run: dnf5 builddep -y anda/terra/{mock-configs,srpm-macros,appstream-helper,cli-tools}/*.spec anda/{buildsys/anda,tools/subatomic,tools/cargo4rpm}/*.spec anda/langs/haskell/ghc-rozbir/*.spec
 
       - name: Install Anda
         run: |
@@ -61,7 +66,7 @@ jobs:
           anda build -D "vendor Terra" -rrpmbuild anda/terra/mock-configs/pkg
 
       - name: Build cargo4rpm
-        run: anda build -D "vendor Terra" -rrpmbuild anda/tools/cargo4rpm
+        run: anda build -D "vendor Terra" -rrpmbuild anda/tools/cargo4rpm/pkg
 
       - name: Build terra-cli-tools
         run: anda build -D "vendor Terra" -rrpmbuild anda/terra/cli-tools/pkg
@@ -78,8 +83,18 @@ jobs:
       - name: Build terra-appstream-helper
         run: anda build -D "vendor Terra" -rrpmbuild anda/terra/appstream-helper/pkg
 
-      - name: Build terra-scripts
-        run: anda build -D "vendor Terra" -rrpmbuild anda/terra/terra-scripts/pkg
+      - name: Build terra-cli-tools
+        run: anda build -D "vendor Terra" -rrpmbuild anda/terra/cli-tools/pkg
+
+      - name: Build and install rozbir
+        run: |
+          anda build -D "vendor Terra" -rrpmbuild anda/langs/haskell/ghc-rozbir/pkg
+          dnf5 install -y ./anda-build/rpm/rpms/ghc-rozbir*.rpm
+
+      - name: Build oglyad
+        run: |
+          dnf5 builddep -y anda/terra/oglyad/*.spec
+          anda build -D "vendor Terra" -rrpmbuild anda/terra/oglyad/pkg
 
       - name: Build Subatomic
         run: anda build -D "vendor Terra" -rrpmbuild anda/tools/subatomic/pkg

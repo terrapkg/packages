@@ -6,7 +6,7 @@
 
 Name:			%{pypi_name}
 Version:		%sanitized_ver
-Release:		1%{?dist}
+Release:		2%{?dist}
 Summary:		The code of the Arduino App Lab Bricks
 License:		MPL-2.0
 URL:			https://github.com/arduino/app-bricks-py
@@ -41,7 +41,7 @@ Summary:        %{summary}
 %{?python_provide:%python_provide python3-%{pypi_name}}
 
 %description -n python3-%{pypi_name}
-Python libaries for Arduino App Lab Bricks
+Python libraries for Arduino App Lab Bricks
 
 %prep
 %autosetup -C

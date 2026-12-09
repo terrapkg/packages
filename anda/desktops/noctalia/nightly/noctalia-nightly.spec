@@ -1,10 +1,10 @@
 %global debug_package   %{nil}
 
-%global ver 5.4.1
+%global ver 5.6.0
 
-%global commit          8e848bc0076853d775cfb43d41b46d986ec6b36d
+%global commit          6025fe656ae5252df03e668aa072f4f1b9a13b5c
 %global shortcommit     %(c=%{commit}; echo ${c:0:7})
-%global commitdate      20261109
+%global commitdate      20261207
 
 Name:   	noctalia-nightly
 Version:	%{ver}^%{commitdate}git.%{shortcommit}
@@ -57,8 +57,7 @@ BuildRequires:  pkgconfig(libjxl)
 BuildRequires:  pkgconfig(libical)
 BuildRequires:  pkgconfig(sndfile)
 
-Provides:       desktop-notification-daemon
-Provides:       PolicyKit-authentication-agent
+Provides:       PolicyKit-authentication-agent = %{evr}
 
 Requires:       hicolor-icon-theme
 Requires:       dejavu-sans-fonts
@@ -112,6 +111,7 @@ done
 %{_appsdir}/dev.noctalia.Noctalia.desktop
 %{_appsdir}/dev.noctalia.Noctalia.Annotator.desktop
 %{_scalableiconsdir}/noctalia.svg
+%{_libexecdir}/noctalia/noctalia-pam-helper
 
 %changelog
 * Sat Oct 24 2026 Owen Zimmerman <owen@fyralabs.com>
@@ -137,7 +137,7 @@ done
 - Add wireplumber build requirement
 
 * Tue Jun 30 2026 Cypress Reed <cypress@fyralabs.com>
-- Add tomlplusplus as a sytem library
+- Add tomlplusplus as a system library
 
 * Wed Jun 24 2026 Cypress Reed <cypress@fyralabs.com>
 - Add desktop file and icon

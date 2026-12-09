@@ -2,8 +2,8 @@
 %global __brp_mangle_shebangs_exclude_from ^/usr/src/.*$
 
 Name:           stardust-xr-flatland
-Version:        0.53.0.rc.1
-Release:        2%{?dist}
+Version:        0.52.0
+Release:        3%{?dist}
 Epoch:          1
 Summary:        Flatland for Stardust XR
 URL:            https://github.com/StardustXR/flatland
@@ -23,19 +23,22 @@ Packager:       Owen Zimmerman <owen@fyralabs.com>
 %cargo_prep_online
 
 %build
+export STARDUST_RES_PREFIXES=%_datadir
+%cargo_build
 
 %install
-export STARDUST_RES_PREFIXES=%_datadir
-%cargo_install
-
-mkdir -p %buildroot%_datadir
-cp -r res/* %buildroot%_datadir/
+%terra_cargo_install
+install -Dm644 data/org.stardustxr.Flatland.desktop -t %buildroot%_datadir/applications/
+install -Dm644 data/org.stardustxr.Flatland.metainfo.xml -t %buildroot%_metainfodir/
+install -Dm644 data/org.stardustxr.Flatland/* -t %buildroot%_datadir/org.stardustxr.Flatland/
 %{cargo_license_online} > LICENSE.dependencies
 
 
 %files
 %_bindir/flatland
-%_datadir/flatland/
+%_datadir/org.stardustxr.Flatland/
+%_datadir/applications/org.stardustxr.Flatland.desktop
+%_metainfodir/org.stardustxr.Flatland.metainfo.xml
 %license LICENSE
 %license LICENSE.dependencies
 %doc README.md

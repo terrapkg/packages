@@ -1,5 +1,5 @@
-%global commit 4ffed0c5d6171c7758356c9fbb76357d0009684e
-%global commit_date 20261109
+%global commit dfd3ec383b518324f18730cb75e15af49faaf68e
+%global commit_date 20261206
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 
 %global pypi_name types-colorama
@@ -24,7 +24,7 @@ Packager:	    Owen Zimmerman <owen@fyralabs.com>
 Summary:        %{summary}
 Provides:       types-colorama
 Provides:       python%{python3_pkgversion}dist(types-colorama)
-Provides:       python3.13dist(types-colorama)
+Provides:       python%{python3_version}dist(types-colorama)
 %{?python_provide:%python_provide python3-%{pypi_name}}
 
 %description -n python3-%{pypi_name}

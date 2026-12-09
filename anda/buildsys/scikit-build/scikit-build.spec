@@ -2,7 +2,7 @@
 %global _desc Improved build system generator for Python C/C++/Fortran/Cython extensions.
 
 Name:			python-%{pypi_name}
-Version:		0.19.1
+Version:		1.0.0
 Release:		1%{?dist}
 Summary:		Improved build system generator for Python C/C++/Fortran/Cython extensions
 License:		MIT

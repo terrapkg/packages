@@ -1,8 +1,8 @@
 %global debug_package %{nil}
-%global raw_version 0.0-4298-g085eef05
+%global raw_version 0.0-4306-g230db676
 
 Name:        verible
-Version:     0.0~4298~g085eef05
+Version:     0.0~4306~g230db676
 Release:     1%{?dist}
 Summary:     SystemVerilog development tool suite, including a parser, formatter, linter, and language server
 License:     Apache

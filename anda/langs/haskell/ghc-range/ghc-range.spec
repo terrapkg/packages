@@ -5,7 +5,7 @@
 %global pkgver %{pkg_name}-%{version}
 %{?haskell_setup}
 
-# testsuite missing deps: test-framework-quickcheck2 doctest
+%bcond tests 1
 
 Name:           ghc-%{pkg_name}
 Version:        1.0.0.0
@@ -22,21 +22,30 @@ Source0:        https://hackage.haskell.org/package/%{pkgver}/%{pkgver}.tar.gz
 BuildRequires:  ghc-rpm-macros
 BuildRequires:  ghc-Cabal-devel
 BuildRequires:  ghc-base-devel
+BuildRequires:  ghc-containers-devel
 BuildRequires:  ghc-deepseq-devel
 BuildRequires:  ghc-free-devel
 BuildRequires:  ghc-parsec-devel
 %if %{with ghc_prof}
 BuildRequires:  ghc-base-prof
+BuildRequires:  ghc-containers-prof
 BuildRequires:  ghc-deepseq-prof
 BuildRequires:  ghc-free-prof
 BuildRequires:  ghc-parsec-prof
+%endif
+%if %{with tests}
+BuildRequires:  ghc-QuickCheck-devel
+BuildRequires:  ghc-doctest-devel
+BuildRequires:  ghc-random-devel
+BuildRequires:  ghc-test-framework-devel
+BuildRequires:  ghc-test-framework-quickcheck2-devel
 %endif
 # End cabal-rpm deps
 
 Packager:       Owen Zimmerman <owen@fyralabs.com>
 
 %description
-The range library alows the use of performant and versatile ranges in your
+The range library allows the use of performant and versatile ranges in your
 code. It supports bounded and unbounded ranges, ranges in a nested manner (like
 library versions), an efficient algebra of range computation and even a
 simplified interface for ranges for the common cases. This library is far more
@@ -97,6 +106,12 @@ This package provides the Haskell %{pkg_name} profiling library.
 # Begin cabal-rpm install
 %ghc_lib_install
 # End cabal-rpm install
+
+
+%check
+%if %{with tests}
+%cabal_test
+%endif
 
 
 %files -f %{name}.files

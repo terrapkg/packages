@@ -1,7 +1,7 @@
-%global commit c0347f11c377181c31eb3bfbf5810719438a2541
+%global commit 4df025e63d5005306ac78443f9ed2230d1d4e502
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global commitdate 20261108
-%global ver 1.1.4
+%global commitdate 20261205
+%global ver 1.1.5
 
 %global toolchain clang
 %undefine __brp_mangle_shebangs

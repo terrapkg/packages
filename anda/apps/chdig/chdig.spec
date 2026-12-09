@@ -1,7 +1,7 @@
 %undefine __brp_mangle_shebangs
 
 Name:           chdig
-Version:        26.10.1
+Version:        26.11.1
 Release:        1%{?dist}
 Summary:        Dig into ClickHouse with TUI interface
 URL:            https://github.com/azat/chdig
@@ -32,4 +32,4 @@ install -Dm755 target/rpm/chdig %{buildroot}%{_bindir}/chdig
 
 %changelog
 * Fri Nov 14 2025 Owen Zimmerman <owen@fyralabs.com>
-- Intial Commit
+- Initial Commit

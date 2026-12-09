@@ -1,50 +1,57 @@
-%global commit c0138d9067d6a779c753aa7da72ce85d44f528da
-%global commit_date 20260527
-%global shortcommit %(c=%{commit}; echo ${c:0:7})
-
 Name:           mangobar
-Version:        0~%{commit_date}git.%{shortcommit}
+Version:        0.2.3
 Release:        1%{?dist}
-Summary:        A suckless-esc bar for mangowc
-URL:            https://github.com/Gur0v/mangobar
-Source0:        %{url}/archive/%{commit}/mangobar-%{commit}.tar.gz
-SourceLicense:  GPL-3.0-or-later
-License:        %{sourcelicense} AND (Apache-2.0 OR MIT) AND MIT AND GPL-3.0 AND (Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT) AND Apache-2.0 AND (Unlicense OR MIT)
+Summary:        A Wayland status bar for mangowm
+URL:            https://github.com/mangowm/mangobar
+Source0:        %{url}/archive/%{version}/mangobar-%{version}.tar.gz
+License:        GPL-3.0-only
 
-BuildRequires:  rust
-BuildRequires:  cargo-rpm-macros
-BuildRequires:  gtk4
-BuildRequires:  gtk4-devel
-BuildRequires:  gtk4-layer-shell
-BuildRequires:  gtk4-layer-shell-devel
-BuildRequires:  gdk-pixbuf2
+BuildRequires:  gcc
+BuildRequires:  meson
+BuildRequires:  ninja-build
+BuildRequires:  pkgconf-pkg-config
+BuildRequires:  python3
+BuildRequires:  cjson-devel
+BuildRequires:  wayland-devel
+BuildRequires:  wayland-protocols-devel
+BuildRequires:  fcft-devel
+BuildRequires:  tllist-devel
+BuildRequires:  pixman-devel
+BuildRequires:  cairo-devel
+BuildRequires:  pango-devel
+BuildRequires:  pulseaudio-libs-devel
+BuildRequires:  systemd-devel
 BuildRequires:  gdk-pixbuf2-devel
-BuildRequires:  wireplumber
+BuildRequires:  libxkbcommon-devel
 
-Suggests: mangowm
+Suggests:       mangowm
 Packager:       Its-J <jonah@fyralabs.com>
 
 %description
-%{summary}.
+A Wayland status bar for mangowm, built on wlr-layer-shell, with a
+StatusNotifierItem system tray and CSS-based styling.
 
 %prep
-%autosetup -n mangobar-%{commit}
-%cargo_prep_online
+%autosetup -n mangobar-%{version}
+
+%conf
+%meson
 
 %build
-%cargo_build
+%meson_build
 
 %install
-install -Dm 755 target/rpm/mangobar %{buildroot}%{_bindir}/mangobar
-%cargo_license_summary_online
-%{cargo_license_online} > LICENSE.dependencies
+%meson_install
 
 %files
 %{_bindir}/mangobar
 %license LICENSE
-%license LICENSE.dependencies
-%doc README.md
+%doc README.md config.jsonc style.css.example
 
 %changelog
+* Tue Dec 01 2026 Sander van Rossem <sander@maxserv.com> - 0.2.3-1
+- Move to new upstream repository mangowm/mangobar
+- Switch from nightly commits to tagged releases
+
 * Sat May 23 2026 Its-J <jonah@fyralabs.com>
 - Package mangobar

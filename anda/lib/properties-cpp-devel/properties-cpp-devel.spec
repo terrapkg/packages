@@ -1,17 +1,16 @@
 %global forgeurl https://gitlab.com/ubports/development/core/lib-cpp/properties-cpp
-%global commit 7dd9ec00d061d822d259c7477cb12f79d0e1eadd
+%global tag 0.0.4
 %forgemeta
 %define debug_package %{nil}
 
 Name:           properties-cpp-devel
-Version:        0.0.2
-Release:        %autorelease
+Version:        0.0.4
+Release:        1%{?dist}
 Summary:        A very simple convenience library for handling properties and signals in C++11
 
 License:        LGPL-3.0
 URL:            https://gitlab.com/ubports/development/core/lib-cpp/properties-cpp
-Source0:        %{url}/-/archive/%commit/properties-cpp-%commit.tar.gz
-Patch0:         https://gitlab.com/ubports/development/core/lib-cpp/properties-cpp/-/commit/21b42a02ccf5346e158c5202b858eaa0e8e0a0f0.patch
+Source0:        %{url}/-/archive/%version/properties-cpp-%version.tar.gz
 
 BuildRequires: cmake
 BuildRequires: pkgconfig
@@ -33,7 +32,7 @@ BuildArch: noarch
 This package contains documentation files for properties-cpp-devel.
 
 %prep
-%autosetup -n properties-cpp-%commit -p1
+%autosetup -n properties-cpp-%version
 
 %build
 %cmake
@@ -56,6 +55,7 @@ This package contains documentation files for properties-cpp-devel.
 %{_docdir}/properties-cpp/html/*.html
 %{_docdir}/properties-cpp/html/*.map
 %{_docdir}/properties-cpp/html/*.css
+%{_docdir}/properties-cpp/html/*.cmapx
 %{_docdir}/properties-cpp/html/*.png
 %{_docdir}/properties-cpp/html/*.js
 %{_docdir}/properties-cpp/html/*.md5
