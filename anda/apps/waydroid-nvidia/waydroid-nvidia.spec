@@ -18,7 +18,7 @@ Version:        0.4.0
 
 Release:        1%{?dist}
 Summary:        Waydroid with NVIDIA GPU acceleration
-License:        GPL-3.0-or-later AND MIT
+License:        MIT AND GPL-3.0-or-later AND Apache-2.0 AND BSD-3-Clause
 URL:            https://github.com/Shiro836/waydroid-nvidia
 Packager:       Kyle Gospodnetich <me@kylegospodneti.ch>
 Source0:        %{url}/archive/refs/tags/%{tag}.tar.gz
@@ -95,10 +95,6 @@ pushd waydroid-%{waydroid_commit}
 cmp ../waydroid/nvidia_native.py tools/helpers/nvidia_native.py
 # The rootfs SELinux context comes from rootfs_context() (0001-nvidia-integration); do not pin
 # context= here, or every mount carries it twice and the "no context" fallback is lost.
-# Fedora has no AppArmor: drop lxc.apparmor.profile from the shipped LXC configs and the
-# get_apparmor_status() branch (replaces the old no-apparmor.patch).
-sed -i '/^lxc\.aa_profile = unconfined$/d; /^lxc\.apparmor\.profile = unconfined$/d' data/configs/config_1 data/configs/config_3
-sed -i '/^    if get_apparmor_status(args):$/,+2d' tools/helpers/lxc.py
 popd
 
 mkdir host guest SELinux
@@ -109,13 +105,6 @@ cp %{SOURCE5} %{SOURCE7} SELinux/
 cp waydroid-%{waydroid_commit}/LICENSE LICENSE.waydroid
 
 %build
-pushd waydroid-%{waydroid_commit}
-# Require users to select OTA channels explicitly.
-sed -i -e '/"system_channel":/ s/: ".*"/: ""/' tools/config/__init__.py
-sed -i -e '/"vendor_channel":/ s/: ".*"/: ""/' tools/config/__init__.py
-sed -i -e '/options: OTA channel URL/ s/default is Official OTA server/mandatory/' tools/helpers/arguments.py
-popd
-
 %{__make} -C SELinux NAME=%{selinuxtype} -f /usr/share/selinux/devel/Makefile
 
 %install
@@ -253,9 +242,13 @@ udevadm trigger --subsystem-match=drm > /dev/null 2>&1 || :
 %changelog
 * Mon Dec 07 2026 nklowns <nklowns@users.noreply.github.com> - 0.4.0-1
 - Bump to v0.4.0: nvidia-prolapse is the default mode, with glibc-shim and venus selectable
-- Drop 0001-source-native-execstartpre.patch (fixed upstream in #46)
+- Drop 0001-source-native-execstartpre.patch (fixed upstream in Shiro836/waydroid-nvidia#46)
 - Require e2fsprogs (debugfs) and util-linux (unshare) for the driver gates
 - Assert the native bundle, wd-native and the vendor image in %check
+- Install the release's own 70-waydroid-nvidia-gpu.rules instead of a local copy
+- Drop the inline AppArmor edits: 0.4.0's drop_unsupported_apparmor() keeps the key only when the host LXC parses it
+- Restore the upstream OTA channel defaults: setup runs `waydroid init` without -c/-v, and so does its own advice
+- List the bundled permissive licenses (Apache-2.0, BSD-3-Clause) in License
 * Mon Nov 09 2026 nklowns <nklowns@users.noreply.github.com> - 0.2.0-1
 - Package the nvidia-prolapse default mode: native bundle, vendor image, OTA channel
 - Apply waydroid/0001-lxc-nvidia-native-mounts.patch and install the nvidia_native helper
