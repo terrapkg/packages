@@ -57,7 +57,7 @@ Packager:       Gilver E. <roachy@fyralabs.com>
 
 # Work around a Zig 0.16.0 mislinking bug
 # I <3 Zig
-%global __strip %{S:2}
+%dnl %global __strip %{S:2}
 
 %description
 👻 Ghostty is a fast, feature-rich, and cross-platform terminal emulator that uses platform-native UI and GPU acceleration.
@@ -282,7 +282,7 @@ rm -rf %{buildroot}%{_datadir}/terminfo/g/%{base_name}
 %{zsh_completions_dir}/_%{base_name}
 
 %files devel
-%{_includedir}/ghostty/
+%dnl %{_includedir}/ghostty/
 
 %files kio
 %{_datadir}/kio/servicemenus/%{appid}.desktop
