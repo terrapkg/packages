@@ -25,8 +25,8 @@
 %endif
 
 Name:           librewolf
-Version:        161.0.1
-Release:        2%{?dist}
+Version:        162.0
+Release:        1%{?dist}
 Summary:        Custom version of Firefox focused on privacy, security and freedom
 
 License:        MPL-2.0
