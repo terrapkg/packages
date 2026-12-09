@@ -53,6 +53,7 @@ Conflicts:      %{base_name}
 %if 0%{?fedora} <= 46
 Obsoletes:      %{base_name}-nightly <= 1.3.2~tip^20260812gitc54ec80
 %endif
+Obsoletes:      %{name}-devel < 202612090528-1
 Packager:       Gilver E. <roachy@fyralabs.com>
 
 # Work around a Zig 0.16.0 mislinking bug
@@ -100,13 +101,6 @@ BuildArch:      noarch
 
 %description    zsh-completion
 Zsh shell completion for Ghostty.
-
-%package        devel
-Summary:        Development files for Ghostty
-Requires:       %{name} = %{evr}
-
-%description    devel
-This package includes the development files for Ghostty.
 
 %package        kio
 Summary:        KIO support for Ghostty
@@ -254,9 +248,6 @@ rm -rf %{buildroot}%{_datadir}/terminfo/g/%{base_name}
 
 %files zsh-completion
 %{zsh_completions_dir}/_%{base_name}
-
-%files devel
-%dnl %{_includedir}/ghostty/
 
 %files kio
 %{_datadir}/kio/servicemenus/%{appid}.desktop
