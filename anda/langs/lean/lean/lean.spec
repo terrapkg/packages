@@ -60,6 +60,7 @@ rm -rf %{buildroot}/usr/LICENSES
 %{_bindir}/leantar
 %{_usrsrc}/lean/
 %{_prefix}/lib/lean/
+%{_datadir}/lean/
 
 %changelog
 * Tue Dec 08 2026 Owen Zimmerman <owen@fyralabs.com> - 4.36.0-1
