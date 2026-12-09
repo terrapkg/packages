@@ -17,6 +17,7 @@ Packager:       Owen Zimmerman <owen@fyralabs.com>
 
 BuildSystem:    cmake
 BuildOption:    -DUSE_GMP=OFF
+BuildRequires:  cmake
 BuildRequires:  cmake-rpm-macros
 BuildRequires:  cmake(libuv)
 BuildRequires:  pkgconfig(openssl) >= 3
