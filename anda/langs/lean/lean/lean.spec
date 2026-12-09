@@ -36,7 +36,7 @@ Provides:       lean4
 %files
 %doc README.md RELEASES.md
 %license LICENSE LICENSES
-%{_bindir}/lean
+%dnl %{_bindir}/lean
 
 %changelog
 * Tue Dec 08 2026 Owen Zimmerman <owen@fyralabs.com> - 4.36.0-1
