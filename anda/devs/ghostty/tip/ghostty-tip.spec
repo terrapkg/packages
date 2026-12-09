@@ -17,7 +17,6 @@ URL:            https://%{base_name}.org
 Source0:        https://github.com/%{base_name}-org/%{base_name}/releases/download/tip/%{base_name}-source.tar.gz
 Source1:        https://github.com/%{base_name}-org/%{base_name}/releases/download/tip/%{base_name}-source.tar.gz.minisig
 Source2:        strip.sh
-Patch0:         %{base_name}-translate.patch
 BuildRequires:  anda-srpm-macros >= 0.2.15
 BuildRequires:  gettext
 BuildRequires:  gtk4-devel
@@ -231,11 +230,6 @@ This package contains the static files that are used for developing with libghos
 
 %zig_prep
 ZIG_GLOBAL_CACHE_DIR="%{_zig_cache_dir}" ./nix/build-support/fetch-zig-cache.sh
-
-# Patch Ghostty's broken translate_c fork
-pushd zig-pkg/translate_c*
-%autopatch -p1
-popd
 
 %build
 
