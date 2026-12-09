@@ -11,7 +11,7 @@ Release:        1%{?dist}
 %if 0%{?fedora} <= 46
 Epoch:          1
 %endif
-Summary:        A fast, native terminal emulator written in Zig; this is the Tip (nightly) build.
+Summary:        A fast, native terminal emulator written in Zig; this is the Tip (nightly) build
 License:        MIT AND MPL-2.0 AND OFL-1.1 AND (WTFPL OR CC0-1.0) AND Apache-2.0
 URL:            https://%{base_name}.org
 Source0:        https://github.com/%{base_name}-org/%{base_name}/releases/download/tip/%{base_name}-source.tar.gz
@@ -102,7 +102,7 @@ BuildArch:      noarch
 Zsh shell completion for Ghostty.
 
 %package        devel
-Summary:        Development files for Ghostty.
+Summary:        Development files for Ghostty
 Requires:       %{name} = %{evr}
 
 %description    devel
