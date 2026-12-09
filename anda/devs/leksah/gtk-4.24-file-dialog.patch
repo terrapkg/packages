@@ -1,0 +1,60 @@
+--- a/leksah/main/IDE/Web/GtkMenu.hs
++++ b/leksah/main/IDE/Web/GtkMenu.hs
+@@ -1,3 +1,4 @@
++{-# LANGUAGE FlexibleInstances #-}
+ {-# LANGUAGE OverloadedStrings #-}
+ {-# LANGUAGE LambdaCase #-}
+ {-# LANGUAGE PatternSynonyms #-}
+@@ -31,7 +32,7 @@
+ import qualified GI.GLib as GLib
+        (idleAdd, variantTypeNew, pattern PRIORITY_DEFAULT)
+ import qualified GI.Gio as Gio
+-       (Cancellable, Menu, SimpleAction, actionMapAddAction, applicationQuit,
++       (Cancellable, File, Menu, SimpleAction, actionMapAddAction, applicationQuit,
+         fileGetPath, menuAppendItem, menuAppendSection, menuAppendSubmenu,
+         menuItemNew, menuItemSetActionAndTargetValue, menuNew, menuRemoveAll,
+         onSimpleActionActivate, simpleActionNew, simpleActionSetEnabled)
+@@ -61,6 +62,18 @@
+ import IDE.Web.TerminalInput
+        (setActiveTerminalNotifier, setSplitActiveNotifier)
+ 
++-- | newer GTK (4.24 here) doesn't mark the file dialogs' finish functions
++-- nullable, so the generated bindings return a 'Gio.File' there and a
++-- @Maybe Gio.File@ against older GTK. This takes either.
++class DialogResult a where
++  dialogFile :: a -> Maybe Gio.File
++
++instance DialogResult Gio.File where
++  dialogFile = Just
++
++instance DialogResult (Maybe Gio.File) where
++  dialogFile = id
++
+ -- | Run an action on the GTK main loop.  Bridge handlers are invoked from
+ -- reflex\/jsaddle\/CmdServer threads, which must not touch GTK directly.
+ postGUIAsync :: IO () -> IO ()
+@@ -124,7 +137,7 @@
+   Gtk.fileDialogOpen d (Just win) (Nothing :: Maybe Gio.Cancellable) . Just $
+     \_ res ->
+       try (Gtk.fileDialogOpenFinish d res) >>= \case
+-        Right mfile -> forM_ mfile $ \file -> Gio.fileGetPath file >>= mapM_ deliverOpenedFile
++        Right mfile -> forM_ (dialogFile mfile) $ \file -> Gio.fileGetPath file >>= mapM_ deliverOpenedFile
+         Left (_ :: SomeException) -> return ()  -- dismissed
+ 
+ -- | The Add Project… dialog's Browse button.  GTK4 has @fileDialogOpen@ OR
+@@ -142,13 +155,13 @@
+       Gtk.fileDialogSelectFolder d (Just win) (Nothing :: Maybe Gio.Cancellable) . Just $
+         \_ res ->
+           try (Gtk.fileDialogSelectFolderFinish d res) >>= \case
+-            Right mfile -> forM_ mfile $ \file -> Gio.fileGetPath file >>= mapM_ (deliverPickedPath tok)
++            Right mfile -> forM_ (dialogFile mfile) $ \file -> Gio.fileGetPath file >>= mapM_ (deliverPickedPath tok)
+             Left (_ :: SomeException) -> return ()  -- dismissed
+     _ ->
+       Gtk.fileDialogOpen d (Just win) (Nothing :: Maybe Gio.Cancellable) . Just $
+         \_ res ->
+           try (Gtk.fileDialogOpenFinish d res) >>= \case
+-            Right mfile -> forM_ mfile $ \file -> Gio.fileGetPath file >>= mapM_ (deliverPickedPath tok)
++            Right mfile -> forM_ (dialogFile mfile) $ \file -> Gio.fileGetPath file >>= mapM_ (deliverPickedPath tok)
+             Left (_ :: SomeException) -> return ()
+ 
+ -- | Translate a key spec like @\"cmd+ctrl+s\"@ to a GTK accelerator string.
