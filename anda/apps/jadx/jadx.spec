@@ -1,9 +1,12 @@
+%global		appid com.github.skylot.jadx
 Name:		jadx
 Version:	1.5.7
 Release:	1%?dist
-Summary:	A Dex to Java decompiler
+Summary:	Dex to Java decompiler
 URL:		https://github.com/skylot/jadx
 Source0:	https://github.com/skylot/jadx/archive/refs/tags/v%{version}.tar.gz
+# Is hardcoding the link to the AppStream metainfo really a good idea..?
+Source1:	%appid.metainfo.xml
 License:	Apache-2.0
 BuildRequires:	java-25-openjdk-devel
 BuildRequires:	terra-appstream-helper
@@ -12,7 +15,15 @@ ExclusiveArch:	x86_64 aarch64
 Packager:	Arrow <heyaitsarrow@icloud.com>
 
 %description
-Command-line and GUI tools for producing Java source code from Android Dex and APK files
+Command line and GUI tools for producing Java source code from Android Dex and Apk files
+* decompile Dalvik bytecode to java classes from APK, dex, aar, aab and zip files
+* decode AndroidManifest.xml and other resources from resources.arsc
+* deobfuscator included
+* view decompiled code with highlighted syntax
+* jump to declaration
+* find usage
+* full text search
+* smali debugger
 
 %prep
 %autosetup -n jadx-%{version}
@@ -60,7 +71,10 @@ mkdir -p %{buildroot}%{_bindir}
 ln -s %{_datadir}/java/%{name}/bin/jadx %{buildroot}%{_bindir}/jadx
 ln -s %{_datadir}/java/%{name}/bin/jadx-gui %{buildroot}%{_bindir}/jadx-gui
 echo "Done! :D"
-%desktop_file_install contrib/%{name}-gui.desktop
+mv contrib/%{name}-gui.desktop contrib/com.github.skylot.jadx.desktop
+# ...does renaming even matter here..??
+%desktop_file_install contrib/com.github.skylot.jadx.desktop
+%terra_appstream -o %{Source1}
 
 %files
 %license build/jadx/LICENSE
@@ -70,11 +84,12 @@ echo "Done! :D"
 %{_datadir}/java/%{name}/bin/jadx
 %{_datadir}/java/%{name}/bin/jadx-gui
 %{_datadir}/java/%{name}/lib/jadx-%{version}-all.jar
-%{_appsdir}/jadx-gui.desktop
+%{_appsdir}/com.github.skylot.jadx.desktop
 %{_datadir}/icons/hicolor/scalable/apps/jadx.svg
 %{_datadir}/icons/hicolor/16x16/apps/jadx.png
 %{_datadir}/icons/hicolor/32x32/apps/jadx.png
 %{_datadir}/icons/hicolor/48x48/apps/jadx.png
+%{_metainfodir}/%appid.metainfo.xml
 
 %changelog
 * Tue Dec 8 2026 Arrow <heyaitsarrow@icloud.com>
