@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop-application">
-  <id>io.github.leksah.Leksah</id>
+  <id>org.leksah.Leksah</id>
   <metadata_license>CC0-1.0</metadata_license>
 
   <name>Leksah</name>
   <summary>Haskell IDE written in Haskell</summary>
 
-  <developer id="io.github.leksah">
+  <developer id="org.leksah">
     <name>Hamish Mackenzie</name>
   </developer>
 
@@ -25,7 +25,7 @@
   </description>
 
   <icon type="stock">leksah</icon>
-  <launchable type="desktop-id">leksah.desktop</launchable>
+  <launchable type="desktop-id">org.leksah.Leksah.desktop</launchable>
   <provides>
     <binary>leksah</binary>
     <binary>leksah-cmd</binary>
