@@ -47,8 +47,8 @@ pwd
 pwd
 pwd #Yes I spammed the fuck outta this command. I want to see it clearly lmfao
 echo "Patching up launcher files..." # Okay...listen, please. Symlinks just don't bundle in, and I don't wanna deal with post (un)install scripts and cause further issues
-sed -i 's|CLASSPATH=\$\APP_HOME/lib/jadx-v1.5.7-all.jar|CLASSPATH=%{_datadir}/java/%{name}/lib/jadx-%{version}-all.jar|g'
-sed -i 's|CLASSPATH=\$\APP_HOME/lib/jadx-v1.5.7-all.jar|CLASSPATH=%{_datadir}/java/%{name}/lib/jadx-%{version}-all.jar|g'
+sed -i 's|CLASSPATH=\$APP_HOME/lib/|CLASSPATH=%{_datadir}/java/%{name}/lib/|g' build/jadx/bin/jadx
+sed -i 's|CLASSPATH=\$APP_HOME/lib/|CLASSPATH=%{_datadir}/java/%{name}/lib/|g' build/jadx/bin/jadx-gui
 echo "Done! :D"
 
 %install
