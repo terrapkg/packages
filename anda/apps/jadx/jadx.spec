@@ -33,37 +33,12 @@ Command line and GUI tools for producing Java source code from Android Dex and A
 %build
 echo "Building app..."
 JADX_VERSION=%{version} ./gradlew dist
-pwd
-pwd
-pwd
-pwd
-pwd
-pwd
-pwd
-pwd
-pwd
-pwd
-pwd
-pwd
-pwd #Yes I spammed the fuck outta this command. I want to see it clearly lmfao
 echo "Patching up launcher files..." # Okay...listen, please. Symlinks just don't bundle in, and I don't wanna deal with post (un)install scripts and cause further issues
 sed -i 's|CLASSPATH=\$APP_HOME/lib/|CLASSPATH=%{_datadir}/java/%{name}/lib/|g' build/jadx/bin/jadx
 sed -i 's|CLASSPATH=\$APP_HOME/lib/|CLASSPATH=%{_datadir}/java/%{name}/lib/|g' build/jadx/bin/jadx-gui
 echo "Done! :D"
 
 %install
-pwd
-pwd
-pwd
-pwd
-pwd
-pwd
-pwd
-pwd
-echo "For: $(pwd)"
-ls -al
-ls
-ls # For good measure...
 echo "Copying files..."
 install -Dpm755 build/jadx/bin/jadx %{buildroot}%{_bindir}/jadx
 install -Dpm755 build/jadx/bin/jadx-gui %{buildroot}%{_bindir}/jadx-gui
@@ -72,16 +47,11 @@ install -Dpm644 jadx-gui/src/main/resources/logos/jadx-logo.svg %{buildroot}%{_d
 install -Dpm644 jadx-gui/src/main/resources/logos/jadx-logo-16px.png %{buildroot}%{_datadir}/icons/hicolor/16x16/apps/jadx.png
 install -Dpm644 jadx-gui/src/main/resources/logos/jadx-logo-32px.png %{buildroot}%{_datadir}/icons/hicolor/32x32/apps/jadx.png
 install -Dpm644 jadx-gui/src/main/resources/logos/jadx-logo-48px.png %{buildroot}%{_datadir}/icons/hicolor/48x48/apps/jadx.png
-#mkdir -p %{buildroot}%{_bindir}
-#ln -s %{_datadir}/java/%{name}/bin/jadx %{buildroot}%{_bindir}/jadx
-#ln -s %{_datadir}/java/%{name}/bin/jadx-gui %{buildroot}%{_bindir}/jadx-gui
-echo "Done! :D"
 mv contrib/%{name}-gui.desktop contrib/com.github.skylot.jadx.desktop
 # ...does renaming even matter here..??
 %desktop_file_install contrib/com.github.skylot.jadx.desktop
 %terra_appstream -o %{SOURCE1}
-echo "Heyyyyyyyyyyyyyyyy buddyyyy"
-ls -al /builddir/build/BUILD/jadx-1.5.7-build/BUILDROOT/usr/share/java/jadx/lib/
+echo "Done! :D"
 
 %files
 %license build/jadx/LICENSE
