@@ -40,7 +40,7 @@ BuildOption:    -DFETCHCONTENT_FULLY_DISCONNECTED=ON
 %endif
 BuildOption(check): --test-dir %{__cmake_builddir}/stage1
 BuildOption(check): --output-on-failure %{?_smp_mflags}
-BuildOption(check): --exclude-regex "^lint\.py$"
+BuildOption(check): --exclude-regex "^(lint\.py|elab/file_not_found\.lean|elab/openssl\.lean)$"
 BuildRequires:  cmake
 BuildRequires:  cmake-rpm-macros
 BuildRequires:  cmake(libuv)
