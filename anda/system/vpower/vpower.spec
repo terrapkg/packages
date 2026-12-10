@@ -1,6 +1,6 @@
 Name:           vpower
-Version:        1.6.4
-Release:        3%{?dist}
+Version:        1.6.5
+Release:        1%{?dist}
 Summary:        Service that calculates battery metrics and handles critical battery scenarios
 Packager:       Kyle Gospodnetich <me@kylegospodneti.ch>
 License:        MIT
