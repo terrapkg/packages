@@ -18,8 +18,6 @@ BuildRequires:  fontconfig-devel
 BuildRequires:  desktop-file-utils
 Packager:       Owen Zimmerman <owen@fyralabs.com>
 AutoReq:        0
-Conflicts:      rubygem-bundler
-Conflicts:      fossil
 
 %description
 A port of many Plan 9 libraries and programs to Unix.
@@ -47,11 +45,11 @@ install -Dm755 bin/E                        %{buildroot}%{_bindir}/E
 install -Dm755 bin/Getdir                   %{buildroot}%{_bindir}/Getdir
 install -Dm755 bin/adict                    %{buildroot}%{_bindir}/adict
 install -Dm755 bin/awd                      %{buildroot}%{_bindir}/awd
-install -Dm755 bin/bundle                   %{buildroot}%{_bindir}/bundle
+install -Dm755 bin/bundle                   %{buildroot}%{_bindir}/9bundle
 install -Dm755 bin/disk/mkext               %{buildroot}%{_bindir}/disk/mkext
 install -Dm755 bin/disk/mkfs                %{buildroot}%{_bindir}/disk/9mkfs
 install -Dm755 bin/doctype                  %{buildroot}%{_bindir}/doctype
-install -Dm755 bin/fossil/fossil            %{buildroot}%{_bindir}/fossil/fossil
+install -Dm755 bin/fossil/fossil            %{buildroot}%{_bindir}/fossil/9fossil
 install -Dm755 bin/fossil/flchk             %{buildroot}%{_bindir}/fossil/flchk
 install -Dm755 bin/fossil/flfmt             %{buildroot}%{_bindir}/fossil/flfmt
 install -Dm755 bin/fossil/conf              %{buildroot}%{_bindir}/fossil/conf
@@ -685,11 +683,11 @@ install -Dm644 lib/*.a                   -t %{buildroot}%{_libdir}/
 %{_bindir}/Getdir
 %{_bindir}/adict
 %{_bindir}/awd
-%{_bindir}/bundle
+%{_bindir}/9bundle
 %{_bindir}/disk/mkext
 %{_bindir}/disk/9mkfs
 %{_bindir}/doctype
-%{_bindir}/fossil/fossil
+%{_bindir}/fossil/9fossil
 %{_bindir}/fossil/flchk
 %{_bindir}/fossil/flfmt
 %{_bindir}/fossil/conf
