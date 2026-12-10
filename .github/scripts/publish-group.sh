@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# frawhide is on subatomic v1, the other branches are still on v0
+# the builder image ships whichever subatomic its branch is on.
+# satm only exists in v1, v0 only has subatomic-cli
 subatomic_upload() {
   local repo=$1
   shift
-  if [[ -n "${SUBATOMIC_API_URL:-}" ]]; then
+  if command -v satm >/dev/null; then
     subatomic repo upload "$repo" "$@"
   else
     subatomic-cli upload --prune --server "$SUBATOMIC_SERVER" --token "$SUBATOMIC_TOKEN" "$repo" "$@"
