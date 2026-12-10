@@ -10,6 +10,10 @@ BuildSystem:    terra_cargo
 BuildRequires:  cargo-rpm-macros
 BuildRequires:	cargo4rpm
 BuildRequires:	perl
+BuildRequires:	pkgconfig(libcurl)
+BuildRequires:	pkgconfig(libzstd)
+BuildRequires:	pkgconfig(openssl)
+
 Packager:       Owen Zimmerman <owen@fyralabs.com>
 
 %description
