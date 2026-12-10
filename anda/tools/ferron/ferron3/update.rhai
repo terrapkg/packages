@@ -5,6 +5,7 @@ for tag in tags {
         rpm.global("tag", tag);
         tag.replace("-", "~");
         rpm.version(tag);
+        rpm.submodules(gh_submodules("ferronweb/ferron", tag));
         break;
     }
 }

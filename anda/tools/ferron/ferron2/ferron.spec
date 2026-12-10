@@ -75,5 +75,5 @@ install -dm0755 %{buildroot}%{_localstatedir}/log/ferron
 %dir %attr(0755, ferron, ferron) %{_localstatedir}/log/ferron
 
 %changelog
-* Tue Nov 17 2026 Cypress Reed <cypress@fyralabs.com>
+* Thu Dec 10 2026 Cypress Reed <cypress@fyralabs.com>
 - Initial package

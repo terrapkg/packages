@@ -3,6 +3,9 @@
 
 %global __brp_mangle_shebangs_exclude_from ^/usr/src/.*$
 
+%global submodule_modules_http_basicauth_phc_winner_argon2       f57e61e19229e23c4445b85494dbf7c07de721cb
+%global submodule_modules_observability_otlp_opentelemetry_proto 0e66a7c05a693204fa5e9660659e224017f431c5
+
 Name:           ferron3-fips
 Version:        3.0.0~rc.11
 Release:        1%{?dist}
@@ -12,6 +15,8 @@ License:        %{sourcelicense} AND (ISC AND (Apache-2.0 OR ISC)) AND (Apache-2
 URL:            https://ferron.sh
 Source0:        https://github.com/ferronweb/ferron/archive/refs/tags/%{tag}.tar.gz
 Source1:        ferron.sysusers
+Source2:        https://github.com/P-H-C/phc-winner-argon2/archive/%{submodule_modules_http_basicauth_phc_winner_argon2}.tar.gz
+Source3:        https://github.com/open-telemetry/opentelemetry-proto/archive/%{submodule_modules_observability_otlp_opentelemetry_proto}.tar.gz
 
 BuildRequires:  cmake
 BuildRequires:  clang
@@ -34,7 +39,9 @@ Ferron is a fast, modern web server built for production debugging.
 This build uses the FIPS 140-3 validated AWS-LC module.
 
 %prep
-%git_clone %{git_url} %{tag}
+%autosetup -C
+%submodule_setup modules/http-basicauth/phc-winner-argon2
+%submodule_setup modules/observability-otlp/opentelemetry-proto
 %cargo_prep_online
 
 %build
@@ -81,5 +88,5 @@ install -dm0755 %{buildroot}%{_localstatedir}/log/ferron
 %dir %attr(0755, ferron, ferron) %{_localstatedir}/log/ferron
 
 %changelog
-* Tue Nov 17 2026 Cypress Reed <cypress@fyralabs.com>
+* Thu Dec 10 2026 Cypress Reed <cypress@fyralabs.com>
 - Initial package
