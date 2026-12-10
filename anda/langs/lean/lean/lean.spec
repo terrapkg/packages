@@ -99,7 +99,7 @@ DESTDIR=%{buildroot} %{__cmake} --install %{__cmake_builddir}/stage1 --prefix %{
 rm -rf %{buildroot}/usr/LICENSE
 rm -rf %{buildroot}/usr/LICENSES
 
-# As far as I can tell theres mo way to tell the checks to use a system leantar
+# As far as I can tell there's mo way to tell the checks to use a system leantar
 %check -p
 %if %{with offline}
 %{__ln_s} %{_bindir}/leantar %{__cmake_builddir}/stage1/bin/leantar
