@@ -28,7 +28,7 @@ on:
 
 env:
   VERSION: rawhide
-  STAGING: ""
+  REPO: terrarawhide
 
 jobs:
   versions:

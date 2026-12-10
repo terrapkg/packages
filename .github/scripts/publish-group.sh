@@ -1,12 +1,23 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# frawhide is on subatomic v1, the other branches are still on v0
+subatomic_upload() {
+  local repo=$1
+  shift
+  if [[ -n "${SUBATOMIC_API_URL:-}" ]]; then
+    subatomic repo upload "$repo" "$@"
+  else
+    subatomic-cli upload --prune --server "$SUBATOMIC_SERVER" --token "$SUBATOMIC_TOKEN" "$repo" "$@"
+  fi
+}
+
 declare -A rpms=() srpms=() seen=()
 missing=0
 
 while IFS=$'\t' read -r pkg arch subrepo no_upload_srpms; do
   artifact="artifacts/group-$GROUP--${pkg//\//@}-$arch-$VERSION"
-  repo="${STAGING}terra$VERSION${subrepo:+-$subrepo}"
+  repo="$REPO${subrepo:+-$subrepo}"
 
   shopt -s nullglob
   built=("$artifact"/rpms/*.rpm)
@@ -47,10 +58,10 @@ fi
 for repo in "${!rpms[@]}"; do
   mapfile -t files < <(printf '%s' "${rpms[$repo]}")
   echo "Uploading ${#files[@]} RPMs to $repo"
-  subatomic repo upload "$repo" "${files[@]}"
+  subatomic_upload "$repo" "${files[@]}"
 done
 for repo in "${!srpms[@]}"; do
   mapfile -t files < <(printf '%s' "${srpms[$repo]}")
   echo "Uploading ${#files[@]} source RPMs to $repo"
-  subatomic repo upload "$repo" "${files[@]}"
+  subatomic_upload "$repo" "${files[@]}"
 done
