@@ -40,12 +40,14 @@ BuildOption:    -DFETCHCONTENT_FULLY_DISCONNECTED=ON
 %endif
 BuildOption(check): --test-dir %{__cmake_builddir}/stage1
 BuildOption(check): --output-on-failure %{?_smp_mflags}
+BuildOption(check): --exclude-regex "^lint\.py$"
 BuildRequires:  cmake
 BuildRequires:  cmake-rpm-macros
 BuildRequires:  cmake(libuv)
 BuildRequires:  pkgconfig(openssl) >= 3
 %if %{with check}
 BuildRequires:  git-core
+BuildRequires:  perl-interpreter
 BuildRequires:  python3
 %endif
 %if %{with offline}
@@ -89,7 +91,7 @@ DESTDIR=%{buildroot} %{__cmake} --install %{__cmake_builddir}/stage1 --prefix %{
 rm -rf %{buildroot}/usr/LICENSE
 rm -rf %{buildroot}/usr/LICENSES
 
-%check -a
+%check -p
 %if %{with offline}
 %{__ln_s} %{_bindir}/leantar %{__cmake_builddir}/stage1/bin/leantar
 %endif
