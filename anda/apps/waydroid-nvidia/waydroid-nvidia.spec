@@ -12,6 +12,15 @@
 %global __requires_exclude_from ^%{_prefix}/lib/waydroid-nvidia/.*$
 %global __provides_exclude_from ^%{_prefix}/lib/waydroid-nvidia/.*$
 
+# The native bundle is verified against its own BUILD-RECORD.json (sha256 per
+# file) by install-native.sh during %install and again by the setup at runtime.
+# RPM's brp-strip runs after %install and shrinks 51 of those ELFs (measured:
+# 3052104 -> 599512 bytes, 36 -> 30 sections), which breaks the record, so keep
+# the payload byte-identical and skip the strip steps for this package.
+%global __brp_strip %{nil}
+%global __brp_strip_comment_note %{nil}
+%global __brp_strip_static_archive %{nil}
+
 Name:           waydroid-nvidia
 Version:        0.4.0
 %global tag v%{version}
