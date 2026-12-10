@@ -45,7 +45,7 @@ BuildRequires:  cmake
 BuildRequires:  cmake-rpm-macros
 BuildRequires:  cmake(libuv)
 BuildRequires:  pkgconfig(openssl) >= 3
-%if %{with check}
+%if %{with ctest}
 BuildRequires:  git-core
 BuildRequires:  perl-interpreter
 BuildRequires:  python3
