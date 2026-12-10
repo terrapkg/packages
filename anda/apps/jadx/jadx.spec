@@ -6,12 +6,12 @@ Release:	1%?dist
 Summary:	Dex to Java decompiler
 URL:		https://github.com/skylot/jadx
 Source0:	https://github.com/skylot/jadx/archive/refs/tags/v%{version}.tar.gz
-# Is hardcoding the link to the AppStream metainfo really a good idea..?
 Source1:	%appid.metainfo.xml
 License:	Apache-2.0
 BuildRequires:	java-25-openjdk-devel
 BuildRequires:	terra-appstream-helper
 Buildrequires:	desktop-file-utils
+BuildRequires:	jq
 Requires:	java-25-openjdk
 ExclusiveArch:	x86_64 aarch64
 Packager:	Arrow <heyaitsarrow@icloud.com>
@@ -50,7 +50,25 @@ install -Dpm644 jadx-gui/src/main/resources/logos/jadx-logo-48px.png %{buildroot
 mv contrib/%{name}-gui.desktop contrib/com.github.skylot.jadx.desktop
 # ...does renaming even matter here..??
 %desktop_file_install contrib/com.github.skylot.jadx.desktop
-%terra_appstream -o %{SOURCE1}
+cp -r %{SOURCE1} contrib/%appid.metainfo.xml # Le AppStream Patching :D
+echo "Generating a valid releases section within the AppStream..."
+export minindex=$(curl -fsSL "https://api.github.com/repos/skylot/jadx/releases?per_page=999" -H "Accept: application/vnd.github+json" | jq '[.[].tag_name] | index("%{version}")')
+export absoluteindex=$(($(curl -s "https://api.github.com/repos/skylot/jadx/releases?per_page=999" -H "Accept: application/vnd.github+json" | jq -r '.[].tag_name' | wc -l)-1))
+export maxindex=0
+export xmlreplace=""
+if [[ $(($absoluteindex - $minindex)) < 10 ]]; then
+    maxindex=${absoluteindex}
+else
+    maxindex=$((${minindex}+10))
+fi
+for ((replace = $minindex; replace <= $maxindex; replace++)); do # AppStream <releases> filler
+    export ver="$(curl -sSL "https://api.github.com/repos/skylot/jadx/releases?per_page=999" -H "Accept: application/vnd.github+json" | jq -r ".[$replace].tag_name" | head -c-1)"
+    export date="$(curl -sSL "https://api.github.com/repos/skylot/jadx/releases?per_page=999" -H "Accept: application/vnd.github+json" | jq -r ".[$replace].published_at" | head -c10)"
+    xmlreplace="${xmlreplace}<release version=\"${ver}\" date=\"${date}\"><url type=\"details\">https://github.com/skylot/jadx/releases/tag/${ver}</url></release>"
+done
+# echo $xmlreplace
+jq -Rr --arg from '<!-- REPLACE MEEE, AUTO GEEENNN -->' --arg to "$xmlreplace" 'split($from) | join($to)' contrib/%appid.metainfo.xml # Why is sed regex only now I have to install jq :(
+%terra_appstream -o contrib/%appid.metainfo.xml
 echo "Done! :D"
 
 %files
