@@ -7,6 +7,8 @@
 
 # Prefer offline build
 %bcond offline 1
+
+# Updated when the version updates. Pulled from upstream pinned tag
 %global mimalloc_ver 3.4.5
 
 # Upstream only supports UNIX Makefiles
