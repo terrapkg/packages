@@ -12,8 +12,10 @@
 # Upstream only supports UNIX Makefiles
 %global _cmake_generator 'Unix Makefiles'
 
+# Enable checks wanted by the cmake BuildOption(check)
 %bcond ctest 1
 
+# If sources pulled online, dont fail on their missing build IDs
 %if %{without offline}
 %undefine _missing_build_ids_terminate_build
 %endif
@@ -36,6 +38,7 @@ BuildOption:    -DCADICAL=%{_bindir}/cadical
 BuildOption:    -DINSTALL_CADICAL=OFF
 BuildOption:    -DCADICAL_LIB=%{_libdir}/libcadical.a
 BuildOption:    -DCADICAL_INCLUDE_DIR=%{_includedir}
+# The below option is what actually enables am offline build
 BuildOption:    -DFETCHCONTENT_FULLY_DISCONNECTED=ON
 %endif
 BuildOption(check): --test-dir %{__cmake_builddir}/stage1
@@ -76,6 +79,9 @@ Requires:      (cadical or cadical2)
 %description
 %{summary}.
 
+# If online, cmake downloads mimalloc during %%conf
+# If offline, we need to download it ourselves as it still expects the source code in the same directories
+# Prefer offline for proper source control reasons
 %if %{with offline}
 %prep -a
 mkdir -p %{__cmake_builddir}/mimalloc/src
@@ -91,11 +97,13 @@ DESTDIR=%{buildroot} %{__cmake} --install %{__cmake_builddir}/stage1 --prefix %{
 rm -rf %{buildroot}/usr/LICENSE
 rm -rf %{buildroot}/usr/LICENSES
 
+# As far as I can tell theres mo way to tell the checks to use a system leantar
 %check -p
 %if %{with offline}
 %{__ln_s} %{_bindir}/leantar %{__cmake_builddir}/stage1/bin/leantar
 %endif
 
+# cadical and leantar are pulled in and vendored if online build is enabled
 %files
 %doc README.md RELEASES.md
 %license LICENSE LICENSES
