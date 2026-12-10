@@ -25,5 +25,5 @@ Packager:       Owen Zimmerman <owen@fyralabs.com>
 %{_bindir}/elan-init
 
 %changelog
-* Thu Dec 10 2026 Owen-sz <owen@fyralabs.com> - 4.5.0-1 
+* Thu Dec 10 2026 Owen Zimmerman <owen@fyralabs.com> - 4.5.0-1 
 - Initial commit
