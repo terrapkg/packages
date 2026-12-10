@@ -1,5 +1,5 @@
-%global commit 7575ca31666c194289d4a3a62291be4450e51d66
-%global commit_date 20261117
+%global commit 57751529bba7afca62fe6f2ec98da9cfe48be68d
+%global commit_date 20261210
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 
 Name:           envision-nightly
