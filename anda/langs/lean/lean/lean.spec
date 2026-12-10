@@ -12,8 +12,7 @@
 # Upstream only supports UNIX Makefiles
 %global _cmake_generator 'Unix Makefiles'
 
-# Fails without the explicitly defined for some reason
-%global __cmake_builddir redhat-linux-build
+%bcond ctest 1
 
 %if %{without offline}
 %undefine _missing_build_ids_terminate_build
@@ -39,11 +38,15 @@ BuildOption:    -DCADICAL_LIB=%{_libdir}/libcadical.a
 BuildOption:    -DCADICAL_INCLUDE_DIR=%{_includedir}
 BuildOption:    -DFETCHCONTENT_FULLY_DISCONNECTED=ON
 %endif
+BuildOption(check): --test-dir %{__cmake_builddir}/stage1
 BuildRequires:  cmake
 BuildRequires:  cmake-rpm-macros
 BuildRequires:  cmake(libuv)
 BuildRequires:  pkgconfig(openssl) >= 3
-BuildRequires:  ghc-compiler
+%if %{with check}
+BuildRequires:  git-core
+BuildRequires:  python3
+%endif
 %if %{with offline}
 BuildRequires:  leangz
 BuildRequires:  cadical2-devel
