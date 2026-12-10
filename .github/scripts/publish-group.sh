@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # the builder image ships whichever subatomic its branch is on.
-# satm only exists in v1, v0 only has subatomic-cli
+# satm => v1, subatomic-cli => v0
 subatomic_upload() {
   local repo=$1
   shift
