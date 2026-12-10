@@ -4,7 +4,7 @@
 
 Name:           plan9port
 Version:        0~%{commit_date}git.%{shortcommit}
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Plan 9 from User Space
 URL:            https://9fans.github.io/plan9port/
 Source0:        https://github.com/9fans/plan9port/archive/%{commit}/plan9port-%{commit}.tar.gz
@@ -135,7 +135,7 @@ install -Dm755 bin/web                      %{buildroot}%{_bindir}/web
 install -Dm755 bin/wintext                  %{buildroot}%{_bindir}/wintext
 install -Dm755 bin/wmail                    %{buildroot}%{_bindir}/wmail
 install -Dm755 bin/yesterday                %{buildroot}%{_bindir}/yesterday
-install -Dm755 bin/yacc                     %{buildroot}%{_bindir}/yacc
+install -Dm755 bin/yacc                     %{buildroot}%{_bindir}/9yacc
 install -Dm755 bin/import                   %{buildroot}%{_bindir}/9import
 install -Dm755 bin/9p                       %{buildroot}%{_bindir}/9p
 install -Dm755 bin/9pserve                  %{buildroot}%{_bindir}/9pserve
@@ -213,7 +213,7 @@ install -Dm755 bin/unicode                  %{buildroot}%{_bindir}/unicode
 install -Dm755 bin/uniq                     %{buildroot}%{_bindir}/9uniq
 install -Dm755 bin/units                    %{buildroot}%{_bindir}/units
 install -Dm755 bin/unutf                    %{buildroot}%{_bindir}/unutf
-install -Dm755 bin/usage                    %{buildroot}%{_bindir}/usage
+install -Dm755 bin/usage                    %{buildroot}%{_bindir}/9usage
 install -Dm755 bin/wc                       %{buildroot}%{_bindir}/9wc
 install -Dm755 bin/xd                       %{buildroot}%{_bindir}/xd
 install -Dm755 bin/zerotrunc                %{buildroot}%{_bindir}/zerotrunc
@@ -773,7 +773,7 @@ install -Dm644 lib/*.a                   -t %{buildroot}%{_libdir}/
 %{_bindir}/wintext
 %{_bindir}/wmail
 %{_bindir}/yesterday
-%{_bindir}/yacc
+%{_bindir}/9yacc
 %{_bindir}/9import
 %{_bindir}/9p
 %{_bindir}/9pserve
@@ -851,7 +851,7 @@ install -Dm644 lib/*.a                   -t %{buildroot}%{_libdir}/
 %{_bindir}/9uniq
 %{_bindir}/units
 %{_bindir}/unutf
-%{_bindir}/usage
+%{_bindir}/9usage
 %{_bindir}/9wc
 %{_bindir}/xd
 %{_bindir}/zerotrunc
