@@ -1,7 +1,7 @@
 %global __brp_mangle_shebangs_exclude_from ^/usr/src/.*$
 
 Name:           ferron
-Version:        2.0.0
+Version:        2.8.1
 Release:        1%{?dist}
 Summary:        A fast, modern, and easily configurable web server with automatic TLS
 SourceLicense:  MIT
