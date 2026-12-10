@@ -1,13 +1,13 @@
 # Upstream prefers compilation with clang
 %bcond clang 1
 
-# Prefer offline build
-%bcond offline 1
-%global mimalloc_ver 3.4.5
-
 %if %{with clang}
 %global toolchain clang
 %endif
+
+# Prefer offline build
+%bcond offline 1
+%global mimalloc_ver 3.4.5
 
 # Upstream only supports UNIX Makefiles
 %global _cmake_generator 'Unix Makefiles'
