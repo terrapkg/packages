@@ -9,6 +9,7 @@ Source:         %{url}/archive/refs/tags/v%{version}.tar.gz
 BuildSystem:    terra_cargo
 BuildRequires:  cargo-rpm-macros
 BuildRequires:  cargo4rpm
+BuildRequires:  pkgconfig(libzstd)
 Packager:       Owen Zimmerman <owen@fyralabs.com>
 
 %description
