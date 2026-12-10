@@ -1,10 +1,10 @@
-%global tag 3.0.0-rc.11
+%global tag 3.0.0-beta.1
 %global git_url https://github.com/ferronweb/ferron
 
 %global __brp_mangle_shebangs_exclude_from ^/usr/src/.*$
 
 Name:           ferron3-fips
-Version:        3.0.0~rc.11
+Version:        3.0.0~beta.1
 Release:        1%{?dist}
 Summary:        A fast, modern web server built for production debugging
 SourceLicense:  MIT
