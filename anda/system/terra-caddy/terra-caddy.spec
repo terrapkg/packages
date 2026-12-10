@@ -23,7 +23,7 @@
 %global desec_ver           v1.1.0
 %global route53_ver         v1.6.3
 %global hetzner_ver         v2.0.1
-%global ovh_ver             v1.1.0
+%global ovh_ver             v1.1.1
 %global gandi_ver           v1.2.1
 %global linode_ver          v0.8.0
 %global powerdns_ver        v1.0.2
@@ -36,7 +36,7 @@
 
 Name:           terra-caddy
 Version:        2.11.9
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        Web server with automatic HTTPS and DNS provider modules
 # Caddy and the caddy-dns modules are Apache-2.0 and MIT; the rest covers
 # their vendored Go dependencies (vendor-modules.txt lists them).
