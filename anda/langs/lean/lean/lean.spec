@@ -38,7 +38,7 @@ BuildOption:    -DCADICAL=%{_bindir}/cadical
 BuildOption:    -DINSTALL_CADICAL=OFF
 BuildOption:    -DCADICAL_LIB=%{_libdir}/libcadical.a
 BuildOption:    -DCADICAL_INCLUDE_DIR=%{_includedir}
-# The below option is what actually enables am offline build
+# The below option is what actually enables an offline build
 BuildOption:    -DFETCHCONTENT_FULLY_DISCONNECTED=ON
 %endif
 BuildOption(check): --test-dir %{__cmake_builddir}/stage1
