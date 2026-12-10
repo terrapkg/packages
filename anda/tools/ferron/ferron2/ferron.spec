@@ -16,6 +16,7 @@ BuildRequires:  perl-devel
 BuildRequires:  cargo-rpm-macros
 BuildRequires:  anda-srpm-macros
 BuildRequires:  systemd-rpm-macros
+%{?sysusers_requires_compat}
 
 Requires:       ca-certificates
 Provides:       webserver
@@ -42,13 +43,16 @@ for bin in ferron ferron-passwd ferron-precompress ferron-yaml2kdl; do
     install -Dm0755 build/workspace/target/rpm/$bin %{buildroot}%{_bindir}/$bin
 done
 install -Dm0644 configs/ferron.packages.kdl %{buildroot}%{_sysconfdir}/ferron.kdl
-install -Dm0644 %{SOURCE1} %{buildroot}%{_sysusersdir}/ferron.conf
+install -Dm0644 %{S:1} %{buildroot}%{_sysusersdir}/ferron.conf
 install -Dm0644 packaging/rpm/ferron.service %{buildroot}%{_unitdir}/ferron.service
 sed -i 's|/usr/sbin/ferron|%{_bindir}/ferron|' %{buildroot}%{_unitdir}/ferron.service
 install -dm0755 %{buildroot}%{_localstatedir}/www/ferron
 cp -r wwwroot/. %{buildroot}%{_localstatedir}/www/ferron/
 install -dm0755 %{buildroot}%{_sharedstatedir}/ferron
 install -dm0755 %{buildroot}%{_localstatedir}/log/ferron
+
+%pre
+%sysusers_create_compat %{S:1}
 
 %post
 %systemd_post ferron.service
