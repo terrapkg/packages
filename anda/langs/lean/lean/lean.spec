@@ -39,6 +39,7 @@ BuildOption:    -DCADICAL_INCLUDE_DIR=%{_includedir}
 BuildOption:    -DFETCHCONTENT_FULLY_DISCONNECTED=ON
 %endif
 BuildOption(check): --test-dir %{__cmake_builddir}/stage1
+BuildOption(check): --output-on-failure %{?_smp_mflags}
 BuildRequires:  cmake
 BuildRequires:  cmake-rpm-macros
 BuildRequires:  cmake(libuv)
@@ -87,6 +88,11 @@ DESTDIR=%{buildroot} %{__cmake} --install %{__cmake_builddir}/stage1 --prefix %{
 # Wrong directory. Properly installed with %%license.
 rm -rf %{buildroot}/usr/LICENSE
 rm -rf %{buildroot}/usr/LICENSES
+
+%check -a
+%if %{with offline}
+%{__ln_s} %{_bindir}/leantar %{__cmake_builddir}/stage1/bin/leantar
+%endif
 
 %files
 %doc README.md RELEASES.md
