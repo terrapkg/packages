@@ -1,8 +1,8 @@
 %global _distro_extra_cflags -Wno-unused-variable -Wno-unused-function -Wno-switch -I/usr/lib/gcc/**/include/
 
 Name:			intel-lpmd
-Version:		0.1.0
-Release:		1%?dist
+Version:		0.1.1
+Release:		1%{?dist}
 Summary:		Linux daemon designed to optimize active idle power
 License:		GPL-2.0-only
 URL:			https://github.com/intel/intel-lpmd
