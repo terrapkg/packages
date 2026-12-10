@@ -3,7 +3,6 @@ Name:           menulibre
 Version:        2.4.0
 Release:        1%{?dist}
 Summary:        FreeDesktop.org compliant menu editor
-%global tag     menulibre-%{version}
 License:        GPL-3.0-only
 URL:            https://bluesabre.org/projects/menulibre/
 Source0:        https://github.com/bluesabre/menulibre/archive/refs/tags/menulibre-%{version}.tar.gz
