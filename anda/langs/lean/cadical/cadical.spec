@@ -1,5 +1,5 @@
 Name:       cadical
-Version:    rel.3.1.0
+Version:    3.1.0
 Release:    1%{?dist}
 Summary:    CaDiCaL SAT Solver
 

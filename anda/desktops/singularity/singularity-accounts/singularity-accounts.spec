@@ -1,5 +1,5 @@
-%global commit 1d49b0111102370b8a42fa002bd89f028630f162
-%global commit_date 20261201
+%global commit 8216aaf8c5953d203a78f03843f06dfa5bad3475
+%global commit_date 20261210
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 
 Name:           singularity-accounts
