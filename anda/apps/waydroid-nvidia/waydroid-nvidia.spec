@@ -17,6 +17,11 @@
 # RPM's brp-strip runs after %install and shrinks 51 of those ELFs (measured:
 # 3052104 -> 599512 bytes, 36 -> 30 sections), which breaks the record, so keep
 # the payload byte-identical and skip the strip steps for this package.
+# add-determinism's zip handler repacks the vendor image (measured: 207124537 ->
+# 207124517 bytes, different CRCs), which breaks the sha256 its channel names.
+# The handler only runs when SOURCE_DATE_EPOCH is set, which rpmbuild always is.
+%global add_determinism_options --handler=-zip
+
 %global __brp_strip %{nil}
 %global __brp_strip_comment_note %{nil}
 %global __brp_strip_static_archive %{nil}
