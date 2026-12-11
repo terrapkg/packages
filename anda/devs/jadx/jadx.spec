@@ -1,6 +1,6 @@
 %global		appid com.github.skylot.jadx
 %global		debug_package %{nil}
-Name:		jadx
+Name:		JADX
 Version:	1.5.7
 Release:	1%?dist
 Summary:	Dex to Java decompiler
@@ -14,7 +14,7 @@ Buildrequires:	desktop-file-utils
 BuildRequires:	jq
 Requires:	java-25-openjdk
 ExclusiveArch:	x86_64 aarch64
-Packager:	Arrow <heyaitsarrow@icloud.com>
+Packager:	ArrØw <heyaitsarrow@icloud.com>
 
 %description
 Command line and GUI tools for producing Java source code from Android Dex and Apk files
@@ -88,5 +88,5 @@ jq -Rr --arg from '<!-- REPLACE MEEE, AUTO GEEENNN -->' --arg to "$xmlreplace" '
 %{_metainfodir}/%appid.metainfo.xml
 
 %changelog
-* Tue Dec 11 2026 heyaitsarrow <heyaitsarrow@icloud.com>
+* Tue Dec 12 2026 heyaitsarrow <heyaitsarrow@icloud.com>
 - Initial Package :P
