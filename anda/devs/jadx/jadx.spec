@@ -1,6 +1,6 @@
 %global		appid com.github.skylot.jadx
 %global		debug_package %{nil}
-Name:		JADX
+Name:		jadx
 Version:	1.5.7
 Release:	1%?dist
 Summary:	Dex to Java decompiler
@@ -12,6 +12,7 @@ BuildRequires:	java-25-openjdk-devel
 BuildRequires:	terra-appstream-helper
 BuildRequires:	desktop-file-utils
 BuildRequires:	jq
+BuildRequires:	gradle
 Requires:	java-25-openjdk
 ExclusiveArch:	x86_64 aarch64
 Packager:	ArrØw <heyaitsarrow@icloud.com>
@@ -32,7 +33,8 @@ Command line and GUI tools for producing Java source code from Android Dex and A
 
 %build
 #echo "Building app..."
-JADX_VERSION=%{version} ./gradlew dist
+#JADX_VERSION=%{version} ./gradlew dist
+JADX_VERSION=%{version} gradle dist
 #echo "Patching up launcher files..." # Okay...listen, please. Symlinks just don't bundle in, and I don't wanna deal with post (un)install scripts and cause further issues
 sed -i 's|CLASSPATH=\$APP_HOME/lib/|CLASSPATH=%{_datadir}/java/%{name}/lib/|g' build/jadx/bin/jadx
 sed -i 's|CLASSPATH=\$APP_HOME/lib/|CLASSPATH=%{_datadir}/java/%{name}/lib/|g' build/jadx/bin/jadx-gui
@@ -43,10 +45,10 @@ sed -i 's|CLASSPATH=\$APP_HOME/lib/|CLASSPATH=%{_datadir}/java/%{name}/lib/|g' b
 install -Dpm755 build/jadx/bin/jadx %{buildroot}%{_bindir}/jadx
 install -Dpm755 build/jadx/bin/jadx-gui %{buildroot}%{_bindir}/jadx-gui
 install -Dpm644 build/jadx/lib/jadx-%{version}-all.jar %{buildroot}%{_datadir}/java/%{name}/lib/jadx-%{version}-all.jar
-install -Dpm644 jadx-gui/src/main/resources/logos/jadx-logo.svg %{buildroot}%{_datadir}/icons/hicolor/scalable/apps/jadx.svg
-install -Dpm644 jadx-gui/src/main/resources/logos/jadx-logo-16px.png %{buildroot}%{_datadir}/icons/hicolor/16x16/apps/jadx.png
-install -Dpm644 jadx-gui/src/main/resources/logos/jadx-logo-32px.png %{buildroot}%{_datadir}/icons/hicolor/32x32/apps/jadx.png
-install -Dpm644 jadx-gui/src/main/resources/logos/jadx-logo-48px.png %{buildroot}%{_datadir}/icons/hicolor/48x48/apps/jadx.png
+install -Dpm644 jadx-gui/src/main/resources/logos/jadx-logo.svg %{buildroot}%{_scalableiconsdir}/%{name}.svg
+install -Dpm644 jadx-gui/src/main/resources/logos/jadx-logo-16px.png %{buildroot}%{_hicolordir}/16x16/apps/%{name}.png
+install -Dpm644 jadx-gui/src/main/resources/logos/jadx-logo-32px.png %{buildroot}%{_hicolordir}/32x32/apps/%{name}.png
+install -Dpm644 jadx-gui/src/main/resources/logos/jadx-logo-48px.png %{buildroot}%{_hicolordir}/48x48/apps/%{name}.png
 mv contrib/%{name}-gui.desktop contrib/com.github.skylot.jadx.desktop
 # ...does renaming even matter here..??
 %desktop_file_install contrib/com.github.skylot.jadx.desktop
@@ -81,12 +83,12 @@ jq -Rr --arg from '<!-- REPLACE MEEE, AUTO GEEENNN -->' --arg to "$xmlreplace" '
 %{_bindir}/jadx-gui
 %{_datadir}/java/%{name}/lib/jadx-%{version}-all.jar
 %{_appsdir}/%{appid}.desktop
-%{_datadir}/icons/hicolor/scalable/apps/jadx.svg
-%{_datadir}/icons/hicolor/16x16/apps/jadx.png
-%{_datadir}/icons/hicolor/32x32/apps/jadx.png
-%{_datadir}/icons/hicolor/48x48/apps/jadx.png
+%{_scalableiconsdir}/%{name}.svg
+%{_hicolordir}/16x16/apps/%{name}.png
+%{_hicolordir}/32x32/apps/%{name}.png
+%{_hicolordir}/48x48/apps/%{name}.png
 %{_metainfodir}/%appid.metainfo.xml
 
 %changelog
-* Tue Dec 12 2026 heyaitsarrow <heyaitsarrow@icloud.com>
+* Tue Dec 12 2026 heyaitsarrow <heyaitsarrow@icloud.com> - 1.5.7-1
 - Initial Package :P
