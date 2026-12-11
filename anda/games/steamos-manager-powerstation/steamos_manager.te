@@ -1,4 +1,4 @@
-policy_module(steamos_manager, 1.0.8)
+policy_module(steamos_manager, 1.0.9)
 
 ########################################
 # Init
@@ -56,6 +56,8 @@ allow steamos_manager_t self:dbus { send_msg acquire_svc };
 # Talk to systemd
 optional_policy(`
 	systemd_dbus_chat_logind(steamos_manager_t)
+	# Hold logind inhibitor locks (Inhibit returns a pipe fd)
+	systemd_write_inhibit_pipes(steamos_manager_t)
 ')
 
 ########################################
