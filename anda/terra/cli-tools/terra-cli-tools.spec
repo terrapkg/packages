@@ -1,5 +1,5 @@
 Name:           terra-cli-tools
-Version:        0.3.9
+Version:        0.3.10
 Release:        1%{?dist}
 Summary:        Helpful scripts for contributing to Terra
 License:        AGPL-3.0-or-later
