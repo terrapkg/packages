@@ -1,12 +1,12 @@
-%global commit 3de04d044d0837d917b7b694bc582d6e96c22834
-%global commit_date 20261210
+%global commit d7bcd06a6f91b7d460f37b9695c1210589194bc9
+%global commit_date 20261211
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 %global latest_stable_version 2021.01
 
 %global realname openscad
 Name:           %{realname}-nightly
 Version:        %{latest_stable_version}^%{commit_date}git.%{shortcommit}
-Release:        2%{?dist}
+Release:        1%{?dist}
 Summary:        The Programmers Solid 3D CAD Modeller
 # OpenSCAD is GPL-2.0-only WITH CGAL-linking-exception
 # Appdata file is CC0-1.0
