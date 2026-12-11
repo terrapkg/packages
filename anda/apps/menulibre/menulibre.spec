@@ -82,7 +82,7 @@ desktop-file-install									\
 %{buildroot}/%{_appsdir}/%{name}.desktop
 
 %pyproject_save_files %{name} %{name}_lib
-
+%terra_appstream
 %find_lang %{name}
 
 %check
