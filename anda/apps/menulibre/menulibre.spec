@@ -98,6 +98,7 @@ desktop-file-install									\
 %{_hicolordir}/*/apps/%{name}.*
 %{_datadir}/pixmaps/%{name}.png
 %{_metainfodir}/%{name}.appdata.xml
+%{_metainfodir}/%{appid}.metainfo.xml
 %{_mandir}/man1/%{name}.1.*
 %{_mandir}/man1/%{name}-menu-validate.1.*
 
