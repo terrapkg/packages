@@ -3,7 +3,7 @@
 %global kiritan_version 1.1.3
 
 Name:           subatomic
-Version:        1.1.8
+Version:        1.1.10
 Release:        1%{?dist}
 Summary:        A modern package delivery system
 SourceLicense:  AGPL-3.0-or-later
