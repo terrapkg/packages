@@ -32,29 +32,26 @@ Command line and GUI tools for producing Java source code from Android Dex and A
 %autosetup -n jadx-%{version}
 
 %build
-#echo "Building app..."
-#JADX_VERSION=%{version} ./gradlew dist
 JADX_VERSION=%{version} gradle dist
-#echo "Patching up launcher files..." # Okay...listen, please. Symlinks just don't bundle in, and I don't wanna deal with post (un)install scripts and cause further issues
-sed -i 's|CLASSPATH=\$APP_HOME/lib/|CLASSPATH=%{_datadir}/java/%{name}/lib/|g' build/jadx/bin/jadx
-sed -i 's|CLASSPATH=\$APP_HOME/lib/|CLASSPATH=%{_datadir}/java/%{name}/lib/|g' build/jadx/bin/jadx-gui
-#echo "Done! :D"
 
 %install
-# echo "Copying files..."
-install -Dpm755 build/jadx/bin/jadx %{buildroot}%{_bindir}/jadx
-install -Dpm755 build/jadx/bin/jadx-gui %{buildroot}%{_bindir}/jadx-gui
+# Copying files...
+install -Dpm755 build/jadx/bin/jadx %{buildroot}%{_datadir}/java/%{name}/bin/jadx
+install -Dpm755 build/jadx/bin/jadx-gui %{buildroot}%{_datadir}/java/%{name}/bin/jadx-gui
 install -Dpm644 build/jadx/lib/jadx-%{version}-all.jar %{buildroot}%{_datadir}/java/%{name}/lib/jadx-%{version}-all.jar
 install -Dpm644 jadx-gui/src/main/resources/logos/jadx-logo.svg %{buildroot}%{_scalableiconsdir}/%{name}.svg
 install -Dpm644 jadx-gui/src/main/resources/logos/jadx-logo-16px.png %{buildroot}%{_hicolordir}/16x16/apps/%{name}.png
 install -Dpm644 jadx-gui/src/main/resources/logos/jadx-logo-32px.png %{buildroot}%{_hicolordir}/32x32/apps/%{name}.png
 install -Dpm644 jadx-gui/src/main/resources/logos/jadx-logo-48px.png %{buildroot}%{_hicolordir}/48x48/apps/%{name}.png
+mkdir -p %{buildroot}%{_bindir
+ln -sf %{_datadir}/java/%{name}/bin/jadx %{buildroot}%{_bindir}/jadx
+ln -sf %{_datadir}/java/%{name}/bin/jadx-gui %{buildroot}%{_bindir}/jadx-gui
 mv contrib/%{name}-gui.desktop contrib/com.github.skylot.jadx.desktop
 # ...does renaming even matter here..??
 %desktop_file_install contrib/com.github.skylot.jadx.desktop
 cp -r %{SOURCE1} contrib/%appid.metainfo.xml # Le AppStream Patching :D
-# echo "Generating a valid releases section within the AppStream..."
-export minindex=$(curl -fsSL "https://api.github.com/repos/skylot/jadx/releases?per_page=999" -H "Accept: application/vnd.github+json" | jq '[.[].tag_name] | index("%{version}")')
+# Generating a valid releases section within the AppStream...
+export minindex=$(curl -fsSL "https://api.github.com/repos/skylot/jadx/releases?per_page=999" -H "Accept: application/vnd.github+json" | jq '[.[].tag_name] | index("v1.5.7")')
 export absoluteindex=$(($(curl -s "https://api.github.com/repos/skylot/jadx/releases?per_page=999" -H "Accept: application/vnd.github+json" | jq -r '.[].tag_name' | wc -l)-1))
 export maxindex=0
 export xmlreplace=""
@@ -66,12 +63,10 @@ fi
 for ((replace = $minindex; replace <= $maxindex; replace++)); do # AppStream <releases> filler
     export ver="$(curl -sSL "https://api.github.com/repos/skylot/jadx/releases?per_page=999" -H "Accept: application/vnd.github+json" | jq -r ".[$replace].tag_name" | head -c-1)"
     export date="$(curl -sSL "https://api.github.com/repos/skylot/jadx/releases?per_page=999" -H "Accept: application/vnd.github+json" | jq -r ".[$replace].published_at" | head -c10)"
-    xmlreplace="${xmlreplace}<release version=\"${ver}\" date=\"${date}\"><url type=\"details\">https://github.com/skylot/jadx/releases/tag/${ver}</url></release>"
+    xmlreplace="${xmlreplace}<release version=\"${ver}\"date=\"${date}\"><url type=\"details\">https://github.com/skylot/jadx/releases/tag/${ver}</url></release>"
 done
-# echo $xmlreplace
 jq -Rr --arg from '<!-- REPLACE MEEE, AUTO GEEENNN -->' --arg to "$xmlreplace" 'split($from) | join($to)' contrib/%appid.metainfo.xml # Why is sed regex only now I have to install jq :(
 %terra_appstream -o contrib/%appid.metainfo.xml
-# echo "Done! :D"
 
 %check
 %desktop_file_validate %{buildroot}%{_appsdir}/%appid.desktop
@@ -82,6 +77,8 @@ jq -Rr --arg from '<!-- REPLACE MEEE, AUTO GEEENNN -->' --arg to "$xmlreplace" '
 %{_bindir}/jadx
 %{_bindir}/jadx-gui
 %{_datadir}/java/%{name}/lib/jadx-%{version}-all.jar
+%{_datadir}/java/%{name}/bin/jadx
+%{_datadir}/java/%{name}/bin/jadx-gui
 %{_appsdir}/%{appid}.desktop
 %{_scalableiconsdir}/%{name}.svg
 %{_hicolordir}/16x16/apps/%{name}.png
