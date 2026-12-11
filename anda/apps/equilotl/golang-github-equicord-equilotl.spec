@@ -12,7 +12,7 @@
 
 # https://github.com/Equicord/Equilotl
 %global goipath         github.com/Equicord/Equilotl
-Version:                2.4.3
+Version:                2.4.4.pre
 
 %gometa -f
 
