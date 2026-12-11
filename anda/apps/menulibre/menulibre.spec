@@ -1,3 +1,4 @@
+%global appid menulibre
 
 Name:           menulibre
 Version:        2.4.0
