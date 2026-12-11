@@ -29,7 +29,7 @@ together without compression, while having random access support.
 %install
 mkdir -p %{buildroot}%{_bindir}
 PATH="$PATH:%{buildroot}%{_bindir}"
-npm install -g --prefix %{buildroot}%{_prefix} %{SOURCE0}
+%{__npm} install -g --prefix %{buildroot}%{_prefix} %{SOURCE0}
 
 %files
 %doc README.md
