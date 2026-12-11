@@ -10,7 +10,7 @@ Source1:	%appid.metainfo.xml
 License:	Apache-2.0
 BuildRequires:	java-25-openjdk-devel
 BuildRequires:	terra-appstream-helper
-Buildrequires:	desktop-file-utils
+BuildRequires:	desktop-file-utils
 BuildRequires:	jq
 Requires:	java-25-openjdk
 ExclusiveArch:	x86_64 aarch64
@@ -80,7 +80,7 @@ jq -Rr --arg from '<!-- REPLACE MEEE, AUTO GEEENNN -->' --arg to "$xmlreplace" '
 %{_bindir}/jadx
 %{_bindir}/jadx-gui
 %{_datadir}/java/%{name}/lib/jadx-%{version}-all.jar
-%{_appsdir}/com.github.skylot.jadx.desktop
+%{_appsdir}/%{appid}.desktop
 %{_datadir}/icons/hicolor/scalable/apps/jadx.svg
 %{_datadir}/icons/hicolor/16x16/apps/jadx.png
 %{_datadir}/icons/hicolor/32x32/apps/jadx.png
