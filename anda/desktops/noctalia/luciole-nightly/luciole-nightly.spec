@@ -1,11 +1,11 @@
 %global appid dev.noctalia.luciole
 
-%global ver 1.0.0
+%global ver 1.1.0
 
-%global commit          4399c6ca297478292e8ce2de66490bdfb1195f11
+%global commit          f340211d9660e7f456b5d427e2ae3c5f4ef3e91d
 %global shortcommit     %(c=%{commit}; echo ${c:0:7})
 %global buildrevision   %(c=%{commit}; echo ${c:0:9})
-%global commitdate      20261208
+%global commitdate      20261211
 
 Name:   	luciole-nightly
 Version:	%{ver}^%{commitdate}git.%{shortcommit}
@@ -58,6 +58,8 @@ Recommends:     7zip
 Recommends:     gvfs-smb
 Recommends:     xdg-terminal-exec
 Recommends:     xdg-desktop-portal
+Recommends:     gvfs-mtp
+Recommends:     gvfs-afc
 
 BuildSystem:    meson
 BuildOption:    --buildtype=release

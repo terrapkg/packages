@@ -1,6 +1,6 @@
 Name:           terra-cli-tools
-Version:        0.3.8
-Release:        2%{?dist}
+Version:        0.3.9
+Release:        1%{?dist}
 Summary:        Helpful scripts for contributing to Terra
 License:        AGPL-3.0-or-later
 URL:            https://github.com/terrapkg/cli-tools
@@ -62,6 +62,7 @@ install -Dm 755 changelog.sh            %{buildroot}%{_bindir}/changelog
 install -Dm 755 getcommit.sh            %{buildroot}%{_bindir}/getcommit
 install -Dm 755 panda.sh                %{buildroot}%{_bindir}/panda
 install -Dm 755 icedtea-fetch.sh        %{buildroot}%{_bindir}/icedtea-fetch
+install -Dm 755 getsubmodules.sh        %{buildroot}%{_bindir}/getsubmodules
 install -Dm 644 changelog.conf          %{buildroot}%{_sysconfdir}/xdg/terra-scripts/changelog.conf
 
 # Maintainer scripts
@@ -85,6 +86,7 @@ install -Dm 755 cabalfreeze.sh          %{buildroot}%{_bindir}/cabalfreeze
 %{_bindir}/getcommit
 %{_bindir}/panda
 %{_bindir}/icedtea-fetch
+%{_bindir}/getsubmodules
 %{_sysconfdir}/xdg/terra-scripts/changelog.conf
 
 %files -n terra-maintainer-cli-tools
