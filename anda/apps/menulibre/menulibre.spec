@@ -1,4 +1,4 @@
-%global appid menulibre
+%global appid menulibre.desktop
 
 Name:           menulibre
 Version:        2.4.0
