@@ -2,7 +2,7 @@
 %global uuid        %{extension}@zalckos.github.com
 
 Name:           gnome-shell-extension-%{extension}
-Version:        10
+Version:        12
 Release:        1%{?dist}
 Summary:        GNOME extension that removes the 'Window is ready' notification and brings the window into focus instead
 License:        AGPL-3.0-only
