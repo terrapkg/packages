@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Deadbolt
+GenericName=Password Manager
+Comment=A decentralized password manager
+Exec=deadbolt app
+Icon=anomaly.deadbolt
+Terminal=false
+Categories=Utility;Security;
+Keywords=password;passwords;passkey;vault;
+StartupNotify=true
+StartupWMClass=anomaly.deadbolt
