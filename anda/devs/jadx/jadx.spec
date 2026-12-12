@@ -43,7 +43,7 @@ install -Dpm644 jadx-gui/src/main/resources/logos/jadx-logo.svg %{buildroot}%{_s
 install -Dpm644 jadx-gui/src/main/resources/logos/jadx-logo-16px.png %{buildroot}%{_hicolordir}/16x16/apps/%{name}.png
 install -Dpm644 jadx-gui/src/main/resources/logos/jadx-logo-32px.png %{buildroot}%{_hicolordir}/32x32/apps/%{name}.png
 install -Dpm644 jadx-gui/src/main/resources/logos/jadx-logo-48px.png %{buildroot}%{_hicolordir}/48x48/apps/%{name}.png
-mkdir -p %{buildroot}%{_bindir
+mkdir -p %{buildroot}%{_bindir}
 %{__ln_s}f %{_datadir}/java/%{name}/bin/jadx %{buildroot}%{_bindir}/jadx
 %{__ln_s}f %{_datadir}/java/%{name}/bin/jadx-gui %{buildroot}%{_bindir}/jadx-gui
 mv contrib/%{name}-gui.desktop contrib/com.github.skylot.jadx.desktop
