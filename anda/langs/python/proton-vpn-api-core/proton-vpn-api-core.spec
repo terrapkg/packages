@@ -19,9 +19,9 @@ License:		GPL-3.0-Only
 URL:			https://github.com/ProtonVPN/python-proton-vpn-api-core
 Source0:		%{url}/archive/refs/tags/v%{version}.tar.gz
 Source1:        https://github.com/ProtonVPN/protun/archive/%{protun_commit}.tar.gz
-Source2:  https://github.com/ProtonVPN/integration/ci-libraries-rust/archive/%{submodule_ci_libraries_rust}.tar.gz
-Source3:  https://github.com/development/protun/archive/%{submodule_dependencies_protun}.tar.gz
-Source4:  https://github.com/ProtonVPN/integration/devtools/archive/%{submodule_scripts_devtools}.tar.gz
+Source2:        https://github.com/ProtonVPN/integration/ci-libraries-rust/archive/%{submodule_ci_libraries_rust}.tar.gz
+Source3:        https://github.com/development/protun/archive/%{submodule_dependencies_protun}.tar.gz
+Source4:        https://github.com/ProtonVPN/integration/devtools/archive/%{submodule_scripts_devtools}.tar.gz
 Patch0:         fix-protun-dbus-startup-race.patch
 
 BuildRequires:  python3-devel
