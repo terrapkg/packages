@@ -117,24 +117,20 @@ jobs:
         run: |
           subrepo="${{ matrix.pkg.labels.subrepo }}"
           staging="${{ matrix.staging == 'staging' && 'staging-' || '' }}"
-          subatomic repo upload \
-            ${staging}terra${{ matrix.version }}${{ matrix.pkg.labels['subrepo'] && '-$subrepo' || '' }} \
-            anda-build/rpm/rpms/*
-        env:
-          SUBATOMIC_API_URL: https://kiritanpo.fyralabs.com
-          SUBATOMIC_API_TOKEN: ${{ secrets.KIRITANPO_TOKEN }}
+          subatomic-cli upload --prune \
+            --server https://subatomic.fyralabs.com \
+            --token ${{ secrets.SUBATOMIC_TOKEN }} \
+            ${staging}terra${{ matrix.version }}${{ matrix.pkg.labels['subrepo'] && '-$subrepo' || '' }} anda-build/rpm/rpms/*
 
       - name: Upload source packages to subatomic
         if: inputs.publish && !matrix.pkg.labels.group && matrix.pkg.labels['no_upload_srpms'] != '1'
         run: |
           subrepo="${{ matrix.pkg.labels.subrepo }}"
           staging="${{ matrix.staging == 'staging' && 'staging-' || '' }}"
-          subatomic repo upload \
-            ${staging}terra${{ matrix.version }}${{ matrix.pkg.labels['subrepo'] && '-$subrepo' || '' }}-source \
-            anda-build/rpm/srpm/*
-        env:
-          SUBATOMIC_API_URL: https://kiritanpo.fyralabs.com
-          SUBATOMIC_API_TOKEN: ${{ secrets.KIRITANPO_TOKEN }}
+          subatomic-cli upload --prune \
+            --server https://subatomic.fyralabs.com \
+            --token ${{ secrets.SUBATOMIC_TOKEN }} \
+            ${staging}terra${{ matrix.version }}${{ matrix.pkg.labels['subrepo'] && '-$subrepo' || '' }}-source anda-build/rpm/srpm/*
 
       - name: Attest build provenance
         if: inputs.publish

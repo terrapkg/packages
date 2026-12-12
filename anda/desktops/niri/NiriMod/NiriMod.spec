@@ -1,10 +1,10 @@
-%global commit cacb543eabeb09f5a43a48cc764001294e3903b6
-%global commit_date 20261113
+%global commit 1638dca9e4193ae62dfae579c5855cb1d29bd6f1
+%global commit_date 20261211
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 
 Name:			NiriMod
 Version:		0~%{commit_date}git.%{shortcommit}
-Release:		2%{?dist}
+Release:		1%{?dist}
 Summary:		A visual, interactive configuration interface for the niri Wayland compositor
 License:		MIT
 URL:			https://github.com/srinivasr/NiriMod

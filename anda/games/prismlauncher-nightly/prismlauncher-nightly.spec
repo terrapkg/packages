@@ -3,10 +3,10 @@
 %global name_pretty %{quote:Prism Launcher (Nightly)}
 %global appid org.prismlauncher.PrismLauncher-nightly
 
-%global commit a50dee43c98e9de5cc7419ed6c2af6fcbac9a3b0
+%global commit 2dc9d80eb8054303bc6b96161897448997ab1511
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 
-%global commit_date 20261210
+%global commit_date 20261211
 %global snapshot_info %{commit_date}.%{shortcommit}
 
 # Change this variables if you want to use custom keys
