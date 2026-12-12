@@ -1,7 +1,7 @@
 %global appid de.berny23.virtual_surround_manager
 
 Name:           virtual-surround-manager
-Version:        1.3.1
+Version:        1.4.0
 Release:        1%{?dist}
 Summary:        3D sound for headphones
 License:        MIT
