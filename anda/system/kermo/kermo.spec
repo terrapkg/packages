@@ -17,7 +17,7 @@ Requires:       podman
 Requires:       systemd
 
 Obsoletes:      tetra < 0.3.0
-Provides:       tetra = %{version}-%{release}
+Provides:       tetra = %{evr}
 
 Packager:       Cypress Reed <cypress@fyralabs.com>
 
