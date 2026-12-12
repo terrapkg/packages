@@ -1,5 +1,5 @@
 project pkg {
     rpm {
-        spec = "tetra.spec"
+        spec = "kermo.spec"
     }
 }
