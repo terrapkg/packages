@@ -14,6 +14,7 @@ BuildSystem:    terra_cargo
 BuildRequires:  cargo-rpm-macros
 BuildRequires:  cmake
 BuildRequires:  pkgconfig(openssl)
+BuildRequires:  pkgconfig(libzstd)
 Packager:       Owen Zimmerman <owen@fyralabs.com>
 
 %description
