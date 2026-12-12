@@ -19,6 +19,7 @@ BuildRequires:  pkgconfig(libsoup-3.0)
 BuildRequires:  pkgconfig(libsecret-1)
 BuildRequires:  pkgconfig(libgcrypt)
 BuildRequires:  pkgconfig(singularity-1.0)
+BuildRequires:  pkgconfig(sit-1)
 BuildRequires:  zbar-libs
 
 Packager:       Owen Zimmerman <owen@fyralabs.com>
