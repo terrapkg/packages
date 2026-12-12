@@ -8,11 +8,39 @@
 %global zotero_arch arm64
 %endif
 
+%global submodule_app_modules_zotero_libreoffice_integration      227551c1644c6cb1156226d4db5d1b293fdb271d
+%global submodule_app_modules_zotero_word_for_mac_integration     aca763f6f429b1027a79195fa69ac75d423f2210
+%global submodule_app_modules_zotero_word_for_windows_integration d35757038a4bbb323a706ab6dc6b69c1c94c3dc7
+%global submodule_chrome_content_zotero_locale_csl                bc0a222b4ca526126faf892c35b2b7b1215c10eb
+%global submodule_chrome_content_zotero_xpcom_translate           d08300c2c01a4d6ef325f05cbefc6c138a99f811
+%global submodule_chrome_content_zotero_xpcom_utilities           1dd38e27edf81e9d9c4161c957b7efb7f5681ac3
+%global submodule_document_worker                                 8fb70af4000873561c82b2f4eb88be190efb9979
+%global submodule_note_editor                                     2a79d17545ac078999622670c5e0a2ac63a0bc4a
+%global submodule_reader                                          c3d467bfcb9e3a8cacfbbe04c5c7fd1369030a36
+%global submodule_resource_SingleFile                             0bca0227851348ef9bbaec780e88deb32b1cc03d
+%global submodule_resource_schema_global                          70c3aa98627413d6a30dca955886eafbde085ce9
+%global submodule_styles                                          dff7452b247935809c93c993f92ad135ffb1dd91
+%global submodule_translators                                     b8ffbf0fae5f4017ecf6250b95072e25ca7f6d5d
+
 Name:           zotero
 Version:        10.0.10
 Release:        1%{?dist}
 Summary:        Collect, organize, cite, and share your research sources
 URL:            https://www.zotero.org/
+Source0:        https://github.com/zotero/zotero/archive/refs/tags/%{version}.tar.gz
+Source1:        https://github.com/zotero/zotero-libreoffice-integration/archive/%{submodule_app_modules_zotero_libreoffice_integration}.tar.gz
+Source2:        https://github.com/zotero/zotero-word-for-mac-integration/archive/%{submodule_app_modules_zotero_word_for_mac_integration}.tar.gz
+Source3:        https://github.com/zotero/zotero-word-for-windows-integration/archive/%{submodule_app_modules_zotero_word_for_windows_integration}.tar.gz
+Source4:        https://github.com/citation-style-language/locales/archive/%{submodule_chrome_content_zotero_locale_csl}.tar.gz
+Source5:        https://github.com/zotero/translate/archive/%{submodule_chrome_content_zotero_xpcom_translate}.tar.gz
+Source6:        https://github.com/zotero/utilities/archive/%{submodule_chrome_content_zotero_xpcom_utilities}.tar.gz
+Source7:        https://github.com/zotero/document-worker/archive/%{submodule_document_worker}.tar.gz
+Source8:        https://github.com/zotero/note-editor/archive/%{submodule_note_editor}.tar.gz
+Source9:        https://github.com/zotero/reader/archive/%{submodule_reader}.tar.gz
+Source10:       https://github.com/gildas-lormeau/SingleFile/archive/%{submodule_resource_SingleFile}.tar.gz
+Source11:       https://github.com/zotero/zotero-schema/archive/%{submodule_resource_schema_global}.tar.gz
+Source12:       https://github.com/zotero/bundled-styles/archive/%{submodule_styles}.tar.gz
+Source13:       https://github.com/zotero/translators/archive/%{submodule_translators}.tar.gz
 License:        AGPL-3.0-or-later
 ExclusiveArch:  x86_64 aarch64
 
@@ -46,8 +74,20 @@ Zotero is a free, easy-to-use tool to help you collect, organize, cite, and
 share research sources.
 
 %prep
-%git_clone https://github.com/zotero/zotero %{version}
-git-lfs checkout
+%autosetup -C
+%submodule_setup app/modules/zotero-libreoffice-integration
+%submodule_setup app/modules/zotero-word-for-mac-integration
+%submodule_setup app/modules/zotero-word-for-windows-integration
+%submodule_setup chrome/content/zotero/locale/csl
+%submodule_setup chrome/content/zotero/xpcom/translate
+%submodule_setup chrome/content/zotero/xpcom/utilities
+%submodule_setup document-worker
+%submodule_setup note-editor
+%submodule_setup reader
+%submodule_setup resource/SingleFile
+%submodule_setup resource/schema/global
+%submodule_setup styles
+%submodule_setup translators
 
 %__npm install --no-audit --no-fund
 
@@ -88,5 +128,8 @@ done
 %{_metainfodir}/%{appid}.metainfo.xml
 
 %changelog
+* Sat Dec 12 2026 Owen Zimmerman <owen@fyralabs.com>
+- Switch to submodule sources
+
 * Thu Sep 17 2026 Cypress Reed <cypress@fyralabs.com>
 - initial commit
