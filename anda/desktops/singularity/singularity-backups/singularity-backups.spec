@@ -18,6 +18,7 @@ BuildRequires:  pkgconfig(libsecret-1)
 BuildRequires:  pkgconfig(libsodium)
 BuildRequires:  pkgconfig(gtk4)
 BuildRequires:  pkgconfig(singularity-1.0)
+BuildRequires:  pkgconfig(sit-1)
 
 Packager:       Owen Zimmerman <owen@fyralabs.com>
 
