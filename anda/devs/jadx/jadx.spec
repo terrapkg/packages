@@ -44,8 +44,8 @@ install -Dpm644 jadx-gui/src/main/resources/logos/jadx-logo-16px.png %{buildroot
 install -Dpm644 jadx-gui/src/main/resources/logos/jadx-logo-32px.png %{buildroot}%{_hicolordir}/32x32/apps/%{name}.png
 install -Dpm644 jadx-gui/src/main/resources/logos/jadx-logo-48px.png %{buildroot}%{_hicolordir}/48x48/apps/%{name}.png
 mkdir -p %{buildroot}%{_bindir
-ln -sf %{_datadir}/java/%{name}/bin/jadx %{buildroot}%{_bindir}/jadx
-ln -sf %{_datadir}/java/%{name}/bin/jadx-gui %{buildroot}%{_bindir}/jadx-gui
+%{__ln_s}f %{_datadir}/java/%{name}/bin/jadx %{buildroot}%{_bindir}/jadx
+%{__ln_s}f %{_datadir}/java/%{name}/bin/jadx-gui %{buildroot}%{_bindir}/jadx-gui
 mv contrib/%{name}-gui.desktop contrib/com.github.skylot.jadx.desktop
 # ...does renaming even matter here..??
 %desktop_file_install contrib/com.github.skylot.jadx.desktop
@@ -69,7 +69,7 @@ jq -Rr --arg from '<!-- REPLACE MEEE, AUTO GEEENNN -->' --arg to "$xmlreplace" '
 %terra_appstream -o contrib/%appid.metainfo.xml
 
 %check
-%desktop_file_validate %{buildroot}%{_appsdir}/%appid.desktop
+%desktop_file_validate %{buildroot}%{_appsdir}/%{appid}.desktop
 
 %files
 %license build/jadx/LICENSE
