@@ -1,0 +1,10 @@
+project pkg {
+	arches = ["x86_64"]
+	rpm {
+		spec = "hid-tmff2-kmod.spec"
+	}
+	labels {
+		mock = 1
+		nightly = 4
+	}
+}
