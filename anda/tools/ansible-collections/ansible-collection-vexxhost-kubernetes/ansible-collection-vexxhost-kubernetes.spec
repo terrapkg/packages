@@ -1,7 +1,7 @@
 %bcond_without tests
 
 Name:           ansible-collection-vexxhost-kubernetes
-Version:        4.0.1
+Version:        4.1.0
 Release:        1%{?dist}
 Summary:        Ansible collection for deploying Kubernetes
 License:        GPL-3.0-or-later
