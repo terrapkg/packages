@@ -28,19 +28,20 @@ Release:        1%{?dist}
 Summary:        Collect, organize, cite, and share your research sources
 URL:            https://www.zotero.org/
 Source0:        https://github.com/zotero/zotero/archive/refs/tags/%{version}.tar.gz
-Source1:        https://github.com/zotero/zotero-libreoffice-integration/archive/%{submodule_app_modules_zotero_libreoffice_integration}.tar.gz
-Source2:        https://github.com/zotero/zotero-word-for-mac-integration/archive/%{submodule_app_modules_zotero_word_for_mac_integration}.tar.gz
-Source3:        https://github.com/zotero/zotero-word-for-windows-integration/archive/%{submodule_app_modules_zotero_word_for_windows_integration}.tar.gz
-Source4:        https://github.com/citation-style-language/locales/archive/%{submodule_chrome_content_zotero_locale_csl}.tar.gz
-Source5:        https://github.com/zotero/translate/archive/%{submodule_chrome_content_zotero_xpcom_translate}.tar.gz
-Source6:        https://github.com/zotero/utilities/archive/%{submodule_chrome_content_zotero_xpcom_utilities}.tar.gz
-Source7:        https://github.com/zotero/document-worker/archive/%{submodule_document_worker}.tar.gz
-Source8:        https://github.com/zotero/note-editor/archive/%{submodule_note_editor}.tar.gz
-Source9:        https://github.com/zotero/reader/archive/%{submodule_reader}.tar.gz
-Source10:       https://github.com/gildas-lormeau/SingleFile/archive/%{submodule_resource_SingleFile}.tar.gz
-Source11:       https://github.com/zotero/zotero-schema/archive/%{submodule_resource_schema_global}.tar.gz
-Source12:       https://github.com/zotero/bundled-styles/archive/%{submodule_styles}.tar.gz
-Source13:       https://github.com/zotero/translators/archive/%{submodule_translators}.tar.gz
+Source1:        %{appid}.metainfo.xml
+Source2:        https://github.com/zotero/zotero-libreoffice-integration/archive/%{submodule_app_modules_zotero_libreoffice_integration}.tar.gz
+Source3:        https://github.com/zotero/zotero-word-for-mac-integration/archive/%{submodule_app_modules_zotero_word_for_mac_integration}.tar.gz
+Source4:        https://github.com/zotero/zotero-word-for-windows-integration/archive/%{submodule_app_modules_zotero_word_for_windows_integration}.tar.gz
+Source5:        https://github.com/citation-style-language/locales/archive/%{submodule_chrome_content_zotero_locale_csl}.tar.gz
+Source6:        https://github.com/zotero/translate/archive/%{submodule_chrome_content_zotero_xpcom_translate}.tar.gz
+Source7:        https://github.com/zotero/utilities/archive/%{submodule_chrome_content_zotero_xpcom_utilities}.tar.gz
+Source8:        https://github.com/zotero/document-worker/archive/%{submodule_document_worker}.tar.gz
+Source9:        https://github.com/zotero/note-editor/archive/%{submodule_note_editor}.tar.gz
+Source10:        https://github.com/zotero/reader/archive/%{submodule_reader}.tar.gz
+Source11:       https://github.com/gildas-lormeau/SingleFile/archive/%{submodule_resource_SingleFile}.tar.gz
+Source12:       https://github.com/zotero/zotero-schema/archive/%{submodule_resource_schema_global}.tar.gz
+Source13:       https://github.com/zotero/bundled-styles/archive/%{submodule_styles}.tar.gz
+Source14:       https://github.com/zotero/translators/archive/%{submodule_translators}.tar.gz
 License:        AGPL-3.0-or-later
 ExclusiveArch:  x86_64 aarch64
 
