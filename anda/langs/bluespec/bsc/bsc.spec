@@ -6,7 +6,7 @@
 
 Name:           bsc
 Version:        2026.07.1
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        Bluespec Compiler (BSC)
 License:        BSD-3-Clause AND BSD-2-Clause AND MIT AND LGPL-2.0-or-later AND BSL-1.0
 URL:            https://github.com/B-Lang-org/bsc
