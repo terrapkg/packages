@@ -23,7 +23,7 @@ jobs:
       - name: Install repositories
         run: |
           dnf swap -y --setopt=install_weak_deps=False systemd-standalone-sysusers systemd
-          dnf install -y --setopt=install_weak_deps=False curl wget git-core openssl-devel cargo podman fuse-overlayfs dnf-plugins rpmbuild lld
+          dnf install -y --setopt=install_weak_deps=False curl wget git-core 'pkgconfig(openssl)' cargo podman fuse-overlayfs dnf5-plugins rpmbuild lld
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
