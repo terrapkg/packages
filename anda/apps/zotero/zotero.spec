@@ -45,8 +45,6 @@ Source14:       https://github.com/zotero/translators/archive/%{submodule_transl
 License:        AGPL-3.0-or-later
 ExclusiveArch:  x86_64 aarch64
 
-Source1:        %{appid}.metainfo.xml
-
 BuildRequires:  nodejs >= 18
 BuildRequires:  git-lfs
 BuildRequires:  nodejs-npm
