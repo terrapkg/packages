@@ -73,7 +73,7 @@ Zotero is a free, easy-to-use tool to help you collect, organize, cite, and
 share research sources.
 
 %prep
-%autosetup -C
+%autosetup -C -Sgit
 %submodule_setup app/modules/zotero-libreoffice-integration
 %submodule_setup app/modules/zotero-word-for-mac-integration
 %submodule_setup app/modules/zotero-word-for-windows-integration
