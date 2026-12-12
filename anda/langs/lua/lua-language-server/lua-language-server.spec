@@ -112,5 +112,8 @@ cp -av \
 %{_datadir}/%{name}/
 
 %changelog
+* Sat Dec 12 2026 Owen Zimmerman <owen@fyralabs.com>
+- Switch to submodule sources
+
 * Sun Dec 28 2025 Owen Zimmerman <owen@fyralabs.com>
 - Initial commit
