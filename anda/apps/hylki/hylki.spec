@@ -1,7 +1,7 @@
 %global appid co.hyprlab.Hylki
 
 Name:           hylki
-Version:        2.0.0
+Version:        2.1.1
 Release:        1%{?dist}
 Summary:        A GNOME-native email client built with Rust and libadwaita
 URL:            https://hylki.app/

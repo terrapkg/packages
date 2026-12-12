@@ -1,5 +1,5 @@
-%global commit 839fa8841aefe26845a9da8cc7fb1a0491fd208b
-%global commit_date 20261208
+%global commit 60afbddb87250b3a64cd485b87d8744f7789fe35
+%global commit_date 20261211
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 
 %define debug_package %nil

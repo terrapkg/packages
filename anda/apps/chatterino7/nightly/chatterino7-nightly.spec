@@ -3,13 +3,13 @@
 %global name_pretty Chatterino7
 
 %global ver 2.5.6
-%global commit 9c3aacb45cef578f9c64121ccfddc24a03ddfb0d
+%global commit 7e99708e3f9b8d3a087d6df3844b2604363f78a3
 %global shortcommit %{sub %{commit} 1 7}
-%global commit_date 20261207
+%global commit_date 20261210
 
 Name:           chatterino7-nightly
 Version:        %{ver}^%{commit_date}git.%{shortcommit}
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Twitch chat client with 7TV subscriber features
 
 License:        MIT AND BSD-3-Clause AND BSL-1.0 AND LicenseRef-fourtf-chatterino-sound-license

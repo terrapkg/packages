@@ -4,5 +4,6 @@ project pkg {
   }
   labels {
     nightly = 4
+    group = "umbriel-nightly"
   }
 }
