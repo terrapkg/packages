@@ -3,7 +3,7 @@
 %global debug_package %{nil}
 
 Name:           stud
-Version:        2.1.0
+Version:        2.1.1
 Release:        1%{?dist}
 Summary:        Play and create games on Roblox
 
