@@ -1,3 +1,1 @@
-import "andax/bump_extras.rhai" as bump;
-
-rpm.version(bump::madoguchi("v4l2loopback", labels.branch));
+rpm.version(gh_tag("v4l2loopback/v4l2loopback"));

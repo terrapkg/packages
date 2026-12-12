@@ -4,6 +4,7 @@ project pkg {
 		spec = "dkms-zenergy.spec"
 	}
 	labels {
-		nightly = 2
+		nightly = 3
+		group = "zenergy"
 	}
 }
