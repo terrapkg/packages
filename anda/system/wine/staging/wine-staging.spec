@@ -18,7 +18,7 @@
 
 
 Name:       wine-staging
-Version:    12.0.rc1
+Version:    12.0.rc2
 Release:    1%{?dist}
 Epoch:      1
 Summary:    WINE Is Not An Emulator - runs MS Windows programs
