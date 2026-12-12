@@ -103,14 +103,14 @@ jobs:
       - name: Build oglyad
         run: anda build -D "vendor Terra" -rrpmbuild anda/terra/oglyad/pkg
 
-      - name: Build Subatomic
-        run: anda build -D "vendor Terra" -rrpmbuild anda/tools/subatomic/pkg
+      #- name: Build Subatomic
+        #run: anda build -D "vendor Terra" -rrpmbuild anda/tools/subatomic/pkg
         
-      - name: Install Subatomic
-        shell: bash
-        run: |
-          export GLOBIGNORE="*debuginfo*:*debugsource*"
-          dnf install -y ./anda-build/rpm/rpms/subatomic-cli-*.rpm
+      #- name: Install Subatomic
+        #shell: bash
+        #run: |
+          #export GLOBIGNORE="*debuginfo*:*debugsource*"
+          #dnf install -y ./anda-build/rpm/rpms/subatomic-cli-*.rpm
 
       - name: Tidy up output directory
         run: rmdir anda-build/rpm/rpms/{noarch,aarch64,x86_64} | true
