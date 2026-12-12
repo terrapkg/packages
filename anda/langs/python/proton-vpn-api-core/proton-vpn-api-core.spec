@@ -5,16 +5,23 @@
 
 %global __requires_exclude ^python3\\.14dist\\(proton-vpn-local-agent\\)$
 
+%global submodule_ci_libraries_rust   cb39f5a2ed5b57f110b8186cd62cd9c8901786d7
+%global submodule_dependencies_protun 14948c5f6ae3141690bf842ed63b8301a71f67ea
+%global submodule_scripts_devtools    eec2b572ced17fa36e656a548d6a6831ed7fc746
+
 # A lot of this spec has been based on the Arch Linux build - https://gitlab.archlinux.org/archlinux/packaging/packages/python-proton-vpn-api-core/-/blob/main/PKGBUILD?ref_type=heads
 
 Name:			python-%{pypi_name}
 Version:		6.3.0
-Release:		1%{?dist}
+Release:		2%{?dist}
 Summary:		A facade to the other Proton VPN components
 License:		GPL-3.0-Only
 URL:			https://github.com/ProtonVPN/python-proton-vpn-api-core
 Source0:		%{url}/archive/refs/tags/v%{version}.tar.gz
 Source1:        https://github.com/ProtonVPN/protun/archive/%{protun_commit}.tar.gz
+Source2:        https://github.com/ProtonVPN/integration/ci-libraries-rust/archive/%{submodule_ci_libraries_rust}.tar.gz
+Source3:        https://github.com/development/protun/archive/%{submodule_dependencies_protun}.tar.gz
+Source4:        https://github.com/ProtonVPN/integration/devtools/archive/%{submodule_scripts_devtools}.tar.gz
 Patch0:         fix-protun-dbus-startup-race.patch
 
 BuildRequires:  python3-devel
@@ -42,7 +49,11 @@ Provides:       python3-proton-vpn-local-agent
 %_desc
 
 %prep
-%git_clone %{url} v%{version}
+%autosetup -C
+%submodule_setup ci-libraries-rust
+%submodule_setup dependencies/protun
+%submodule_setup scripts/devtools
+
 cd python-proton-vpn-api-core
 %autopatch -p1
 sed -i '/^SystemdService=/d' resources/nm-protun.name
@@ -112,6 +123,9 @@ pkill -f "^%{_libexecdir}/proton-vpn-kill-switch-service" || :
 %{_unitdir}/proton-vpn-kill-switch-boot.service
 
 %changelog
+* Sat Dec 12 2026 Owen Zimmerman <owen@fyralabs.com>
+- Switch to submodule sources
+
 * Sun Oct 18 2026 Owen Zimmerman <owen@fyralabs.com>
 - Update for 5.8.7
 
