@@ -3,7 +3,7 @@
 
 Name:			nim
 Version:		2.4.2
-Release:		1%{?dist}
+Release:		2%{?dist}
 Summary:		Imperative, multi-paradigm, compiled programming language
 License:		MIT and BSD
 URL:			https://nim-lang.org
@@ -128,7 +128,7 @@ cp -r %buildroot%_prefix/lib/nim/dist %buildroot%_datadir/nim/
 %license copying.txt dist/nimble/license.txt
 %doc doc/readme.txt
 %_sysconfdir/nim/
-%_bindir/atlas
+%exclude %_bindir/atlas
 %_bindir/nim_dbg
 %_bindir/nim-gdb
 %_bindir/testament
