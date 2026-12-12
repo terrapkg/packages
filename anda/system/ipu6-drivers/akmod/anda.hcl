@@ -6,6 +6,6 @@ project pkg {
     labels {
         nightly = 2
         mock = 1
-        group = "intel-ipu6-kmod"
+        group = "intel-ipu6-drivers"
     }
 }
