@@ -37,7 +37,7 @@
 
 # build conditionals
 
-%bcond bootstrap 1
+%bcond bootstrap 0
 %bcond docs      %{without bootstrap}
 %bcond macro     %{without bootstrap}
 %bcond test      1
@@ -113,7 +113,7 @@ BuildRequires:  help2man
 BuildRequires:  minisign
 
 %if %{without bootstrap}
-BuildRequires:  (zig >= 0.16 with zig < 0.17)
+BuildRequires:  %{name} <= %{version}
 %endif
 
 %if %{with test}
