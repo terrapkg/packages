@@ -25,9 +25,20 @@ Compiled programming language where services, routes, and contracts
 are declared and checked in source instead of split
 across framework metadata and generated wiring.
 
+%install -a
+mkdir -p %{buildroot}%{_bindir}
+for bin in fnsh foundation-ls foundation-mcp foundationc foundationc-selfhost; do
+    %{__ln_s}r %{buildroot}%{_libdir}/%{name}/bin/$bin %{buildroot}%{_bindir}/$bin
+done
+
 %files
 %doc README.md
 %license LICENSE-APACHE LICENSE-MIT
+%{_bindir}/fnsh
+%{_bindir}/foundation-ls
+%{_bindir}/foundation-mcp
+%{_bindir}/foundationc
+%{_bindir}/foundationc-selfhost
 %{_libdir}/foundation/
 
 %changelog
