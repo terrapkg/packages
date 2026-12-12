@@ -6,11 +6,11 @@ set -euo pipefail
 subatomic_upload() {
   local repo=$1
   shift
-  if command -v satm >/dev/null; then
-    subatomic repo upload "$repo" "$@"
-  else
+  #if command -v subatomic >/dev/null; then
+    #subatomic repo upload "$repo" "$@"
+  #else
     subatomic-cli upload --prune --server "$SUBATOMIC_SERVER" --token "$SUBATOMIC_TOKEN" "$repo" "$@"
-  fi
+  #fi
 }
 
 declare -A rpms=() srpms=() seen=()
