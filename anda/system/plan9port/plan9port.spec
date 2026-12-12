@@ -1,10 +1,10 @@
-%global commit 460578a60d9134715472e769fda992f669c18db6
-%global commit_date 20261209
+%global commit e883f78e8c9dcb8ee6302f1c2c04087604194433
+%global commit_date 20261212
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 
 Name:           plan9port
 Version:        0~%{commit_date}git.%{shortcommit}
-Release:        2%{?dist}
+Release:        1%{?dist}
 Summary:        Plan 9 from User Space
 URL:            https://9fans.github.io/plan9port/
 Source0:        https://github.com/9fans/plan9port/archive/%{commit}/plan9port-%{commit}.tar.gz
