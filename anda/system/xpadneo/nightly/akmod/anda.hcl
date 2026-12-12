@@ -3,7 +3,8 @@ project pkg {
 		spec = "xpadneo-nightly-kmod.spec"
 	}
 	labels {
+		nightly = 4
 		mock = 1
-		updbranch = 1
+		group = "xpadneo-nightly"
 	}
 }

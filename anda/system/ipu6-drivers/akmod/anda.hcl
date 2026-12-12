@@ -4,7 +4,8 @@ project pkg {
         spec = "intel-ipu6-kmod.spec"
     }
     labels {
+        nightly = 2
         mock = 1
-        updbranch = 1
+        group = "intel-ipu6-kmod"
     }
 }

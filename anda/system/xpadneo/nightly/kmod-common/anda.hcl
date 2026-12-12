@@ -5,5 +5,6 @@ project pkg {
 	}
 	labels {
 		nightly = 4
+		group = "xpadneo-nightly"
 	}
 }
