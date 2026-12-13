@@ -26,6 +26,7 @@ BuildRequires:  pkgconfig(wayland-protocols)
 BuildRequires:  pkgconfig(cups)
 BuildRequires:  giflib-devel
 BuildRequires:  glslc
+BuildRequires:  foundation
 
 Packager:       Owen Zimmerman <owen@fyralabs.com>
 
