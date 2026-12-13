@@ -1,9 +1,10 @@
 project pkg {
-               arches = ["x86_64"]
+	arches = ["x86_64"]
 	rpm {
 		spec = "xonedo-nightly.spec"
 	}
 	labels {
-                nightly = 2
+		nightly = 2
+		group = "xonedo-nightly"
 	}
 }
