@@ -11,6 +11,8 @@ Version:                2.3.2
 %global common_description %{expand:
 Fast and powerful Git hooks manager for any type of projects.}
 
+%global gomodulesmode GO111MODULE=on
+
 Name:           lefthook
 Release:        1%{?dist}
 Summary:        Fast and powerful Git hooks manager for any type of projects
@@ -28,7 +30,7 @@ Requires:       git-core
 %description %{common_description}
 
 %prep
-%goprep_online -A
+%goprep -A
 
 %build
 export GO_BUILDTAGS="no_self_update"
