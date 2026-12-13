@@ -21,6 +21,7 @@
 %global submodule_meta_3rd_luassert    d3528bb679302cbfdedefabb37064515ab95f7b9
 %global submodule_meta_3rd_luv         3615eb12c94a7cfa7184b8488cf908abb5e94c9c
 %global submodule_meta_3rd_skynet      afa6717ac4f71e42012fa2ebf4b410d04db647ae
+%global submodule_3rd_luamake_bee_lua  466c4f071a17ab7c31e402383b0a2097b03535ba
 
 Name:           lua-language-server
 Version:        3.19.2
@@ -49,6 +50,7 @@ Source18:       https://github.com/LuaCATS/luaecs/archive/%{submodule_meta_3rd_l
 Source19:       https://github.com/LuaCATS/luassert/archive/%{submodule_meta_3rd_luassert}.tar.gz
 Source20:       https://github.com/LuaCATS/luv/archive/%{submodule_meta_3rd_luv}.tar.gz
 Source21:       https://github.com/LuaCATS/skynet/archive/%{submodule_meta_3rd_skynet}.tar.gz
+Source22:       https://github.com/actboy168/bee.lua/archive/%{submodule_3rd_luamake_bee_lua}.tar.gz
 Summary:        A language server that offers Lua language support
 
 BuildRequires:  gcc-c++ make ninja-build glibc lua gcc cmake libstdc++-devel libstdc++-static libcxx libcxx-devel
@@ -81,6 +83,8 @@ A language server that offers Lua language support - programmed in Lua.
 %submodule_setup meta/3rd/luassert
 %submodule_setup meta/3rd/luv
 %submodule_setup meta/3rd/skynet
+mkdir -p 3rd/luamake/bee.lua
+tar -xzf %{SOURCE22} -C 3rd/luamake/bee.lua --strip-components=1
 
 %build
 # The funny
