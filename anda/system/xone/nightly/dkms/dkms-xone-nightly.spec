@@ -7,8 +7,8 @@
 
 Name:           dkms-%{modulename}-nightly
 Version:        %{ver}^%{commitdate}git.%{shortcommit}
-Release:        1%{?dist}
-%if 0%{?fedora} <= 43 || 0%{?rhel} <= 10
+Release:        2%{?dist}
+%if 0%{?fedora} <= 43 || (%{defined rhel} && 0%{?rhel} <= 10)
 Epoch:          1
 %endif
 Summary:        Linux kernel driver for Xbox One and Xbox Series X|S accessories
@@ -23,7 +23,7 @@ Requires:       dkms
 Conflicts:      akmod-%{modulename}-nightly
 Conflicts:      %{modulename}-kmod
 Provides:       %{modulename}-nightly-kmod = %{?epoch:%{epoch}:}%{version}
-%if 0%{?fedora} <= 43 || 0%{?rhel} <= 10
+%if 0%{?fedora} <= 43 || (%{defined rhel} && 0%{?rhel} <= 10)
 Obsoletes:      dkms-%{modulename} < %{?epoch:%{epoch}:}3.0^20250419git.c682b0c
 %endif
 BuildArch:      noarch
