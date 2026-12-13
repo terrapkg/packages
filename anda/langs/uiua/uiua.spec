@@ -9,6 +9,9 @@ Source:         https://github.com/uiua-lang/uiua/archive/refs/tags/%{version}.t
 BuildSystem:    terra_cargo
 BuildRequires:  cargo-rpm-macros
 BuildRequires:  cargo4rpm
+BuildRequires:  clang-libs
+BuildRequires:  pkgconfig(alsa)
+BuildRequires:  pkgconfig(wayland-client)
 Packager:       Owen Zimmerman <owen@fyralabs.com>
 
 %description
