@@ -10,6 +10,8 @@ Version:                2026.12.0
 %global debug_package %{nil}
 %endif
 
+%global gomodulesmode GO111MODULE=on
+
 Name:           cloudflared
 Release:        1%{?dist}
 Summary:        Cloudflare Tunnel client
@@ -29,7 +31,7 @@ cloudflared is the command-line client for Cloudflare Tunnel, a tunneling
 daemon that proxies traffic from the Cloudflare network to your origins.
 
 %prep
-%goprep_online -A
+%goprep -A
 
 %build
 export GOFIPS140=off
