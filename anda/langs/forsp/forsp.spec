@@ -24,7 +24,7 @@ Forsp is a minimalist language.
 %autosetup -C
 
 %build
-./build.sh
+%{__cc} %{build_cflags} -std=c11 %{build_ldflags} -o forsp forsp.c
 
 %install
 install -Dm755 forsp %{buildroot}%{_bindir}/forsp
