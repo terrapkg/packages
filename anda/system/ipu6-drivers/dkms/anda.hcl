@@ -4,7 +4,8 @@ project pkg {
         spec = "dkms-intel-ipu6.spec"
     }
     labels {
+        nightly = 2
         mock = 1
-        updbranch = 1
+        group = "intel-ipu6-drivers"
     }
 }

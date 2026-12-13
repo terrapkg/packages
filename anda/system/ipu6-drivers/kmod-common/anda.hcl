@@ -5,5 +5,6 @@ project pkg {
     }
     labels {
         nightly = 2
+        group = "intel-ipu6-drivers"
     }
 }

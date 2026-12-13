@@ -4,7 +4,8 @@ project pkg {
 		spec = "dkms-xpadneo-nightly.spec"
 	}
 	labels {
+		nightly = 4
 		mock = 1
-		updbranch = 1
+		group = "xpadneo-nightly"
 	}
 }
