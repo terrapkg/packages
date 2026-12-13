@@ -3,4 +3,7 @@ project pkg {
 	rpm {
 		spec = "xonedo.spec"
 	}
+	labels {
+		group = "xonedo"
+	}
 }
