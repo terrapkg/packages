@@ -1,7 +1,7 @@
 %global appid menulibre.desktop
 
 Name:           menulibre
-Version:        2.4.0
+Version:        menulibre.2.4.0
 Release:        1%{?dist}
 Summary:        FreeDesktop.org compliant menu editor
 License:        GPL-3.0-only
