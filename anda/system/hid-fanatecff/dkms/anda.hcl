@@ -4,7 +4,8 @@ project pkg {
 		spec = "dkms-hid-fanatecff.spec"
 	}
 	labels {
+		nightly = 3
 		mock = 1
-		updbranch = 1
+		group = "hid-fanatecff"
 	}
 }

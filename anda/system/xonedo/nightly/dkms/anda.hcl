@@ -1,10 +1,11 @@
 project pkg {
-               arches=["x86_64"]
+	arches=["x86_64"]
 	rpm {
 		spec = "dkms-xonedo-nightly.spec"
 	}
 	labels {
+		nightly = 2
 		mock = 1
-		updbranch = 1
+		group = "xonedo-nightly"
 	}
 }

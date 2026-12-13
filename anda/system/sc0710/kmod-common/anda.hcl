@@ -5,5 +5,6 @@ project pkg {
 	}
 	labels {
 		nightly = 3
+		group = "sc0710"
 	}
 }
