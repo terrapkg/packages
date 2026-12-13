@@ -3,7 +3,7 @@
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 
 Name:           forsp
-Version:        0~%{commit_date}git.%{shortcommit}
+Version:        0^%{commit_date}git.%{shortcommit}
 Release:        1%{?dist}
 Summary:        Forth+Lisp Hybrid Lambda Calculus Language
 License:        MIT
