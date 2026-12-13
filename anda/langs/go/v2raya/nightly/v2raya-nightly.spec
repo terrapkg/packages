@@ -7,9 +7,11 @@
 Version:                %{ver}^%{commit_date}git.%{shortcommit}
 
 %global golicenses      LICENSE
-%global godocs          README.md 
+%global godocs          README.md
 
 %gometa -f
+
+%global gomodulesmode GO111MODULE=on
 
 Name:           v2raya-nightly
 Release:        1%{?dist}
@@ -31,7 +33,7 @@ BuildRequires:  systemd-rpm-macros
 %gopkg
 
 %prep
-%goprep_online -A
+%goprep -A
 
 %build
 pushd gui
