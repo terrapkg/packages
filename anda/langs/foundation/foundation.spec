@@ -1,5 +1,5 @@
 Name:           foundation
-Version:        1.4.6
+Version:        1.4.9
 Release:        1%{?dist}
 Summary:        Compiled programming language where services, routes, and contracts are declared and checked in source
 
