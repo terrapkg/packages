@@ -7,9 +7,11 @@
 Version:                %(echo %ver | sed -E 's/^v//')^%{commit_date}git.%{shortcommit}
 
 %global golicenses      LICENSE
-%global godocs          README.md SECURITY.md 
+%global godocs          README.md SECURITY.md
 
 %gometa -f
+
+%global gomodulesmode GO111MODULE=on
 
 Name:           v2ray-nightly
 Release:        1%{?dist}
@@ -30,7 +32,7 @@ BuildRequires:  go go-rpm-macros go-srpm-macros anda-srpm-macros
 %gopkg
 
 %prep
-%goprep_online -A
+%goprep -A
 
 
 %build
