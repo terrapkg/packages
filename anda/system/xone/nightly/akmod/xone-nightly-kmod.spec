@@ -23,7 +23,7 @@ Requires:       %{modulename}-nightly-akmod-modules = %{?epoch:%{epoch}:}%{versi
 Requires:       akmods
 Conflicts:      dkms-%{modulename}-nightly
 Conflicts:      %{modulename}-kmod
-%if 0%{?fedora} <= 43 || 0%{?rhel} <= 10
+%if 0%{?fedora} <= 43 || (%{defined rhel} && 0%{?rhel} <= 10)
 Obsoletes:      %{name} < %{?epoch:%{epoch}:}3.0^20250419git.c682b0c
 %endif
 Packager:       Gilver E. <roachy@fyralabs.com>
