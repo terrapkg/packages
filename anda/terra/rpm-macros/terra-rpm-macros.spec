@@ -95,6 +95,12 @@ Requires:       desktop-files-utils
 %description -n terra-desktop-files-rpm-macros
 Terra-specific RPM macros for working with desktop files.
 
+%package -n     terra-go-rpm-macros
+Summary:        Terra-specific RPM macros for projects written in Go
+Requires:       %{name} = %{?epoch:%{epoch}:}%{version}-%{release}
+Requires:       go-rpm-macros
+Requires:       golang
+
 %package -n     terra-go-task-rpm-macros
 Summary:        Terra-specific RPM macros for projects which use go-task
 Requires:       %{name} = %{?epoch:%{epoch}:}%{version}-%{release}
@@ -318,7 +324,6 @@ install -Dpm755 *.sh -t %{buildroot}%{_libexecdir}/terra-srpm-macros
 %doc README.md
 %license LICENSE
 %{_rpmmacrodir}/macros.terra
-%ghost %{_rpmmacrodir}/macros.go_extra
 
 %files -n terra-srpm-macros
 %attr(0755, root, root) %{_libexecdir}/terra-srpm-macros/*.sh
@@ -344,6 +349,12 @@ install -Dpm755 *.sh -t %{buildroot}%{_libexecdir}/terra-srpm-macros
 %files -n terra-cargo-srpm-macros
 %{_rpmmacrodir}/macros.aaa-cargo_extra-srpm
 %{_rpmmacrodir}/macros.cargo_extra-srpm
+
+%files -n terra-go-rpm-macros
+%{_rpmmacrodir}/macros.go_extra
+
+%files -n terra-go-task-rpm-macros
+%{_rpmmacrodir}/macros.go-task
 
 %files -n terra-holyc-rpm-macros
 %{_rpmmacrodir}/macros.holyc
