@@ -9,8 +9,8 @@
 
 Name:           %{modulename}-nightly-kmod
 Version:        %{ver}^%{commitdate}git.%{shortcommit}
-Release:        1%{?dist}
-%if 0%{?fedora} <= 46 || 0%{?rhel} <= 10
+Release:        2%{?dist}
+%if 0%{?fedora} <= 46 || (%{defined rhel} && 0%{?rhel} <= 10)
 Epoch:          2
 %endif
 Summary:        Linux kernel driver for Xbox One and Xbox Series X|S accessories
@@ -27,9 +27,6 @@ Conflicts:      %{modulename}-kmod
 Conflicts:      dkms-xone-nightly
 Conflicts:      xone-kmod
 Provides:       %{modulename}-nightly-kmod
-%if 0%{?fedora} <= 43 || 0%{?rhel} <= 10
-Obsoletes:      %{name} < %{?epoch:%{epoch}:}3.0^20250419git.c682b0c
-%endif
 Packager:       Kyle Gospodnetich <me@kylegospodneti.ch>
 
 %{expand:%(kmodtool --target %{_target_cpu} --repo terrapkg.com --kmodname %{name} %{?buildforkernels:--%{buildforkernels}} %{?kernels:--for-kernels "%{?kernels}"} 2>/dev/null) }
