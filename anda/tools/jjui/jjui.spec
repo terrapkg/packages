@@ -11,6 +11,8 @@ Version:                0.10.14
 jjui is a terminal user interface for working with the Jujutsu version control
 system.}
 
+%global gomodulesmode GO111MODULE=on
+
 Name:           jjui
 Release:        1%{?dist}
 Summary:        Terminal user interface for Jujutsu
@@ -27,7 +29,7 @@ Requires:       jujutsu
 %description %{common_description}
 
 %prep
-%goprep_online -A
+%goprep -A
 
 %build
 %define currentgoldflags -X main.Version=%{version}
