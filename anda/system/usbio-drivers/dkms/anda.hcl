@@ -4,6 +4,7 @@ project pkg {
         spec = "dkms-intel-usbio.spec"
     }
     labels {
-        updbranch = 1
+        nightly = 3
+        group = "intel-usbio-drivers"
     }
 }
