@@ -3,9 +3,10 @@ Version:        0.4.18
 Release:        1%{?dist}
 Summary:        Terra-specific RPM macros
 License:        GPL-3.0-or-later
-URL:            https://github.com/terrapkg/rpm-macros
+URL:            https://github.com/terrapkg/terra-rpm-macros
 Source0:        %{url}/archive/refs/tags/v%{version}.tar.gz
 Requires:       git-core
+# CANNOT use %%{evr} because that macro is provided by this package.
 Requires:       terra-srpm-macros = %{?epoch:%{epoch}:}%{version}-%{release}
 Obsoletes:      fyra-srpm-macros < 0.1.1-1
 Provides:       fyra-srpm-macros = %{?epoch:%{epoch}:}%{version}-%{release}
@@ -21,7 +22,6 @@ Packager:       Terra Packaging Team <terra@fyralabs.com>
 %package -n     terra-srpm-macros
 Summary:        Terra-specific SRPM macros
 # The circular dependency is needed because the rpm-macros package contains the license, but should never fail as these are built from the same spec.
-# CANNOT use %%{evr} because the macro package needs to be buildable in the bootstrap.
 Requires:       %{name} = %{?epoch:%{epoch}:}%{version}-%{release}
 
 %description -n terra-srpm-macros
@@ -32,7 +32,7 @@ Summary:        Terra-specific RPM macros for building Assembly packages
 Requires:       %{name} = %{?epoch:%{epoch}:}%{version}-%{release}
 Provides:       terra-asm-rpm-macros
 Requires:       (fasm or nasm or yasm)
-# Default to yasm as it is in Fedora and is meant to be compatible with project intended to be built with any assembler.
+# Default to yasm as it is in Fedora and is meant to be compatible with projects intended to be built with any assembler.
 Recommends:     yasm
 
 %description -n terra-assembly-rpm-macros
@@ -43,7 +43,7 @@ Summary:        Terra-specific RPM macros for building packages with Cabal
 Requires:       %{name} = %{?epoch:%{epoch}:}%{version}-%{release}
 Requires:       terra-cabal-srpm-macros = %{?epoch:%{epoch}:}%{version}-%{release}
 Requires:       cabal-install
-#Requires:       tavro
+Requires:       tavro
 
 %description -n terra-cabal-rpm-macros
 Terra-specific RPM macros for building packages with Cabal.
@@ -73,7 +73,7 @@ Requires:       cargo4rpm
 Requires:       grep
 Requires:       sed
 Requires:       toml-cli
-# Weak dep but don't hard require Rustup.
+# Weak dep on but don't hard require Rustup.
 Suggests:       rustup
 
 %description -n terra-cargo-rpm-macros
@@ -234,6 +234,7 @@ Requires:       terra-npm-rpm-macros = %{?epoch:%{epoch}:}%{version}-%{release}
 Requires:       terra-wails-srpm-macros = %{?epoch:%{epoch}:}%{version}-%{release}
 Requires:       terra-webapp-rpm-macros = %{?epoch:%{epoch}:}%{version}-%{release}
 # Requires:     (wails or wails3)
+# Default to stable Wails.
 # Recommends:   wails
 
 %description -n terra-wails-rpm-macros
@@ -301,7 +302,7 @@ Requires:       terra-tauri-srpm-macros = %{?epoch:%{epoch}:}%{version}-%{releas
 A metapackage that pulls in all Terra SRPM macros for build environments.
 
 %prep
-%autosetup -n rpm-macros-%{version}
+%autosetup
 
 %build
 
@@ -315,7 +316,7 @@ install -Dpm755 *.sh -t %{buildroot}%{_libexecdir}/terra-srpm-macros
 %doc README.md
 %license LICENSE
 %{_rpmmacrodir}/macros.terra
-%dnl %{_rpmmacrodir}/macros.go_extra
+%ghost %{_rpmmacrodir}/macros.go_extra
 
 %files -n terra-srpm-macros
 %attr(0755, root, root) %{_libexecdir}/terra-srpm-macros/*.sh
