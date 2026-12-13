@@ -13,7 +13,7 @@
 Name:           xonedo-nightly
 Version:        %{ver}^%{commitdate}git.%{shortcommit}
 Release:        1%{?dist}
-%if 0%{?fedora} <= 46 || 0%{?rhel} <= 10
+%if 0%{?fedora} <= 46 || (%{defined rhel} && 0%{?rhel} <= 10)
 Epoch:          2
 %endif
 Summary:        Linux kernel driver for Xbox One and Xbox Series X|S accessories common files
