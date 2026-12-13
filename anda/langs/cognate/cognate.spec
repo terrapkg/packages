@@ -35,5 +35,5 @@ install -Dm755 cognac %{buildroot}%{_bindir}/cognac
 %{_bindir}/cognac
 
 %changelog
-* Sun Dec 13 2026 Owen Zimmerman <owen@fyralabs.com>
+* Sun Dec 13 2026 Owen Zimmerman <owen@fyralabs.com> - 0~20260803git.bcd9a30
 - Initial commit
