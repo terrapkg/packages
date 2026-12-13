@@ -73,7 +73,7 @@ Requires:       cargo4rpm
 Requires:       grep
 Requires:       sed
 Requires:       toml-cli
-# Weak dep on but don't hard require Rustup.
+# Suggest but don't hard require Rustup.
 Suggests:       rustup
 
 %description -n terra-cargo-rpm-macros
@@ -282,6 +282,8 @@ Requires:       /usr/bin/npm
 # Default to Fedora's default Node.js.
 Recommends:     nodejs
 Recommends:     nodejs-npm
+# Suggest but don't hard require NVM.
+Suggests:       nvm
 Provides:       terra-nodejs-packaging
 
 %description -n terra-nodejs-rpm-macros
