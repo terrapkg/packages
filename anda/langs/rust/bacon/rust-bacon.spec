@@ -5,7 +5,7 @@
 %global features "sound,clipboard"
 
 Name:           rust-bacon
-Version:        3.26.0
+Version:        3.27.0
 Release:        1%{?dist}
 Summary:        Background rust compiler
 Packager:       Olivia <git@olivia.sh>
