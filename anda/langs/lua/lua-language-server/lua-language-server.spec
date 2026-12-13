@@ -83,8 +83,7 @@ A language server that offers Lua language support - programmed in Lua.
 %submodule_setup meta/3rd/luassert
 %submodule_setup meta/3rd/luv
 %submodule_setup meta/3rd/skynet
-mkdir -p 3rd/luamake/bee.lua
-tar -xzf %{SOURCE22} -C 3rd/luamake/bee.lua --strip-components=1
+%submodule_setup 3rd/luamake/bee.lua
 
 %build
 # The funny
