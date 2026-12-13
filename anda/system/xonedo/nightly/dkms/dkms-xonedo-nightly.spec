@@ -8,7 +8,7 @@
 
 Name:           dkms-%{modulename}-nightly
 Version:        %{ver}^%{commitdate}git.%{shortcommit}
-Release:        1%{?dist}
+Release:        2%{?dist}
 %if 0%{?fedora} <= 46 || 0%{?rhel} <= 10
 Epoch:          2
 %endif
@@ -26,9 +26,6 @@ Conflicts:      %{modulename}-kmod
 Conflicts:      dkms-xone-nightly
 Conflicts:      dkms-xone
 Provides:       %{modulename}-nightly-kmod = %{?epoch:%{epoch}:}%{version}
-%if 0%{?fedora} <= 43 || 0%{?rhel} <= 10
-Obsoletes:      dkms-%{modulename} < %{?epoch:%{epoch}:}3.0^20250419git.c682b0c
-%endif
 BuildArch:      noarch
 Packager:       Kyle Gospodnetich <me@kylegospodneti.ch>
 
