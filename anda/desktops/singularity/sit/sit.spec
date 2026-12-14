@@ -99,6 +99,17 @@ It started as a fork of GTK 4.22.4 and now has a name of its own:
 %{_datadir}share/sit-1/migrate/settings.txt
 %{_datadir}/sit-1/sit4builder.rng
 %{_datadir}/sit-1/valgrind/sit.supp
+%{_datadir}/glib-2.0/schemas/org.sinty.sit.Demo4.gschema.xml
+%{_datadir}/glib-2.0/schemas/org.sinty.sit.Settings.ColorChooser.gschema.xml
+%{_scalableiconsdir}/org.sinty.sit.NodeEditor.svg
+%{_scalableiconsdir}/org.sinty.sit.PrintEditor4.Devel.svg
+%{_scalableiconsdir}/org.sinty.sit.PrintEditor4.svg
+%{_scalableiconsdir}/org.sinty.sit.Shaper.svg
+%{_scalableiconsdir}/org.sinty.sit.Demo4-symbolic.svg
+%{_scalableiconsdir}/org.sinty.sit.NodeEditor-symbolic.svg
+%{_scalableiconsdir}/org.sinty.sit.PrintEditor4-symbolic.svg
+%{_scalableiconsdir}/org.sinty.sit.Shaper-symbolic.svg
+%{_scalableiconsdir}/org.sinty.sit.WidgetFactory4-symbolic.svg
 
 %changelog
 * Thu Dec 10 2026 Owen Zimmerman <owen@fyralabs.com>
