@@ -12,6 +12,9 @@ License:        LGPL-2.1-or-later
 URL:            https://github.com/singularityos-lab/sit
 Source0:        %{url}/archive/%{commit}/sit-%{commit}.tar.gz
 BuildSystem:    meson
+BuildOption:    -Dbuild-testsuite=false
+BuildOption:    -Dbuild-tests=false
+BuildOption:    -Dbuild-examples=false
 BuildRequires:  meson
 BuildRequires:  cmake
 BuildRequires:  gcc
@@ -29,6 +32,7 @@ BuildRequires:  pkgconfig(cups)
 BuildRequires:  giflib-devel
 BuildRequires:  glslc
 BuildRequires:  foundation
+BuildRequires:  gettext
 
 Packager:       Owen Zimmerman <owen@fyralabs.com>
 
@@ -45,7 +49,10 @@ It started as a fork of GTK 4.22.4 and now has a name of its own:
 %package devel
 %pkg_devel_files
 
-%files
+%install -a
+%find_lang sit1
+
+%files -f sit1.lang
 %license COPYING
 %doc README.md
 
