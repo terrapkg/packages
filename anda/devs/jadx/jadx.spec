@@ -1,5 +1,24 @@
 %global		appid com.github.skylot.jadx
 %global		debug_package %{nil}
+%define     appstream_patch() \
+releasejson=$(curl -sSL "https://api.github.com/repos/skylot/jadx/releases?per_page=999" -H "Accept: application/vnd.github+json" | jq 'del(.[].body)') \
+export minindex=$(echo $releasejson | jq '[.[].tag_name] | index("v%{version}")') \
+export absoluteindex=$(($(echo $releasejson | jq -r '.[].tag_name' | wc -l)-1)) \
+export maxindex=0 \
+export xmlreplace="" \
+if [[ $(($absoluteindex - $minindex)) < 10 ]]; then \
+    maxindex=${absoluteindex} \
+else \
+    maxindex=$((${minindex}+10)) \
+fi \
+for ((replace = $minindex; replace <= $maxindex; replace++)); do # AppStream <releases> filler \
+    export ver="$(echo $releasejson | jq -r ".[$replace].tag_name" | head -c-1)" \
+    export date="$(echo $releasejson | jq -r ".[$replace].published_at" | head -c10)" \
+    xmlreplace="${xmlreplace}<release version=\"${ver}\" date=\"${date}\"><url type=\"details\">https://github.com/skylot/jadx/releases/tag/${ver}</url></release>" \
+done \
+rpl '<!-- REPLACE MEEE, AUTO GEEENNN -->' "$xmlreplace" %{1} # Replaced jq with rpl, much cleaner :D \
+cat %{SOURCE1}
+
 Name:		jadx
 Version:	1.5.7
 Release:	1%?dist
@@ -51,23 +70,7 @@ mv contrib/%{name}-gui.desktop contrib/com.github.skylot.jadx.desktop
 # ...does renaming even matter here..??
 %desktop_file_install contrib/com.github.skylot.jadx.desktop
 # Generating a valid releases section within the AppStream...
-releasejson=$(curl -sSL "https://api.github.com/repos/skylot/jadx/releases?per_page=999" -H "Accept: application/vnd.github+json" | jq 'del(.[].body)')
-export minindex=$(echo $releasejson | jq '[.[].tag_name] | index("v%{version}")')
-export absoluteindex=$(($(echo $releasejson | jq -r '.[].tag_name' | wc -l)-1))
-export maxindex=0
-export xmlreplace=""
-if [[ $(($absoluteindex - $minindex)) < 10 ]]; then
-    maxindex=${absoluteindex}
-else
-    maxindex=$((${minindex}+10))
-fi
-for ((replace = $minindex; replace <= $maxindex; replace++)); do # AppStream <releases> filler
-    export ver="$(echo $releasejson | jq -r ".[$replace].tag_name" | head -c-1)"
-    export date="$(echo $releasejson | jq -r ".[$replace].published_at" | head -c10)"
-    xmlreplace="${xmlreplace}<release version=\"${ver}\" date=\"${date}\"><url type=\"details\">https://github.com/skylot/jadx/releases/tag/${ver}</url></release>"
-done
-rpl '<!-- REPLACE MEEE, AUTO GEEENNN -->' "$xmlreplace" %{SOURCE1} # Replaced jq with rpl, much cleaner :D
-cat %{SOURCE1}
+%appstream_patch %{SOURCE1}
 %terra_appstream
 
 %check
