@@ -2,6 +2,8 @@
 %global commit_date 20261210
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 
+%global _lto_cflags %{nil}
+
 Name:           sit
 Summary:        GTK 4 with the Singularity Interface Toolkit extensions
 Version:        0~%{commit_date}git.%{shortcommit}
