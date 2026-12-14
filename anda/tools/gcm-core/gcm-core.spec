@@ -6,11 +6,12 @@
 %global forgeurl https://github.com/git-ecosystem/git-credential-manager
 
 %global __provides_exclude_from ^%{_libdir}/%{name}/.*$
+%global __requires_exclude_from ^%{_libdir}/%{name}/.*$
 
 Name:           gcm-core
 Version:        3.0.2
 
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Secure, cross-platform Git credential storage
 
 %forgemeta
