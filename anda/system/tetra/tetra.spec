@@ -11,6 +11,7 @@ BuildRequires:  anda-srpm-macros
 BuildRequires:  rust-packaging
 BuildRequires:  cargo-rpm-macros
 BuildRequires:  cargo4rpm
+BuildRequires:  cmake
 BuildRequires:  clang-devel
 BuildRequires:  pkgconfig(openssl)
 BuildRequires:  pkgconfig(pam)
