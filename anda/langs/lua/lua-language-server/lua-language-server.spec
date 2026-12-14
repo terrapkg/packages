@@ -24,8 +24,8 @@
 %global submodule_3rd_luamake_bee_lua  466c4f071a17ab7c31e402383b0a2097b03535ba
 
 Name:           lua-language-server
-Version:        3.19.2
-Release:        2%{?dist}
+Version:        3.19.4
+Release:        1%{?dist}
 License:        MIT
 URL:            https://luals.github.io/
 Source0:        https://github.com/LuaLS/lua-language-server/archive/refs/tags/%version.tar.gz
