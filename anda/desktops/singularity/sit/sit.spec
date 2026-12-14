@@ -89,42 +89,16 @@ It started as a fork of GTK 4.22.4 and now has a name of its own:
 %{_scalableiconsdir}/org.sinty.sit.PrintEditor4-symbolic.svg
 %{_scalableiconsdir}/org.sinty.sit.Shaper-symbolic.svg
 %{_scalableiconsdir}apps/org.sinty.sit.WidgetFactory4-symbolic.svg
-2026-12-14T20:06:10.0593360Z [33mrpmbuild[0m │    /usr/share/metainfo/org.sinty.sit.Demo4.appdata.xml
-2026-12-14T20:06:10.0593872Z [33mrpmbuild[0m │    /usr/share/metainfo/org.sinty.sit.NodeEditor.appdata.xml
-2026-12-14T20:06:10.0594419Z [33mrpmbuild[0m │    /usr/share/metainfo/org.sinty.sit.PrintEditor4.appdata.xml
-2026-12-14T20:06:10.0594977Z [33mrpmbuild[0m │    /usr/share/metainfo/org.sinty.sit.WidgetFactory4.appdata.xml
-2026-12-14T20:06:10.0595460Z [33mrpmbuild[0m │    /usr/share/mime/packages/sit-mime.xml
-2026-12-14T20:06:10.0595856Z [33mrpmbuild[0m │    /usr/share/sit-1/emoji/bn.gresource
-2026-12-14T20:06:10.0596243Z [33mrpmbuild[0m │    /usr/share/sit-1/emoji/da.gresource
-2026-12-14T20:06:10.0596632Z [33mrpmbuild[0m │    /usr/share/sit-1/emoji/de.gresource
-2026-12-14T20:06:10.0597287Z [33mrpmbuild[0m │    /usr/share/sit-1/emoji/es.gresource
-2026-12-14T20:06:10.0597670Z [33mrpmbuild[0m │    /usr/share/sit-1/emoji/et.gresource
-2026-12-14T20:06:10.0598049Z [33mrpmbuild[0m │    /usr/share/sit-1/emoji/fi.gresource
-2026-12-14T20:06:10.0598442Z [33mrpmbuild[0m │    /usr/share/sit-1/emoji/fr.gresource
-2026-12-14T20:06:10.0598963Z [33mrpmbuild[0m │    /usr/share/sit-1/emoji/hi.gresource
-2026-12-14T20:06:10.0599545Z [33mrpmbuild[0m │    /usr/share/sit-1/emoji/hu.gresource
-2026-12-14T20:06:10.0599941Z [33mrpmbuild[0m │    /usr/share/sit-1/emoji/it.gresource
-2026-12-14T20:06:10.0600559Z [33mrpmbuild[0m │    /usr/share/sit-1/emoji/ja.gresource
-2026-12-14T20:06:10.0600951Z [33mrpmbuild[0m │    /usr/share/sit-1/emoji/ko.gresource
-2026-12-14T20:06:10.0601332Z [33mrpmbuild[0m │    /usr/share/sit-1/emoji/lt.gresource
-2026-12-14T20:06:10.0601713Z [33mrpmbuild[0m │    /usr/share/sit-1/emoji/ms.gresource
-2026-12-14T20:06:10.0602093Z [33mrpmbuild[0m │    /usr/share/sit-1/emoji/nb.gresource
-2026-12-14T20:06:10.0602485Z [33mrpmbuild[0m │    /usr/share/sit-1/emoji/nl.gresource
-2026-12-14T20:06:10.0602869Z [33mrpmbuild[0m │    /usr/share/sit-1/emoji/pl.gresource
-2026-12-14T20:06:10.0603249Z [33mrpmbuild[0m │    /usr/share/sit-1/emoji/pt.gresource
-2026-12-14T20:06:10.0603629Z [33mrpmbuild[0m │    /usr/share/sit-1/emoji/ru.gresource
-2026-12-14T20:06:10.0604019Z [33mrpmbuild[0m │    /usr/share/sit-1/emoji/sv.gresource
-2026-12-14T20:06:10.0604701Z [33mrpmbuild[0m │    /usr/share/sit-1/emoji/th.gresource
-2026-12-14T20:06:10.0605092Z [33mrpmbuild[0m │    /usr/share/sit-1/emoji/uk.gresource
-2026-12-14T20:06:10.0605473Z [33mrpmbuild[0m │    /usr/share/sit-1/emoji/zh.gresource
-2026-12-14T20:06:10.0605847Z [33mrpmbuild[0m │    /usr/share/sit-1/migrate/css.tsv
-2026-12-14T20:06:10.0606212Z [33mrpmbuild[0m │    /usr/share/sit-1/migrate/env.tsv
-2026-12-14T20:06:10.0606591Z [33mrpmbuild[0m │    /usr/share/sit-1/migrate/headers.tsv
-2026-12-14T20:06:10.0606991Z [33mrpmbuild[0m │    /usr/share/sit-1/migrate/members.tsv
-2026-12-14T20:06:10.0607380Z [33mrpmbuild[0m │    /usr/share/sit-1/migrate/names.tsv
-2026-12-14T20:06:10.0607769Z [33mrpmbuild[0m │    /usr/share/sit-1/migrate/settings.txt
-2026-12-14T20:06:10.0608150Z [33mrpmbuild[0m │    /usr/share/sit-1/sit4builder.rng
-2026-12-14T20:06:10.0608525Z [33mrpmbuild[0m │    /usr/share/sit-1/valgrind/sit.supp
+%{_metainfodir}/org.sinty.sit.Demo4.appdata.xml
+%{_metainfodir}/org.sinty.sit.NodeEditor.appdata.xml
+%{_metainfodir}/org.sinty.sit.PrintEditor4.appdata.xml
+%{_metainfodir}/org.sinty.sit.WidgetFactory4.appdata.xml
+%{_datadir}/mime/packages/sit-mime.xml
+%{_datadir}/sit-1/emoji/*.gresource
+%{_datadir}/sit-1/migrate/*.tsv
+%{_datadir}share/sit-1/migrate/settings.txt
+%{_datadir}/sit-1/sit4builder.rng
+%{_datadir}/sit-1/valgrind/sit.supp
 
 %changelog
 * Thu Dec 10 2026 Owen Zimmerman <owen@fyralabs.com>
