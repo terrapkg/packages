@@ -24,6 +24,7 @@ both your desktop and phone.
 %install
 install -Dpm755 updater_bootstrap -t %{buildroot}%{_datadir}/%{name}
 install -Dpm755 %{name} -t %{buildroot}%{_bindir}
+install -Dpm644 launcher.conf %{buildroot}%{_bindir}/launcher.conf
 install -Dpm644 discord.png %{buildroot}%{_datadir}/pixmaps/%{name}.png
 %desktop_file_install %{name}.desktop
 cp %{SOURCE1} -t .
@@ -31,6 +32,7 @@ cp %{SOURCE1} -t .
 %files
 %license terms.html
 %{_bindir}/%{name}
+%{_bindir}/launcher.conf
 %{_datadir}/%{name}/
 %{_appsdir}/%{name}.desktop
 %{_datadir}/pixmaps/%{name}.png
