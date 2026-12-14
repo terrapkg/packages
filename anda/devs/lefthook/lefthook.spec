@@ -4,7 +4,7 @@
 
 # https://github.com/evilmartians/lefthook
 %global goipath         github.com/evilmartians/lefthook
-Version:                2.3.2
+Version:                2.3.3
 
 %gometa -f
 
