@@ -1,5 +1,5 @@
 Name:           tetra
-Version:        0.3.0
+Version:        0.3.1
 Release:        1%{?dist}
 Summary:        Modular host agent for Ultramarine Server and cloud hosts
 SourceLicense:  AGPL-3.0-or-later
