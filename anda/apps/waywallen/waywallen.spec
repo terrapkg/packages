@@ -44,6 +44,7 @@ BuildRequires:  sqlite-devel
 BuildRequires:  glslang
 BuildRequires:  git-lfs
 BuildRequires:  pkgconfig(lua) >= 5.5
+BuildRequires:  llvm-devel
 
 Requires:       waywallen-display
 Requires:       vulkan-loader >= 1.1
