@@ -49,7 +49,7 @@ It started as a fork of GTK 4.22.4 and now has a name of its own:
 %package devel
 %pkg_devel_files
 
-%dnl %pkg_completion -B
+%pkg_completion -B sit-builder-tool sit-demo sit-image-tool sit-node-editor sit-path-tool sit-print-editor sit-rendernode-tool sit-widget-factory
 
 %install -a
 %find_lang sit1
@@ -83,11 +83,11 @@ It started as a fork of GTK 4.22.4 and now has a name of its own:
 %{_scalableiconsdir}/org.sinty.sit.Shaper.Devel.svg
 %{_scalableiconsdir}/org.sinty.sit.Shaper.svg
 %{_scalableiconsdir}/org.sinty.sit.WidgetFactory4.svg
-%dnl %{_scalableiconsdir}/org.sinty.sit.Demo4-symbolic.svg
-%dnl %{_scalableiconsdir}/org.sinty.sit.NodeEditor-symbolic.svg
-%dnl %{_scalableiconsdir}/org.sinty.sit.PrintEditor4-symbolic.svg
-%dnl %{_scalableiconsdir}/org.sinty.sit.Shaper-symbolic.svg
-%dnl %{_scalableiconsdir}apps/org.sinty.sit.WidgetFactory4-symbolic.svg
+%{_hicolordir}/symbolic/apps/org.sinty.sit.Demo4-symbolic.svg
+%{_hicolordir}/symbolic/apps/org.sinty.sit.NodeEditor-symbolic.svg
+%{_hicolordir}/symbolic/apps/org.sinty.sit.PrintEditor4-symbolic.svg
+%{_hicolordir}/symbolic/apps/org.sinty.sit.Shaper-symbolic.svg
+%{_hicolordir}/symbolic/apps/org.sinty.sit.WidgetFactory4-symbolic.svg
 %{_metainfodir}/org.sinty.sit.Demo4.appdata.xml
 %{_metainfodir}/org.sinty.sit.NodeEditor.appdata.xml
 %{_metainfodir}/org.sinty.sit.PrintEditor4.appdata.xml
