@@ -177,6 +177,8 @@ rmdir %{buildroot}%{_prefix}/lib
 %{_datadir}/qml/waywallen/
 
 %files bridge
+%license LICENSE
+%doc README.md
 %{_libdir}/libwaywallen-bridge.so
 
 %files image-plugin
