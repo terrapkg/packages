@@ -49,7 +49,7 @@ It started as a fork of GTK 4.22.4 and now has a name of its own:
 %package devel
 %pkg_devel_files
 
-%pkg_completion -b
+%pkg_completion -B
 
 %install -a
 %find_lang sit1
