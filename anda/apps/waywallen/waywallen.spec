@@ -30,6 +30,7 @@ BuildRequires:  pkgconfig(libva)
 BuildRequires:  pkgconfig(gbm)
 BuildRequires:  pkgconfig(libzstd)
 BuildRequires:  pkgconfig(libjxl)
+BuildRequires:  pkgconfig(expat)
 BuildRequires:  protobuf-compiler
 BuildRequires:  qt6-qtbase-devel
 BuildRequires:  cmake(Qt6WebSockets) >= 6.10
