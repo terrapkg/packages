@@ -3,6 +3,6 @@ project pkg {
       spec = "falcond-gui.spec"
     }
     macros {
-      "__urlhelper_localopts" = "--user-agent rpmdev-spectool"
+      __urlhelper_localopts = "--user-agent rpmdev-spectool"
     }
 }
