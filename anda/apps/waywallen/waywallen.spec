@@ -1,10 +1,14 @@
 %global appid org.waywallen.waywallen
 
+%global _summary Wallpaper Manager for Linux
+%global subpkg_summary for %{_summary} (waywallen-
+%global plugin_summary plugin %{subpkg_summary}
+
 Name:           waywallen
 Version:        0.6.3
 Release:        1%{?dist}
 License:        MIT
-Summary:        Wallpaper Manager for Linux
+Summary:        %{_summary} (waywallen)
 URL:            https://github.com/waywallen/waywallen
 Source0:        %{url}/archive/refs/tags/v%{version}.tar.gz
 
@@ -38,11 +42,12 @@ BuildRequires:  git-lfs
 BuildRequires:  pkgconfig(lua) >= 5.5
 
 Requires:       waywallen-display
-Requires:       waywallen-libs
 Requires:       vulkan-loader >= 1.1
 Requires:       qt6-qtgrpc >= 6.10
 
 Recommends:     open-wallpaper-engine
+Recommends:     waywallen-ui
+Recommends:     waywallen-cli
 
 Packager:       L1oly <lid2011@ukr.net>
 
@@ -54,11 +59,76 @@ It started life as a Wallpaper Engine plugin for KDE.
 %pkg_devel_files
 %exclude %{_libdir}/libwaywallen-bridge.so
 
-%package libs
-Summary:        Libs of Wallpaper Manager for Linux (waywallen-libs)
-%description libs
+%package bridge
+Summary:         Bridge .so to enable plugin support %{subpkg_summary}bridge)
+%description bridge
 %{summary}.
-# had problems with pkg_libs_files
+
+%package cli
+Summary:         CLI %{subpkg_summary}cli)
+Requires:        %{name}%{?_isa} = %{evr}
+%description cli
+%{summary}.
+
+%package ui
+Summary:         GUI %{subpkg_summary}ui)
+Requires:        %{name}%{?_isa} = %{evr}
+%description ui
+%{summary}.
+
+%package image-plugin
+Summary:        Image %{plugin_summary}image-plugin)
+Requires:        %{name}%{?_isa} = %{evr}
+Requires:        waywallen-bridge
+Supplements:     waywallen
+%description image-plugin
+%{summary}.
+
+%package video-plugin
+Summary:         Video %{plugin_summary}video-plugin)
+Requires:        %{name}%{?_isa} = %{evr}
+Requires:        waywallen-bridge
+Supplements:     waywallen
+%description video-plugin
+%{summary}.
+
+%package gltf-plugin
+Summary:         glTF %{plugin_summary}gltf-plugin)
+Requires:        %{name}%{?_isa} = %{evr}
+Requires:        waywallen-bridge
+Supplements:     waywallen
+%description gltf-plugin
+%{summary}.
+
+%package wallhaven-plugin
+Summary:         Wallhaven %{plugin_summary}wallhaven-plugin)
+Requires:        %{name}%{?_isa} = %{evr}
+Requires:        waywallen-bridge
+Supplements:     waywallen
+%description wallhaven-plugin
+%{summary}.
+
+%package pixiv-plugin
+Summary:         Pixiv %{plugin_summary}pixiv-plugin)
+Requires:        %{name}%{?_isa} = %{evr}
+Requires:        waywallen-bridge
+Supplements:     waywallen
+%description pixiv-plugin
+%{summary}.
+
+%package sketchfab-plugin
+Summary:         Sketchfab %{plugin_summary}sketchfab-plugin)
+Requires:        %{name}%{?_isa} = %{evr}
+Requires:        waywallen-bridge
+Supplements:     waywallen
+%description sketchfab-plugin
+%{summary}.
+
+%package web-helper
+Summary:         Web helper %{subpkg_summary}web-helper)
+Requires:        %{name}%{?_isa} = %{evr}
+%description web-helper
+%{summary}.
 
 %prep
 %autosetup
@@ -85,25 +155,50 @@ rmdir %{buildroot}%{_prefix}/lib
 %license LICENSE
 %doc README.md
 %{_bindir}/waywallen
-%{_bindir}/waywallen-i18n
-%{_bindir}/waywallen-image-renderer
-%{_bindir}/waywallen-ui
-%{_bindir}/waywallen-video-renderer
-%{_bindir}/waywallen-gltf-renderer
 %{_bindir}/waywallen-probe
-%{_bindir}/waywallen-web-helper
+%{_bindir}/waywallen-i18n
+%dir %{_datadir}/waywallen
+
+%files cli
 %{_bindir}/waywallen-switch
+
+%files ui
+%{_bindir}/waywallen-ui
 %{_appsdir}/%{appid}.desktop
 %{_scalableiconsdir}/%{appid}.svg
 %{_datadir}/metainfo/%{appid}.metainfo.xml
-%dir %{_datadir}/waywallen
-%{_datadir}/waywallen/
 %{_datadir}/qml/waywallen/
 
-%files libs
+%files bridge
 %{_libdir}/libwaywallen-bridge.so
 
+%files image-plugin
+%{_bindir}/waywallen-image-renderer
+%{_datadir}/waywallen/org.waywallen.image/
+
+%files video-plugin
+%{_bindir}/waywallen-video-renderer
+%{_datadir}/waywallen/org.waywallen.video/
+
+%files gltf-plugin
+%{_bindir}/waywallen-gltf-renderer
+%{_datadir}/waywallen/org.waywallen.gltf/
+
+%files wallhaven-plugin
+%{_datadir}/waywallen/org.waywallen.wallhaven/
+
+%files pixiv-plugin
+%{_datadir}/waywallen/org.waywallen.pixiv/
+
+%files sketchfab-plugin
+%{_datadir}/waywallen/org.waywallen.sketchfab/
+
+%files web-helper
+%{_bindir}/waywallen-web-helper
+
 %changelog
+* Tue Dec 15 2026 L1oly <lid2011@ukr.net>
+- Split to more packages to make gui and plugins not required
 * Thu Nov 19 2026 L1oly <lid2011@ukr.net>
 - Use system lua >= 5.5, remove %conf
 * Thu Oct 29 2026 L1oly <lid2011@ukr.net>
