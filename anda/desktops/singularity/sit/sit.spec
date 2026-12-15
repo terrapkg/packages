@@ -15,6 +15,7 @@ BuildSystem:    meson
 BuildOption:    -Dbuild-testsuite=false
 BuildOption:    -Dbuild-tests=false
 BuildOption:    -Dbuild-examples=false
+BuildOption:    -Dman-pages=true
 BuildRequires:  meson
 BuildRequires:  cmake
 BuildRequires:  gcc
@@ -48,6 +49,21 @@ It started as a fork of GTK 4.22.4 and now has a name of its own:
 
 %package devel
 %pkg_devel_files
+%{_bindir}/sit-builder-tool
+%{_bindir}/sit-path-tool
+%{_bindir}/sit-rendernode-tool
+%{_bindir}/sit-image-tool
+%{_bindir}/sit-encode-symbolic-svg
+%{_bindir}/sit-query-settings
+%{_datadir}/gettext/its/sit4builder.its
+%{_datadir}/gettext/its/sit4builder.loc
+%{_datadir}/sit-1/sit4builder.rng
+%{_datadir}/sit-1/valgrind/sit.supp
+
+%package libs
+%pkg_libs_files
+%{_libdir}/libsit-1.so.2
+%{_libdir}/libsit-1.so.2.2200.4
 
 %pkg_completion -B sit-builder-tool sit-demo sit-image-tool sit-node-editor sit-path-tool sit-print-editor sit-rendernode-tool sit-widget-factory
 
@@ -57,19 +73,19 @@ It started as a fork of GTK 4.22.4 and now has a name of its own:
 %files -f sit1.lang
 %license COPYING
 %doc README.md
-%{_bindir}/sit-*
+%{_bindir}/sit-launch
+%{_bindir}/sit-migrate
+%{_bindir}/sit-update-icon-cache
+%{_bindir}/sit-demo-application
+%{_bindir}/sit-icon-editor
 %{_libdir}/gio/modules/libgio-sitvfs.so
 %{_libdir}/girepository-1.0/Sit-1.typelib
 %{_libdir}/girepository-1.0/SitWayland-1.typelib
-%{_libdir}/libsit-1.so.2
-%{_libdir}/libsit-1.so.2.2200.4
 %{_appsdir}/org.sinty.sit.Demo4.desktop
 %{_appsdir}/org.sinty.sit.NodeEditor.desktop
 %{_appsdir}/org.sinty.sit.PrintEditor4.desktop
 %{_appsdir}/org.sinty.sit.Shaper.desktop
 %{_appsdir}/org.sinty.sit.WidgetFactory4.desktop
-%{_datadir}/gettext/its/sit4builder.its
-%{_datadir}/gettext/its/sit4builder.loc
 %{_datadir}/glib-2.0/schemas/org.sinty.sit.Inspector.gschema.xml
 %{_datadir}/glib-2.0/schemas/org.sinty.sit.Settings.ColorChooser.gschema.xml
 %{_datadir}/glib-2.0/schemas/org.sinty.sit.Settings.Debug.gschema.xml
@@ -96,8 +112,6 @@ It started as a fork of GTK 4.22.4 and now has a name of its own:
 %{_datadir}/sit-1/emoji/*.gresource
 %{_datadir}/sit-1/migrate/*.tsv
 %{_datadir}/sit-1/migrate/settings.txt
-%{_datadir}/sit-1/sit4builder.rng
-%{_datadir}/sit-1/valgrind/sit.supp
 %{_datadir}/glib-2.0/schemas/org.sinty.sit.Demo4.gschema.xml
 
 %changelog
