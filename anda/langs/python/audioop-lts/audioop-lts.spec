@@ -2,7 +2,7 @@
 %global _desc An LTS port of Python's `audioop` module.
 
 Name:			python-%{pypi_name}
-Version:		0.3.0
+Version:		0.3.1
 Release:		1%{?dist}
 Summary:		An LTS port of Python's `audioop` module
 License:		PSF-2.0
