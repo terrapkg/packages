@@ -32,6 +32,7 @@ BuildRequires:  pkgconfig(libzstd)
 BuildRequires:  pkgconfig(libjxl)
 BuildRequires:  pkgconfig(expat)
 BuildRequires:  pkgconfig(fontconfig)
+BuildRequires:  pkgconfig(libjpeg)
 BuildRequires:  protobuf-compiler
 BuildRequires:  qt6-qtbase-devel
 BuildRequires:  cmake(Qt6WebSockets) >= 6.10
