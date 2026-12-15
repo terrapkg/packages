@@ -174,24 +174,24 @@ rmdir %{buildroot}%{_prefix}/lib
 
 %files image-plugin
 %{_bindir}/waywallen-image-renderer
-%{_datadir}/waywallen/org.waywallen.image/
+%{_datadir}/waywallen/plugins/org.waywallen.image
 
 %files video-plugin
 %{_bindir}/waywallen-video-renderer
-%{_datadir}/waywallen/org.waywallen.video/
+%{_datadir}/waywallen/plugins/org.waywallen.video/
 
 %files gltf-plugin
 %{_bindir}/waywallen-gltf-renderer
-%{_datadir}/waywallen/org.waywallen.gltf/
+%{_datadir}/waywallen/plugins/org.waywallen.gltf/
 
 %files wallhaven-plugin
-%{_datadir}/waywallen/org.waywallen.wallhaven/
+%{_datadir}/waywallen/plugins/org.waywallen.wallhaven/
 
 %files pixiv-plugin
-%{_datadir}/waywallen/org.waywallen.pixiv/
+%{_datadir}/waywallen/plugins/org.waywallen.pixiv/
 
 %files sketchfab-plugin
-%{_datadir}/waywallen/org.waywallen.sketchfab/
+%{_datadir}/waywallen/plugins/org.waywallen.sketchfab/
 
 %files web-helper
 %{_bindir}/waywallen-web-helper
