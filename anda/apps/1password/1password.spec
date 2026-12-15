@@ -14,7 +14,7 @@
 %endif
 
 Name:           1password
-Version:        8.12.48
+Version:        8.12.50
 Release:        1%{?dist}
 Summary:        Password manager and secure wallet
 
