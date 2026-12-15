@@ -64,8 +64,6 @@ It started as a fork of GTK 4.22.4 and now has a name of its own:
 
 %package libs
 %pkg_libs_files
-%{_libdir}/libsit-1.so.2
-%{_libdir}/libsit-1.so.2.2200.4
 
 %pkg_completion -B sit-builder-tool sit-demo sit-image-tool sit-node-editor sit-path-tool sit-print-editor sit-rendernode-tool sit-widget-factory
 
@@ -80,6 +78,24 @@ It started as a fork of GTK 4.22.4 and now has a name of its own:
 %{_bindir}/sit-update-icon-cache
 %{_bindir}/sit-demo-application
 %{_bindir}/sit-icon-editor
+%{_bindir}/sit-demo
+%{_bindir}/sit-node-editor
+%{_bindir}/sit-print-editor
+%{_bindir}/sit-render-theme-icons
+%{_bindir}/sit-widget-factory
+%{_mandir}/man1/sit-broadwayd.1*
+%{_mandir}/man1/sit-builder-tool.1*
+%{_mandir}/man1/sit-demo-application.1*
+%{_mandir}/man1/sit-demo.1*
+%{_mandir}/man1/sit-encode-symbolic-svg.1*
+%{_mandir}/man1/sit-image-tool.1*
+%{_mandir}/man1/sit-launch.1*
+%{_mandir}/man1/sit-node-editor.1*
+%{_mandir}/man1/sit-path-tool.1*
+%{_mandir}/man1/sit-query-settings.1*
+%{_mandir}/man1/sit-rendernode-tool.1*
+%{_mandir}/man1/sit-update-icon-cache.1*
+%{_mandir}/man1/sit-widget-factory.1*
 %{_libdir}/gio/modules/libgio-sitvfs.so
 %{_libdir}/girepository-1.0/Sit-1.typelib
 %{_libdir}/girepository-1.0/SitWayland-1.typelib
