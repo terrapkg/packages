@@ -35,7 +35,7 @@ BuildRequires:  glslc
 BuildRequires:  foundation
 BuildRequires:  gettext
 BuildRequires:  gi-docgen
-BuildRequires:   python3-docutils
+BuildRequires:  python3-docutils
 
 Packager:       Owen Zimmerman <owen@fyralabs.com>
 
