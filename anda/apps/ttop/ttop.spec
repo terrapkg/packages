@@ -1,5 +1,5 @@
 Name:           ttop
-Version:        1.8.0
+Version:        1.8.1
 Release:        1%{?dist}
 Summary:        System monitoring tool with historical data service, triggers and top-like TUI
 License:        MIT
