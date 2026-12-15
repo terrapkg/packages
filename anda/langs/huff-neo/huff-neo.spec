@@ -9,6 +9,11 @@ Source:         https://github.com/cakevm/huff-neo/archive/refs/tags/v%{version}
 BuildSystem:    terra_cargo
 BuildRequires:  cargo-rpm-macros
 BuildRequires:  cargo4rpm
+BuildRequires:  cmake
+BuildRequires:  pkgconfig(libgit2)
+BuildRequires:  pkgconfig(libzstd)
+BuildRequires:  pkgconfig(sqlcipher)
+BuildRequires:  pkgconfig(sqlite3)
 Packager:       Owen Zimmerman <owen@fyralabs.com>
 
 %description
