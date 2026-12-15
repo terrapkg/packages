@@ -70,25 +70,24 @@ It started as a fork of GTK 4.22.4 and now has a name of its own:
 %{_appsdir}/org.sinty.sit.WidgetFactory4.desktop
 %{_datadir}/gettext/its/sit4builder.its
 %{_datadir}/gettext/its/sit4builder.loc
-%{_datadir}share/glib-2.0/schemas/org.sinty.sit.Demo4.gschema.xml
 %{_datadir}/glib-2.0/schemas/org.sinty.sit.Inspector.gschema.xml
-%{_datadir}share/glib-2.0/schemas/org.sinty.sit.Settings.ColorChooser.gschema.xml
+%{_datadir}/glib-2.0/schemas/org.sinty.sit.Settings.ColorChooser.gschema.xml
 %{_datadir}/glib-2.0/schemas/org.sinty.sit.Settings.Debug.gschema.xml
 %{_datadir}/glib-2.0/schemas/org.sinty.sit.Settings.EmojiChooser.gschema.xml
 %{_datadir}/glib-2.0/schemas/org.sinty.sit.Settings.FileChooser.gschema.xml
 %{_scalableiconsdir}/org.sinty.sit.Demo4.svg
 %{_scalableiconsdir}/org.sinty.sit.NodeEditor.Devel.svg
-%{_scalableiconsdir}apps/org.sinty.sit.NodeEditor.svg
-%{_scalableiconsdir}apps/org.sinty.sit.PrintEditor4.Devel.svg
-%{_scalableiconsdir}apps/org.sinty.sit.PrintEditor4.svg
+%{_scalableiconsdir}/org.sinty.sit.NodeEditor.svg
+%{_scalableiconsdir}/org.sinty.sit.PrintEditor4.Devel.svg
+%{_scalableiconsdir}/org.sinty.sit.PrintEditor4.svg
 %{_scalableiconsdir}/org.sinty.sit.Shaper.Devel.svg
-%{_scalableiconsdir}apps/org.sinty.sit.Shaper.svg
+%{_scalableiconsdir}/org.sinty.sit.Shaper.svg
 %{_scalableiconsdir}/org.sinty.sit.WidgetFactory4.svg
-%{_scalableiconsdir}/org.sinty.sit.Demo4-symbolic.svg
-%{_scalableiconsdir}/org.sinty.sit.NodeEditor-symbolic.svg
-%{_scalableiconsdir}/org.sinty.sit.PrintEditor4-symbolic.svg
-%{_scalableiconsdir}/org.sinty.sit.Shaper-symbolic.svg
-%{_scalableiconsdir}apps/org.sinty.sit.WidgetFactory4-symbolic.svg
+%dnl %{_scalableiconsdir}/org.sinty.sit.Demo4-symbolic.svg
+%dnl %{_scalableiconsdir}/org.sinty.sit.NodeEditor-symbolic.svg
+%dnl %{_scalableiconsdir}/org.sinty.sit.PrintEditor4-symbolic.svg
+%dnl %{_scalableiconsdir}/org.sinty.sit.Shaper-symbolic.svg
+%dnl %{_scalableiconsdir}apps/org.sinty.sit.WidgetFactory4-symbolic.svg
 %{_metainfodir}/org.sinty.sit.Demo4.appdata.xml
 %{_metainfodir}/org.sinty.sit.NodeEditor.appdata.xml
 %{_metainfodir}/org.sinty.sit.PrintEditor4.appdata.xml
@@ -96,20 +95,11 @@ It started as a fork of GTK 4.22.4 and now has a name of its own:
 %{_datadir}/mime/packages/sit-mime.xml
 %{_datadir}/sit-1/emoji/*.gresource
 %{_datadir}/sit-1/migrate/*.tsv
-%{_datadir}share/sit-1/migrate/settings.txt
+%{_datadir}/sit-1/migrate/settings.txt
 %{_datadir}/sit-1/sit4builder.rng
 %{_datadir}/sit-1/valgrind/sit.supp
 %{_datadir}/glib-2.0/schemas/org.sinty.sit.Demo4.gschema.xml
 %{_datadir}/glib-2.0/schemas/org.sinty.sit.Settings.ColorChooser.gschema.xml
-%{_scalableiconsdir}/org.sinty.sit.NodeEditor.svg
-%{_scalableiconsdir}/org.sinty.sit.PrintEditor4.Devel.svg
-%{_scalableiconsdir}/org.sinty.sit.PrintEditor4.svg
-%{_scalableiconsdir}/org.sinty.sit.Shaper.svg
-%{_scalableiconsdir}/org.sinty.sit.Demo4-symbolic.svg
-%{_scalableiconsdir}/org.sinty.sit.NodeEditor-symbolic.svg
-%{_scalableiconsdir}/org.sinty.sit.PrintEditor4-symbolic.svg
-%{_scalableiconsdir}/org.sinty.sit.Shaper-symbolic.svg
-%{_scalableiconsdir}/org.sinty.sit.WidgetFactory4-symbolic.svg
 
 %changelog
 * Thu Dec 10 2026 Owen Zimmerman <owen@fyralabs.com>
