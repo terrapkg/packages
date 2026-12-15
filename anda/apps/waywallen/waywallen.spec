@@ -45,6 +45,8 @@ BuildRequires:  glslang
 BuildRequires:  git-lfs
 BuildRequires:  pkgconfig(lua) >= 5.5
 BuildRequires:  llvm-devel
+BuildRequires:  cmake(Clang)
+
 
 Requires:       waywallen-display
 Requires:       vulkan-loader >= 1.1
