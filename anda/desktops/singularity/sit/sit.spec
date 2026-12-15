@@ -49,7 +49,7 @@ It started as a fork of GTK 4.22.4 and now has a name of its own:
 %package devel
 %pkg_devel_files
 
-%pkg_completion -B
+%dnl %pkg_completion -B
 
 %install -a
 %find_lang sit1
@@ -99,7 +99,6 @@ It started as a fork of GTK 4.22.4 and now has a name of its own:
 %{_datadir}/sit-1/sit4builder.rng
 %{_datadir}/sit-1/valgrind/sit.supp
 %{_datadir}/glib-2.0/schemas/org.sinty.sit.Demo4.gschema.xml
-%{_datadir}/glib-2.0/schemas/org.sinty.sit.Settings.ColorChooser.gschema.xml
 
 %changelog
 * Thu Dec 10 2026 Owen Zimmerman <owen@fyralabs.com>
