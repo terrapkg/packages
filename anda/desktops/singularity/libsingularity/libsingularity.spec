@@ -34,7 +34,7 @@ BuildRequires:  pkgconfig(lcms2)
 BuildRequires:  pkgconfig(xkbcommon)
 BuildRequires:  pkgconfig(sit-1)
 BuildRequires:  pkgconfig(epoxy)
-BuildRequires:  /usr/bin/zig
+BuildRequires:  zig
 
 Packager:       Owen Zimmerman <owen@fyralabs.com>
 
