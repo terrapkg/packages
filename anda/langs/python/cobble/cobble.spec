@@ -30,7 +30,7 @@ Summary:        %{summary}
 
 %prep
 %autosetup -C
-mv %{S:1} LICENSE
+cp %{S:1} LICENSE
 
 %build
 %pyproject_wheel
