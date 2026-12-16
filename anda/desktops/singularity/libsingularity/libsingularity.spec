@@ -34,7 +34,6 @@ BuildRequires:  pkgconfig(lcms2)
 BuildRequires:  pkgconfig(xkbcommon)
 BuildRequires:  pkgconfig(sit-1)
 BuildRequires:  pkgconfig(epoxy)
-BuildRequires:  pkgconfig(iride)
 
 Packager:       Owen Zimmerman <owen@fyralabs.com>
 
@@ -49,7 +48,7 @@ sed -i 's/Gtk\.DragIcon\.get_for_drag(drag) as Gtk\.DragIcon/new Gtk.DragIcon.ge
 %pkg_devel_files
 
 %conf
-%meson
+%meson -Diride=disabled
 
 %build
 %meson_build
