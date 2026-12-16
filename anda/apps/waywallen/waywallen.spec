@@ -45,7 +45,7 @@ BuildRequires:  glslang
 BuildRequires:  git-lfs
 BuildRequires:  pkgconfig(lua) >= 5.5
 BuildRequires:  llvm22-devel
-BuildRequires:  cmake(Clang) 
+BuildRequires:  clang22-devel
 
 
 Requires:       waywallen-display
