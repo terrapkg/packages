@@ -1,7 +1,8 @@
 %global pypi_name python-docx
+%global pkg_name docx
 %global _desc Create and modify Word documents with Python.
 
-Name:			python-%{pypi_name}
+Name:			python-%{pkg_name}
 Version:		1.2.0
 Release:		1%{?dist}
 Summary:		Create and modify Word documents with Python
@@ -19,11 +20,11 @@ Packager:	    Owen Zimmerman <owen@fyralabs.com>
 %description
 %_desc
 
-%package -n     python3-%{pypi_name}
+%package -n     python3-%{pkg_name}
 Summary:        %{summary}
-%{?python_provide:%python_provide python3-%{pypi_name}}
+%{?python_provide:%python_provide python3-%{pkg_name}}
 
-%description -n python3-%{pypi_name}
+%description -n python3-%{pkg_name}
 %_desc
 
 %prep
@@ -36,7 +37,7 @@ Summary:        %{summary}
 %pyproject_install
 %pyproject_save_files docx
 
-%files -n python3-%{pypi_name} -f %{pyproject_files}
+%files -n python3-%{pkg_name} -f %{pyproject_files}
 %doc README.md
 %license LICENSE
 
