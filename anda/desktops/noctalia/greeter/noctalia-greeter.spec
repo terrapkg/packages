@@ -1,5 +1,5 @@
 Name:   	noctalia-greeter
-Version:	1.7.2
+Version:	1.7.3
 Release:	1%{?dist}
 Summary:	A minimal login greeter for greetd that matches the look and feel of Noctalia Shell
 

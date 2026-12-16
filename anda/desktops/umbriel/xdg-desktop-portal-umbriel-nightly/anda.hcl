@@ -3,6 +3,7 @@ project pkg {
     spec = "xdg-desktop-portal-umbriel-nightly.spec"
   }
   labels {
-    nightly = 1
+    nightly = 4
+    group = "umbriel-nightly"
   }
 }

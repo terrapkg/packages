@@ -4,6 +4,6 @@ project pkg {
 		spec = "geteltorito.spec"
 	}
 	labels {
-	   nightly = 3
+	   nightly = 1
 	}
 }

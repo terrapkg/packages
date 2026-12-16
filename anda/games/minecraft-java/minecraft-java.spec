@@ -6,7 +6,7 @@
 
 Name:		minecraft-launcher
 Version:	2.3.2
-Release:	4%{?dist}
+Release:	5%{?dist}
 Summary:	Official launcher for Minecraft
 
 License:	https://www.minecraft.net/en-us/eula
@@ -23,7 +23,7 @@ BuildRequires: terra-appstream-helper anda-srpm-macros desktop-file-utils
 Requires:	java >= 1.8.0
 Requires:       gtk3
 Requires:       libgpg-error
-Requires:       (gnome-keyring or kf6-kwallet or kf5-kwallet or kwallet)
+Requires:       (gnome-keyring or kf6-kwallet or kf5-kwallet or kwallet or oo7-daemon)
 
 %description
 The official Linux release of the launcher for Minecraft, a game about placing blocks and going on adventures.
