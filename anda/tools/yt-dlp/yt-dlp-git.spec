@@ -3,7 +3,7 @@
 
 Name:           yt-dlp-git
 Version:        2026.12.14.235317
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        A command-line program to download videos from online video platforms
 
 License:        Unlicense
@@ -24,7 +24,7 @@ BuildRequires:  %{py3_dist pytest}
 BuildRequires:  pandoc
 BuildRequires:  make
 
-Requires:       yt-dlp-git+default = %{?epoch:%{epoch}:}%{version}-%{release}
+%dnl Requires:       yt-dlp-git+default = %{?epoch:%{epoch}:}%{version}-%{release}
 
 # ffmpeg-free is now available in Fedora.
 Recommends:     /usr/bin/ffmpeg
@@ -92,6 +92,9 @@ find -type f ! -executable -name '*.py' -print -exec sed -i -e '1{\@^#!.*@d}' '{
 
 # Update version number
 %{python3} devscripts/update-version.py %{version} -c master -r yt-dlp/yt-dlp-master-builds
+
+%pyproject_patch_dependency certifi:drop_constraints
+%pyproject_patch_dependency yt-dlp-ejs:drop_constraints
 
 %generate_buildrequires
 %pyproject_buildrequires -x default,curl-cffi
