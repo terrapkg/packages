@@ -1,13 +1,13 @@
 %global __brp_mangle_shebangs %{nil}
 
-%global commit 400d42c39fef529f5608fc16525f17314f74429d
-%global commit_date 20261208
+%global commit 0b3e1f263918e69899469c9720dc230dc3d9dca6
+%global commit_date 20261216
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global ver v0.86.0
+%global ver v0.86.1
 
 Name:           inputplumber-nightly
 Version:        %{ver}^%{commit_date}git.%{shortcommit}
-Release:        2%{?dist}
+Release:        1%{?dist}
 Summary:        Open source input router and remapper daemon for Linux
 License:        GPL-3.0-or-later
 URL:            https://github.com/ShadowBlip/InputPlumber
