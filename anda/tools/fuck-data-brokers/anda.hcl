@@ -3,4 +3,7 @@ project pkg {
   rpm {
     spec = "fuck-data-brokers.spec"
   }
+  labels {
+    nightly = 4
+  }
 }
