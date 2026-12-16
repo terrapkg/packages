@@ -16,12 +16,12 @@ BuildRequires:  anda-srpm-macros
 BuildRequires:  rust
 BuildRequires:  lito >= 0.8.1
 BuildRequires:  cargo
-BuildRequires:  clang >= 22
+BuildRequires:  clang22 >= 22
 BuildRequires:  cmake >= 3.28
 BuildRequires:  ninja-build
 BuildRequires:  pkgconfig(vulkan) >= 1.1
 BuildRequires:  llvm
-BuildRequires:  lld
+BuildRequires:  lld22
 BuildRequires:  pkgconfig(libavcodec)
 BuildRequires:  pkgconfig(libavformat)
 BuildRequires:  pkgconfig(libpulse)
