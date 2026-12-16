@@ -4,7 +4,8 @@ project pkg {
 		spec = "nct6687d-kmod.spec"
 	}
 	labels {
+		nightly = 3
 		mock = 1
-		updbranch = 1
+		group = "nct6687d"
 	}
 }

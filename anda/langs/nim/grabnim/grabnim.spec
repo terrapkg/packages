@@ -1,5 +1,5 @@
-%global commit 3e8512ff0ff2c768b3b67ebca99f4072120363a6
-%global commit_date 20261108
+%global commit 9263379c03c5a561805fbdb3b8c1472a004dda4a
+%global commit_date 20261213
 %global shortcommit %{sub %commit 1 7}
 
 Name:			grabnim
