@@ -34,6 +34,7 @@ BuildRequires:  pkgconfig(lcms2)
 BuildRequires:  pkgconfig(xkbcommon)
 BuildRequires:  pkgconfig(sit-1)
 BuildRequires:  pkgconfig(epoxy)
+BuildRequires:  pkgconfig(iride)
 
 Packager:       Owen Zimmerman <owen@fyralabs.com>
 
