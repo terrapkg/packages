@@ -44,8 +44,8 @@ BuildRequires:  sqlite-devel
 BuildRequires:  glslang
 BuildRequires:  git-lfs
 BuildRequires:  pkgconfig(lua) >= 5.5
-BuildRequires:  llvm-devel
-BuildRequires:  cmake(Clang)
+BuildRequires:  llvm22-devel
+BuildRequires:  cmake(Clang22)
 
 
 Requires:       waywallen-display
