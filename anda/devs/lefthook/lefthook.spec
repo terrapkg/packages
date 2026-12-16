@@ -4,12 +4,14 @@
 
 # https://github.com/evilmartians/lefthook
 %global goipath         github.com/evilmartians/lefthook
-Version:                2.3.2
+Version:                2.3.3
 
 %gometa -f
 
 %global common_description %{expand:
 Fast and powerful Git hooks manager for any type of projects.}
+
+%global gomodulesmode GO111MODULE=on
 
 Name:           lefthook
 Release:        1%{?dist}
@@ -28,7 +30,7 @@ Requires:       git-core
 %description %{common_description}
 
 %prep
-%goprep_online -A
+%goprep -A
 
 %build
 export GO_BUILDTAGS="no_self_update"

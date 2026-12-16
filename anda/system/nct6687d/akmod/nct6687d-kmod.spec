@@ -5,8 +5,8 @@
 %global buildforkernels akmod
 %global debug_package %{nil}
 
-%global commit 3e4861052c5d7931e66b6cb6a6484e733ff8a419
-%global commitdate 20261115
+%global commit 834ff3a184ee29c505976fd783ce4cd01ec85a51
+%global commitdate 20261211
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 %global modulename nct6687d
 

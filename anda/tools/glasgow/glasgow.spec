@@ -1,5 +1,5 @@
-%global commit f18dfa285658c4acc26cb5654ca1e2015a45a857
-%global commit_date 20261208
+%global commit f54ba2c011ff214321d632b291cac0a936898b96
+%global commit_date 20261215
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 
 %global pypi_name glasgow
