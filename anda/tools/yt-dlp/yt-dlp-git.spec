@@ -24,7 +24,7 @@ BuildRequires:  %{py3_dist pytest}
 BuildRequires:  pandoc
 BuildRequires:  make
 
-%dnl Requires:       yt-dlp-git+default = %{?epoch:%{epoch}:}%{version}-%{release}
+Requires:       yt-dlp-git+default = %{?epoch:%{epoch}:}%{version}-%{release}
 
 # ffmpeg-free is now available in Fedora.
 Recommends:     /usr/bin/ffmpeg
