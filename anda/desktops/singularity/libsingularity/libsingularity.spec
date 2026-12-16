@@ -33,6 +33,7 @@ BuildRequires:  pkgconfig(cups)
 BuildRequires:  pkgconfig(lcms2)
 BuildRequires:  pkgconfig(xkbcommon)
 BuildRequires:  pkgconfig(sit-1)
+BuildRequires:  pkgconfig(epoxy)
 
 Packager:       Owen Zimmerman <owen@fyralabs.com>
 
