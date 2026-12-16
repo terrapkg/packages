@@ -13,7 +13,12 @@ BuildRequires:          cargo4rpm
 Packager:               Owen Zimmerman <owen@fyralabs.com>
 
 %description
-%{summary}.
+Headless command-line Steam client for Linux, macOS and Windows.
+Written in Rust. Install, update and launch Steam games (native,
+Proton/Wine on Linux, in-Wine Steam on macOS) from the terminal,
+plus Steam Cloud saves, Workshop, DLC, collections and friends &
+chat. An open-source SteamCMD and OpenSteamClient
+alternative, scriptable with --json.
 
 %files
 %doc README.md
