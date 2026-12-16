@@ -2,8 +2,8 @@
 
 Summary:        Power Management Service
 Name:           terra-upower
-Version:        1.91.5
-Release:        2%{?dist}
+Version:        1.91.6
+Release:        1%{?dist}
 Packager:       Kyle Gospodnetich <me@kylegospodneti.ch>
 License:        GPL-2.0-or-later
 URL:            https://upower.freedesktop.org/

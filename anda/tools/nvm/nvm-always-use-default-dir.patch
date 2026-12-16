@@ -1,11 +1,11 @@
---- a/nvm.sh	2025-04-23 18:34:31.000000000 -0500
-+++ b/nvm.sh	2025-12-01 07:26:54.550237797 -0600
-@@ -449,7 +449,7 @@
-     NVM_SCRIPT_SOURCE="${BASH_SOURCE}"
+--- a/nvm.sh	2026-12-12 01:21:09.615234743 -0600
++++ b/nvm.sh	2026-12-12 01:28:52.227582517 -0600
+@@ -933,7 +933,7 @@
    fi
-   # shellcheck disable=SC2086
--  NVM_DIR="$(nvm_cd ${NVM_CD_FLAGS} "$(dirname "${NVM_SCRIPT_SOURCE:-$0}")" >/dev/null && \pwd)"
-+  NVM_DIR="$([ -z "${XDG_CONFIG_HOME-}" ] && printf %s "${HOME}/.nvm" || printf %s "${XDG_CONFIG_HOME}/nvm")"
-   export NVM_DIR
- else
-   # https://unix.stackexchange.com/a/198289
+   if [ -n "${NVM_SCRIPT_SOURCE}" ] && [ -f "${NVM_SCRIPT_SOURCE}" ]; then
+     # shellcheck disable=SC2086
+-    NVM_DIR="$(nvm_cd ${NVM_CD_FLAGS} "$(dirname "${NVM_SCRIPT_SOURCE}")" >/dev/null && \pwd)"
++    NVM_DIR="$([ -z "${XDG_CONFIG_HOME-}" ] && printf %s "${HOME}/.nvm" || printf %s "${XDG_CONFIG_HOME}/nvm")"
+   else
+     # other shells (eg, dash) cannot tell where a sourced file lives (`$0` names the shell or the calling script),
+     # and a file sourced from a pipe (eg, `/dev/fd/63`) has no directory, so use the default install location, as `install.sh` does

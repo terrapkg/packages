@@ -1,6 +1,6 @@
-%global commit 9cb021c370b2559cb042232c98a7eebb55ece926
+%global commit 2ce09b52428a066287ac7c9e50eeeb29778f37bc
 %global shortcommit %{sub %{commit} 0 7}
-%global commitdate 20261209
+%global commitdate 20261216
 
 Name:          	fedora-updater
 Version:        0^%{commitdate}.git%{shortcommit}

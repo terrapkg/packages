@@ -25,7 +25,7 @@
 %endif
 
 Name:           librewolf
-Version:        162.0
+Version:        162.0.1
 Release:        1%{?dist}
 Summary:        Custom version of Firefox focused on privacy, security and freedom
 

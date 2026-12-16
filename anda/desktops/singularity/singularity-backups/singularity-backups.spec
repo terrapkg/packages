@@ -1,5 +1,5 @@
-%global commit b85ec8eeef663cc9e4da489e5deefb8b5b39eae6
-%global commit_date 20261210
+%global commit ab916a656799bcae1924fc376a5a544900c1e74b
+%global commit_date 20261215
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 
 Name:           singularity-backups

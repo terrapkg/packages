@@ -4,6 +4,7 @@ project pkg {
 		spec = "zenergy.spec"
 	}
 	labels {
-		nightly = 3
+		nightly = 1
+		group = "zenergy"
 	}
 }

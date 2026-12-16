@@ -40,7 +40,7 @@
 Name:           ghidra
 Version:        12.2
 %global         short_version %{version}
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        a software reverse engineering (SRE) framework
 Packager:       Jan200101 <sentrycraft123@gmail.com>
 
@@ -56,7 +56,6 @@ Source6:        https://github.com/NationalSecurityAgency/ghidra-data/raw/Ghidra
 Source7:        https://github.com/Z3Prover/z3/releases/download/z3-%{z3_ver}/%{z3_x64}.zip
 Source8:        ghidra.desktop
 Source9:        https://github.com/Z3Prover/z3/releases/download/z3-%{z3_ver}/%{z3_arm64}.zip
-Patch0:         0001-Enabling-support-for-Python-3.15.patch
 
 Requires:       (java-%{jre_ver}-openjdk-devel or temurin-%{jre_ver}-jdk)
 BuildRequires:  java-%{jre_ver}-openjdk-devel
@@ -97,9 +96,10 @@ Ghidra Documentation
 %prep
 %setup -q -c %{name}-%{version} -a 3 -a %{z3_source}
 
-pushd %{ghidra_dir}
-%patch -P0 -p1
-popd
+# patch ghidra to always support our current python version
+sed \
+    '/^application.python.supported=/s/.*/application.python.supported=%{python3_version}/' \
+    %{ghidra_dir}/Ghidra/application.properties
 
 mkdir -p %{dep_dir}/{GhidraDev,GhidraServer,Debugger-agent-dbgeng} %{flat_repo_dir} %{fid_dir}
 mkdir -p %{dep_dir}/SymbolicSummaryZ3/os/%{ghidra_os}
@@ -126,19 +126,8 @@ gradle --no-daemon --parallel \
 %install
 mkdir -p %{buildroot}/%{_libdir}/%{name}/ %{buildroot}/%{_bindir}/
 
-unzip %{ghidra_dir}/build/dist/ghidra_%{short_version}_DEV_%{lua: print(os.date("%Y%m%d"))}_linux*.zip
+unzip %{ghidra_dir}/build/dist/ghidra_%{short_version}_DEV_%{lua: print(os.date("%Y%m%d"))}*.zip
 cp -r ghidra_%{short_version}_DEV/* %{buildroot}/%{_libdir}/%{name}
-
-# Ghidra 12.1 installs the Linux-amd64, Windows and macOS builds of
-# 7-Zip-JBinding on every architecture. Remove the builds that cannot load on
-# the target architecture; there is no aarch64 build.
-# TODO: Drop this when updating to Ghidra 12.2, which removes sevenzipjbinding (GP-7095).
-pushd %{buildroot}/%{_libdir}/%{name}/Ghidra/Features/FileFormats/data/sevenzipnativelibs
-rm -r Windows-amd64 Mac-x86_64
-%ifnarch x86_64
-rm -r Linux-amd64
-%endif
-popd
 
 ln -s %{_libdir}/%{name}/ghidraRun %{buildroot}/%{_bindir}/%{name}
 
@@ -151,7 +140,7 @@ for size in 16 24 32 48 64 128 256; do
     mkdir -p "%{buildroot}/%{_hicolordir}/${size}x${size}/apps"
 
     magick \
-        "%{ghidra_dir}/Ghidra/RuntimeScripts/Windows/support/ghidra.ico" \
+        "%{ghidra_dir}/Ghidra/RuntimeScripts/support/ghidra.ico" \
         -thumbnail ${size}x${size} \
         -alpha on \
         -background none \
@@ -182,6 +171,11 @@ done
 %{_libdir}/%{name}/docs/
 
 %changelog
+* Thu Dec 10 2026 Jan200101 <sentrycraft123@gmail.com> - 12.2-2
+- replace patch with sed to always mark the current python version as supported
+- drop outdated workaround which removes sevenzipjbinding
+- fix ico path
+
 * Sun Sep 27 2026 Dawid Wróbel <me@dawidwrobel.com> - 12.1.4-2
 - build for aarch64
 - use Z3 4.13.4

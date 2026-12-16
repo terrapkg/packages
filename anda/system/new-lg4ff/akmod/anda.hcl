@@ -3,7 +3,8 @@ project pkg {
 		spec = "new-lg4ff-kmod.spec"
 	}
 	labels {
+		nightly = 4
 		mock = 1
-		updbranch = 1
+		group = "new-lg4ff"
 	}
 }
