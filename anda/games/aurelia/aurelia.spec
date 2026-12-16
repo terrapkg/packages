@@ -8,7 +8,9 @@ URL:                    https://github.com/Drackrath/Aurelia
 Source0:                %{url}/archive/refs/tags/v%{version}.tar.gz
 BuildSystem:            terra_cargo
 BuildRequires:          cargo-rpm-macros
+BuildRequires:          cmake
 BuildRequires:          pkgconfig(openssl)
+BuildRequires:          pkgconfig(dbus-1)
 BuildRequires:          cargo4rpm
 Packager:               Owen Zimmerman <owen@fyralabs.com>
 
