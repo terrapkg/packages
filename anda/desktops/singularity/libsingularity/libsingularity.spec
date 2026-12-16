@@ -35,6 +35,7 @@ BuildRequires:  pkgconfig(xkbcommon)
 BuildRequires:  pkgconfig(sit-1)
 BuildRequires:  pkgconfig(epoxy)
 BuildRequires:  zig
+BuildRequires:  /usr/bin/dbus-run-session
 
 Packager:       Owen Zimmerman <owen@fyralabs.com>
 
