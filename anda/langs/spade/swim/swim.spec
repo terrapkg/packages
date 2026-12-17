@@ -11,6 +11,8 @@ Source:         %{url}/archive/v%{version}.tar.gz
 BuildSystem:    terra_cargo
 BuildRequires:  cargo-rpm-macros
 BuildRequires:  cargo4rpm
+BuildRequires:  pkgconfig(libzstd)
+BuildRequires:  pkgconfig(openssl)
 # swim clones the Spade compiler and builds it with cargo for each project
 Requires:       cargo
 Requires:       git-core
