@@ -12,7 +12,7 @@ BuildRequires:  nim
 %{summary}.
 
 %install
-la -laH
+ls -laH
 
 %files
 %doc readme.md
