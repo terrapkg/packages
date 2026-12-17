@@ -9,8 +9,8 @@
 # GLIBCXX_ASSERTIONS is known to break RPCS3
 %global build_cflags %(echo "%{__build_flags_lang_c}" | sed 's|-Wp,-D_GLIBCXX_ASSERTIONS ||g') %{?_distro_extra_cflags}
 %global build_cxxflags %(echo "%{__build_flags_lang_cxx}" | sed 's|-Wp,-D_GLIBCXX_ASSERTIONS ||g') %{?_distro_extra_cflags}
-%global commit 33afa21ffc9df88724b54fe610661dff569353ef
-%global ver 0.0.44-20769
+%global commit 5a56107830e2331ec1907661adea9be0ec016ac5
+%global ver 0.0.44-20772
 # Submodule sources
 %global submodule_3rdparty_7zip_7zip                         d3296e39e1f1f92c7b41c0c3848e65640428d42d
 %global submodule_3rdparty_FAudio                            fc207d37223bc93d8e00e0db6f679b289d08e8e3
@@ -43,7 +43,7 @@
 
 Name:           rpcs3
 Version:        %(echo %{ver} | sed 's/-/^/g')
-Release:        2%{?dist}
+Release:        1%{?dist}
 Summary:        PlayStation 3 emulator and debugger
 # Submodule hell
 SourceLicense:  Apache-2.0 AND (Apache-2.0 WITH LLVM-exception OR NCSA) AND (BSD-2-Clause AND BSD-3-Clause AND GPL-3.0-or-later AND Apache-2.0) AND BSD-3-Clause AND (BSD-3-Clause OR GPL-2.0-only) AND curl AND GPL-2.0-only AND GPL-3.0-only AND (GPL-3.0-only OR BSD-3-Clause) AND GPL-3.0-or-later AND (ISC AND LicenseRef-Callaway-BSD AND LicenseRef-Callaway-MIT) AND (LGPL-2.0-or-later AND BSD-3-Clause AND GPL-2.0-or-later AND Apache-2.0 AND (LGPL-2.0-or-later AND BSD-3-Clause) AND (MIT WITH fmt-exception) AND NCL AND MIT AND LicenseRef-Fedora-Public-Domain) AND LGPL-2.1-or-later AND LicenseRef-Callaway-BSD AND MIT AND (MIT AND BSD-3-Clause) AND ((MIT OR Unlicense) AND (LicenseRef-Fedora-Public-Domain OR LicenseRef-Fedora-UltraPermissive)) AND Zlib AND (Zlib and Apache-2.0 and MIT and BSD-3-Clause)
