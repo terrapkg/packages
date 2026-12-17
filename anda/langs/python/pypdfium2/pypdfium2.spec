@@ -3,12 +3,11 @@
 
 Name:			python-%{pypi_name}
 Version:		5.15.2
-Release:		1%{?dist}
+Release:		2%{?dist}
 Summary:		Python bindings to PDFium, reasonably cross-platform
 License:		(Apache-2.0 OR BSD-3-Clause)
 URL:			https://github.com/pypdfium2-team/pypdfium2
 Source0:		%{pypi_source}
-BuildArch:      noarch
 
 BuildRequires:  python3-setuptools
 BuildRequires:  python3-pip
@@ -30,6 +29,7 @@ Summary:        %{summary}
 %autosetup -C
 
 %build
+export PDFIUM_PLATFORM='system-search'
 %pyproject_wheel
 
 %install
