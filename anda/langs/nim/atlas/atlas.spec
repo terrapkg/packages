@@ -1,5 +1,5 @@
 Name:           atlas
-Version:        0.17.1
+Version:        0.17.2
 Release:        1%{?dist}
 Summary:        nim package cloner that manages an isolated workspace
 License:        MIT
