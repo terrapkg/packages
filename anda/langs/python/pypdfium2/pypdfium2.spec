@@ -12,6 +12,7 @@ Source0:		%{pypi_source}
 BuildRequires:  python3-setuptools
 BuildRequires:  python3-pip
 BuildRequires:  python3-devel
+BuildRequires:  pdfium-devel
 
 Packager:	    Owen Zimmerman <owen@fyralabs.com>
 
