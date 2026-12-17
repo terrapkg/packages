@@ -143,6 +143,7 @@ mkdir -p %{_builddir}/pkgconfig
 ln -sf %{_libdir}/pkgconfig/lua.pc %{_builddir}/pkgconfig/lua5.5.pc
 
 %build
+CXXFLAGS="${CXXFLAGS//-fmodules-reduced-bmi/}"
 export LIBSQLITE3_SYS_USE_PKG_CONFIG=1
 export ZSTD_SYS_USE_PKG_CONFIG=1
 export RUSTFLAGS="%{build_rustflags} -C link-arg=-fuse-ld=lld"
