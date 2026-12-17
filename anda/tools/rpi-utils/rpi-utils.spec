@@ -99,6 +99,7 @@ Requires:       %{name}-pinctrl = %{evr}
 
 %package        piolib
 Summary:        A library for accessing the Pi 5's PIO hardware
+Provides:       piolib-devel = %{evr}
 %description    piolib
 %{summary}.
 
@@ -259,24 +260,8 @@ Summary:        A tool to get VideoCore 'assert' or 'msg' logs with optional -f 
 %files piolib
 %doc piolib/README.md
 %license LICENCE
-%{_bindir}/apitest
-%{_bindir}/blockingtest
-%{_bindir}/dpi_csync
-%{_bindir}/irqhog
-%{_bindir}/irqtest
-%{_bindir}/irqtest2
-%{_bindir}/piopwm
-%{_bindir}/pioseq
-%{_bindir}/piotest
-%{_bindir}/piows2812
-%{_bindir}/rxsource
-%{_bindir}/txcount
-%{_bindir}/txsink
-%{_bindir}/quadenc
-%{_bindir}/rp1sm
-%{_bindir}/blink
-%{_bindir}/mirror
 %{_libdir}/libpio.so.0
+%{_pkgconfigdir}/libpio.pc
 
 %files piolib-devel
 %{_libdir}/libpio.so
