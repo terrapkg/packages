@@ -1,5 +1,5 @@
 Name:                   aurelia
-Version:                0.6.1
+Version:                0.6.2
 Release:                1%{?dist}
 Summary:                Headless command-line Steam client
 SourceLicense:          GPL-3.0-or-later AND MIT
