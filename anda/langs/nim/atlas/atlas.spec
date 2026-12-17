@@ -13,6 +13,8 @@ BuildRequires:  nim
 
 %install
 ls -laH
+ls -laH src
+ls -laH bin
 
 %files
 %doc readme.md
