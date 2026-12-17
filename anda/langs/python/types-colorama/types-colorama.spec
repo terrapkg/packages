@@ -1,5 +1,5 @@
-%global commit d85864208e8b77e45b84555361c680d523797a8f
-%global commit_date 20261214
+%global commit 521457cec492101b496b72aa7437c562878cea72
+%global commit_date 20261217
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 
 %global pypi_name types-colorama
