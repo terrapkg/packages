@@ -147,6 +147,7 @@ sed -i 's/7b53167e9f647b426d7dcb718ffe760a56b79857/4570a089d319c449e8195ca91c515
 lito fetch --all-features
 
 %build
+export PATH=/usr/lib64/llvm22/bin:$PATH
 export LIBSQLITE3_SYS_USE_PKG_CONFIG=1
 export ZSTD_SYS_USE_PKG_CONFIG=1
 export RUSTFLAGS="%{build_rustflags} -C link-arg=-fuse-ld=lld"
