@@ -142,7 +142,7 @@ Requires:        %{name}%{?_isa} = %{evr}
 %autosetup
 mkdir -p %{_builddir}/pkgconfig
 ln -sf %{_libdir}/pkgconfig/lua.pc %{_builddir}/pkgconfig/lua5.5.pc
-sed 's/7b53167e9f647b426d7dcb718ffe760a56b79857/4570a089d319c449e8195ca91c515805ff10a214/g' lito.lock 
+sed -i 's/7b53167e9f647b426d7dcb718ffe760a56b79857/4570a089d319c449e8195ca91c515805ff10a214/g' lito.lock 
 # for temp fix 0.7.1
 
 %build
