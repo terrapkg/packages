@@ -46,7 +46,7 @@ BuildRequires:  git-lfs
 BuildRequires:  pkgconfig(lua) >= 5.5
 BuildRequires:  llvm-devel
 BuildRequires:  clang-devel
-
+BuildRequires:  sed # for temp fix 0.7.1
 
 Requires:       waywallen-display
 Requires:       vulkan-loader >= 1.1
@@ -141,9 +141,9 @@ Requires:        %{name}%{?_isa} = %{evr}
 %autosetup
 mkdir -p %{_builddir}/pkgconfig
 ln -sf %{_libdir}/pkgconfig/lua.pc %{_builddir}/pkgconfig/lua5.5.pc
+sed 's/7b53167e9f647b426d7dcb718ffe760a56b79857/4570a089d319c449e8195ca91c515805ff10a214/g' lito.lock # for temp fix 0.7.1
 
 %build
-CXXFLAGS="${CXXFLAGS//-fmodules-reduced-bmi/}"
 export LIBSQLITE3_SYS_USE_PKG_CONFIG=1
 export ZSTD_SYS_USE_PKG_CONFIG=1
 export RUSTFLAGS="%{build_rustflags} -C link-arg=-fuse-ld=lld"
