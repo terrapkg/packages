@@ -1,5 +1,5 @@
 Name:           typescript
-Version:        7.0.2
+Version:        7.1.2
 Release:        1%{?dist}
 Summary:        A language for application scale JavaScript development
 License:        Apache-2.0
