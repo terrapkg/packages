@@ -11,6 +11,9 @@ BuildRequires:  nim
 %description
 %{summary}.
 
+%install
+la -laH
+
 %files
 %doc readme.md
 %license license.txt
