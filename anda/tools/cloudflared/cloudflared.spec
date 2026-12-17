@@ -1,5 +1,5 @@
 %global goipath         github.com/cloudflare/cloudflared
-Version:                2026.12.1
+Version:                2026.12.2
 
 %undefine _debugsource_packages
 
