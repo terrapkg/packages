@@ -1,7 +1,7 @@
 %define debug_package %{nil}
 
 Name:           pkl
-Version:        0.33.1
+Version:        0.33.2
 Release:        1%{?dist}
 Summary:        A configuration as code language with rich validation and tooling
 
