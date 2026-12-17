@@ -2,8 +2,8 @@
 %global _desc Fetch location and size of physical screens.
 
 Name:			python-%{pypi_name}
-Version:		0.8.1
-Release:		3%?dist
+Version:		0.9.0
+Release:		1%{?dist}
 Summary:		Fetch location and size of physical screens
 License:		MIT
 URL:			https://github.com/rr-/screeninfo
