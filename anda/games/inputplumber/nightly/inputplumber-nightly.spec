@@ -1,7 +1,7 @@
 %global __brp_mangle_shebangs %{nil}
 
-%global commit 0b3e1f263918e69899469c9720dc230dc3d9dca6
-%global commit_date 20261216
+%global commit 1b56e81b22df93d3b43959cf782389355f43002e
+%global commit_date 20261217
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 %global ver v0.86.1
 

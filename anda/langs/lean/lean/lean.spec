@@ -24,7 +24,7 @@
 
 Name:           lean
 Summary:        Lean 4 programming language and theorem prover
-Version:        4.37.0
+Version:        4.37.1
 Release:        1%{?dist}
 License:        (Apache-2.0 WITH LLVM-exception) AND NCSA AND LGPL-2.1-or-later AND BSD-3-Clause AND HPND AND ISC AND CMU-Mach AND Inner-Net-2.0 AND SunPro AND LGPL-3.0-or-later AND MIT AND Apache-2.0
 Source0:        https://github.com/leanprover/lean4/archive/v%{version}/%{name}-%{version}.tar.gz
