@@ -58,7 +58,7 @@ BuildRequires:  python3
 %if %{with offline}
 BuildRequires:  leangz
 BuildRequires:  cadical-devel
-BuildRequires:  cadical-static
+%dnl BuildRequires:  cadical-static
 %endif
 %if %{with clang}
 BuildRequires: clang
