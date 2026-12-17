@@ -1,7 +1,7 @@
 %global goipath github.com/AvengeMedia/%{name}/core
 
 Name:           DankMaterialShell
-Version:        2.1.2
+Version:        2.2.0
 Release:        1%{?dist}
 Summary:        Desktop shell for Wayland compositors built on QuickShell
 
