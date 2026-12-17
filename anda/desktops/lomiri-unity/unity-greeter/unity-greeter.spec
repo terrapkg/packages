@@ -1,8 +1,8 @@
-%global rn 1
+%global rn 2
 
 Name:           unity-greeter
-Version:        25.04.1
-Release:        2%?dist
+Version:        18.04.0+18.04.20180314.1
+Release:        1%{?dist}
 Summary:        Unity Greeter for Lightdm
 
 License:        GPL-3.0-or-later
