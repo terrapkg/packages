@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="console-application">
+  <id>org.spade_lang.swim</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>EUPL-1.2</project_license>
+  <name>Swim</name>
+  <summary>Build system and package manager for the Spade HDL</summary>
+  <description>
+    <p>
+      Swim is a batteries-included build system and package manager for the Spade hardware description language.
+      It manages rebuilds of Spade source code, the compiler and any additional Verilog, supports simulation using icarus and verilator, and automates synthesis for ECP5 and iCE40 using yosys and nextpnr.
+    </p>
+  </description>
+  <developer id="org.spade_lang">
+    <name>The Spade Developers</name>
+  </developer>
+  <url type="homepage">https://spade-lang.org</url>
+  <url type="help">https://docs.spade-lang.org/swim/index.html</url>
+  <url type="bugtracker">https://codeberg.org/spade-lang/swim/issues</url>
+  <url type="vcs-browser">https://codeberg.org/spade-lang/swim</url>
+  <categories>
+    <category>Development</category>
+    <category>Electronics</category>
+  </categories>
+  <provides>
+    <binary>swim</binary>
+    <mediatype>x-scheme-handler/swim</mediatype>
+  </provides>
+  <content_rating type="oars-1.1" />
+</component>

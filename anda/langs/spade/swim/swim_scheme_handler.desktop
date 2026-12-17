@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Swim
+Comment=Open swim:// links from Spade test output
+Exec=swim url %u
+NoDisplay=true
+StartupNotify=false
+MimeType=x-scheme-handler/swim;
