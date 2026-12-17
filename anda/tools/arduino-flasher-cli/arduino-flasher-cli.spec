@@ -1,5 +1,5 @@
 %global goipath         github.com/arduino/arduino-flasher-cli
-Version:                0.5.4
+Version:                0.5.5
 
 %gometa -f
 
