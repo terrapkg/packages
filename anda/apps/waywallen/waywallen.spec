@@ -16,11 +16,11 @@ BuildRequires:  anda-srpm-macros
 BuildRequires:  rust
 BuildRequires:  lito >= 0.8.1
 BuildRequires:  cargo
-BuildRequires:  clang >= 22
+BuildRequires:  clang22 >= 22
 BuildRequires:  cmake >= 3.28
 BuildRequires:  ninja-build
 BuildRequires:  pkgconfig(vulkan) >= 1.1
-BuildRequires:  llvm
+BuildRequires:  llvm22
 BuildRequires:  lld
 BuildRequires:  pkgconfig(libavcodec)
 BuildRequires:  pkgconfig(libavformat)
@@ -44,8 +44,8 @@ BuildRequires:  sqlite-devel
 BuildRequires:  glslang
 BuildRequires:  git-lfs
 BuildRequires:  pkgconfig(lua) >= 5.5
-BuildRequires:  llvm-devel
-BuildRequires:  clang-devel
+BuildRequires:  llvm22-devel
+BuildRequires:  clang22-devel
 BuildRequires:  sed 
 # for temp fix 0.7.1
 
