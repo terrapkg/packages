@@ -16,11 +16,11 @@ BuildRequires:  anda-srpm-macros
 BuildRequires:  rust
 BuildRequires:  lito >= 0.8.1
 BuildRequires:  cargo
-BuildRequires:  clang22 >= 22
+BuildRequires:  clang >= 22
 BuildRequires:  cmake >= 3.28
 BuildRequires:  ninja-build
 BuildRequires:  pkgconfig(vulkan) >= 1.1
-BuildRequires:  llvm22
+BuildRequires:  llvm
 BuildRequires:  lld
 BuildRequires:  pkgconfig(libavcodec)
 BuildRequires:  pkgconfig(libavformat)
@@ -44,10 +44,8 @@ BuildRequires:  sqlite-devel
 BuildRequires:  glslang
 BuildRequires:  git-lfs
 BuildRequires:  pkgconfig(lua) >= 5.5
-BuildRequires:  llvm22-devel
-BuildRequires:  clang22-devel
-BuildRequires:  sed 
-# for temp fix 0.7.1
+BuildRequires:  llvm-devel
+BuildRequires:  clang-devel
 
 Requires:       waywallen-display
 Requires:       vulkan-loader >= 1.1
@@ -142,8 +140,6 @@ Requires:        %{name}%{?_isa} = %{evr}
 %autosetup
 mkdir -p %{_builddir}/pkgconfig
 ln -sf %{_libdir}/pkgconfig/lua.pc %{_builddir}/pkgconfig/lua5.5.pc
-sed -i 's/7b53167e9f647b426d7dcb718ffe760a56b79857/4570a089d319c449e8195ca91c515805ff10a214/g' lito.lock 
-# for temp fix 0.7.1
 lito fetch --all-features
 
 %build
