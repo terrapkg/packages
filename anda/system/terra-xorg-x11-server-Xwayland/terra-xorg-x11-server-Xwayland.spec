@@ -8,7 +8,7 @@
 
 Summary:   Xwayland with gaming patches
 Name:      terra-xorg-x11-server-Xwayland
-Version:   26.0.99.904
+Version:   26.1.0
 Release:   1%{?dist}
 Packager:  Kyle Gospodnetich <me@kylegospodneti.ch>
 
