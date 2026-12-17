@@ -36,7 +36,7 @@ Provides:       sidepulse
 
 %prep
 %autosetup -C
-pyproject_patch_dependency tomlkit:drop_constraints
+%pyproject_patch_dependency tomlkit:drop_constraints
 
 %build
 %pyproject_wheel
