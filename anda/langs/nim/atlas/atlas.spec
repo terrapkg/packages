@@ -12,14 +12,14 @@ BuildRequires:  nim
 %{summary}.
 
 %install
-ls -laH
-ls -laH src
-ls -laH bin
+install -Dm755 bin/atlas     %{buildroot}%{_bindir}/atlas
+install -Dm755 bin/atlas-run %{buildroot}%{_bindir}/atlas-run
 
 %files
 %doc readme.md
 %license license.txt
 %{_bindir}/atlas
+%{_bindir}/atlas-run
 
 %changelog
 * Thu Dec 10 2026 Owen-sz <owen@fyralabs.com> - 0.17.1-1
