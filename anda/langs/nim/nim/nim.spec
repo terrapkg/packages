@@ -37,7 +37,6 @@ Package manager for the Nim programming language.
 
 %package -n    nimble-bash-completion
 Version:       %{nimble_version}
-Release:       %{release}~bootstrap
 Summary:       Bash completion for nimble
 Requires:      nimble = %{version}-%{release}
 Requires:      bash-completion
