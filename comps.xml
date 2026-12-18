@@ -69,7 +69,6 @@
       <packagereq type="default">terra-tauri-rpm-macros</packagereq>
       <packagereq type="default">terra-tauri-srpm-macros</packagereq>
       <packagereq type="default">terra-nodejs-rpm-macros</packagereq>
-      <packagereq type="default">terra-srpm-macros-all</packagereq>
     </packagelist>
   </group>
 </comps>
