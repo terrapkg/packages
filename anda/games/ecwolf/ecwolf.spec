@@ -19,6 +19,7 @@ BuildOption:    -DINTERNAL_JPEG=OFF
 BuildOption:    -DUSE_LIBTEXTSCREEN=OFF
 BuildOption:    -DGPL=ON
 BuildRequires:  gcc-c++
+BuildRequires:  cmake
 BuildRequires:  cmake-rpm-macros
 BuildRequires:  pkgconfig(bzip2)
 BuildRequires:  pkgconfig(zlib)
