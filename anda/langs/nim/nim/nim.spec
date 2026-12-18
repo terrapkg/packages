@@ -57,7 +57,7 @@ and its standard library.
 
 
 %prep
-%git_clone https://github.com/nim-lang/Nim v%version
+%git_clone https://github.com/nim-lang/Nim.git %{version}
 
 
 %build
