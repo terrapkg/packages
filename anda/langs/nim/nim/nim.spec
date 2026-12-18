@@ -61,7 +61,7 @@ and its standard library.
 
 
 %prep
-%autosetup -n Nim-%{version}
+%autosetup -C
 
 
 %build
