@@ -35,7 +35,17 @@ Summary:        Package manager for the Nim programming language
 %description -n nimble
 Package manager for the Nim programming language.
 
-%pkg_completion -n nimble -B
+%package -n nimble-bash-completion
+Version:       %{nimble_version}
+Release:       %{release}~bootstrap
+Summary:       Bash completion for nimble
+Requires:      nimble = %{version}-%{release}
+Requires:      bash-completion
+Supplements:   (nimble and bash-completion)
+BuildArch:     noarch
+
+%description -n nimble-bash-completion
+Bash command line completion support for nimble.
 
 %package tools
 Summary:	Tools for Nim programming language
@@ -157,6 +167,9 @@ cp -r %buildroot%_prefix/lib/nim/dist %buildroot%_datadir/nim/
 %files -n nimble
 %_bindir/nimble
 %_mandir/man1/nimble.1*
+
+%files -n nimble-bash-completion
+%{bash_completions_dir}/nimble
 
 %files tools
 %license copying.txt
