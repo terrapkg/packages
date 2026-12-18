@@ -1,14 +1,14 @@
 %global csrc_commit 561b417c65791cd8356b5f73620914ceff845d10
 %global debug_package %{nil}
-%global ver v2.4.4
 %global nimble_version 0.28.1
 
 Name:			nim
-Version:		%(echo %{ver} | sed 's/v//g')
+Version:		2.4.4
 Release:		3%{?dist}
 Summary:		Imperative, multi-paradigm, compiled programming language
 License:		MIT and BSD-3-Clause
 URL:			https://nim-lang.org
+Source0:        https://github.com/nim-lang/Nim/archive/refs/tags/v%{version}.tar.gz
 Source1:		nim.1
 Source2:		nimgrep.1
 Source3:		nimble.1
@@ -61,7 +61,7 @@ and its standard library.
 
 
 %prep
-%git_clone https://github.com/nim-lang/Nim.git %{ver}
+%autosetup -n Nim-%{version}
 
 
 %build
