@@ -150,7 +150,7 @@ cp -r %buildroot%_prefix/lib/nim/dist %buildroot%_datadir/nim/
 %_includedir/nimbase.h
 %_datadir/nim
 
-%files nimble
+%files -n nimble
 %_bindir/nimble
 %_mandir/man1/nimble.1*
 
