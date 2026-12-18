@@ -1,0 +1,20 @@
+--- a/src/links.rs
++++ b/src/links.rs
+@@ -125,8 +125,14 @@
+     Ok(())
+ }
+ 
+-/// Checks if swim:// links are installed. If this fails, it will fail silently to
+-/// avoid problems if, for example, the user does not have xdg-mime set
++/// Checks if swim:// links are installed, either by `swim setup-links` or system-wide.
++/// If this fails, it will fail silently to avoid problems if, for example, the user
++/// does not have xdg-mime set
+ pub fn has_links_installed() -> bool {
+-    xdg_desktop_file().map(|f| f.exists()).unwrap_or(false)
++    xdg::BaseDirectories::new()
++        .map(|dirs| {
++            dirs.find_data_file(PathBuf::from("applications").join(DESKTOP_FILE_NAME))
++                .is_some()
++        })
++        .unwrap_or(false)
+ }
