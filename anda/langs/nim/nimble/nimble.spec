@@ -12,7 +12,7 @@ Version:        0.28.1
 Release:        1%{?dist}
 Epoch:          1
 Summary:        Package manager for the Nim programming language
-SourceLicense:  BSD AND (Apache-2.0 AND MIT) AND MIT
+SourceLicense:  BSD-3-Clause AND (Apache-2.0 AND MIT) AND MIT
 License:        BSD-3-Clause
 URL:            https://github.com/nim-lang/nimble
 Source0:        %url/archive/refs/tags/v%version.tar.gz
