@@ -10,7 +10,7 @@ Requires:       git-core
 Requires:       terra-srpm-macros = %{?epoch:%{epoch}:}%{version}-%{release}
 Obsoletes:      fyra-srpm-macros < 0.1.1-1
 Provides:       fyra-srpm-macros = %{?epoch:%{epoch}:}%{version}-%{release}
-Obsoletes:      anda-srpm-macros < 0.1.1-1
+Obsoletes:      anda-srpm-macros < 0.4.18-2
 Provides:       anda-srpm-macros = %{?epoch:%{epoch}:}%{version}-%{release}
 BuildArch:      noarch
 
@@ -90,7 +90,7 @@ Terra-specific SRPM macros for building packages with Cargo.
 %package -n     terra-desktop-files-rpm-macros
 Summary:        Terra-specific RPM macros for working with desktop files
 Requires:       %{name} = %{?epoch:%{epoch}:}%{version}-%{release}
-Requires:       desktop-files-utils
+Requires:       desktop-file-utils
 
 %description -n terra-desktop-files-rpm-macros
 Terra-specific RPM macros for working with desktop files.
@@ -214,7 +214,7 @@ Summary:        Terra-specific RPM macros for packaging Electron applications
 Requires:       %{name} = %{?epoch:%{epoch}:}%{version}-%{release}
 Requires:       terra-electron-srpm-macros = %{?epoch:%{epoch}:}%{version}-%{release}
 Requires:       terra-npm-rpm-macros = %{?epoch:%{epoch}:}%{version}-%{release}
-Requires:       terra-desktop-file-rpm-macros = %{?epoch:%{epoch}:}%{version}-%{release}
+Requires:       terra-desktop-files-rpm-macros = %{?epoch:%{epoch}:}%{version}-%{release}
 Requires:       terra-webapp-rpm-macros = %{?epoch:%{epoch}:}%{version}-%{release}
 
 %description -n terra-electron-rpm-macros
@@ -344,6 +344,9 @@ install -Dpm755 *.sh -t %{buildroot}%{_libexecdir}/terra-srpm-macros
 %{_rpmmacrodir}/macros.aaa-cargo_extra-srpm
 %{_rpmmacrodir}/macros.cargo_extra-srpm
 
+%files -n terra-desktop-files-rpm-macros
+%{_rpmmacrodir}/macros.desktop-files
+
 %files -n terra-go-task-rpm-macros
 %{_rpmmacrodir}/macros.go-task
 
@@ -414,7 +417,7 @@ install -Dpm755 *.sh -t %{buildroot}%{_libexecdir}/terra-srpm-macros
 * Mon Dec 07 2026 Cypress Reed <cypress@fyralabs.com> - 0.4.17-1
 - add macros.cabal
 
-* Tue Oct 20 2026 Owen Zimmerman <owen@fyralabs.com> - 0.3.27-1 
+* Tue Oct 20 2026 Owen Zimmerman <owen@fyralabs.com> - 0.3.27-1
 - Add macros.terra-buildsys file
 
 * Wed Aug 14 2024 madonuko <mado@fyralabs.com> - 0.1.7-2
