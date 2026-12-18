@@ -35,7 +35,7 @@ Summary:        Package manager for the Nim programming language
 %description -n nimble
 Package manager for the Nim programming language.
 
-%package -n nimble-bash-completion
+%package -n    nimble-bash-completion
 Version:       %{nimble_version}
 Release:       %{release}~bootstrap
 Summary:       Bash completion for nimble
