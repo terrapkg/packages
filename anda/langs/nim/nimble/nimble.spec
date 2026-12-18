@@ -45,7 +45,7 @@ BuildRequires:  git-core
 %submodule_setup vendor/sat
 %submodule_setup vendor/stew
 %submodule_setup vendor/zippy
-%nimble_prep
+%nim_prep
 
 %build
 %nim_build src/nimble
