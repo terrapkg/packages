@@ -1,0 +1,25 @@
+import("//build/config/linux/pkg_config.gni")
+
+config("icu_config") {
+  defines = [
+    "USE_SYSTEM_ICUUC",
+    "USING_SYSTEM_ICU=1",
+    "ICU_UTIL_DATA_IMPL=ICU_UTIL_DATA_STATIC",
+    "U_IMPORT=U_EXPORT",
+  ]
+}
+
+pkg_config("system_icuuc") {
+  packages = [ "icu-uc" ]
+}
+
+group("icuuc") {
+  public_configs = [
+    ":icu_config",
+    ":system_icuuc",
+  ]
+}
+
+group("icuuc_public") {
+  public_deps = [ ":icuuc" ]
+}
