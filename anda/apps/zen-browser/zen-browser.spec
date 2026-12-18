@@ -5,7 +5,7 @@
 %global zen_app_name    zen
 %global zendir          %{_libdir}/%{zen_app_name}
 %global brandingdir     browser/branding/release
-%global download_ver    1.26b
+%global download_ver    1.27b
 
 # Fedora rustc gives more than one valid target triple.
 # `x86_64-oe-linux-gnu` and `x86_64-unknown-linux-gnu` both agree with
@@ -31,8 +31,8 @@
 %global toolchain clang
 
 Name:           zen-browser
-Version:        1.26
-Release:        2%{?dist}
+Version:        1.27
+Release:        1%{?dist}
 Summary:        Calm and private web browser that is built on Firefox
 
 License:        MPL-2.0
