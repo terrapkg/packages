@@ -16,7 +16,7 @@ Source4:		nimsuggest.1
 BuildRequires:	gcc git-core gcc-c++ nodejs openssl-devel pkgconfig(bash-completion) gc-devel pcre2-devel
 BuildRequires:  redhat-rpm-config anda-srpm-macros
 Requires:		gcc
-Recommends:		nim-tools
+Recommends:		nim-tools nimble
 
 
 %description
@@ -30,6 +30,7 @@ order of priority).
 %package -n     nimble
 Version:        %{nimble_version}
 Release:        %{release}~bootstrap
+Requires:       nim
 Summary:        Package manager for the Nim programming language
 
 %description -n nimble
