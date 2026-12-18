@@ -1,4 +1,4 @@
-rpm.version(gh_tag("nim-lang/Nim"));
+rpm.global("ver", gh_tag("nim-lang/Nim"));
 
 if rpm.changed() {
   let nimble = gh("nim-lang/nimble");

@@ -1,9 +1,10 @@
 %global csrc_commit 561b417c65791cd8356b5f73620914ceff845d10
 %global debug_package %{nil}
+%global ver v2.4.4
 %global nimble_version 0.28.1
 
 Name:			nim
-Version:		2.4.4
+Version:		%(echo %{ver} | sed 's/v//g')
 Release:		3%{?dist}
 Summary:		Imperative, multi-paradigm, compiled programming language
 License:		MIT and BSD
@@ -31,6 +32,9 @@ Version:        %{nimble_version}
 Release:        %{release}~bootstrap
 Summary:        Package manager for the Nim programming language
 
+%description -n nimble
+Package manager for the Nim programming language.
+
 %pkg_completion -n nimble -B
 
 %package tools
@@ -57,7 +61,7 @@ and its standard library.
 
 
 %prep
-%git_clone https://github.com/nim-lang/Nim.git %{version}
+%git_clone https://github.com/nim-lang/Nim.git %{ver}
 
 
 %build
