@@ -1,16 +1,16 @@
-%global commit da247eb378287b435fa2963bfaee634bda96caac
+%global commit f5b82c75932dd99d5041e25b6de2a58d3cd2a076
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global commitdate 20260627
+%global commitdate 20261218
 %global ver 1.0
 %global _description %{expand:
 This is the original upstream xpad driver from the Linux kernel with support for XBox One controllers removed. If you are running the xone driver you may have to replace the xpad kernel module with this one to retain the functionality of XBox and XBox 360 controllers.}
 
 Name:          xpad-noone
 Version:       %{ver}^%{commitdate}git.%{shortcommit}
-Release:       4%{?dist}
+Release:       5%{?dist}
 License:       GPL-2.0-or-later
 Summary:       xpad driver with support for XBox One controllers removed
-URL:           https://github.com/Jan200101/xpad-noone
+URL:           https://github.com/forkymcforkface/xpad-noone
 Source0:       %{url}/archive/%{commit}/%{name}-%{commit}.tar.gz#/%{name}-%{shortcommit}.tar.gz
 BuildRequires: sed
 BuildRequires: systemd-rpm-macros
@@ -48,6 +48,9 @@ install -Dm644 %{name}.conf -t %{buildroot}%{_modulesloaddir}
 %{_modulesloaddir}/%{name}.conf
 
 %changelog
+* Fri Dec 18 2026 Kev <36553759+forkymcforkface@users.noreply.github.com> - 1.0^20261218git.f5b82c7-5
+- Switch upstream to forkymcforkface/xpad-noone
+
 * Sat Jun 27 2026 Jan200101 <sentrycraft123@gmail.com> - 1.0^20260627git.da247eb-4
 - Update package to use updated fork
 

@@ -1,6 +1,6 @@
-%global commit da247eb378287b435fa2963bfaee634bda96caac
+%global commit f5b82c75932dd99d5041e25b6de2a58d3cd2a076
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global commitdate 20260627
+%global commitdate 20261218
 %global ver 1.0
 %global modulename xpad-noone
 %global _description %{expand:
@@ -8,10 +8,10 @@ This is the original upstream xpad driver from the Linux kernel with support for
 
 Name:          dkms-%{modulename}
 Version:       %{ver}^%{commitdate}git.%{shortcommit}
-Release:       5%{?dist}
+Release:       6%{?dist}
 License:       GPL-2.0-or-later
 Summary:       xpad driver with support for XBox One controllers removed
-URL:           https://github.com/Jan200101/xpad-noone
+URL:           https://github.com/forkymcforkface/xpad-noone
 Source0:       %{url}/archive/%{commit}/%{modulename}-%{commit}.tar.gz#/%{modulename}-%{shortcommit}.tar.gz
 Source1:       no-weak-modules.conf
 Requires:      %{modulename} = %{?epoch:%{epoch}:}%{version}
@@ -51,6 +51,9 @@ dkms remove -m %{modulename} -v %{version} -q --all --rpm_safe_upgrade || :
 %endif
 
 %changelog
+* Fri Dec 18 2026 Kev <36553759+forkymcforkface@users.noreply.github.com> - 1.0^20261218git.f5b82c7-6
+- Switch upstream to forkymcforkface/xpad-noone
+
 * Sat Jun 27 2026 Jan200101 <sentrycraft123@gmail.com> - 1.0^20260627git.da247eb-5
 - Update package to use updated fork
 
