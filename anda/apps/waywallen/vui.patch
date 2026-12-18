@@ -1,0 +1,35 @@
+--- a/src/types.cppm
++++ b/src/types.cppm
+@@ -205,9 +205,10 @@
+ struct RenderTag;
+ using UiId = Identity<UiTag>;
+ using RenderId = Identity<RenderTag>;
+-struct [[pmacro::derive("rstd::PartialEq", "rstd::Eq", "rstd::Hash")]] UiRelation {
++struct UiRelation {
+     UiId parent, child;
+     Serial generation {};
++    friend auto operator==(const UiRelation &, const UiRelation &) -> bool = default;
+ };
+ 
+ inline auto new_session() -> Serial {
+@@ -218,3 +219,20 @@
+     return result;
+ }
+ } // namespace vui
++
++export namespace rstd {
++template <>
++struct Impl<cmp::PartialEq<vui::UiRelation>, vui::UiRelation> : cmp::PartialEqFromOperator<vui::UiRelation> {};
++template <>
++struct Impl<cmp::Eq, vui::UiRelation> {};
++template <>
++struct Impl<hash::Hash, vui::UiRelation> : ImplBase<vui::UiRelation> {
++    template <Impled<hash::Hasher> H>
++    void hash(H &state) const noexcept {
++        const auto &r = this->self();
++        hash::hash_into(r.parent, state);
++        hash::hash_into(r.child, state);
++        hash::hash_into(r.generation, state);
++    }
++};
++} // namespace rstd
