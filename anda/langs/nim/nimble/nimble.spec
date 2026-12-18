@@ -25,6 +25,7 @@ Source6:        https://github.com/nim-lang/sat/archive/%{submodule_vendor_sat}.
 Source7:        https://github.com/status-im/nim-stew/archive/%{submodule_vendor_stew}.tar.gz
 Source8:        https://github.com/guzba/zippy/archive/%{submodule_vendor_zippy}.tar.gz
 Source9:        nimble.1
+Patch0:         nimble-dont-fetch-submodules.patch
 # We use `nim` to get `nimble`… to build `nimble`
 BuildRequires:  nim
 BuildRequires:  %{name} <= %{evr}
@@ -36,7 +37,7 @@ BuildRequires:  git-core
 %pkg_completion -B
 
 %prep
-%autosetup
+%autosetup -p1
 %submodule_setup vendor/bearssl
 %submodule_setup vendor/checksums
 %submodule_setup vendor/chronos
@@ -46,6 +47,7 @@ BuildRequires:  git-core
 %submodule_setup vendor/stew
 %submodule_setup vendor/zippy
 %nim_prep
+%{__nimble} install -y
 
 %build
 %nim_build src/nimble
