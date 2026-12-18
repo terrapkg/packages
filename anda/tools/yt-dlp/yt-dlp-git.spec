@@ -2,7 +2,7 @@
 %global oldpkgname yt-dlp-nightly
 
 Name:           yt-dlp-git
-Version:        2026.12.17.232519
+Version:        2026.12.18.232056
 Release:        1%{?dist}
 Summary:        A command-line program to download videos from online video platforms
 
