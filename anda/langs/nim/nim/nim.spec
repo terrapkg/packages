@@ -7,7 +7,7 @@ Name:			nim
 Version:		%(echo %{ver} | sed 's/v//g')
 Release:		3%{?dist}
 Summary:		Imperative, multi-paradigm, compiled programming language
-License:		MIT and BSD
+License:		MIT and BSD-3-Clause
 URL:			https://nim-lang.org
 Source1:		nim.1
 Source2:		nimgrep.1
