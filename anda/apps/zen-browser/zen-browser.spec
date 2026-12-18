@@ -5,7 +5,7 @@
 %global zen_app_name    zen
 %global zendir          %{_libdir}/%{zen_app_name}
 %global brandingdir     browser/branding/release
-%global download_ver    1.26b
+%global download_ver    1.27b
 
 # Fedora rustc gives more than one valid target triple.
 # `x86_64-oe-linux-gnu` and `x86_64-unknown-linux-gnu` both agree with
@@ -31,7 +31,7 @@
 %global toolchain clang
 
 Name:           zen-browser
-Version:        1.26
+Version:        1.27
 Release:        1%{?dist}
 Summary:        Calm and private web browser that is built on Firefox
 
@@ -40,7 +40,7 @@ URL:            https://zen-browser.app
 
 Source0:        %{giturl}/releases/download/%{download_ver}/zen.source.tar.zst
 Source1:        zen.sh.in
-Source2:        %{appid}.desktop
+Source2:        https://raw.githubusercontent.com/zen-browser/desktop/%{download_ver}/build/AppDir/zen.desktop
 Source3:        zen-browser-default-prefs.js
 Source4:        distribution.ini
 Source5:        policies.json
@@ -284,12 +284,14 @@ unzip -p %{buildroot}%{zendir}/omni.ja res/multilocale.txt | grep -qw de
          -e 's,__APP_DIR__,%{zen_app_name},g' \
          -e 's,__APP_FILE__,%{zen_app_name},g' \
          -e 's,__APP_NAME__,%{zen_app_name},g' \
-         %{S:1} > %{buildroot}%{_bindir}/%{name}
-%{__chmod} 755 %{buildroot}%{_bindir}/%{name}
-%{__ln_s} -f %{name} %{buildroot}%{_bindir}/%{zen_app_name}
+         %{S:1} > %{buildroot}%{_bindir}/%{zen_app_name}
+%{__chmod} 755 %{buildroot}%{_bindir}/%{zen_app_name}
+%{__ln_s} -f %{zen_app_name} %{buildroot}%{_bindir}/%{name}
 
-# Desktop entry
-%desktop_file_install %{S:2}
+# Keep upstream launch commands and translations with the RPM's desktop ID.
+%{__install} -Dpm644 %{S:2} %{buildroot}%{_appsdir}/%{appid}.desktop
+desktop-file-edit --set-icon=%{appid} --remove-key=X-AppImage-Version \
+    %{buildroot}%{_appsdir}/%{appid}.desktop
 
 # Icons
 for size in 16 22 24 32 48 64 128 256; do
@@ -323,6 +325,9 @@ done
 %{_metainfodir}/%{appid}.metainfo.xml
 
 %changelog
+* Fri Dec 18 2026 Noa Virellia <i@nvirellia.im> - 1.26-2
+- Use upstream desktop file
+
 * Fri Dec 4 2026 Riley Loo <dev@zackerthescar.com> - 1.25b
 - Apply NSS patch to allow some extensions that use SHA-1 signatures
 
