@@ -12,6 +12,7 @@ URL:            https://codeberg.org/spade-lang/tree-sitter-spade
 Source0:        %{url}/archive/%{commit}.tar.gz
 
 BuildSystem:    tree_sitter
+BuildRequires:  libtree-sitter-devel
 BuildRequires:  tree-sitter-srpm-macros
 BuildRequires:  tree-sitter-cli
 BuildRequires:  nodejs
