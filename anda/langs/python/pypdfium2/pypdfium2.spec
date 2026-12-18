@@ -1,6 +1,8 @@
 %global pypi_name pypdfium2
 %global _desc Python bindings to PDFium, reasonably cross-platform.
 
+%define debug_package %{nil}
+
 Name:			python-%{pypi_name}
 Version:		5.15.2
 Release:		2%{?dist}
