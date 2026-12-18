@@ -37,6 +37,7 @@ Package manager for the Nim programming language.
 
 %package -n    nimble-bash-completion
 Version:       %{nimble_version}
+Release:       %{release}
 Summary:       Bash completion for nimble
 Requires:      nimble = %{version}-%{release}
 Requires:      bash-completion
@@ -71,7 +72,6 @@ and its standard library.
 
 %prep
 %autosetup -C
-
 
 %build
 export CFLAGS="${CFLAGS} -Ofast -fuse-ld=lld"
