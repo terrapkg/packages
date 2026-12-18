@@ -1,0 +1,19 @@
+import("//build/config/linux/pkg_config.gni")
+
+pkg_config("libhwy_pkgconfig") {
+  packages = [ "libhwy" ]
+}
+
+config("libhwy_external_config") {
+  defines = []
+  if (target_cpu == "arm64") {
+    defines += [ "HWY_BROKEN_TARGETS=HWY_ALL_SVE" ]
+  }
+}
+
+group("libhwy") {
+  public_configs = [
+    ":libhwy_pkgconfig",
+    ":libhwy_external_config",
+  ]
+}
