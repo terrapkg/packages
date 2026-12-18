@@ -1,9 +1,10 @@
 %global csrc_commit 561b417c65791cd8356b5f73620914ceff845d10
 %global debug_package %{nil}
+%global nimble_version 0.28.1
 
 Name:			nim
 Version:		2.4.4
-Release:		2%{?dist}
+Release:		3%{?dist}
 Summary:		Imperative, multi-paradigm, compiled programming language
 License:		MIT and BSD
 URL:			https://nim-lang.org
@@ -15,7 +16,6 @@ BuildRequires:	gcc git-core gcc-c++ nodejs openssl-devel pkgconfig(bash-completi
 BuildRequires:  redhat-rpm-config anda-srpm-macros
 Requires:		gcc
 Recommends:		nim-tools
-Conflicts:		nimble
 
 
 %description
@@ -24,7 +24,14 @@ design that focuses on efficiency, expressiveness, and elegance (in that
 order of priority).
 
 
-%pkg_completion -B nim nimble
+%pkg_completion -B nim
+
+%package -n     nimble
+Version:        %{nimble_version}
+Release:        %{release}~bootstrap
+Summary:        Package manager for the Nim programming language
+
+%pkg_completion -n nimble -B
 
 %package tools
 Summary:	Tools for Nim programming language
@@ -133,17 +140,19 @@ cp -r %buildroot%_prefix/lib/nim/dist %buildroot%_datadir/nim/
 %_bindir/nim-gdb
 %_bindir/testament
 %_bindir/nim
-%_bindir/nimble
 %_bindir/nim_csources_*
 %_bindir/nifler
 %_bindir/nifmake
 %_mandir/man1/nim.1*
-%_mandir/man1/nimble.1*
 %_prefix/lib/nim/
 %_prefix/lib/libnimrtl.so
 %_includedir/cycle.h
 %_includedir/nimbase.h
 %_datadir/nim
+
+%files nimble
+%_bindir/nimble
+%_mandir/man1/nimble.1*
 
 %files tools
 %license copying.txt
