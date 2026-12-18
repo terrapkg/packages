@@ -46,9 +46,10 @@ BuildRequires:  git-core
 %submodule_setup vendor/stew
 %submodule_setup vendor/zippy
 %nim_prep
+%{__nimble} install -y
 
 %build
-%nim_build -d:nimNimbleBootstrap -d:release src/nimble
+%nim_build src/nimble
 
 %install
 install -Dpm755 src/nimble %buildroot%_bindir/nimble
