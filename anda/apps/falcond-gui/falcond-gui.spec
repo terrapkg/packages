@@ -1,3 +1,4 @@
+%global __urlhelper_localopts --user-agent rpmdev-spectool
 %global appid com.pikaos.falcondgui
 
 Name:           falcond-gui
