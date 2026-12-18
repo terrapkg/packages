@@ -13,7 +13,7 @@ Release:        1%{?dist}
 Epoch:          1
 Summary:        Package manager for the Nim programming language
 SourceLicense:  BSD AND (Apache-2.0 AND MIT) AND MIT
-License:        BSD
+License:        BSD-3-Clause
 URL:            https://github.com/nim-lang/nimble
 Source0:        %url/archive/refs/tags/v%version.tar.gz
 Source1:        https://github.com/status-im/nim-bearssl/archive/%{submodule_vendor_bearssl}.tar.gz
