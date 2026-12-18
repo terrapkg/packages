@@ -1,0 +1,10 @@
+prefix=@PREFIX@
+libdir=@LIBDIR@
+includedir=@INCLUDEDIR@
+
+Name: libpdfium
+Description: PDF rendering library from the Chromium project
+Version: @VERSION@
+Cflags: -I${includedir}
+Libs: -L${libdir} -lpdfium
+Requires.private: freetype2 harfbuzz harfbuzz-subset icu-uc lcms2 libjpeg libopenjp2 libpng zlib
