@@ -325,6 +325,9 @@ done
 %{_metainfodir}/%{appid}.metainfo.xml
 
 %changelog
+* Fri Dec 18 2026 Noa Virellia <i@nvirellia.im> - 1.26-2
+- Use upstream desktop file
+
 * Fri Dec 4 2026 Riley Loo <dev@zackerthescar.com> - 1.25b
 - Apply NSS patch to allow some extensions that use SHA-1 signatures
 
