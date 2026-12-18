@@ -11,6 +11,7 @@ License:        MIT
 Summary:        %{_summary} (waywallen)
 URL:            https://github.com/waywallen/waywallen
 Source0:        %{url}/archive/refs/tags/v%{version}.tar.gz
+Source1:        vui.patch
 
 BuildRequires:  anda-srpm-macros
 BuildRequires:  rust
@@ -141,6 +142,9 @@ Requires:        %{name}%{?_isa} = %{evr}
 mkdir -p %{_builddir}/pkgconfig
 ln -sf %{_libdir}/pkgconfig/lua.pc %{_builddir}/pkgconfig/lua5.5.pc
 lito fetch --all-features
+for d in "$HOME"/.local/share/lito/registry/tree/vui-0.1.3-*/; do
+    patch -d "$d" -p1 < %{SOURCE1}
+done
 
 %build
 export PATH=/usr/lib64/llvm22/bin:$PATH
@@ -148,7 +152,7 @@ export LIBSQLITE3_SYS_USE_PKG_CONFIG=1
 export ZSTD_SYS_USE_PKG_CONFIG=1
 export RUSTFLAGS="%{build_rustflags} -C link-arg=-fuse-ld=lld"
 export PKG_CONFIG_PATH="%{_builddir}/pkgconfig:${PKG_CONFIG_PATH}"
-lito build --locked --profile release
+lito build --locked --offline --profile release
 
 %install
 export PKG_CONFIG_PATH="%{_builddir}/pkgconfig:${PKG_CONFIG_PATH}"
