@@ -48,7 +48,7 @@ BuildRequires:  git-core
 %nim_prep
 
 %build
-%nim_build src/nimble
+%nim_build -d:nimNimbleBootstrap -d:release src/nimble
 
 %install
 install -Dpm755 src/nimble %buildroot%_bindir/nimble
