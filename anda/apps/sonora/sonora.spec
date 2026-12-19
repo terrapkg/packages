@@ -2,6 +2,9 @@
 
 %global appid           io.github.nolight132.sonora
 
+# Causes sig9 if default level is kept
+%global debug_level 1
+
 Name:                   sonora
 Version:                0.54.0
 Release:                1%{?dist}
