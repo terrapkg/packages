@@ -142,6 +142,9 @@ Requires:        %{name}%{?_isa} = %{evr}
 mkdir -p %{_builddir}/pkgconfig
 ln -sf %{_libdir}/pkgconfig/lua.pc %{_builddir}/pkgconfig/lua5.5.pc
 lito fetch --all-features
+for d in "$HOME"/.local/share/lito/registry/tree/vui-0.1.6-*/; do
+    patch -d "$d" -p1 < %{SOURCE1}
+done
 
 %build
 export LIBSQLITE3_SYS_USE_PKG_CONFIG=1
