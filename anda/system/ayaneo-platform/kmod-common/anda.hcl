@@ -3,4 +3,7 @@ project pkg {
 	rpm {
 		spec = "ayaneo-platform.spec"
 	}
+	labels {
+		group = "ayaneo-platform"
+	}
 }

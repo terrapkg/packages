@@ -2,8 +2,8 @@
 %global _desc Pythonic bindings for FFmpeg's libraries.
 
 Name:			python-%{pypi_name}
-Version:		19.0.2
-Release:		2%{?dist}
+Version:		19.1.0
+Release:		1%{?dist}
 Summary:		Pythonic bindings for FFmpeg's libraries
 License:		BSD-3-Clause
 URL:			https://pyav.basswood-io.com/docs/stable/

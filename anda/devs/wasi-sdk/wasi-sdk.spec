@@ -1,5 +1,5 @@
-%global submodule_src_llvm_project 895aa2c896ada719451be2e3673c83da8ddf1141
-%global submodule_src_wasi_libc    2e6fb9d8ee0cdf9e431fbcabe8af3115de000a13
+%global submodule_src_llvm_project 5b10d2d74929eae78912771222c9855af97496f4
+%global submodule_src_wasi_libc    1b72a152edb329d7b8400d03d5db85ede3dd13ac
 
 %global sysrootdir      %{_datadir}/wasi-sysroot
 
@@ -11,7 +11,7 @@
 %global build_ldflags  %{nil}
 
 Name:           wasi-sdk
-Version:        34
+Version:        35
 Release:        1%{?dist}
 Summary:        WASI sysroot and compiler-rt builtins for the system Clang
 SourceLicense:  Apache-2.0 WITH LLVM-exception AND (Apache-2.0 WITH LLVM-exception OR NCSA) AND (Apache-2.0 WITH LLVM-exception OR MIT) AND (Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT) AND MIT AND BSD-2-Clause AND BSD-3-Clause AND CC0-1.0

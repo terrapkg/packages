@@ -9,8 +9,8 @@
 # GLIBCXX_ASSERTIONS is known to break RPCS3
 %global build_cflags %(echo "%{__build_flags_lang_c}" | sed 's|-Wp,-D_GLIBCXX_ASSERTIONS ||g') %{?_distro_extra_cflags}
 %global build_cxxflags %(echo "%{__build_flags_lang_cxx}" | sed 's|-Wp,-D_GLIBCXX_ASSERTIONS ||g') %{?_distro_extra_cflags}
-%global commit 10714e5f6158ae72c1cd444dda3d524ce29b156b
-%global ver 0.0.44-20699
+%global commit 253dc1f6cf3abf9269ea14320e115e5a4e3a852f
+%global ver 0.0.44-20775
 # Submodule sources
 %global submodule_3rdparty_7zip_7zip                         d3296e39e1f1f92c7b41c0c3848e65640428d42d
 %global submodule_3rdparty_FAudio                            fc207d37223bc93d8e00e0db6f679b289d08e8e3
@@ -20,7 +20,7 @@
 %global submodule_3rdparty_SoundTouch_soundtouch             a0fba77b6f9cfbdb71f8bbec58b6ac4e5e3b1097
 %global submodule_3rdparty_asmjit_asmjit                     416f7356967c1f66784dc1580fe157f9406d8bff
 %global submodule_3rdparty_cubeb_cubeb                       484857522c73318c06f18ba0a3e17525fa98c608
-%global submodule_3rdparty_curl_curl                         3163ec065643ba20709f190111f42c3e1fe95273
+%global submodule_3rdparty_curl_curl                         e84766b621302deca6061aa5687a24e73bfaabbe
 %global submodule_3rdparty_discord_rpc_discord_rpc           fb04b1766bbbe7d2f47985b8b82fded0366efdf9
 %global submodule_3rdparty_feralinteractive_feralinteractive c54d6d4243b0dd0afcb49f2c9836d432da171a2b
 %global submodule_3rdparty_ffmpeg                            649d9d9353184a17ae78d9df4a6fbbe7456f0428

@@ -1,8 +1,8 @@
 %global appid io.github.rfrench3.bazzite-updater
 
 Name:           bazzite-updater
-Version:        1.3.0
-Release:        1%{?dist}
+Version:        1.5.0
+Release:        2%{?dist}
 Summary:        Update your system
 
 License:        GPL-2.0-or-later AND BSD-3-Clause AND CC0-1.0
@@ -78,8 +78,7 @@ desktop-file-validate %{buildroot}%{_kf6_datadir}/applications/%{appid}.desktop
 %{_appsdir}/%{appid}.desktop
 %{_metainfodir}/%{appid}.*.xml
 %{_scalableiconsdir}/%{appid}.svg
-%config(noreplace) %{_sysconfdir}/%{name}/config.ini
-%{_sysconfdir}/%{name}
+%{_datadir}/%{name}/
 
 %changelog
 * Sat Jul 04 2026 Robert French - 0.8.0

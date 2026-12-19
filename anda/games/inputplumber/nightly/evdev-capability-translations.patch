@@ -1,4 +1,4 @@
-From 71f1052ba9847016ccd7b7081c15de34777c5939 Mon Sep 17 00:00:00 2001
+From 383bb3f720cda051af9bb853554f6359be862d24 Mon Sep 17 00:00:00 2001
 From: "Derek J. Clark" <derekjohn.clark@gmail.com>
 Date: Sat, 24 Oct 2026 14:15:08 -0700
 Subject: [PATCH 1/7] fix(Input): Shift EvdevEvent to use EventCapability
@@ -14,7 +14,7 @@ with a new EventCapability trait, matching the pattern used by hidraw.
  4 files changed, 387 insertions(+), 381 deletions(-)
 
 diff --git a/src/input/event/evdev.rs b/src/input/event/evdev.rs
-index fe460599c..75a1a2233 100644
+index 4296807..7927fb3 100644
 --- a/src/input/event/evdev.rs
 +++ b/src/input/event/evdev.rs
 @@ -9,6 +9,8 @@ use crate::input::capability::{
@@ -25,8 +25,8 @@ index fe460599c..75a1a2233 100644
 +
  use super::{native::NativeEvent, value::InputValue};
  
- #[derive(Debug, Clone)]
-@@ -141,10 +143,12 @@ impl EvdevEvent {
+ // Paddle buttons that are not yet defined in the evdev crate
+@@ -148,10 +150,12 @@ impl EvdevEvent {
      pub fn as_input_event(&self) -> InputEvent {
          self.event
      }
@@ -40,7 +40,7 @@ index fe460599c..75a1a2233 100644
          let event_type = self.event.event_type();
          let code = self.event.code();
          match event_type {
-@@ -500,6 +504,26 @@ impl EvdevEvent {
+@@ -511,6 +515,26 @@ impl EvdevEvent {
              _ => Capability::NotImplemented,
          }
      }
@@ -67,7 +67,7 @@ index fe460599c..75a1a2233 100644
  }
  
  impl Default for EvdevEvent {
-@@ -521,6 +545,336 @@ impl From<InputEvent> for EvdevEvent {
+@@ -532,6 +556,336 @@ impl From<InputEvent> for EvdevEvent {
  }
  
  impl EvdevEvent {
@@ -404,7 +404,7 @@ index fe460599c..75a1a2233 100644
      /// Translate a [NativeEvent] into one or more [EvdevEvent].
      pub fn from_native_event(
          event: NativeEvent,
-@@ -528,22 +882,11 @@ impl EvdevEvent {
+@@ -539,22 +893,11 @@ impl EvdevEvent {
      ) -> Vec<Self> {
          // Native events can be translated into one or more evdev events
          let mut events = Vec::new();
@@ -430,7 +430,7 @@ index fe460599c..75a1a2233 100644
              // Get the axis information if this is an ABS event.
              let axis_info = if event_type == EventType::ABSOLUTE {
                  axis_map.get(&AbsoluteAxisCode(code)).copied()
-@@ -551,10 +894,10 @@ impl EvdevEvent {
+@@ -562,10 +905,10 @@ impl EvdevEvent {
                  None
              };
  
@@ -443,7 +443,7 @@ index fe460599c..75a1a2233 100644
              } else {
                  None
              };
-@@ -562,47 +905,22 @@ impl EvdevEvent {
+@@ -573,47 +916,22 @@ impl EvdevEvent {
              // Get the input value from the event and convert it into an evdev
              // input event.
              let value = event.get_value();
@@ -497,7 +497,7 @@ index fe460599c..75a1a2233 100644
      match capability {
          Capability::Gamepad(gamepad) => {
              if let Gamepad::Button(button) = gamepad {
-@@ -621,332 +939,19 @@ fn axis_direction_from_capability(capability: Capability) -> AxisDirection {
+@@ -632,332 +950,19 @@ fn axis_direction_from_capability(capability: Capability) -> AxisDirection {
      }
  }
  
@@ -842,7 +842,7 @@ index fe460599c..75a1a2233 100644
  
  /// Returns a translated evdev input event from the given [InputValue].
 diff --git a/src/input/event/native.rs b/src/input/event/native.rs
-index af045d2e9..e3713b4b9 100644
+index af045d2..e3713b4 100644
 --- a/src/input/event/native.rs
 +++ b/src/input/event/native.rs
 @@ -3,6 +3,7 @@ use std::time::{Duration, Instant};
@@ -872,7 +872,7 @@ index af045d2e9..e3713b4b9 100644
          NativeEvent {
              capability,
 diff --git a/src/input/source/evdev/gamepad.rs b/src/input/source/evdev/gamepad.rs
-index ecb8c79d4..9baaad973 100644
+index ecb8c79..9baaad9 100644
 --- a/src/input/source/evdev/gamepad.rs
 +++ b/src/input/source/evdev/gamepad.rs
 @@ -24,8 +24,8 @@ use crate::{
@@ -914,7 +914,7 @@ index ecb8c79d4..9baaad973 100644
                              capabilities
                                  .push(Capability::Gamepad(Gamepad::Button(GamepadButton::DPadUp)));
 diff --git a/src/input/source/evdev/keyboard.rs b/src/input/source/evdev/keyboard.rs
-index abf9de555..6544546c5 100644
+index abf9de5..6544546 100644
 --- a/src/input/source/evdev/keyboard.rs
 +++ b/src/input/source/evdev/keyboard.rs
 @@ -14,7 +14,7 @@ use crate::{
@@ -936,7 +936,7 @@ index abf9de555..6544546c5 100644
                      }
                  }
 
-From 7e9f03137fbd14e2f000c40d90bdc1cd0dede44b Mon Sep 17 00:00:00 2001
+From 748afaa82ad4ff5166e01f612756af4d6827d828 Mon Sep 17 00:00:00 2001
 From: "Derek J. Clark" <derekjohn.clark@gmail.com>
 Date: Mon, 2 Nov 2026 18:17:46 -0800
 Subject: [PATCH 2/7] feat: Cache device configs and capability maps in the
@@ -949,10 +949,10 @@ Subject: [PATCH 2/7] feat: Cache device configs and capability maps in the
  3 files changed, 72 insertions(+), 23 deletions(-)
 
 diff --git a/src/input/composite_device/mod.rs b/src/input/composite_device/mod.rs
-index b7045ba52..e67add228 100644
+index c4f0b40..59d9ac3 100644
 --- a/src/input/composite_device/mod.rs
 +++ b/src/input/composite_device/mod.rs
-@@ -94,6 +94,9 @@ pub struct CompositeDevice {
+@@ -114,6 +114,9 @@ pub struct CompositeDevice {
      output_capabilities_by_source: HashMap<String, HashSet<OutputCapability>>,
      /// Capability mapping for the CompositeDevice
      capability_map: Option<CapabilityMapConfig>,
@@ -962,7 +962,7 @@ index b7045ba52..e67add228 100644
      /// Currently loaded [DeviceProfile] for the [CompositeDevice]. The [DeviceProfile]
      /// is used to translate input events.
      device_profile: Option<DeviceProfile>,
-@@ -184,6 +187,7 @@ impl CompositeDevice {
+@@ -204,6 +207,7 @@ impl CompositeDevice {
          device_info: DeviceInfo,
          dbus_path: String,
          capability_map: Option<CapabilityMapConfig>,
@@ -970,7 +970,7 @@ index b7045ba52..e67add228 100644
      ) -> Result<Self, Box<dyn Error>> {
          log::info!("Creating CompositeDevice with config: {}", config.name);
          let (tx, rx) = mpsc::channel(BUFFER_SIZE);
-@@ -198,6 +202,7 @@ impl CompositeDevice {
+@@ -218,6 +222,7 @@ impl CompositeDevice {
              output_capabilities: HashSet::new(),
              output_capabilities_by_source: HashMap::new(),
              capability_map,
@@ -978,7 +978,7 @@ index b7045ba52..e67add228 100644
              device_profile: None,
              device_profile_path: None,
              device_profile_config_map: HashMap::new(),
-@@ -1739,6 +1744,14 @@ impl CompositeDevice {
+@@ -1822,6 +1827,14 @@ impl CompositeDevice {
              }
          }
  
@@ -993,7 +993,7 @@ index b7045ba52..e67add228 100644
          log::debug!("Adding source device: {:?}", device.name());
          let source_device = match device {
              DeviceInfo::Udev(device) => {
-@@ -1778,8 +1791,12 @@ impl CompositeDevice {
+@@ -1833,8 +1846,12 @@ impl CompositeDevice {
                          if is_blocked {
                              is_blocked_evdev = true;
                          }
@@ -1009,7 +1009,7 @@ index b7045ba52..e67add228 100644
                      }
                      "hidraw" => {
 diff --git a/src/input/manager.rs b/src/input/manager.rs
-index 500352896..dd89bf34d 100644
+index 464de47..f899da8 100644
 --- a/src/input/manager.rs
 +++ b/src/input/manager.rs
 @@ -21,7 +21,7 @@ use super::info::DeviceInfo;
@@ -1021,7 +1021,7 @@ index 500352896..dd89bf34d 100644
      path::{get_devices_paths, get_multidir_sorted_files},
      CompositeDeviceConfig, SourceDevice,
  };
-@@ -194,6 +194,10 @@ pub struct Manager {
+@@ -192,6 +192,10 @@ pub struct Manager {
      /// Devices that udev has not finished initializing, keyed by
      /// (subsystem, sysname) with the recheck attempt count
      uninitialized_udev_devices: HashMap<(String, String), u32>,
@@ -1031,8 +1031,8 @@ index 500352896..dd89bf34d 100644
 +    capability_maps: HashMap<String, CapabilityMapConfig>,
  }
  
- impl Manager {
-@@ -237,12 +241,18 @@ impl Manager {
+ /// Hide the node before its driver opens it. Hiding a node that is already open leaves the
+@@ -275,12 +279,18 @@ impl Manager {
              target_gamepad_order: vec![],
              target_gamepad_order_changing: false,
              uninitialized_udev_devices: HashMap::new(),
@@ -1050,8 +1050,8 @@ index 500352896..dd89bf34d 100644
 +
          let cmd_tx_all_devices = self.tx.clone();
  
-         // Watch for hidraw/evdev inotify events.
-@@ -732,14 +742,36 @@ impl Manager {
+         log::debug!("Starting input manager task...");
+@@ -749,14 +759,36 @@ impl Manager {
          device: DeviceInfo,
      ) -> Result<CompositeDevice, Box<dyn Error>> {
          // Lookup the capability map associated with this config if it exists
@@ -1094,7 +1094,7 @@ index 500352896..dd89bf34d 100644
          // Create a composite device to manage these devices
          log::info!("Found matching source device for config {path:?}");
          let config = config.clone();
-@@ -750,6 +782,7 @@ impl Manager {
+@@ -767,6 +799,7 @@ impl Manager {
              device,
              self.next_composite_dbus_path()?,
              capability_map,
@@ -1102,7 +1102,7 @@ index 500352896..dd89bf34d 100644
          )?;
  
          // Check to see if there's already a CompositeDevice for
-@@ -1251,8 +1284,10 @@ impl Manager {
+@@ -1266,8 +1299,10 @@ impl Manager {
  
          // Check all CompositeDevice configs to see if this device creates
          // a match that will automatically create a CompositeDevice.
@@ -1115,7 +1115,7 @@ index 500352896..dd89bf34d 100644
              log::trace!("Checking if config {path:?} matches device",);
  
 diff --git a/src/input/source/evdev.rs b/src/input/source/evdev.rs
-index 2db1cada7..440eb3ae1 100644
+index 2db1cad..440eb3a 100644
 --- a/src/input/source/evdev.rs
 +++ b/src/input/source/evdev.rs
 @@ -10,10 +10,7 @@ use keyboard::KeyboardEventDevice;
@@ -1160,7 +1160,7 @@ index 2db1cada7..440eb3ae1 100644
          match driver_type {
              DriverType::Blocked => {
 
-From 99e886bbc76c3684523478bb47169281ab008f6c Mon Sep 17 00:00:00 2001
+From 4e3ac5a02f91c46aebfce1d08463a9c1be4f8c43 Mon Sep 17 00:00:00 2001
 From: "Derek J. Clark" <derekjohn.clark@gmail.com>
 Date: Fri, 30 Oct 2026 20:22:34 -0700
 Subject: [PATCH 3/7] feat: add generic capability translation to the evdev
@@ -1211,10 +1211,10 @@ translated outputs.
  create mode 100644 src/input/event/evdev/maps.rs
 
 diff --git a/rootfs/usr/share/inputplumber/schema/capability_map_v2.json b/rootfs/usr/share/inputplumber/schema/capability_map_v2.json
-index 38d213931..f51f5463b 100644
+index 8de5229..8be722e 100644
 --- a/rootfs/usr/share/inputplumber/schema/capability_map_v2.json
 +++ b/rootfs/usr/share/inputplumber/schema/capability_map_v2.json
-@@ -286,11 +286,6 @@
+@@ -301,11 +301,6 @@
            "type": "string",
            "const": "chord"
          },
@@ -1227,7 +1227,7 @@ index 38d213931..f51f5463b 100644
            "description": "Multiple source events will emit the same inputplumber event. Useful for mapping\naxis where different directions are triggered by separate events or multiple\nevents to the same inputplumber event.",
            "type": "string",
 diff --git a/src/config/capability_map.rs b/src/config/capability_map.rs
-index 1fed72c9f..fc9664cae 100644
+index 658fa0d..74b7bbf 100644
 --- a/src/config/capability_map.rs
 +++ b/src/config/capability_map.rs
 @@ -148,9 +148,6 @@ pub enum EvdevMappingType {
@@ -1241,7 +1241,7 @@ index 1fed72c9f..fc9664cae 100644
      /// axis where different directions are triggered by separate events or multiple
      /// events to the same inputplumber event.
 diff --git a/src/input/event/evdev.rs b/src/input/event/evdev.rs
-index 75a1a2233..555310aa3 100644
+index 7927fb3..e037269 100644
 --- a/src/input/event/evdev.rs
 +++ b/src/input/event/evdev.rs
 @@ -1,3 +1,4 @@
@@ -1260,9 +1260,9 @@ index 75a1a2233..555310aa3 100644
 +/// A raw evdev (event type, event code) pair.
 +pub(super) type EventSignature = (u16, u16);
  
- #[derive(Debug, Clone)]
- pub struct EvdevEvent {
-@@ -139,6 +141,11 @@ impl EvdevEvent {
+ // Paddle buttons that are not yet defined in the evdev crate
+ // Source: https://github.com/torvalds/linux/blob/master/include/uapi/linux/input-event-codes.h
+@@ -146,6 +148,11 @@ impl EvdevEvent {
          self.abs_info = Some(info)
      }
  
@@ -1274,7 +1274,7 @@ index 75a1a2233..555310aa3 100644
      /// Returns the event as a evdev [InputEvent]
      pub fn as_input_event(&self) -> InputEvent {
          self.event
-@@ -548,7 +555,7 @@ impl EvdevEvent {
+@@ -559,7 +566,7 @@ impl EvdevEvent {
      /// All (event type, code) pairs that fulfill this capability, in the
      /// order evdev events should be written. Capabilities without an evdev
      /// equivalent return an empty list.
@@ -1283,7 +1283,7 @@ index 75a1a2233..555310aa3 100644
          match capability {
              Capability::None
              | Capability::NotImplemented
-@@ -1036,7 +1043,7 @@ fn input_event_from_value(
+@@ -1047,7 +1054,7 @@ fn input_event_from_value(
  /// Normalizes the given value from a real value with axis information into a range
  /// between -1.0 - 1.0, indicating how far the axis has been pressed towards its
  /// minimum and maximum values.
@@ -1292,7 +1292,7 @@ index 75a1a2233..555310aa3 100644
      let mid = (max + min) / 2;
      let event_value = raw_value - mid;
  
-@@ -1058,7 +1065,7 @@ fn normalize_signed_value(raw_value: i32, min: i32, max: i32) -> f64 {
+@@ -1069,7 +1076,7 @@ fn normalize_signed_value(raw_value: i32, min: i32, max: i32) -> f64 {
  
  /// Returns a value between 0.0 and 1.0 based on the given value with its
  /// minimum and maximum.
@@ -1303,7 +1303,7 @@ index 75a1a2233..555310aa3 100644
          return 0.0;
 diff --git a/src/input/event/evdev/maps.rs b/src/input/event/evdev/maps.rs
 new file mode 100644
-index 000000000..dc74ef545
+index 0000000..dc74ef5
 --- /dev/null
 +++ b/src/input/event/evdev/maps.rs
 @@ -0,0 +1,316 @@
@@ -1624,7 +1624,7 @@ index 000000000..dc74ef545
 +    true
 +}
 diff --git a/src/input/event/evdev/translator.rs b/src/input/event/evdev/translator.rs
-index d922d9a4d..77dcaddbd 100644
+index d922d9a..77dcadd 100644
 --- a/src/input/event/evdev/translator.rs
 +++ b/src/input/event/evdev/translator.rs
 @@ -1,133 +1,89 @@
@@ -2640,10 +2640,10 @@ index d922d9a4d..77dcaddbd 100644
      }
  }
 diff --git a/src/input/event/mod.rs b/src/input/event/mod.rs
-index 84bcc77cb..3c4b2a208 100644
+index 4f61240..97177aa 100644
 --- a/src/input/event/mod.rs
 +++ b/src/input/event/mod.rs
-@@ -7,6 +7,23 @@ pub mod value;
+@@ -8,6 +8,23 @@ pub mod value;
  #[cfg(test)]
  pub mod value_test;
  
@@ -2668,7 +2668,7 @@ index 84bcc77cb..3c4b2a208 100644
  /// TODO: Remove this enum in favor of directly using NativeEvent
  #[derive(Debug, Clone)]
 diff --git a/src/input/source/evdev.rs b/src/input/source/evdev.rs
-index 440eb3ae1..965ed1a18 100644
+index 440eb3a..965ed1a 100644
 --- a/src/input/source/evdev.rs
 +++ b/src/input/source/evdev.rs
 @@ -3,7 +3,11 @@ pub mod gamepad;
@@ -2735,7 +2735,7 @@ index 440eb3ae1..965ed1a18 100644
  pub fn get_capabilities(handler: &str) -> Result<HashMap<EventType, Vec<u16>>, Box<dyn Error>> {
      if !handler.contains("input/event") {
 diff --git a/src/input/source/evdev/gamepad.rs b/src/input/source/evdev/gamepad.rs
-index 9baaad973..9cb136ec9 100644
+index 9baaad9..9cb136e 100644
 --- a/src/input/source/evdev/gamepad.rs
 +++ b/src/input/source/evdev/gamepad.rs
 @@ -1,6 +1,9 @@
@@ -2904,7 +2904,7 @@ index 9baaad973..9cb136ec9 100644
  
  impl SourceOutputDevice for GamepadEventDevice {
 diff --git a/src/input/source/evdev/keyboard.rs b/src/input/source/evdev/keyboard.rs
-index 6544546c5..e85226f9d 100644
+index 6544546..e85226f 100644
 --- a/src/input/source/evdev/keyboard.rs
 +++ b/src/input/source/evdev/keyboard.rs
 @@ -1,17 +1,21 @@
@@ -3073,7 +3073,7 @@ index 6544546c5..e85226f9d 100644
  
  impl SourceOutputDevice for KeyboardEventDevice {}
 diff --git a/src/input/source/evdev/touchscreen.rs b/src/input/source/evdev/touchscreen.rs
-index ae8d8b51b..9d44d56ff 100644
+index ae8d8b5..9d44d56 100644
 --- a/src/input/source/evdev/touchscreen.rs
 +++ b/src/input/source/evdev/touchscreen.rs
 @@ -9,10 +9,11 @@ use evdev::{
@@ -3233,7 +3233,7 @@ index ae8d8b51b..9d44d56ff 100644
  }
  
 diff --git a/src/input/source/mod.rs b/src/input/source/mod.rs
-index 926475213..8e38df743 100644
+index 9264752..8e38df7 100644
 --- a/src/input/source/mod.rs
 +++ b/src/input/source/mod.rs
 @@ -29,7 +29,7 @@ use self::{
@@ -3268,7 +3268,7 @@ index 926475213..8e38df743 100644
  /// Nominal percent played at 0 dB for deck haptic click, tick, and pulse levels
  pub const HAPTIC_NOMINAL_PERCENT: f64 = 32.0;
 
-From 16b23231231179adccecb459b18691750d8d718e Mon Sep 17 00:00:00 2001
+From 87d282143a0f7cf761039dc116aa3bc7252528c9 Mon Sep 17 00:00:00 2001
 From: "Derek J. Clark" <derekjohn.clark@gmail.com>
 Date: Sat, 31 Oct 2026 10:39:04 -0700
 Subject: [PATCH 4/7] feat: Push combined capability map into sources, remove
@@ -3299,17 +3299,17 @@ exists.
 ---
  src/input/composite_device/client.rs  |  16 --
  src/input/composite_device/command.rs |   2 -
- src/input/composite_device/mod.rs     | 369 ++------------------------
+ src/input/composite_device/mod.rs     | 368 ++------------------------
  src/input/event/evdev/translator.rs   |   8 +
  src/input/source/evdev.rs             |  31 ++-
  src/input/source/evdev/gamepad.rs     |  20 +-
  src/input/source/evdev/keyboard.rs    |  19 +-
  src/input/source/evdev/touchscreen.rs |  20 +-
  src/input/source/mod.rs               |  21 ++
- 9 files changed, 104 insertions(+), 402 deletions(-)
+ 9 files changed, 103 insertions(+), 402 deletions(-)
 
 diff --git a/src/input/composite_device/client.rs b/src/input/composite_device/client.rs
-index dae8bd93c..55c8be0cf 100644
+index dae8bd9..55c8be0 100644
 --- a/src/input/composite_device/client.rs
 +++ b/src/input/composite_device/client.rs
 @@ -472,22 +472,6 @@ impl CompositeDeviceClient {
@@ -3336,7 +3336,7 @@ index dae8bd93c..55c8be0cf 100644
      /// "PASS" mode.
      pub async fn set_intercept_activation(
 diff --git a/src/input/composite_device/command.rs b/src/input/composite_device/command.rs
-index 7c175de21..d1e97e3c9 100644
+index 7c175de..d1e97e3 100644
 --- a/src/input/composite_device/command.rs
 +++ b/src/input/composite_device/command.rs
 @@ -34,12 +34,10 @@ pub enum CompositeCommand {
@@ -3353,18 +3353,10 @@ index 7c175de21..d1e97e3c9 100644
      SetInterceptMode(InterceptMode),
      SetTargetDevices(Vec<TargetDeviceTypeId>),
 diff --git a/src/input/composite_device/mod.rs b/src/input/composite_device/mod.rs
-index e67add228..6994e3020 100644
+index 59d9ac3..47f73b8 100644
 --- a/src/input/composite_device/mod.rs
 +++ b/src/input/composite_device/mod.rs
-@@ -10,6 +10,7 @@ use std::{
-     },
-     error::Error,
-     path::Path,
-+    time::Instant,
- };
- 
- use evdev::InputEvent;
-@@ -29,6 +30,7 @@ use crate::{
+@@ -35,6 +35,7 @@ use crate::{
      input::{
          capability::{Capability, Gamepad, GamepadButton, Mouse},
          event::{
@@ -3372,7 +3364,7 @@ index e67add228..6994e3020 100644
              native::NativeEvent,
              value::{InputValue, TranslationError},
              Event,
-@@ -70,10 +72,6 @@ pub enum InterceptMode {
+@@ -76,10 +77,6 @@ pub enum InterceptMode {
      GamepadOnly,
  }
  
@@ -3380,10 +3372,10 @@ index e67add228..6994e3020 100644
 -/// userspace to see a valid input.
 -const MIN_EVENT_TIME: Duration = Duration::from_millis(16);
 -
- /// A [CompositeDevice] represents any number source input devices that
- /// can translate input to any target devices
- #[derive(Debug)]
-@@ -92,7 +90,7 @@ pub struct CompositeDevice {
+ /// How long to keep trying to add a source device that another process is holding.
+ const DEVICE_RETRY_TIMEOUT: Duration = Duration::from_secs(5);
+ 
+@@ -112,7 +109,7 @@ pub struct CompositeDevice {
      output_capabilities: HashSet<OutputCapability>,
      /// Output capabilities sorted by source device id.
      output_capabilities_by_source: HashMap<String, HashSet<OutputCapability>>,
@@ -3392,7 +3384,7 @@ index e67add228..6994e3020 100644
      capability_map: Option<CapabilityMapConfig>,
      /// Resolved capability maps for each source, in the same order as
      /// `config.source_devices`
-@@ -105,19 +103,9 @@ pub struct CompositeDevice {
+@@ -125,19 +122,9 @@ pub struct CompositeDevice {
      /// Map of profile source events to translate to one or more profile mapping
      /// configs that define how the source event should be translated.
      device_profile_config_map: HashMap<Capability, Vec<ProfileMapping>>,
@@ -3415,7 +3407,7 @@ index e67add228..6994e3020 100644
      /// Mode defining how inputs should be routed
      intercept_mode: InterceptMode,
      /// Transmit channel for sending commands to this composite device
-@@ -206,10 +194,7 @@ impl CompositeDevice {
+@@ -226,10 +213,7 @@ impl CompositeDevice {
              device_profile: None,
              device_profile_path: None,
              device_profile_config_map: HashMap::new(),
@@ -3427,7 +3419,7 @@ index e67add228..6994e3020 100644
              intercept_mode: InterceptMode::None,
              tx: tx.clone(),
              rx,
-@@ -236,11 +221,6 @@ impl CompositeDevice {
+@@ -256,11 +240,6 @@ impl CompositeDevice {
              exclusive_inputs: HashMap::new(),
          };
  
@@ -3439,7 +3431,7 @@ index e67add228..6994e3020 100644
          // Load the default profile
          let profile_dir = get_profiles_path();
          let profile_path = profile_dir.join("default.yaml");
-@@ -248,31 +228,6 @@ impl CompositeDevice {
+@@ -268,31 +247,6 @@ impl CompositeDevice {
          let profile = DeviceProfile::from_yaml_file(profile_path.clone())?;
          device.load_device_profile(Some(profile), Some(profile_path))?;
  
@@ -3471,7 +3463,7 @@ index e67add228..6994e3020 100644
          if let Err(e) = device.add_source_device(device_info) {
              return Err(e.to_string().into());
          }
-@@ -539,14 +494,6 @@ impl CompositeDevice {
+@@ -559,14 +513,6 @@ impl CompositeDevice {
                              log::error!("Failed to write event: {:?}", e);
                          }
                      }
@@ -3486,7 +3478,7 @@ index e67add228..6994e3020 100644
                      CompositeCommand::SetInterceptActivation(activation_caps, target_cap) => {
                          self.set_intercept_activation(activation_caps, target_cap)
                      }
-@@ -776,20 +723,6 @@ impl CompositeDevice {
+@@ -787,20 +733,6 @@ impl CompositeDevice {
              return Ok(());
          }
  
@@ -3507,7 +3499,7 @@ index e67add228..6994e3020 100644
          self.handle_event(event).await?;
  
          Ok(())
-@@ -1162,14 +1095,20 @@ impl CompositeDevice {
+@@ -1169,14 +1101,20 @@ impl CompositeDevice {
      async fn write_send_event(&mut self, event: NativeEvent) -> Result<(), Box<dyn Error>> {
          let cap = event.as_capability();
          self.is_new_active_event(&cap, event.pressed());
@@ -3533,7 +3525,7 @@ index e67add228..6994e3020 100644
                  if let Err(e) = tx.send(CompositeCommand::WriteEvent(event)).await {
                      log::error!("Failed to send delayed event command: {:?}", e);
                  }
-@@ -1178,18 +1117,6 @@ impl CompositeDevice {
+@@ -1185,18 +1123,6 @@ impl CompositeDevice {
              return Ok(());
          }
  
@@ -3552,7 +3544,7 @@ index e67add228..6994e3020 100644
          //log::trace!("Emitting event: {:?}", event);
          self.write_event(event).await?;
  
-@@ -1216,45 +1143,6 @@ impl CompositeDevice {
+@@ -1223,45 +1149,6 @@ impl CompositeDevice {
          Ok(())
      }
  
@@ -3598,7 +3590,7 @@ index e67add228..6994e3020 100644
      /// Sets the intercept mode to the given value
      async fn set_intercept_mode(&mut self, mode: InterceptMode) {
          log::debug!("Setting intercept mode to: {mode:?}");
-@@ -1281,223 +1169,6 @@ impl CompositeDevice {
+@@ -1288,223 +1175,6 @@ impl CompositeDevice {
          self.targets.clear_state().await;
      }
  
@@ -3820,9 +3812,9 @@ index e67add228..6994e3020 100644
 -    }
 -
      /// Translates the given event into a Vec of events based on the currently loaded
-     /// [DeviceProfile]
-     async fn translate_event(
-@@ -1795,6 +1466,7 @@ impl CompositeDevice {
+     /// [DeviceProfile]. Also returns true if a single mapping produced multiple
+     /// events that should be emitted as a chord.
+@@ -1850,6 +1520,7 @@ impl CompositeDevice {
                              device,
                              self.client(),
                              source_config.clone(),
@@ -3830,7 +3822,7 @@ index e67add228..6994e3020 100644
                              source_map,
                          )?;
                          SourceDevice::Event(device)
-@@ -1840,9 +1512,6 @@ impl CompositeDevice {
+@@ -1895,9 +1566,6 @@ impl CompositeDevice {
              let capabilities: HashSet<Capability> =
                  source_device.get_capabilities()?.into_iter().collect();
              for cap in capabilities.iter() {
@@ -3841,7 +3833,7 @@ index e67add228..6994e3020 100644
              }
              self.capabilities_by_source.insert(id.clone(), capabilities);
 diff --git a/src/input/event/evdev/translator.rs b/src/input/event/evdev/translator.rs
-index 77dcaddbd..2b1a851bf 100644
+index 77dcadd..2b1a851 100644
 --- a/src/input/event/evdev/translator.rs
 +++ b/src/input/event/evdev/translator.rs
 @@ -104,6 +104,14 @@ impl EventTranslator {
@@ -3860,7 +3852,7 @@ index 77dcaddbd..2b1a851bf 100644
      /// mapping consumes the event's signature.
      pub fn translate(&mut self, event: &InputEvent) -> Option<Vec<NativeEvent>> {
 diff --git a/src/input/source/evdev.rs b/src/input/source/evdev.rs
-index 965ed1a18..1fa862017 100644
+index 965ed1a..1fa8620 100644
 --- a/src/input/source/evdev.rs
 +++ b/src/input/source/evdev.rs
 @@ -18,7 +18,7 @@ use crate::{
@@ -3933,7 +3925,7 @@ index 965ed1a18..1fa862017 100644
                      SourceDriver::new(composite_device, device, device_info.into(), conf);
                  Ok(Self::Keyboard(source_device))
 diff --git a/src/input/source/evdev/gamepad.rs b/src/input/source/evdev/gamepad.rs
-index 9cb136ec9..7d8eb0ee2 100644
+index 9cb136e..7d8eb0e 100644
 --- a/src/input/source/evdev/gamepad.rs
 +++ b/src/input/source/evdev/gamepad.rs
 @@ -13,13 +13,11 @@ use nix::fcntl::{FcntlArg, OFlag};
@@ -3989,7 +3981,7 @@ index 9cb136ec9..7d8eb0ee2 100644
      fn poll(&mut self) -> Result<Vec<NativeEvent>, InputError> {
          let mut native_events = vec![];
 diff --git a/src/input/source/evdev/keyboard.rs b/src/input/source/evdev/keyboard.rs
-index e85226f9d..7d7f06ed7 100644
+index e85226f..7d7f06e 100644
 --- a/src/input/source/evdev/keyboard.rs
 +++ b/src/input/source/evdev/keyboard.rs
 @@ -8,14 +8,12 @@ use std::{
@@ -4045,7 +4037,7 @@ index e85226f9d..7d7f06ed7 100644
      fn poll(&mut self) -> Result<Vec<NativeEvent>, InputError> {
          let mut native_events = vec![];
 diff --git a/src/input/source/evdev/touchscreen.rs b/src/input/source/evdev/touchscreen.rs
-index 9d44d56ff..7da6b876a 100644
+index 9d44d56..7da6b87 100644
 --- a/src/input/source/evdev/touchscreen.rs
 +++ b/src/input/source/evdev/touchscreen.rs
 @@ -9,11 +9,9 @@ use evdev::{
@@ -4099,7 +4091,7 @@ index 9d44d56ff..7da6b876a 100644
      fn poll(&mut self) -> Result<Vec<NativeEvent>, InputError> {
          let mut native_events = vec![];
 diff --git a/src/input/source/mod.rs b/src/input/source/mod.rs
-index 8e38df743..c8fa578ac 100644
+index 8e38df7..c8fa578 100644
 --- a/src/input/source/mod.rs
 +++ b/src/input/source/mod.rs
 @@ -122,6 +122,11 @@ pub trait SourceInputDevice {
@@ -4159,7 +4151,7 @@ index 8e38df743..c8fa578ac 100644
                          let result = self
                              .composite_device
 
-From fcc0774f46c661dfdfaae06ebdf258af8ad0c02a Mon Sep 17 00:00:00 2001
+From b95bd48af9e11957cd4ebc35df409a815e636e52 Mon Sep 17 00:00:00 2001
 From: "Derek J. Clark" <derekjohn.clark@gmail.com>
 Date: Sun, 1 Nov 2026 06:47:33 -0800
 Subject: [PATCH 5/7] feat: account for every kernel input event code
@@ -4189,7 +4181,7 @@ they don't have an analogous usage in InputPumber defined targets.
 
 Assisted-by: LLM
 ---
- .../schema/capability_map_v2.json             | 1622 +++++++++--------
+ .../schema/capability_map_v2.json             | 1624 +++++++++--------
  src/config/capability_map/evdev.rs            | 1470 +++++++--------
  src/input/capability.rs                       |  198 +-
  src/input/composite_device/mod.rs             |    2 +-
@@ -4200,13 +4192,13 @@ Assisted-by: LLM
  src/input/target/steam_deck.rs                |    2 +
  src/input/target/steam_deck_uhid.rs           |    2 +
  src/input/target/unified_gamepad.rs           |   16 +-
- 11 files changed, 1987 insertions(+), 1687 deletions(-)
+ 11 files changed, 1988 insertions(+), 1688 deletions(-)
 
 diff --git a/rootfs/usr/share/inputplumber/schema/capability_map_v2.json b/rootfs/usr/share/inputplumber/schema/capability_map_v2.json
-index f51f5463b..bc890373e 100644
+index 8be722e..f131085 100644
 --- a/rootfs/usr/share/inputplumber/schema/capability_map_v2.json
 +++ b/rootfs/usr/share/inputplumber/schema/capability_map_v2.json
-@@ -294,731 +294,19 @@
+@@ -309,731 +309,19 @@
        ]
      },
      "EventCode": {
@@ -4951,8 +4943,17 @@ index f51f5463b..bc890373e 100644
        ]
      },
      "EventType": {
-@@ -1212,83 +500,811 @@
-         "bit_offset"
+@@ -1201,7 +489,7 @@
+       "type": "object",
+       "properties": {
+         "bit_offset": {
+-          "description": "Optional bit offset to start reading from. Only used with\n`value_type: bool` — other value types are decoded byte-granular.",
++          "description": "Optional bit offset to start reading from. Only used with\n`value_type: bool` \u2014 other value types are decoded byte-granular.",
+           "type": [
+             "integer",
+             "null"
+@@ -1263,83 +551,811 @@
+         "byte_start"
        ]
      },
 -    "MappingType": {
@@ -5840,15 +5841,15 @@ index f51f5463b..bc890373e 100644
      "SourceCapability": {
        "type": "object",
        "properties": {
-@@ -1441,4 +1457,4 @@
+@@ -1591,4 +1607,4 @@
        ]
      }
    }
 -}
-+}
 \ No newline at end of file
++}
 diff --git a/src/config/capability_map/evdev.rs b/src/config/capability_map/evdev.rs
-index 12a7435d4..7f3c5d729 100644
+index 12a7435..7f3c5d7 100644
 --- a/src/config/capability_map/evdev.rs
 +++ b/src/config/capability_map/evdev.rs
 @@ -79,9 +79,29 @@ impl EventType {
@@ -7340,10 +7341,10 @@ index 12a7435d4..7f3c5d729 100644
      }
  }
 diff --git a/src/input/capability.rs b/src/input/capability.rs
-index c9de417ae..159df9109 100644
+index 81226d7..885bd8c 100644
 --- a/src/input/capability.rs
 +++ b/src/input/capability.rs
-@@ -55,6 +55,7 @@ impl Capability {
+@@ -59,6 +59,7 @@ impl Capability {
                  Mouse::Motion => "Mouse:Motion".to_string(),
                  Mouse::Button(button) => format!("Mouse:Button:{button}"),
                  Mouse::Wheel => "Mouse:Wheel".to_string(),
@@ -7351,7 +7352,7 @@ index c9de417ae..159df9109 100644
              },
              Capability::Keyboard(key) => format!("Keyboard:{key}"),
              Capability::None => "None".to_string(),
-@@ -62,31 +63,11 @@ impl Capability {
+@@ -66,31 +67,11 @@ impl Capability {
              Capability::Sync => "Sync".to_string(),
              Capability::DBus(action) => format!("DBus:{}", action.as_str()),
              Capability::Touchpad(touchpad) => match touchpad {
@@ -7387,7 +7388,7 @@ index c9de417ae..159df9109 100644
              Capability::Gyroscope(source) => format!("Gyroscope:{source}"),
              Capability::Accelerometer(source) => format!("Accelerometer:{source}"),
          }
-@@ -419,6 +400,18 @@ pub enum Mouse {
+@@ -423,6 +404,18 @@ pub enum Mouse {
      Button(MouseButton),
      /// Mouse wheel input is relative
      Wheel,
@@ -7406,7 +7407,7 @@ index c9de417ae..159df9109 100644
  }
  
  impl fmt::Display for Mouse {
-@@ -427,6 +420,7 @@ impl fmt::Display for Mouse {
+@@ -431,6 +424,7 @@ impl fmt::Display for Mouse {
              Mouse::Motion => write!(f, "Motion"),
              Mouse::Button(_) => write!(f, "Button"),
              Mouse::Wheel => write!(f, "Wheel"),
@@ -7414,7 +7415,7 @@ index c9de417ae..159df9109 100644
          }
      }
  }
-@@ -444,6 +438,8 @@ impl FromStr for Mouse {
+@@ -448,6 +442,8 @@ impl FromStr for Mouse {
              "Button" => Ok(Mouse::Button(MouseButton::from_str(
                  parts.join(":").as_str(),
              )?)),
@@ -7423,7 +7424,7 @@ index c9de417ae..159df9109 100644
              _ => Err(()),
          }
      }
-@@ -469,6 +465,12 @@ pub enum MouseButton {
+@@ -473,6 +469,12 @@ pub enum MouseButton {
      Extra,
      /// Extra mouse button, usually on the side of the mouse
      Side,
@@ -7436,7 +7437,7 @@ index c9de417ae..159df9109 100644
  }
  
  impl fmt::Display for MouseButton {
-@@ -483,6 +485,9 @@ impl fmt::Display for MouseButton {
+@@ -487,6 +489,9 @@ impl fmt::Display for MouseButton {
              MouseButton::WheelRight => write!(f, "WheelRight"),
              MouseButton::Extra => write!(f, "Extra1"),
              MouseButton::Side => write!(f, "Extra2"),
@@ -7446,7 +7447,7 @@ index c9de417ae..159df9109 100644
          }
      }
  }
-@@ -501,6 +506,11 @@ impl FromStr for MouseButton {
+@@ -505,6 +510,11 @@ impl FromStr for MouseButton {
              "WheelRight" => Ok(MouseButton::WheelRight),
              "Extra1" => Ok(MouseButton::Extra),
              "Extra2" => Ok(MouseButton::Side),
@@ -7458,7 +7459,7 @@ index c9de417ae..159df9109 100644
              _ => Err(()),
          }
      }
-@@ -553,6 +563,32 @@ pub enum GamepadButton {
+@@ -557,6 +567,32 @@ pub enum GamepadButton {
      LeftPaddle2,
      /// Left back paddle button, No examples
      LeftPaddle3,
@@ -7491,7 +7492,7 @@ index c9de417ae..159df9109 100644
      /// Z-axis button on the left stick, Sony L3, Xbox LS
      LeftStick,
      /// Touch sensor for left stick
-@@ -610,6 +646,19 @@ impl fmt::Display for GamepadButton {
+@@ -614,6 +650,19 @@ impl fmt::Display for GamepadButton {
              GamepadButton::South => write!(f, "South"),
              GamepadButton::Start => write!(f, "Start"),
              GamepadButton::West => write!(f, "West"),
@@ -7511,7 +7512,7 @@ index c9de417ae..159df9109 100644
          }
      }
  }
-@@ -651,6 +700,24 @@ impl FromStr for GamepadButton {
+@@ -655,6 +704,24 @@ impl FromStr for GamepadButton {
              "South" => Ok(GamepadButton::South),
              "Start" => Ok(GamepadButton::Start),
              "West" => Ok(GamepadButton::West),
@@ -7536,7 +7537,7 @@ index c9de417ae..159df9109 100644
              _ => Err(()),
          }
      }
-@@ -664,6 +731,18 @@ pub enum GamepadAxis {
+@@ -668,6 +735,18 @@ pub enum GamepadAxis {
      Hat1,
      Hat2,
      Hat3,
@@ -7555,7 +7556,7 @@ index c9de417ae..159df9109 100644
  }
  
  impl fmt::Display for GamepadAxis {
-@@ -675,6 +754,12 @@ impl fmt::Display for GamepadAxis {
+@@ -679,6 +758,12 @@ impl fmt::Display for GamepadAxis {
              GamepadAxis::Hat1 => write!(f, "Hat1"),
              GamepadAxis::Hat2 => write!(f, "Hat2"),
              GamepadAxis::Hat3 => write!(f, "Hat3"),
@@ -7568,7 +7569,7 @@ index c9de417ae..159df9109 100644
          }
      }
  }
-@@ -690,6 +775,14 @@ impl FromStr for GamepadAxis {
+@@ -694,6 +779,14 @@ impl FromStr for GamepadAxis {
              "Hat1" => Ok(GamepadAxis::Hat1),
              "Hat2" => Ok(GamepadAxis::Hat2),
              "Hat3" => Ok(GamepadAxis::Hat3),
@@ -7583,7 +7584,7 @@ index c9de417ae..159df9109 100644
              _ => Err(()),
          }
      }
-@@ -938,6 +1031,8 @@ pub enum Keyboard {
+@@ -942,6 +1035,8 @@ pub enum Keyboard {
      KeyYen,
      KeyZ,
      KeyZenkakuhankaku,
@@ -7592,7 +7593,7 @@ index c9de417ae..159df9109 100644
  }
  
  impl fmt::Display for Keyboard {
-@@ -1118,6 +1213,7 @@ impl fmt::Display for Keyboard {
+@@ -1122,6 +1217,7 @@ impl fmt::Display for Keyboard {
              Keyboard::KeyYen => write!(f, "KeyYen"),
              Keyboard::KeyZ => write!(f, "KeyZ"),
              Keyboard::KeyZenkakuhankaku => write!(f, "KeyZenkakuhankaku"),
@@ -7600,7 +7601,7 @@ index c9de417ae..159df9109 100644
          }
      }
  }
-@@ -1231,7 +1327,7 @@ impl FromStr for Keyboard {
+@@ -1235,7 +1331,7 @@ impl FromStr for Keyboard {
              "KeyKpPlus" => Ok(Keyboard::KeyKpPlus),
              "KeyKpRightParen" => Ok(Keyboard::KeyKpRightParen),
              "KeyKpSlash" => Ok(Keyboard::KeyKpSlash),
@@ -7609,7 +7610,7 @@ index c9de417ae..159df9109 100644
              "KeyL" => Ok(Keyboard::KeyL),
              "KeyLeft" => Ok(Keyboard::KeyLeft),
              "KeyLeftAlt" => Ok(Keyboard::KeyLeftAlt),
-@@ -1302,6 +1398,7 @@ impl FromStr for Keyboard {
+@@ -1306,6 +1402,7 @@ impl FromStr for Keyboard {
              "KeyYen" => Ok(Keyboard::KeyYen),
              "KeyZ" => Ok(Keyboard::KeyZ),
              "KeyZenkakuhankaku" => Ok(Keyboard::KeyZenkakuhankaku),
@@ -7617,7 +7618,7 @@ index c9de417ae..159df9109 100644
              _ => Err(()),
          }
      }
-@@ -1350,15 +1447,45 @@ impl FromStr for Touchpad {
+@@ -1354,15 +1451,45 @@ impl FromStr for Touchpad {
  
  #[derive(Clone, Debug, PartialEq, Eq, Hash)]
  pub enum Touch {
@@ -7665,7 +7666,7 @@ index c9de417ae..159df9109 100644
          }
      }
  }
-@@ -1371,10 +1498,25 @@ impl FromStr for Touch {
+@@ -1375,10 +1502,25 @@ impl FromStr for Touch {
              return Err(());
          };
          match *part {
@@ -7693,10 +7694,10 @@ index c9de417ae..159df9109 100644
          }
      }
 diff --git a/src/input/composite_device/mod.rs b/src/input/composite_device/mod.rs
-index 6994e3020..a19e8f4a7 100644
+index 47f73b8..7f9ffc2 100644
 --- a/src/input/composite_device/mod.rs
 +++ b/src/input/composite_device/mod.rs
-@@ -959,7 +959,7 @@ impl CompositeDevice {
+@@ -970,7 +970,7 @@ impl CompositeDevice {
                      Gamepad::Axis(_) | Gamepad::Trigger(_) => {}
                  },
                  Capability::Mouse(ref t) => match t {
@@ -7706,7 +7707,7 @@ index 6994e3020..a19e8f4a7 100644
                          if !self.is_new_active_event(&cap, is_pressed) {
                              continue;
 diff --git a/src/input/event/dbus.rs b/src/input/event/dbus.rs
-index 2f775eaf6..64a549925 100644
+index 2f775ea..64a5499 100644
 --- a/src/input/event/dbus.rs
 +++ b/src/input/event/dbus.rs
 @@ -218,6 +218,7 @@ fn actions_from_capability(capability: Capability) -> Vec<Action> {
@@ -7732,10 +7733,10 @@ index 2f775eaf6..64a549925 100644
          Capability::Gyroscope(_) => vec![Action::None],
          Capability::Accelerometer(_) => vec![Action::None],
 diff --git a/src/input/event/evdev.rs b/src/input/event/evdev.rs
-index 555310aa3..9ffee4304 100644
+index e037269..279e25c 100644
 --- a/src/input/event/evdev.rs
 +++ b/src/input/event/evdev.rs
-@@ -167,6 +167,8 @@ impl EventCapability for EvdevEvent {
+@@ -174,6 +174,8 @@ impl EventCapability for EvdevEvent {
                  KeyCode::BTN_MIDDLE => Capability::Mouse(Mouse::Button(MouseButton::Middle)),
                  KeyCode::BTN_SIDE => Capability::Mouse(Mouse::Button(MouseButton::Side)),
                  KeyCode::BTN_EXTRA => Capability::Mouse(Mouse::Button(MouseButton::Extra)),
@@ -7744,7 +7745,7 @@ index 555310aa3..9ffee4304 100644
                  // Gamepad Buttons
                  KeyCode::BTN_SOUTH => Capability::Gamepad(Gamepad::Button(GamepadButton::South)),
                  KeyCode::BTN_NORTH => Capability::Gamepad(Gamepad::Button(GamepadButton::North)),
-@@ -201,13 +203,26 @@ impl EventCapability for EvdevEvent {
+@@ -212,13 +214,26 @@ impl EventCapability for EvdevEvent {
                  KeyCode::BTN_TRIGGER_HAPPY10 => {
                      Capability::Gamepad(Gamepad::Button(GamepadButton::LeftPaddle3))
                  }
@@ -7772,7 +7773,7 @@ index 555310aa3..9ffee4304 100644
                  // Keyboard Buttons
                  KeyCode::KEY_0 => Capability::Keyboard(Keyboard::Key0),
                  KeyCode::KEY_1 => Capability::Keyboard(Keyboard::Key1),
-@@ -222,51 +237,28 @@ impl EventCapability for EvdevEvent {
+@@ -233,51 +248,28 @@ impl EventCapability for EvdevEvent {
                  KeyCode::KEY_9 => Capability::Keyboard(Keyboard::Key9),
                  KeyCode::KEY_A => Capability::Keyboard(Keyboard::KeyA),
                  KeyCode::KEY_AGAIN => Capability::Keyboard(Keyboard::KeyAgain),
@@ -7824,7 +7825,7 @@ index 555310aa3..9ffee4304 100644
                  KeyCode::KEY_END => Capability::Keyboard(Keyboard::KeyEnd),
                  KeyCode::KEY_ENTER => Capability::Keyboard(Keyboard::KeyEnter),
                  KeyCode::KEY_EQUAL => Capability::Keyboard(Keyboard::KeyEqual),
-@@ -297,38 +289,27 @@ impl EventCapability for EvdevEvent {
+@@ -308,38 +300,27 @@ impl EventCapability for EvdevEvent {
                  KeyCode::KEY_F7 => Capability::Keyboard(Keyboard::KeyF7),
                  KeyCode::KEY_F8 => Capability::Keyboard(Keyboard::KeyF8),
                  KeyCode::KEY_F9 => Capability::Keyboard(Keyboard::KeyF9),
@@ -7863,7 +7864,7 @@ index 555310aa3..9ffee4304 100644
                  KeyCode::KEY_KP0 => Capability::Keyboard(Keyboard::KeyKp0),
                  KeyCode::KEY_KP1 => Capability::Keyboard(Keyboard::KeyKp1),
                  KeyCode::KEY_KP2 => Capability::Keyboard(Keyboard::KeyKp2),
-@@ -348,7 +329,6 @@ impl EventCapability for EvdevEvent {
+@@ -359,7 +340,6 @@ impl EventCapability for EvdevEvent {
                  KeyCode::KEY_KPLEFTPAREN => Capability::Keyboard(Keyboard::KeyKpLeftParen),
                  KeyCode::KEY_KPMINUS => Capability::Keyboard(Keyboard::KeyKpMinus),
                  KeyCode::KEY_KPPLUS => Capability::Keyboard(Keyboard::KeyKpPlus),
@@ -7871,7 +7872,7 @@ index 555310aa3..9ffee4304 100644
                  KeyCode::KEY_KPRIGHTPAREN => Capability::Keyboard(Keyboard::KeyKpRightParen),
                  KeyCode::KEY_KPSLASH => Capability::Keyboard(Keyboard::KeyKpSlash),
                  KeyCode::KEY_L => Capability::Keyboard(Keyboard::KeyL),
-@@ -358,20 +338,11 @@ impl EventCapability for EvdevEvent {
+@@ -369,20 +349,11 @@ impl EventCapability for EvdevEvent {
                  KeyCode::KEY_LEFTCTRL => Capability::Keyboard(Keyboard::KeyLeftCtrl),
                  KeyCode::KEY_LEFTMETA => Capability::Keyboard(Keyboard::KeyLeftMeta),
                  KeyCode::KEY_LEFTSHIFT => Capability::Keyboard(Keyboard::KeyLeftShift),
@@ -7892,7 +7893,7 @@ index 555310aa3..9ffee4304 100644
                  KeyCode::KEY_NEXTSONG => Capability::Keyboard(Keyboard::KeyNextSong),
                  KeyCode::KEY_NUMLOCK => Capability::Keyboard(Keyboard::KeyNumlock),
                  KeyCode::KEY_O => Capability::Keyboard(Keyboard::KeyO),
-@@ -382,31 +353,21 @@ impl EventCapability for EvdevEvent {
+@@ -393,31 +364,21 @@ impl EventCapability for EvdevEvent {
                  KeyCode::KEY_PAGEUP => Capability::Keyboard(Keyboard::KeyPageUp),
                  KeyCode::KEY_PASTE => Capability::Keyboard(Keyboard::KeyPaste),
                  KeyCode::KEY_PAUSE => Capability::Keyboard(Keyboard::KeyPause),
@@ -7924,7 +7925,7 @@ index 555310aa3..9ffee4304 100644
                  KeyCode::KEY_RIGHT => Capability::Keyboard(Keyboard::KeyRight),
                  KeyCode::KEY_RIGHTALT => Capability::Keyboard(Keyboard::KeyRightAlt),
                  KeyCode::KEY_RIGHTBRACE => Capability::Keyboard(Keyboard::KeyRightBrace),
-@@ -415,54 +376,45 @@ impl EventCapability for EvdevEvent {
+@@ -426,54 +387,45 @@ impl EventCapability for EvdevEvent {
                  KeyCode::KEY_RIGHTSHIFT => Capability::Keyboard(Keyboard::KeyRightShift),
                  KeyCode::KEY_RO => Capability::Keyboard(Keyboard::KeyRo),
                  KeyCode::KEY_ROOT_MENU => Capability::Keyboard(Keyboard::KeyRootMenu),
@@ -7991,7 +7992,7 @@ index 555310aa3..9ffee4304 100644
              },
              EventType::ABSOLUTE => match AbsoluteAxisCode(code) {
                  AbsoluteAxisCode::ABS_X => {
-@@ -489,7 +441,44 @@ impl EventCapability for EvdevEvent {
+@@ -500,7 +452,44 @@ impl EventCapability for EvdevEvent {
                  AbsoluteAxisCode::ABS_HAT0Y => {
                      Capability::Gamepad(Gamepad::Axis(GamepadAxis::Hat0))
                  }
@@ -8037,7 +8038,7 @@ index 555310aa3..9ffee4304 100644
              },
              EventType::RELATIVE => match RelativeAxisCode(code) {
                  RelativeAxisCode::REL_X => Capability::Mouse(Mouse::Motion),
-@@ -497,7 +486,7 @@ impl EventCapability for EvdevEvent {
+@@ -508,7 +497,7 @@ impl EventCapability for EvdevEvent {
                  RelativeAxisCode::REL_WHEEL | RelativeAxisCode::REL_HWHEEL => {
                      Capability::Mouse(Mouse::Wheel)
                  }
@@ -8046,7 +8047,7 @@ index 555310aa3..9ffee4304 100644
              },
              EventType::MISC => Capability::NotImplemented,
              EventType::SWITCH => Capability::NotImplemented,
-@@ -606,6 +595,19 @@ impl EvdevEvent {
+@@ -617,6 +606,19 @@ impl EvdevEvent {
                  GamepadButton::South => vec![key_event(KeyCode::BTN_SOUTH.0)],
                  GamepadButton::Start => vec![key_event(KeyCode::BTN_START.0)],
                  GamepadButton::West => vec![key_event(KeyCode::BTN_WEST.0)],
@@ -8066,7 +8067,7 @@ index 555310aa3..9ffee4304 100644
              },
              Gamepad::Axis(axis) => match axis {
                  GamepadAxis::LeftStick => vec![
-@@ -632,6 +634,12 @@ impl EvdevEvent {
+@@ -643,6 +645,12 @@ impl EvdevEvent {
                      abs_event(AbsoluteAxisCode::ABS_HAT3X.0),
                      abs_event(AbsoluteAxisCode::ABS_HAT3Y.0),
                  ],
@@ -8079,7 +8080,7 @@ index 555310aa3..9ffee4304 100644
              },
              Gamepad::Trigger(trigg) => match trigg {
                  GamepadTrigger::LeftTrigger => vec![abs_event(AbsoluteAxisCode::ABS_Z.0)],
-@@ -650,6 +658,7 @@ impl EvdevEvent {
+@@ -661,6 +669,7 @@ impl EvdevEvent {
  
      fn mouse_codes(mouse: &Mouse) -> Vec<(EventType, u16)> {
          match mouse {
@@ -8087,7 +8088,7 @@ index 555310aa3..9ffee4304 100644
              Mouse::Motion => vec![
                  rel_event(RelativeAxisCode::REL_X.0),
                  rel_event(RelativeAxisCode::REL_Y.0),
-@@ -664,6 +673,9 @@ impl EvdevEvent {
+@@ -675,6 +684,9 @@ impl EvdevEvent {
                  MouseButton::WheelRight => vec![],
                  MouseButton::Extra => vec![key_event(KeyCode::BTN_EXTRA.0)],
                  MouseButton::Side => vec![key_event(KeyCode::BTN_SIDE.0)],
@@ -8097,7 +8098,7 @@ index 555310aa3..9ffee4304 100644
              },
              Mouse::Wheel => vec![
                  rel_event(RelativeAxisCode::REL_WHEEL.0),
-@@ -849,6 +861,7 @@ impl EvdevEvent {
+@@ -860,6 +872,7 @@ impl EvdevEvent {
              Keyboard::KeyYen => vec![key_event(KeyCode::KEY_YEN.0)],
              Keyboard::KeyZ => vec![key_event(KeyCode::KEY_Z.0)],
              Keyboard::KeyZenkakuhankaku => vec![key_event(KeyCode::KEY_ZENKAKUHANKAKU.0)],
@@ -8105,7 +8106,7 @@ index 555310aa3..9ffee4304 100644
          }
      }
  
-@@ -856,29 +869,39 @@ impl EvdevEvent {
+@@ -867,29 +880,39 @@ impl EvdevEvent {
          match touch {
              Touchpad::LeftPad(action)
              | Touchpad::RightPad(action)
@@ -8160,10 +8161,10 @@ index 555310aa3..9ffee4304 100644
      }
  
 diff --git a/src/input/event/value.rs b/src/input/event/value.rs
-index 253579dab..eac3200af 100644
+index 495b5f1..f336568 100644
 --- a/src/input/event/value.rs
 +++ b/src/input/event/value.rs
-@@ -227,7 +227,9 @@ impl InputValue {
+@@ -253,7 +253,9 @@ impl InputValue {
                              // Gamepad Button -> Mouse
                              Capability::Mouse(mouse) => match mouse {
                                  // Gamepad Button -> Mouse Motion
@@ -8174,7 +8175,7 @@ index 253579dab..eac3200af 100644
                                  // Gamepad Button -> Mouse Button
                                  Mouse::Button(_) => Ok(self.clone()),
                                  // Gamepad Button -> Mouse Wheel
-@@ -242,12 +244,7 @@ impl InputValue {
+@@ -268,12 +270,7 @@ impl InputValue {
                                  Touchpad::CenterPad(_) => Err(TranslationError::NotImplemented),
                              },
                              // Gamepad Button -> Touchscreen
@@ -8188,7 +8189,7 @@ index 253579dab..eac3200af 100644
                              // Gamepad Button -> Gyroscope
                              Capability::Gyroscope(_) => Err(TranslationError::NotImplemented),
                              // Gamepad Button -> Accelerometer
-@@ -309,7 +306,7 @@ impl InputValue {
+@@ -335,7 +332,7 @@ impl InputValue {
                              },
                              // Axis -> Mouse
                              Capability::Mouse(mouse) => match mouse {
@@ -8197,7 +8198,7 @@ index 253579dab..eac3200af 100644
                                      .translate_axis_to_mouse_motion(source_config, target_config),
                                  Mouse::Button(_) => self.translate_axis_to_button(source_config),
                                  Mouse::Wheel => Err(TranslationError::NotImplemented),
-@@ -355,7 +352,7 @@ impl InputValue {
+@@ -381,7 +378,7 @@ impl InputValue {
                          // Trigger -> Mouse
                          Capability::Mouse(mouse) => match mouse {
                              // Trigger -> Mouse Motion
@@ -8206,7 +8207,7 @@ index 253579dab..eac3200af 100644
                              // Trigger -> Mouse Button
                              Mouse::Button(_) => self.translate_trigger_to_button(source_config),
                              Mouse::Wheel => Err(TranslationError::NotImplemented),
-@@ -388,7 +385,7 @@ impl InputValue {
+@@ -414,7 +411,7 @@ impl InputValue {
                              Gamepad::Dial(_) => Ok(self.clone()),
                          },
                          Capability::Mouse(mouse) => match mouse {
@@ -8215,7 +8216,7 @@ index 253579dab..eac3200af 100644
                              Mouse::Button(_) => self.translate_dial_to_button(source_config),
                              Mouse::Wheel => Err(TranslationError::NotImplemented),
                          },
-@@ -398,10 +395,7 @@ impl InputValue {
+@@ -424,10 +421,7 @@ impl InputValue {
                              Touchpad::RightPad(_) => Err(TranslationError::NotImplemented),
                              Touchpad::CenterPad(_) => Err(TranslationError::NotImplemented),
                          },
@@ -8227,7 +8228,7 @@ index 253579dab..eac3200af 100644
                          Capability::Gyroscope(_) => Err(TranslationError::NotImplemented),
                          Capability::Accelerometer(_) => Err(TranslationError::NotImplemented),
                      },
-@@ -430,7 +424,7 @@ impl InputValue {
+@@ -456,7 +450,7 @@ impl InputValue {
                  },
                  // Keyboard Key -> Mouse
                  Capability::Mouse(mouse) => match mouse {
@@ -8236,7 +8237,7 @@ index 253579dab..eac3200af 100644
                      Mouse::Button(_) => Ok(self.clone()),
                      Mouse::Wheel => self.translate_button_to_wheel(target_config),
                  },
-@@ -468,7 +462,7 @@ impl InputValue {
+@@ -494,7 +488,7 @@ impl InputValue {
                          Capability::Mouse(mouse) => match mouse {
                              // TODO:
                              // Touchscreen Motion -> Mouse Motion
@@ -8245,7 +8246,7 @@ index 253579dab..eac3200af 100644
                              Mouse::Button(_) => Err(TranslationError::NotImplemented),
                              Mouse::Wheel => Err(TranslationError::NotImplemented),
                          },
-@@ -479,19 +473,19 @@ impl InputValue {
+@@ -505,19 +499,19 @@ impl InputValue {
                                  // Touchdpad Motion -> Touchpad Motion
                                  Touch::Motion => Ok(self.clone()),
                                  // Touchpad Motion -> Touchpad Button
@@ -8268,7 +8269,7 @@ index 253579dab..eac3200af 100644
                              },
                          },
                          // Touchpad Motion -> Touchscreen ...
-@@ -499,7 +493,7 @@ impl InputValue {
+@@ -525,7 +519,7 @@ impl InputValue {
                              // Touchpad Motion -> Touchscreen Motion
                              Touch::Motion => Ok(self.clone()),
                              // Touchpad Motion -> Touchscreen Button
@@ -8277,7 +8278,7 @@ index 253579dab..eac3200af 100644
                          },
                          // Touchpad Motion -> Gyroscope...
                          Capability::Gyroscope(_) => Err(TranslationError::NotImplemented),
-@@ -507,6 +501,21 @@ impl InputValue {
+@@ -533,6 +527,21 @@ impl InputValue {
                          Capability::Accelerometer(_) => Err(TranslationError::NotImplemented),
                      },
                      Touch::Button(_) => self.translate_touch_button(target_cap, target_config),
@@ -8299,7 +8300,7 @@ index 253579dab..eac3200af 100644
                  },
                  // RightPad -> ...
                  Touchpad::RightPad(touch) => match touch {
-@@ -528,7 +537,7 @@ impl InputValue {
+@@ -554,7 +563,7 @@ impl InputValue {
                          Capability::Mouse(mouse) => match mouse {
                              // TODO:
                              // Touchscreen Motion -> Mouse Motion
@@ -8308,7 +8309,7 @@ index 253579dab..eac3200af 100644
                              Mouse::Button(_) => Err(TranslationError::NotImplemented),
                              Mouse::Wheel => Err(TranslationError::NotImplemented),
                          },
-@@ -539,19 +548,19 @@ impl InputValue {
+@@ -565,19 +574,19 @@ impl InputValue {
                                  // Touchdpad Motion -> Touchpad Motion
                                  Touch::Motion => Ok(self.clone()),
                                  // Touchpad Motion -> Touchpad Button
@@ -8331,7 +8332,7 @@ index 253579dab..eac3200af 100644
                              },
                          },
                          // Touchpad Motion -> Touchscreen ...
-@@ -559,7 +568,7 @@ impl InputValue {
+@@ -585,7 +594,7 @@ impl InputValue {
                              // Touchpad Motion -> Touchscreen Motion
                              Touch::Motion => Ok(self.clone()),
                              // Touchpad Motion -> Touchscreen Button
@@ -8340,7 +8341,7 @@ index 253579dab..eac3200af 100644
                          },
                          // Touchpad Motion -> Gyroscope ...
                          Capability::Gyroscope(_) => Err(TranslationError::NotImplemented),
-@@ -567,6 +576,21 @@ impl InputValue {
+@@ -593,6 +602,21 @@ impl InputValue {
                          Capability::Accelerometer(_) => Err(TranslationError::NotImplemented),
                      },
                      Touch::Button(_) => self.translate_touch_button(target_cap, target_config),
@@ -8362,7 +8363,7 @@ index 253579dab..eac3200af 100644
                  },
                  // CenterPad -> ...
                  Touchpad::CenterPad(touch) => match touch {
-@@ -588,7 +612,7 @@ impl InputValue {
+@@ -614,7 +638,7 @@ impl InputValue {
                          Capability::Mouse(mouse) => match mouse {
                              // TODO:
                              // Touchscreen Motion -> Mouse Motion
@@ -8371,7 +8372,7 @@ index 253579dab..eac3200af 100644
                              Mouse::Button(_) => Err(TranslationError::NotImplemented),
                              Mouse::Wheel => Err(TranslationError::NotImplemented),
                          },
-@@ -599,19 +623,19 @@ impl InputValue {
+@@ -625,19 +649,19 @@ impl InputValue {
                                  // Touchdpad Motion -> Touchpad Motion
                                  Touch::Motion => Ok(self.clone()),
                                  // Touchpad Motion -> Touchpad Button
@@ -8394,7 +8395,7 @@ index 253579dab..eac3200af 100644
                              },
                          },
                          // Touchpad Motion -> Touchscreen ...
-@@ -619,7 +643,7 @@ impl InputValue {
+@@ -645,7 +669,7 @@ impl InputValue {
                              // Touchpad Motion -> Touchscreen Motion
                              Touch::Motion => Ok(self.clone()),
                              // Touchpad Motion -> Touchscreen Button
@@ -8403,7 +8404,7 @@ index 253579dab..eac3200af 100644
                          },
                          // Touchpad Motion -> Gyroscope ...
                          Capability::Gyroscope(_) => Err(TranslationError::NotImplemented),
-@@ -627,6 +651,21 @@ impl InputValue {
+@@ -653,6 +677,21 @@ impl InputValue {
                          Capability::Accelerometer(_) => Err(TranslationError::NotImplemented),
                      },
                      Touch::Button(_) => self.translate_touch_button(target_cap, target_config),
@@ -8425,7 +8426,7 @@ index 253579dab..eac3200af 100644
                  },
              },
  
-@@ -651,7 +690,7 @@ impl InputValue {
+@@ -677,7 +716,7 @@ impl InputValue {
                      Capability::Mouse(mouse) => match mouse {
                          // TODO:
                          // Touchscreen Motion -> Mouse Motion
@@ -8434,7 +8435,7 @@ index 253579dab..eac3200af 100644
                          // Touchscreen Motion -> Mouse Button
                          Mouse::Button(_) => Err(TranslationError::NotImplemented),
                          Mouse::Wheel => Err(TranslationError::NotImplemented),
-@@ -664,19 +703,19 @@ impl InputValue {
+@@ -690,19 +729,19 @@ impl InputValue {
                              // Touchscreen Motion -> Touchpad Motion
                              Touch::Motion => Ok(self.clone()),
                              // Touchscreen Motion -> Touchpad Button
@@ -8457,7 +8458,7 @@ index 253579dab..eac3200af 100644
                          },
                      },
                      // Touchscreen Motion -> Touchscreen ...
-@@ -684,7 +723,7 @@ impl InputValue {
+@@ -710,7 +749,7 @@ impl InputValue {
                          // Touchscreen Motion -> Touchscreen Motion
                          Touch::Motion => Ok(self.clone()),
                          // Touchscreen Motion -> Touchscreen Button
@@ -8466,7 +8467,7 @@ index 253579dab..eac3200af 100644
                      },
                      // Touchscreen Motion -> Gyroscope ...
                      Capability::Gyroscope(_) => Err(TranslationError::NotImplemented),
-@@ -693,6 +732,21 @@ impl InputValue {
+@@ -719,6 +758,21 @@ impl InputValue {
                  },
                  // Touchscreen Button -> ...
                  Touch::Button(_) => self.translate_touch_button(target_cap, target_config),
@@ -8488,7 +8489,7 @@ index 253579dab..eac3200af 100644
              },
              Capability::Gyroscope(_) => Err(TranslationError::NotImplemented),
              Capability::Accelerometer(_) => Err(TranslationError::NotImplemented),
-@@ -1190,6 +1244,26 @@ impl InputValue {
+@@ -1176,6 +1230,26 @@ impl InputValue {
          }
      }
  
@@ -8515,7 +8516,7 @@ index 253579dab..eac3200af 100644
      fn translate_touch_button(
          &self,
          target_cap: &Capability,
-@@ -1207,7 +1281,7 @@ impl InputValue {
+@@ -1193,7 +1267,7 @@ impl InputValue {
                  Gamepad::Dial(_) => Ok(self.clone()),
              },
              Capability::Mouse(mouse) => match mouse {
@@ -8524,7 +8525,7 @@ index 253579dab..eac3200af 100644
                  Mouse::Button(_) => Ok(self.clone()),
                  Mouse::Wheel => self.translate_button_to_wheel(target_config),
              },
-@@ -1216,19 +1290,23 @@ impl InputValue {
+@@ -1202,19 +1276,23 @@ impl InputValue {
                  Touchpad::LeftPad(touch) => match touch {
                      Touch::Motion => Err(TranslationError::NotImplemented),
                      Touch::Button(_) => Ok(self.clone()),
@@ -8549,7 +8550,7 @@ index 253579dab..eac3200af 100644
              Capability::Gyroscope(_) => Err(TranslationError::NotImplemented),
              Capability::Accelerometer(_) => Err(TranslationError::NotImplemented),
 diff --git a/src/input/target/dualsense.rs b/src/input/target/dualsense.rs
-index 4a787d205..a0a900337 100644
+index fd38be5..2397736 100644
 --- a/src/input/target/dualsense.rs
 +++ b/src/input/target/dualsense.rs
 @@ -592,6 +592,7 @@ impl DualSenseDevice {
@@ -8561,10 +8562,10 @@ index 4a787d205..a0a900337 100644
              }
              Capability::Gyroscope(_) => {
 diff --git a/src/input/target/steam_deck.rs b/src/input/target/steam_deck.rs
-index 7ae5ccde7..471cccc78 100644
+index 212f281..c705ddf 100644
 --- a/src/input/target/steam_deck.rs
 +++ b/src/input/target/steam_deck.rs
-@@ -807,6 +807,7 @@ impl SteamDeckDevice {
+@@ -812,6 +812,7 @@ impl SteamDeckDevice {
                          TouchButton::Touch => self.state.l_pad_touch = event.pressed(),
                          TouchButton::Press => self.state.l_pad_press = event.pressed(),
                      },
@@ -8572,7 +8573,7 @@ index 7ae5ccde7..471cccc78 100644
                  },
                  //TODO:: Remove CenterPad after we implement Target Profiles
                  Touchpad::RightPad(touch_event) | Touchpad::CenterPad(touch_event) => {
-@@ -839,6 +840,7 @@ impl SteamDeckDevice {
+@@ -844,6 +845,7 @@ impl SteamDeckDevice {
                              TouchButton::Touch => self.state.r_pad_touch = event.pressed(),
                              TouchButton::Press => self.state.r_pad_press = event.pressed(),
                          },
@@ -8581,10 +8582,10 @@ index 7ae5ccde7..471cccc78 100644
                  }
              },
 diff --git a/src/input/target/steam_deck_uhid.rs b/src/input/target/steam_deck_uhid.rs
-index 4cf842190..c3eee955b 100644
+index f4570c3..c55dda2 100644
 --- a/src/input/target/steam_deck_uhid.rs
 +++ b/src/input/target/steam_deck_uhid.rs
-@@ -331,6 +331,7 @@ impl SteamDeckUhidDevice {
+@@ -371,6 +371,7 @@ impl SteamDeckUhidDevice {
                          TouchButton::Touch => self.state.l_pad_touch = event.pressed(),
                          TouchButton::Press => self.state.l_pad_press = event.pressed(),
                      },
@@ -8592,7 +8593,7 @@ index 4cf842190..c3eee955b 100644
                  },
                  //TODO:: Remove CenterPad after we implement Target Profiles
                  Touchpad::RightPad(touch_event) | Touchpad::CenterPad(touch_event) => {
-@@ -363,6 +364,7 @@ impl SteamDeckUhidDevice {
+@@ -403,6 +404,7 @@ impl SteamDeckUhidDevice {
                              TouchButton::Touch => self.state.r_pad_touch = event.pressed(),
                              TouchButton::Press => self.state.r_pad_press = event.pressed(),
                          },
@@ -8601,10 +8602,10 @@ index 4cf842190..c3eee955b 100644
                  }
              },
 diff --git a/src/input/target/unified_gamepad.rs b/src/input/target/unified_gamepad.rs
-index 05ac7594c..0ec90cd68 100644
+index 753748d..169aa8d 100644
 --- a/src/input/target/unified_gamepad.rs
 +++ b/src/input/target/unified_gamepad.rs
-@@ -535,6 +535,7 @@ impl From<NativeEvent> for StateUpdate {
+@@ -538,6 +538,7 @@ impl From<NativeEvent> for StateUpdate {
  
                          Self { capability, value }
                      }
@@ -8612,7 +8613,7 @@ index 05ac7594c..0ec90cd68 100644
                  },
                  Touchpad::RightPad(pad) => match pad {
                      Touch::Motion => {
-@@ -575,6 +576,7 @@ impl From<NativeEvent> for StateUpdate {
+@@ -578,6 +579,7 @@ impl From<NativeEvent> for StateUpdate {
  
                          Self { capability, value }
                      }
@@ -8620,7 +8621,7 @@ index 05ac7594c..0ec90cd68 100644
                  },
                  Touchpad::CenterPad(pad) => match pad {
                      Touch::Motion => {
-@@ -615,6 +617,7 @@ impl From<NativeEvent> for StateUpdate {
+@@ -618,6 +620,7 @@ impl From<NativeEvent> for StateUpdate {
  
                          Self { capability, value }
                      }
@@ -8628,7 +8629,7 @@ index 05ac7594c..0ec90cd68 100644
                  },
              },
              Capability::Touchscreen(touch) => match touch {
-@@ -656,6 +659,7 @@ impl From<NativeEvent> for StateUpdate {
+@@ -659,6 +662,7 @@ impl From<NativeEvent> for StateUpdate {
  
                      Self { capability, value }
                  }
@@ -8636,7 +8637,7 @@ index 05ac7594c..0ec90cd68 100644
              },
              Capability::Gyroscope(_) => {
                  let value = match event.get_value() {
-@@ -746,6 +750,7 @@ impl From<Capability> for InputCapability {
+@@ -753,6 +757,7 @@ impl From<Capability> for InputCapability {
                      GamepadButton::RightPaddle3 => Self::GamepadButtonRightPaddle3,
                      GamepadButton::RightStick => Self::GamepadButtonRightStick,
                      GamepadButton::RightStickTouch => Self::GamepadButtonRightStickTouch,
@@ -8644,7 +8645,7 @@ index 05ac7594c..0ec90cd68 100644
                  },
                  Gamepad::Axis(axis) => match axis {
                      GamepadAxis::LeftStick => Self::GamepadAxisLeftStick,
-@@ -754,6 +759,7 @@ impl From<Capability> for InputCapability {
+@@ -761,6 +766,7 @@ impl From<Capability> for InputCapability {
                      GamepadAxis::Hat1 => Self::default(),
                      GamepadAxis::Hat2 => Self::default(),
                      GamepadAxis::Hat3 => Self::default(),
@@ -8652,7 +8653,7 @@ index 05ac7594c..0ec90cd68 100644
                  },
                  Gamepad::Trigger(trigger) => match trigger {
                      GamepadTrigger::LeftTrigger => Self::GamepadTriggerLeft,
-@@ -945,24 +951,28 @@ impl From<Capability> for InputCapability {
+@@ -952,24 +958,28 @@ impl From<Capability> for InputCapability {
                  Keyboard::KeyYen => Self::KeyboardKeyYen,
                  Keyboard::KeyZ => Self::KeyboardKeyZ,
                  Keyboard::KeyZenkakuhankaku => Self::KeyboardKeyZenkakuhankaku,
@@ -8682,7 +8683,7 @@ index 05ac7594c..0ec90cd68 100644
              },
              Capability::Gyroscope(source) => match source {
                  Source::Left => Self::GyroscopeLeft,
-@@ -1000,19 +1010,23 @@ impl From<Capability> for InputCapabilityInfo {
+@@ -1007,19 +1017,23 @@ impl From<Capability> for InputCapabilityInfo {
                  Touchpad::LeftPad(pad) => match pad {
                      Touch::Motion => Self::new(capability, ValueType::Touch),
                      Touch::Button(_) => Self::new(capability, ValueType::Bool),
@@ -8707,7 +8708,7 @@ index 05ac7594c..0ec90cd68 100644
              Capability::Gyroscope(_) => Self::new(capability, ValueType::Int16Vector3),
              Capability::Accelerometer(_) => Self::new(capability, ValueType::Int16Vector3),
 
-From 926a0a793b750a369caeaa424cd2d1f70e8e8f9a Mon Sep 17 00:00:00 2001
+From d182c21c3aab4480011e4fe84d53418bf582536d Mon Sep 17 00:00:00 2001
 From: "Derek J. Clark" <derekjohn.clark@gmail.com>
 Date: Sun, 1 Nov 2026 07:29:40 -0800
 Subject: [PATCH 6/7] fix(Switch Pro): Add Capability map for guide button
@@ -8720,7 +8721,7 @@ Subject: [PATCH 6/7] fix(Switch Pro): Add Capability map for guide button
 
 diff --git a/rootfs/usr/share/inputplumber/capability_maps/switch_pro.yaml b/rootfs/usr/share/inputplumber/capability_maps/switch_pro.yaml
 new file mode 100644
-index 000000000..3246e5c3c
+index 0000000..3246e5c
 --- /dev/null
 +++ b/rootfs/usr/share/inputplumber/capability_maps/switch_pro.yaml
 @@ -0,0 +1,24 @@
@@ -8749,7 +8750,7 @@ index 000000000..3246e5c3c
 +      gamepad:
 +        button: QuickAccess
 diff --git a/rootfs/usr/share/inputplumber/devices/60-switch_pro.yaml b/rootfs/usr/share/inputplumber/devices/60-switch_pro.yaml
-index a036916dd..4ff4bdffb 100644
+index a036916..4ff4bdf 100644
 --- a/rootfs/usr/share/inputplumber/devices/60-switch_pro.yaml
 +++ b/rootfs/usr/share/inputplumber/devices/60-switch_pro.yaml
 @@ -20,6 +20,7 @@ matches: []
@@ -8761,7 +8762,7 @@ index a036916dd..4ff4bdffb 100644
        vendor_id: "057e"
        product_id: "2009"
 
-From 1d068c26f60aa84345ffd3074aa7852431bb65c2 Mon Sep 17 00:00:00 2001
+From e07c757599fec8dc86fd2ab3a4def52f721bce59 Mon Sep 17 00:00:00 2001
 From: "Derek J. Clark" <derekjohn.clark@gmail.com>
 Date: Sun, 1 Nov 2026 14:34:34 -0800
 Subject: [PATCH 7/7] feat: Support Capability maps on hidraw, iio, and tty
@@ -8777,7 +8778,7 @@ Assisted-by: LLM
 ---
  src/config/capability_map.rs                  | 139 +++++++++++++++++-
  src/input/composite_device/mod.rs             |  25 +++-
- src/input/source/hidraw.rs                    |  42 +++---
+ src/input/source/hidraw.rs                    |  45 +++---
  src/input/source/hidraw/dualsense.rs          |  19 ++-
  .../source/hidraw/flydigi_vader_4_pro.rs      |  29 +++-
  src/input/source/hidraw/fts3528.rs            |  29 +++-
@@ -8803,10 +8804,10 @@ Assisted-by: LLM
  src/input/source/tty.rs                       |  10 +-
  src/input/source/tty/oxp_serial/onexfly.rs    |  25 +++-
  src/input/source/tty/oxp_serial/x1.rs         |  25 +++-
- 28 files changed, 680 insertions(+), 127 deletions(-)
+ 28 files changed, 682 insertions(+), 128 deletions(-)
 
 diff --git a/src/config/capability_map.rs b/src/config/capability_map.rs
-index fc9664cae..6896c3074 100644
+index 74b7bbf..3177f58 100644
 --- a/src/config/capability_map.rs
 +++ b/src/config/capability_map.rs
 @@ -1,7 +1,11 @@
@@ -8974,10 +8975,10 @@ index fc9664cae..6896c3074 100644
 +        .collect()
 +}
 diff --git a/src/input/composite_device/mod.rs b/src/input/composite_device/mod.rs
-index a19e8f4a7..e23eeb3d2 100644
+index 7f9ffc2..e7b1330 100644
 --- a/src/input/composite_device/mod.rs
 +++ b/src/input/composite_device/mod.rs
-@@ -1473,13 +1473,24 @@ impl CompositeDevice {
+@@ -1527,13 +1527,24 @@ impl CompositeDevice {
                      }
                      "hidraw" => {
                          log::debug!("Adding HIDRAW source device: {:?}", device.name());
@@ -9005,7 +9006,7 @@ index a19e8f4a7..e23eeb3d2 100644
                          SourceDevice::Iio(device)
                      }
                      "leds" => {
-@@ -1489,7 +1500,13 @@ impl CompositeDevice {
+@@ -1543,7 +1554,13 @@ impl CompositeDevice {
                      }
                      "tty" => {
                          log::debug!("Adding TTY source device: {:?}", device.sysname());
@@ -9021,18 +9022,21 @@ index a19e8f4a7..e23eeb3d2 100644
                      }
                      _ => {
 diff --git a/src/input/source/hidraw.rs b/src/input/source/hidraw.rs
-index 168a8cc41..a1b617bf2 100644
+index ff3dc67..4abb561 100644
 --- a/src/input/source/hidraw.rs
 +++ b/src/input/source/hidraw.rs
-@@ -20,6 +20,7 @@ use std::{error::Error, time::Duration};
- 
+@@ -22,7 +22,9 @@ use std::{error::Error, time::Duration};
  use crate::{
-     config,
-+    config::capability_map::{get_capability_translations, CapabilityMapConfig},
+     config::{
+         self,
+-        capability_map::{load_capability_mappings, CapabilityMapConfig},
++        capability_map::{
++            get_capability_translations, load_capability_mappings, CapabilityMapConfig,
++        },
+     },
      constants::BUS_SOURCES_PREFIX,
      drivers::{self},
-     input::{
-@@ -330,9 +331,12 @@ impl HidRawDevice {
+@@ -343,9 +345,12 @@ impl HidRawDevice {
          device_info: UdevDevice,
          composite_device: CompositeDeviceClient,
          conf: Option<config::SourceDevice>,
@@ -9044,8 +9048,8 @@ index 168a8cc41..a1b617bf2 100644
 +        let map = get_capability_translations(capability_map.as_ref(), source_map.as_ref());
  
          match driver_type {
-             DriverType::Unknown => Err("No driver for hidraw interface found".into()),
-@@ -362,7 +366,7 @@ impl HidRawDevice {
+             DriverType::Unknown => {
+@@ -402,7 +407,7 @@ impl HidRawDevice {
                      poll_rate: Duration::from_millis(1),
                      buffer_size: 2048,
                  };
@@ -9054,7 +9058,7 @@ index 168a8cc41..a1b617bf2 100644
                  let source_device = SourceDriver::new_with_options(
                      composite_device,
                      device,
-@@ -377,7 +381,7 @@ impl HidRawDevice {
+@@ -417,7 +422,7 @@ impl HidRawDevice {
                      poll_rate: Duration::from_millis(0),
                      buffer_size: 2048,
                  };
@@ -9063,7 +9067,7 @@ index 168a8cc41..a1b617bf2 100644
                  let source_device = SourceDriver::new_with_options(
                      composite_device,
                      device,
-@@ -392,7 +396,7 @@ impl HidRawDevice {
+@@ -432,7 +437,7 @@ impl HidRawDevice {
                      poll_rate: Duration::from_millis(0),
                      buffer_size: 2048,
                  };
@@ -9072,7 +9076,7 @@ index 168a8cc41..a1b617bf2 100644
                  let source_device = SourceDriver::new_with_options(
                      composite_device,
                      device,
-@@ -407,7 +411,7 @@ impl HidRawDevice {
+@@ -447,7 +452,7 @@ impl HidRawDevice {
                      poll_rate: Duration::from_millis(0),
                      buffer_size: 2048,
                  };
@@ -9081,7 +9085,7 @@ index 168a8cc41..a1b617bf2 100644
                  let source_device = SourceDriver::new_with_options(
                      composite_device,
                      device,
-@@ -422,7 +426,7 @@ impl HidRawDevice {
+@@ -462,7 +467,7 @@ impl HidRawDevice {
                      poll_rate: Duration::from_millis(0),
                      buffer_size: 2048,
                  };
@@ -9090,7 +9094,7 @@ index 168a8cc41..a1b617bf2 100644
                  let source_device = SourceDriver::new_with_options(
                      composite_device,
                      device,
-@@ -437,7 +441,7 @@ impl HidRawDevice {
+@@ -477,7 +482,7 @@ impl HidRawDevice {
                      poll_rate: Duration::from_millis(0),
                      buffer_size: 2048,
                  };
@@ -9099,7 +9103,7 @@ index 168a8cc41..a1b617bf2 100644
                  let source_device = SourceDriver::new_with_options(
                      composite_device,
                      device,
-@@ -452,7 +456,7 @@ impl HidRawDevice {
+@@ -492,7 +497,7 @@ impl HidRawDevice {
                      poll_rate: Duration::from_millis(0),
                      buffer_size: 2048,
                  };
@@ -9108,7 +9112,7 @@ index 168a8cc41..a1b617bf2 100644
                  let source_device = SourceDriver::new_with_options(
                      composite_device,
                      device,
-@@ -467,7 +471,7 @@ impl HidRawDevice {
+@@ -507,7 +512,7 @@ impl HidRawDevice {
                      poll_rate: Duration::from_millis(0),
                      buffer_size: 2048,
                  };
@@ -9117,7 +9121,7 @@ index 168a8cc41..a1b617bf2 100644
                  let source_device = SourceDriver::new_with_options(
                      composite_device,
                      device,
-@@ -482,7 +486,7 @@ impl HidRawDevice {
+@@ -522,7 +527,7 @@ impl HidRawDevice {
                      poll_rate: Duration::from_millis(0),
                      buffer_size: 2048,
                  };
@@ -9126,7 +9130,7 @@ index 168a8cc41..a1b617bf2 100644
                  let source_device = SourceDriver::new_with_options(
                      composite_device,
                      device,
-@@ -497,7 +501,7 @@ impl HidRawDevice {
+@@ -537,7 +542,7 @@ impl HidRawDevice {
                      poll_rate: Duration::from_millis(0),
                      buffer_size: 2048,
                  };
@@ -9135,7 +9139,7 @@ index 168a8cc41..a1b617bf2 100644
                  let source_device = SourceDriver::new_with_options(
                      composite_device,
                      device,
-@@ -508,7 +512,7 @@ impl HidRawDevice {
+@@ -548,7 +553,7 @@ impl HidRawDevice {
                  Ok(Self::OrangePiNeo(source_device))
              }
              DriverType::Fts3528Touchscreen => {
@@ -9144,7 +9148,7 @@ index 168a8cc41..a1b617bf2 100644
                  let source_device =
                      SourceDriver::new(composite_device, device, device_info.into(), conf);
                  Ok(Self::Fts3528Touchscreen(source_device))
-@@ -518,7 +522,7 @@ impl HidRawDevice {
+@@ -558,7 +563,7 @@ impl HidRawDevice {
                      poll_rate: Duration::from_millis(0),
                      buffer_size: 1024,
                  };
@@ -9153,7 +9157,7 @@ index 168a8cc41..a1b617bf2 100644
                  let source_device = SourceDriver::new_with_options(
                      composite_device,
                      device,
-@@ -548,7 +552,7 @@ impl HidRawDevice {
+@@ -588,7 +593,7 @@ impl HidRawDevice {
                      poll_rate: Duration::from_millis(0),
                      buffer_size: 2048,
                  };
@@ -9162,7 +9166,7 @@ index 168a8cc41..a1b617bf2 100644
                  let source_device = SourceDriver::new_with_options(
                      composite_device,
                      device,
-@@ -559,7 +563,7 @@ impl HidRawDevice {
+@@ -599,7 +604,7 @@ impl HidRawDevice {
                  Ok(Self::HoripadSteam(source_device))
              }
              DriverType::Vader4Pro => {
@@ -9171,7 +9175,7 @@ index 168a8cc41..a1b617bf2 100644
                  let options = SourceDriverOptions {
                      poll_rate: Duration::from_millis(0),
                      buffer_size: 1024,
-@@ -593,7 +597,7 @@ impl HidRawDevice {
+@@ -633,7 +638,7 @@ impl HidRawDevice {
                      poll_rate: Duration::from_millis(0),
                      buffer_size: 1024,
                  };
@@ -9180,7 +9184,7 @@ index 168a8cc41..a1b617bf2 100644
                  let source_device = SourceDriver::new_with_options(
                      composite_device,
                      device,
-@@ -608,7 +612,7 @@ impl HidRawDevice {
+@@ -648,7 +653,7 @@ impl HidRawDevice {
                      poll_rate: Duration::from_millis(0),
                      buffer_size: 1024,
                  };
@@ -9189,7 +9193,7 @@ index 168a8cc41..a1b617bf2 100644
                  let source_device = SourceDriver::new_with_options(
                      composite_device,
                      device,
-@@ -623,7 +627,7 @@ impl HidRawDevice {
+@@ -663,7 +668,7 @@ impl HidRawDevice {
                      poll_rate: Duration::from_millis(0),
                      buffer_size: 1024,
                  };
@@ -9198,7 +9202,7 @@ index 168a8cc41..a1b617bf2 100644
                  let source_device = SourceDriver::new_with_options(
                      composite_device,
                      device,
-@@ -638,7 +642,7 @@ impl HidRawDevice {
+@@ -678,7 +683,7 @@ impl HidRawDevice {
                      poll_rate: Duration::from_millis(0),
                      buffer_size: 1024,
                  };
@@ -9207,7 +9211,7 @@ index 168a8cc41..a1b617bf2 100644
                  let source_device = SourceDriver::new_with_options(
                      composite_device,
                      device,
-@@ -654,7 +658,7 @@ impl HidRawDevice {
+@@ -694,7 +699,7 @@ impl HidRawDevice {
                      poll_rate: Duration::from_millis(0),
                      buffer_size: 1024,
                  };
@@ -9217,7 +9221,7 @@ index 168a8cc41..a1b617bf2 100644
                      composite_device,
                      device,
 diff --git a/src/input/source/hidraw/dualsense.rs b/src/input/source/hidraw/dualsense.rs
-index 8770919f2..42dbeaa1a 100644
+index 8770919..42dbeaa 100644
 --- a/src/input/source/hidraw/dualsense.rs
 +++ b/src/input/source/hidraw/dualsense.rs
 @@ -13,6 +13,7 @@ use crate::drivers::steam_deck::hid_report::PackedTriggerVibration;
@@ -9282,7 +9286,7 @@ index 8770919f2..42dbeaa1a 100644
  
      fn update_event_filter(&mut self, events: HashSet<Capability>) -> Result<(), InputError> {
 diff --git a/src/input/source/hidraw/flydigi_vader_4_pro.rs b/src/input/source/hidraw/flydigi_vader_4_pro.rs
-index a09ccaee0..21439df12 100644
+index a09ccae..21439df 100644
 --- a/src/input/source/hidraw/flydigi_vader_4_pro.rs
 +++ b/src/input/source/hidraw/flydigi_vader_4_pro.rs
 @@ -1,6 +1,11 @@
@@ -9351,7 +9355,7 @@ index a09ccaee0..21439df12 100644
  
      fn update_event_filter(&mut self, events: HashSet<Capability>) -> Result<(), InputError> {
 diff --git a/src/input/source/hidraw/fts3528.rs b/src/input/source/hidraw/fts3528.rs
-index 8871a913c..f06c10498 100644
+index 8871a91..f06c104 100644
 --- a/src/input/source/hidraw/fts3528.rs
 +++ b/src/input/source/hidraw/fts3528.rs
 @@ -1,6 +1,11 @@
@@ -9415,7 +9419,7 @@ index 8871a913c..f06c10498 100644
  
      fn update_event_filter(&mut self, events: HashSet<Capability>) -> Result<(), InputError> {
 diff --git a/src/input/source/hidraw/gpd_device/macro_keyboard.rs b/src/input/source/hidraw/gpd_device/macro_keyboard.rs
-index a2ca8230c..a70e34056 100644
+index a2ca823..a70e340 100644
 --- a/src/input/source/hidraw/gpd_device/macro_keyboard.rs
 +++ b/src/input/source/hidraw/gpd_device/macro_keyboard.rs
 @@ -1,6 +1,11 @@
@@ -9479,7 +9483,7 @@ index a2ca8230c..a70e34056 100644
  }
  
 diff --git a/src/input/source/hidraw/gpd_device/touchpad_2023.rs b/src/input/source/hidraw/gpd_device/touchpad_2023.rs
-index ee64fa9f7..57c3124af 100644
+index ee64fa9..57c3124 100644
 --- a/src/input/source/hidraw/gpd_device/touchpad_2023.rs
 +++ b/src/input/source/hidraw/gpd_device/touchpad_2023.rs
 @@ -1,6 +1,11 @@
@@ -9543,7 +9547,7 @@ index ee64fa9f7..57c3124af 100644
  }
  
 diff --git a/src/input/source/hidraw/gpd_device/touchpad_2024.rs b/src/input/source/hidraw/gpd_device/touchpad_2024.rs
-index 691a2bb71..ac49e35a3 100644
+index 691a2bb..ac49e35 100644
 --- a/src/input/source/hidraw/gpd_device/touchpad_2024.rs
 +++ b/src/input/source/hidraw/gpd_device/touchpad_2024.rs
 @@ -1,6 +1,11 @@
@@ -9607,7 +9611,7 @@ index 691a2bb71..ac49e35a3 100644
  }
  
 diff --git a/src/input/source/hidraw/horipad_steam.rs b/src/input/source/hidraw/horipad_steam.rs
-index 593ecdfab..4e2668e48 100644
+index 593ecdf..4e2668e 100644
 --- a/src/input/source/hidraw/horipad_steam.rs
 +++ b/src/input/source/hidraw/horipad_steam.rs
 @@ -1,6 +1,11 @@
@@ -9673,7 +9677,7 @@ index 593ecdfab..4e2668e48 100644
  
      fn update_event_filter(&mut self, events: HashSet<Capability>) -> Result<(), InputError> {
 diff --git a/src/input/source/hidraw/legion_go/go1.rs b/src/input/source/hidraw/legion_go/go1.rs
-index 982fa78c3..a275180a2 100644
+index 982fa78..a275180 100644
 --- a/src/input/source/hidraw/legion_go/go1.rs
 +++ b/src/input/source/hidraw/legion_go/go1.rs
 @@ -1,7 +1,8 @@
@@ -9738,7 +9742,7 @@ index 982fa78c3..a275180a2 100644
  
      fn update_event_filter(&mut self, events: HashSet<Capability>) -> Result<(), InputError> {
 diff --git a/src/input/source/hidraw/legion_go/go2.rs b/src/input/source/hidraw/legion_go/go2.rs
-index e2c126b18..ec8b8c540 100644
+index e2c126b..ec8b8c5 100644
 --- a/src/input/source/hidraw/legion_go/go2.rs
 +++ b/src/input/source/hidraw/legion_go/go2.rs
 @@ -1,7 +1,8 @@
@@ -9813,7 +9817,7 @@ index e2c126b18..ec8b8c540 100644
  
      fn update_event_filter(&mut self, events: HashSet<Capability>) -> Result<(), InputError> {
 diff --git a/src/input/source/hidraw/legion_go/touchpad.rs b/src/input/source/hidraw/legion_go/touchpad.rs
-index 3895c7067..eddbf496a 100644
+index 3895c70..eddbf49 100644
 --- a/src/input/source/hidraw/legion_go/touchpad.rs
 +++ b/src/input/source/hidraw/legion_go/touchpad.rs
 @@ -1,7 +1,8 @@
@@ -9877,7 +9881,7 @@ index 3895c7067..eddbf496a 100644
  
      fn update_event_filter(&mut self, events: HashSet<Capability>) -> Result<(), InputError> {
 diff --git a/src/input/source/hidraw/legion_go_s/imu.rs b/src/input/source/hidraw/legion_go_s/imu.rs
-index b4755a484..7b06ef2da 100644
+index b4755a4..7b06ef2 100644
 --- a/src/input/source/hidraw/legion_go_s/imu.rs
 +++ b/src/input/source/hidraw/legion_go_s/imu.rs
 @@ -1,6 +1,11 @@
@@ -9944,7 +9948,7 @@ index b4755a484..7b06ef2da 100644
  }
  
 diff --git a/src/input/source/hidraw/legion_go_s/touchpad.rs b/src/input/source/hidraw/legion_go_s/touchpad.rs
-index 29756414a..d5e5f4cd1 100644
+index 2975641..d5e5f4c 100644
 --- a/src/input/source/hidraw/legion_go_s/touchpad.rs
 +++ b/src/input/source/hidraw/legion_go_s/touchpad.rs
 @@ -1,6 +1,11 @@
@@ -10011,7 +10015,7 @@ index 29756414a..d5e5f4cd1 100644
  }
  
 diff --git a/src/input/source/hidraw/legion_go_s/xinput.rs b/src/input/source/hidraw/legion_go_s/xinput.rs
-index f042bd122..6853948ec 100644
+index f042bd1..6853948 100644
 --- a/src/input/source/hidraw/legion_go_s/xinput.rs
 +++ b/src/input/source/hidraw/legion_go_s/xinput.rs
 @@ -9,6 +9,7 @@ use evdev::{FFEffectData, FFEffectKind, InputEvent};
@@ -10079,7 +10083,7 @@ index f042bd122..6853948ec 100644
  }
  
 diff --git a/src/input/source/hidraw/msi_claw.rs b/src/input/source/hidraw/msi_claw.rs
-index fae6db219..51f5643ec 100644
+index fae6db2..51f5643 100644
 --- a/src/input/source/hidraw/msi_claw.rs
 +++ b/src/input/source/hidraw/msi_claw.rs
 @@ -9,6 +9,7 @@ use evdev::{FFEffectData, FFEffectKind, InputEvent};
@@ -10144,7 +10148,7 @@ index fae6db219..51f5643ec 100644
  
      fn update_event_filter(&mut self, events: HashSet<Capability>) -> Result<(), InputError> {
 diff --git a/src/input/source/hidraw/opineo_touchpad.rs b/src/input/source/hidraw/opineo_touchpad.rs
-index d21a95a7c..6269e0c4e 100644
+index d21a95a..6269e0c 100644
 --- a/src/input/source/hidraw/opineo_touchpad.rs
 +++ b/src/input/source/hidraw/opineo_touchpad.rs
 @@ -1,6 +1,11 @@
@@ -10213,7 +10217,7 @@ index d21a95a7c..6269e0c4e 100644
  
      fn update_event_filter(&mut self, events: HashSet<Capability>) -> Result<(), InputError> {
 diff --git a/src/input/source/hidraw/oxp_hid.rs b/src/input/source/hidraw/oxp_hid.rs
-index d561b0109..9edd9946e 100644
+index d561b01..9edd994 100644
 --- a/src/input/source/hidraw/oxp_hid.rs
 +++ b/src/input/source/hidraw/oxp_hid.rs
 @@ -1,6 +1,11 @@
@@ -10277,7 +10281,7 @@ index d561b0109..9edd9946e 100644
  
      fn update_event_filter(&mut self, events: HashSet<Capability>) -> Result<(), InputError> {
 diff --git a/src/input/source/hidraw/steam_deck.rs b/src/input/source/hidraw/steam_deck.rs
-index 74900f6ef..2f113270c 100644
+index 74900f6..2f11327 100644
 --- a/src/input/source/hidraw/steam_deck.rs
 +++ b/src/input/source/hidraw/steam_deck.rs
 @@ -10,6 +10,7 @@ use std::{
@@ -10346,7 +10350,7 @@ index 74900f6ef..2f113270c 100644
  }
  
 diff --git a/src/input/source/hidraw/ultimate_2.rs b/src/input/source/hidraw/ultimate_2.rs
-index c2832da7f..833556b06 100644
+index c2832da..833556b 100644
 --- a/src/input/source/hidraw/ultimate_2.rs
 +++ b/src/input/source/hidraw/ultimate_2.rs
 @@ -9,6 +9,7 @@ use evdev::{FFEffectData, FFEffectKind};
@@ -10414,7 +10418,7 @@ index c2832da7f..833556b06 100644
  }
  
 diff --git a/src/input/source/hidraw/xpad_uhid.rs b/src/input/source/hidraw/xpad_uhid.rs
-index eedc19865..d54e103fd 100644
+index cf0e5fa..cfbdd98 100644
 --- a/src/input/source/hidraw/xpad_uhid.rs
 +++ b/src/input/source/hidraw/xpad_uhid.rs
 @@ -9,6 +9,7 @@ use evdev::{FFEffectData, FFEffectKind};
@@ -10482,7 +10486,7 @@ index eedc19865..d54e103fd 100644
  }
  
 diff --git a/src/input/source/iio.rs b/src/input/source/iio.rs
-index fae452f38..8e35c25a7 100644
+index fae452f..8e35c25 100644
 --- a/src/input/source/iio.rs
 +++ b/src/input/source/iio.rs
 @@ -8,6 +8,7 @@ use glob_match::glob_match;
@@ -10524,7 +10528,7 @@ index fae452f38..8e35c25a7 100644
                      composite_device,
                      device,
 diff --git a/src/input/source/iio/accel_gyro_3d.rs b/src/input/source/iio/accel_gyro_3d.rs
-index 53af26eef..e56469290 100644
+index 9d573e5..ccd3877 100644
 --- a/src/input/source/iio/accel_gyro_3d.rs
 +++ b/src/input/source/iio/accel_gyro_3d.rs
 @@ -1,7 +1,12 @@
@@ -10586,16 +10590,16 @@ index 53af26eef..e56469290 100644
  
      /// Returns the possible input events this device is capable of emitting
      fn get_capabilities(&self) -> Result<Vec<Capability>, InputError> {
--        Ok(CAPABILITIES.into())
+-        Ok(capabilities_from_events(&self.driver.supported_events()))
 +        Ok(exposed_capabilities(
-+            CAPABILITIES.into(),
++            capabilities_from_events(&self.driver.supported_events()),
 +            &self.capability_map,
 +        ))
      }
  
      fn update_event_filter(&mut self, events: HashSet<Capability>) -> Result<(), InputError> {
 diff --git a/src/input/source/iio/bmi_imu.rs b/src/input/source/iio/bmi_imu.rs
-index 3456115b8..6682a8e2b 100644
+index f4b2637..192d110 100644
 --- a/src/input/source/iio/bmi_imu.rs
 +++ b/src/input/source/iio/bmi_imu.rs
 @@ -1,7 +1,12 @@
@@ -10612,7 +10616,7 @@ index 3456115b8..6682a8e2b 100644
      drivers::iio_imu::{driver::Driver, info::TriggerStrategy},
      input::{
          capability::Capability,
-@@ -17,6 +22,7 @@ use super::common::{
+@@ -18,6 +23,7 @@ use super::common::{
  
  pub struct BmiImu {
      driver: Driver,
@@ -10620,7 +10624,7 @@ index 3456115b8..6682a8e2b 100644
  }
  
  impl BmiImu {
-@@ -25,6 +31,7 @@ impl BmiImu {
+@@ -26,6 +32,7 @@ impl BmiImu {
      pub fn new(
          device_info: UdevDevice,
          config: Option<config::SourceDevice>,
@@ -10628,7 +10632,7 @@ index 3456115b8..6682a8e2b 100644
      ) -> Result<Self, Box<dyn Error + Send + Sync>> {
          let mount_matrix = mount_matrix_from_config(config.as_ref());
          let sample_rate = sample_rate_from_config(config.as_ref());
-@@ -40,20 +47,33 @@ impl BmiImu {
+@@ -42,20 +49,33 @@ impl BmiImu {
              TriggerStrategy::Hrtimer(trigger_name),
          )?;
  
@@ -10657,16 +10661,16 @@ index 3456115b8..6682a8e2b 100644
  
      /// Returns the possible input events this device is capable of emitting
      fn get_capabilities(&self) -> Result<Vec<Capability>, InputError> {
--        Ok(CAPABILITIES.into())
+-        Ok(capabilities_from_events(&self.driver.supported_events()))
 +        Ok(exposed_capabilities(
-+            CAPABILITIES.into(),
++            capabilities_from_events(&self.driver.supported_events()),
 +            &self.capability_map,
 +        ))
      }
  
      fn update_event_filter(&mut self, events: HashSet<Capability>) -> Result<(), InputError> {
 diff --git a/src/input/source/tty.rs b/src/input/source/tty.rs
-index cf9fd9165..9f4810199 100644
+index cf9fd91..9f48101 100644
 --- a/src/input/source/tty.rs
 +++ b/src/input/source/tty.rs
 @@ -5,6 +5,7 @@ pub mod oxp_serial;
@@ -10710,7 +10714,7 @@ index cf9fd9165..9f4810199 100644
                      composite_device,
                      device,
 diff --git a/src/input/source/tty/oxp_serial/onexfly.rs b/src/input/source/tty/oxp_serial/onexfly.rs
-index 44134eda3..98513e876 100644
+index 44134ed..98513e8 100644
 --- a/src/input/source/tty/oxp_serial/onexfly.rs
 +++ b/src/input/source/tty/oxp_serial/onexfly.rs
 @@ -1,6 +1,11 @@
@@ -10771,7 +10775,7 @@ index 44134eda3..98513e876 100644
  
      fn update_event_filter(&mut self, events: HashSet<Capability>) -> Result<(), InputError> {
 diff --git a/src/input/source/tty/oxp_serial/x1.rs b/src/input/source/tty/oxp_serial/x1.rs
-index 031dd0460..41cd6b242 100644
+index 031dd04..41cd6b2 100644
 --- a/src/input/source/tty/oxp_serial/x1.rs
 +++ b/src/input/source/tty/oxp_serial/x1.rs
 @@ -1,6 +1,11 @@

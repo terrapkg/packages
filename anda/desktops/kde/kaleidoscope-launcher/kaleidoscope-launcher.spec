@@ -1,5 +1,5 @@
 Name:           kaleidoscope-launcher
-Version:        2
+Version:        2.1
 Release:        1%{?dist}
 Summary:        Control-center popup for KDE Plasma 6 with search, themes, quick controls and a system monitor
 License:        MIT

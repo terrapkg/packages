@@ -3,7 +3,7 @@
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 %global ver 2.0.0.0
 
-%global appid io.github.leksah.Leksah
+%global appid org.leksah.Leksah
 %global appstream_component desktop-application
 
 %global cabal_targets leksah:exes
@@ -13,7 +13,7 @@
 
 Name:           leksah
 Version:        %{ver}^%{commit_date}git.%{shortcommit}
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Haskell IDE written in Haskell
 SourceLicense:  Apache-2.0
 License:        %{sourcelicense} AND BSD-2-Clause AND BSD-3-Clause AND (BSD-3-Clause AND MIT AND ISC) AND ISC AND LGPL-2.1-only AND LicenseRef-LGPL AND LicenseRef-PublicDomain AND MIT
@@ -99,13 +99,15 @@ install -d %{buildroot}%{_datadir}/%{name}
 cp -r cm6 monaco xterm fonts pics %{buildroot}%{_datadir}/%{name}/
 rm -rf %{buildroot}%{_datadir}/%{name}/{cm6,monaco}/{src,package.json,.gitignore}
 
-%desktop_file_install linux/applications/%{name}.desktop
+# the GTK app id is org.leksah.Leksah, the desktop file has to match it or Wayland shells can't find the icon
+cp linux/applications/%{name}.desktop %{appid}.desktop
+%desktop_file_install %{appid}.desktop
 install -Dpm644 linux/applications/%{name}.xml %{buildroot}%{_datadir}/mime/packages/%{name}.xml
 install -Dpm644 linux/icons/hicolor/48x48/apps/%{name}.png %{buildroot}%{_hicolordir}/48x48/apps/%{name}.png
 %terra_appstream -o %{S:1}
 
 %check -a
-%desktop_file_validate %{buildroot}%{_appsdir}/%{name}.desktop
+%desktop_file_validate %{buildroot}%{_appsdir}/%{appid}.desktop
 
 %files
 %license LICENSE leksah/LICENSE LICENSE.dependencies
@@ -114,7 +116,7 @@ install -Dpm644 linux/icons/hicolor/48x48/apps/%{name}.png %{buildroot}%{_hicolo
 %{_bindir}/%{name}-cmd
 %{_bindir}/%{name}-warp
 %{_datadir}/%{name}/
-%{_appsdir}/%{name}.desktop
+%{_appsdir}/%{appid}.desktop
 %{_datadir}/mime/packages/%{name}.xml
 %{_hicolordir}/48x48/apps/%{name}.png
 %{_metainfodir}/%{appid}.metainfo.xml

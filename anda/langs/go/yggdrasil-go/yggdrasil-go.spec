@@ -6,6 +6,8 @@ Version:            0.5.15
 
 %gometa -f
 
+%global gomodulesmode GO111MODULE=on
+
 Name:           yggdrasil-go
 Release:        1%{?dist}
 Summary:        An experiment in scalable routing as an encrypted IPv6 overlay network
@@ -31,7 +33,7 @@ use of a global spanning tree to form a scalable IPv6 encrypted mesh network.
 %gopkg
 
 %prep
-%goprep_online -A
+%goprep -A
 
 %build
 %global currentgoldflags %{?currentgoldflags} -X github.com/yggdrasil-network/yggdrasil-go/src/version.buildName=yggdrasil

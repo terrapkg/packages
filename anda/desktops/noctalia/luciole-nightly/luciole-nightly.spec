@@ -1,11 +1,11 @@
 %global appid dev.noctalia.luciole
 
-%global ver 1.1.0
+%global ver 1.2.0
 
-%global commit          ff27a2d0248b1b474791384b8a2d045b66bad8ac
+%global commit          9c8aa0ae7a7645de79ed00b41c69b125897adf28
 %global shortcommit     %(c=%{commit}; echo ${c:0:7})
 %global buildrevision   %(c=%{commit}; echo ${c:0:9})
-%global commitdate      20261209
+%global commitdate      20261219
 
 Name:   	luciole-nightly
 Version:	%{ver}^%{commitdate}git.%{shortcommit}

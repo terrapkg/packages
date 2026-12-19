@@ -1,5 +1,5 @@
 project pkg {
     rpm {
-        spec = "falcond.spec"
+      spec = "falcond.spec"
     }
 }
