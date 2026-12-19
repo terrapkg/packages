@@ -1,7 +1,7 @@
 %global appid org.waywallen.waywallen
 
 Name:           waywallen
-Version:        0.7.1
+Version:        0.7.2
 Release:        1%{?dist}
 License:        MIT
 Summary:        Wallpaper Manager for Linux
