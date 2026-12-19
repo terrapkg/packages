@@ -31,7 +31,7 @@ BuildRequires:  pkgconfig(xkbcommon)
 BuildRequires:  cef-devel
 BuildRequires:  quickjs-ng-devel
 BuildRequires:  waywallen-devel
-BuildRequires:  waywallen-libs
+BuildRequires:  waywallen-bridge
 BuildRequires:  glslang
 
 Requires:       cef
@@ -45,6 +45,8 @@ Packager:       L1oly <lid2011@ukr.net>
 Summary:         %{waywallen_plugin_summary}
 Requires:        %{name}%{?_isa} = %{evr}
 Requires:        waywallen
+Requires:        waywallen-bridge
+Requires:        waywallen-web-helper
 Supplements:     (%{name} and waywallen)
 %description -n  waywallen-%{name}
 %{waywallen_plugin_summary}.

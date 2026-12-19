@@ -1,0 +1,94 @@
+diff --git a/src/motion/properties.cppm b/src/motion/properties.cppm
+index 6e48936..d90f40e 100644
+--- a/src/motion/properties.cppm
++++ b/src/motion/properties.cppm
+@@ -5,7 +5,7 @@ using namespace rstd::prelude;
+ using rstd::rc::Rc;
+ 
+ export namespace vui {
+-enum class [[pmacro::derive("rstd::PartialEq", "rstd::Eq", "rstd::Hash")]] PresentationProperty {
++enum class PresentationProperty {
+     Transform,
+     Opacity,
+     Width,
+@@ -24,9 +24,10 @@ enum class TakeoverPolicy { PreserveCurrent,
+                             RejectOccupied };
+ enum class LeaseEndPolicy { CommitCurrent,
+                             RestoreBase };
+-struct [[pmacro::derive("rstd::PartialEq", "rstd::Eq", "rstd::Hash")]] PropertyKey {
++struct PropertyKey {
+     UiId target;
+     PresentationProperty property;
++    friend auto operator==(const PropertyKey &, const PropertyKey &) -> bool = default;
+ };
+ struct PropertyWrite {
+     PropertyKey key;
+@@ -128,3 +129,31 @@ class PresentationLease {
+     }
+ };
+ } // namespace vui
++
++export namespace rstd {
++template <>
++struct Impl<cmp::PartialEq<vui::PresentationProperty>, vui::PresentationProperty>
++    : cmp::PartialEqFromOperator<vui::PresentationProperty> {};
++template <>
++struct Impl<cmp::Eq, vui::PresentationProperty> {};
++template <>
++struct Impl<hash::Hash, vui::PresentationProperty> : ImplBase<vui::PresentationProperty> {
++    template <Impled<hash::Hasher> H>
++    void hash(H &state) const noexcept {
++        hash::hash_into(static_cast<rstd::uint32_t>(this->self()), state);
++    }
++};
++template <>
++struct Impl<cmp::PartialEq<vui::PropertyKey>, vui::PropertyKey> : cmp::PartialEqFromOperator<vui::PropertyKey> {};
++template <>
++struct Impl<cmp::Eq, vui::PropertyKey> {};
++template <>
++struct Impl<hash::Hash, vui::PropertyKey> : ImplBase<vui::PropertyKey> {
++    template <Impled<hash::Hasher> H>
++    void hash(H &state) const noexcept {
++        const auto &k = this->self();
++        hash::hash_into(k.target, state);
++        hash::hash_into(k.property, state);
++    }
++};
++} // namespace rstd
+diff --git a/src/types.cppm b/src/types.cppm
+index 666e072..180f70b 100644
+--- a/src/types.cppm
++++ b/src/types.cppm
+@@ -205,9 +205,10 @@ struct UiTag;
+ struct RenderTag;
+ using UiId = Identity<UiTag>;
+ using RenderId = Identity<RenderTag>;
+-struct [[pmacro::derive("rstd::PartialEq", "rstd::Eq", "rstd::Hash")]] UiRelation {
++struct UiRelation {
+     UiId parent, child;
+     Serial generation {};
++    friend auto operator==(const UiRelation &, const UiRelation &) -> bool = default;
+ };
+ 
+ inline auto new_session() -> Serial {
+@@ -218,3 +219,20 @@ inline auto new_session() -> Serial {
+     return result;
+ }
+ } // namespace vui
++
++export namespace rstd {
++template <>
++struct Impl<cmp::PartialEq<vui::UiRelation>, vui::UiRelation> : cmp::PartialEqFromOperator<vui::UiRelation> {};
++template <>
++struct Impl<cmp::Eq, vui::UiRelation> {};
++template <>
++struct Impl<hash::Hash, vui::UiRelation> : ImplBase<vui::UiRelation> {
++    template <Impled<hash::Hasher> H>
++    void hash(H &state) const noexcept {
++        const auto &r = this->self();
++        hash::hash_into(r.parent, state);
++        hash::hash_into(r.child, state);
++        hash::hash_into(r.generation, state);
++    }
++};
++} // namespace rstd
