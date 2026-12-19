@@ -1,7 +1,7 @@
 diff --git a/src/derive.cppm b/src/derive.cppm
 --- a/src/derive.cppm
 +++ b/src/derive.cppm
-@@ -13,1 +13,22 @@
+@@ -13,1 +13,18 @@
 -using namespace rstd::literals;
 +using namespace rstd::literals;
 +
