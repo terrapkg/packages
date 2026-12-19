@@ -34,7 +34,7 @@ diff --git a/src/derive.cppm b/src/derive.cppm
 +    requires (! __is_same(decltype(rstd_error_definition(static_cast<T*>(nullptr))),
 +                          no_error_definition));
 +};
-@@ -649,9 +669,15 @@
+@@ -649,10 +669,16 @@
 -concept DerivedDisplay = (! mtp::trait_default_tag<T>) &&
 -                         requires { rstd_display_definition(static_cast<T*>(nullptr)); };
 +concept DerivedDisplay = (! mtp::trait_default_tag<T>) && requires {
