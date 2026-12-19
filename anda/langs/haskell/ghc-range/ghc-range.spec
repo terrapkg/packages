@@ -8,7 +8,7 @@
 %bcond tests 1
 
 Name:           ghc-%{pkg_name}
-Version:        1.0.0.0
+Version:        1.0.1.0
 Release:        1%{?dist}
 Summary:        An efficient and versatile range library
 
