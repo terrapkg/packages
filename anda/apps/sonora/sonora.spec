@@ -38,5 +38,5 @@ install -Dm644 assets/linux/sonora.svg                  %{buildroot}%{_scalablei
 %{_appsdir}/sonora.desktop
 
 %changelog
-* Thu Dec 17 2026 Owen Zimmerman <owen@fyralabs.com> - 3.1.0-1
+* Thu Dec 17 2026 Owen Zimmerman <owen@fyralabs.com> - 0.54.0-1
 - Initial commit
