@@ -142,9 +142,7 @@ Requires:        %{name}%{?_isa} = %{evr}
 mkdir -p %{_builddir}/pkgconfig
 ln -sf %{_libdir}/pkgconfig/lua.pc %{_builddir}/pkgconfig/lua5.5.pc
 lito fetch --all-features
-for d in "$HOME"/.local/share/lito/registry/tree/vui-0.1.3-*/; do
-    patch -d "$d" -p1 < %{SOURCE1}
-done
+patch -d . < %{SOURCE1}
 
 %build
 export PATH=/usr/lib64/llvm22/bin:$PATH
