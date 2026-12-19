@@ -11,7 +11,7 @@ Version:        1.2.0
 %forgemeta -a
 
 Name:           mission-center
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        Monitor your CPU, Memory, Disk, Network and GPU usage
 SourceLicense:  GPL-3.0-or-later
 License:        %{sourcelicense} AND (Apache-2.0 OR MIT) AND MIT AND Apache-2.0 AND BSL-1.0 AND (MIT OR Apache-2.0 OR LGPL-2.1-or-later) AND (Unlicense OR MIT)
@@ -97,7 +97,7 @@ fi
 %{_bindir}/missioncenter
 
 %changelog
-* Sat Dec 12 2026 Owen-sz <owen@fyralabs.com> - 1.2.0-3
+* Sat Dec 12 2026 Owen Zimmerman <owen@fyralabs.com> - 1.2.0-3
 - Switch to submodule sources
 
 * Thu Jul 30 2026 Owen Zimmerman <owen@fyralabs.com> - 1.2.0-1
