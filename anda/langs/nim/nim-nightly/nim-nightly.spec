@@ -1,5 +1,5 @@
 %global csrc_commit 561b417c65791cd8356b5f73620914ceff845d10
-%global commit 5a858ce8bd3780945b323e4703d271fd5ef95855
+%global commit 4a5afa61fd7881caf62115ec08be633fcb71c973
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 %global ver 2.4.5
 %global commit_date 20261219
