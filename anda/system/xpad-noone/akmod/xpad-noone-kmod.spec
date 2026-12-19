@@ -1,6 +1,6 @@
-%global commit da247eb378287b435fa2963bfaee634bda96caac
+%global commit 1b76b2a430279b35cffe6689fe4cd92492f04fb1
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global commitdate 20260627
+%global commitdate 20261219
 %global ver 1.0
 %global modulename xpad-noone
 %global debug_package %{nil}
