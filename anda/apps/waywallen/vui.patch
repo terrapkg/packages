@@ -1,6 +1,62 @@
+diff --git a/src/types.cppm b/src/types.cppm
 --- a/src/types.cppm
 +++ b/src/types.cppm
-@@ -206,15 +206,33 @@
+@@ -183,38 +183,72 @@
+ };
++struct UiTag;
++struct RenderTag;
+ } // namespace vui
+ 
+ export namespace rstd {
+-template <class Tag>
+-struct Impl<cmp::PartialEq<vui::Identity<Tag>>, vui::Identity<Tag>> : cmp::PartialEqFromOperator<vui::Identity<Tag>> {};
+-template <class Tag>
+-struct Impl<cmp::Eq, vui::Identity<Tag>> {};
+-template <class Tag>
+-struct Impl<hash::Hash, vui::Identity<Tag>> : ImplBase<vui::Identity<Tag>> {
+-    template <Impled<hash::Hasher> H>
+-    void hash(H &state) const noexcept {
+-        const auto &id = this->self();
+-        hash::hash_into(id.session, state);
+-        hash::hash_into(id.slot, state);
+-        hash::hash_into(id.generation, state);
+-    }
+-};
++template <>
++struct Impl<cmp::PartialEq<vui::Identity<vui::UiTag>>, vui::Identity<vui::UiTag>>
++    : cmp::PartialEqFromOperator<vui::Identity<vui::UiTag>> {};
++template <>
++struct Impl<cmp::Eq, vui::Identity<vui::UiTag>> {};
++template <>
++struct Impl<hash::Hash, vui::Identity<vui::UiTag>> : ImplBase<vui::Identity<vui::UiTag>> {
++    template <Impled<hash::Hasher> H>
++    void hash(H &state) const noexcept {
++        const auto &id = this->self();
++        hash::hash_into(id.session, state);
++        hash::hash_into(id.slot, state);
++        hash::hash_into(id.generation, state);
++    }
++};
++template <>
++struct Impl<cmp::PartialEq<vui::Identity<vui::RenderTag>>, vui::Identity<vui::RenderTag>>
++    : cmp::PartialEqFromOperator<vui::Identity<vui::RenderTag>> {};
++template <>
++struct Impl<cmp::Eq, vui::Identity<vui::RenderTag>> {};
++template <>
++struct Impl<hash::Hash, vui::Identity<vui::RenderTag>> : ImplBase<vui::Identity<vui::RenderTag>> {
++    template <Impled<hash::Hasher> H>
++    void hash(H &state) const noexcept {
++        const auto &id = this->self();
++        hash::hash_into(id.session, state);
++        hash::hash_into(id.slot, state);
++        hash::hash_into(id.generation, state);
++    }
++};
+ } // namespace rstd
+ 
+ export namespace vui {
+-struct UiTag;
+-struct RenderTag;
  using UiId = Identity<UiTag>;
  using RenderId = Identity<RenderTag>;
 -struct [[pmacro::derive("rstd::PartialEq", "rstd::Eq", "rstd::Hash")]] UiRelation {
