@@ -1,10 +1,12 @@
 %global goipath         github.com/v2fly/v2ray-core
-Version:                5.56.0
+Version:                5.57.2
 
 %global golicenses      LICENSE
-%global godocs          README.md SECURITY.md 
+%global godocs          README.md SECURITY.md
 
 %gometa -f
+
+%global gomodulesmode GO111MODULE=on
 
 Name:           v2ray
 Release:        1%{?dist}
@@ -25,7 +27,7 @@ BuildRequires:  go go-rpm-macros go-srpm-macros anda-srpm-macros
 %gopkg
 
 %prep
-%goprep_online -A
+%goprep -A
 
 
 %build

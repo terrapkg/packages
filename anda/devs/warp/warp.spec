@@ -4,7 +4,7 @@
 
 Name:           warp
 Version:        0.2026.06.03.09.49
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Warp is an agentic development environment, born out of the terminal
 URL:            https://warp.dev/
 Source0:        https://github.com/warpdotdev/warp/archive/refs/tags/v%{version}.dev_00.tar.gz

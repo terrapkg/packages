@@ -1,5 +1,5 @@
-%global commit 8c49aa29fa476271da4aa47c7e5c07c0ada6767f
-%global commit_date 20261105
+%global commit 0042bc493d71c86f15c502c3cf34a1e2bab62842
+%global commit_date 20261216
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 
 Name:			rpi-utils
@@ -24,6 +24,8 @@ Requires:       %{name}-piolib = %{evr}
 Requires:       %{name}-raspinfo = %{evr}
 Requires:       %{name}-rpieepromab = %{evr}
 Requires:       %{name}-rpi-gpu-usage = %{evr}
+Requires:       %{name}-rpi-manufacture-info = %{evr}
+Requires:       %{name}-rpi-pmic = %{evr}
 Requires:       %{name}-rpifwcrypto = %{evr}
 Requires:       %{name}-splashasm = %{evr}
 Requires:       %{name}-vcgencmd = %{evr}
@@ -97,6 +99,7 @@ Requires:       %{name}-pinctrl = %{evr}
 
 %package        piolib
 Summary:        A library for accessing the Pi 5's PIO hardware
+Provides:       piolib-devel = %{evr}
 %description    piolib
 %{summary}.
 
@@ -143,6 +146,18 @@ A simple tool for showing the per-process usage of the V3D GPU on Raspberry Pi 4
 It works by parsing the /proc/*/fdinfo/* information to find the processes that have drm stats information.
 
 %pkg_completion -Bn %name-rpi-gpu-usage rpi-gpu-usage
+
+%package        rpi-manufacture-info
+Summary:        Displays the Raspberry Pi manufacturing information
+%description    rpi-manufacture-info
+Displays the manufacturing information provisioned in
+the OTP of BCM2711 (Raspberry Pi 4 family) and BCM2712
+(Raspberry Pi 5 family) devices during production.
+
+%package        rpi-pmic
+Summary:        Tool to report PMIC events on Raspberry Pi 5 family devices
+%description    rpi-pmic
+Tool to report PMIC events on Raspberry Pi 5 family devices.
 
 %package        splashasm
 Summary:        A toy language and binary format for describing SPI & I2C dumps
@@ -245,24 +260,8 @@ Summary:        A tool to get VideoCore 'assert' or 'msg' logs with optional -f 
 %files piolib
 %doc piolib/README.md
 %license LICENCE
-%{_bindir}/apitest
-%{_bindir}/blockingtest
-%{_bindir}/dpi_csync
-%{_bindir}/irqhog
-%{_bindir}/irqtest
-%{_bindir}/irqtest2
-%{_bindir}/piopwm
-%{_bindir}/pioseq
-%{_bindir}/piotest
-%{_bindir}/piows2812
-%{_bindir}/rxsource
-%{_bindir}/txcount
-%{_bindir}/txsink
-%{_bindir}/quadenc
-%{_bindir}/rp1sm
-%{_bindir}/blink
-%{_bindir}/mirror
 %{_libdir}/libpio.so.0
+%{_pkgconfigdir}/libpio.pc
 
 %files piolib-devel
 %{_libdir}/libpio.so
@@ -299,6 +298,16 @@ Summary:        A tool to get VideoCore 'assert' or 'msg' logs with optional -f 
 %doc rpi-gpu-usage/README.md
 %license LICENCE
 
+%files rpi-manufacture-info
+%{_bindir}/rpi-manufacture-info
+%doc rpi-manufacture-info/README.md
+%license LICENCE
+
+%files rpi-pmic
+%{_bindir}/rpi-pmic
+%doc rpi-pmic/README.md
+%license LICENCE
+
 %files splashasm
 %license LICENCE
 %doc splashasm/README.md
@@ -324,11 +333,14 @@ Summary:        A tool to get VideoCore 'assert' or 'msg' logs with optional -f 
 %{_mandir}/man7/raspirev.7.gz
 
 %changelog
+* Fri Nov 13 2026 Owen Zimmerman <owen@fyralabs.com>
+- Add new rpi-manufacture-info subpackages
+
 * Thu May 14 2026 Owen Zimmerman <owen@fyralabs.com>
 - Add new subpackages, tidy up
 
 * Tue Jan 13 2026 Owen Zimmerman <owen@fyralabs.com>
-- Seperate needed files into -devel packages, add more packages/files, install all files.
+- Separate needed files into -devel packages, add more packages/files, install all files.
 
 * Mon May 19 2025 Owen Zimmerman <owen@fyralabs.com>
 - Build shared libraries

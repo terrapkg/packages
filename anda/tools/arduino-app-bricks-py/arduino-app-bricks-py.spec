@@ -1,7 +1,7 @@
 %global pypi_name app-bricks-py
 %global _desc The code of the Arduino App Lab Bricks
 
-%global ver bricks/0.13.2
+%global ver bricks/0.14.1
 %global sanitized_ver %(echo %{ver} | sed 's|bricks/||')
 
 Name:			%{pypi_name}
@@ -41,7 +41,7 @@ Summary:        %{summary}
 %{?python_provide:%python_provide python3-%{pypi_name}}
 
 %description -n python3-%{pypi_name}
-Python libaries for Arduino App Lab Bricks
+Python libraries for Arduino App Lab Bricks
 
 %prep
 %autosetup -C

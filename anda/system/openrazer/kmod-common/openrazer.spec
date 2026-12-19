@@ -1,5 +1,5 @@
 Name:           openrazer
-Version:        3.12.4
+Version:        3.12.5
 Release:        2%{?dist}
 Summary:        Open source driver and user-space daemon for managing Razer devices
 License:        GPL-2.0-or-later

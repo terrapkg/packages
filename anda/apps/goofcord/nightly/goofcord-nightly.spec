@@ -1,7 +1,7 @@
-%global commit a031d8f2c8ba1c96b902abc7bfb6eb9d3151588e
+%global commit 88b7b2fe29807e07405e8960e393096bc231d514
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global commit_date 20261028
-%global ver 2.3.1^
+%global commit_date 20261213
+%global ver 2.3.2^
 %global base_name goofcord
 %global git_name GoofCord
 %global appid io.github.milkshiift.GoofCord

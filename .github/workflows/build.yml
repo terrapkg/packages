@@ -26,6 +26,7 @@ jobs:
   manifest:
     outputs:
       build_matrix: ${{ steps.parsing.outputs.build_matrix }}
+      group_units: ${{ steps.parsing.outputs.group_units }}
     runs-on: arc-runner-set
     container:
       image: ghcr.io/terrapkg/builder:frawhide
@@ -42,26 +43,45 @@ jobs:
           git config user.email "raboneko@fyralabs.com"
       - name: Parse Input
         id: parsing
+        shell: bash
         run: |
+          set -eo pipefail
           for pkg in ${{ inputs.packages }}; do
             touch anda/$pkg/.build
           done
           git add --all
           git commit -a -m "tmp"
-          b=$(anda ci | sed -E 's@^build_matrix=@@')
-          if [ "${{ inputs.architecture }}" != "" ]; then
-            # e.g.: [ unique_by(.pkg)[] | (.arch="x86_64", .arch="aarch64") ]
-            filter=`echo -n "${{ inputs.architecture }}" | tr '[:space:]' '\n' | sed -E '/^$/d; s@^.+$@.arch="\0"@' | tr '\n' ', '`
-            b=`echo $b | jq -c '[unique_by(.pkg)[] | ('"$filter"')]'`
-          elif [ "${{ inputs.custom_builder }}" != "" ]; then
-            b=`echo $b | jq -c 'unique_by(.pkg)'`
+
+          ci_flags=()
+          for arch in ${{ inputs.architecture }}; do
+            ci_flags+=(--arch "$arch")
+          done
+          if [[ ${#ci_flags[@]} == 0 && -n "${{ inputs.custom_builder }}" ]]; then
+            ci_flags+=(--unique-packages)
           fi
-          echo "build_matrix=$b" >> $GITHUB_OUTPUT
+
+          # groups ignore the arch and builder overrides so they always publish every arch together
+          anda ci | sed -n 's/^build_units=//p' | jq -r -f .github/scripts/split-build-units.jq | grep '^group_units=' >> "$GITHUB_OUTPUT"
+          anda ci "${ci_flags[@]}" | sed -n 's/^build_units=//p' | jq -r -f .github/scripts/split-build-units.jq | grep '^build_matrix=' >> "$GITHUB_OUTPUT"
 
   build:
     needs: manifest
+    if: needs.manifest.outputs.build_matrix != '[]'
     uses: ./.github/workflows/json-build.yml
     secrets: inherit
     with:
       packages: ${{ needs.manifest.outputs.build_matrix }}
       custom_builder: ${{ inputs.custom_builder }}
+
+  group:
+    needs: manifest
+    if: needs.manifest.outputs.group_units != '[]'
+    strategy:
+      matrix:
+        unit: ${{ fromJson(needs.manifest.outputs.group_units) }}
+      fail-fast: false
+    uses: ./.github/workflows/group-build.yml
+    secrets: inherit
+    with:
+      group: ${{ matrix.unit.group }}
+      packages: ${{ toJson(matrix.unit.packages) }}

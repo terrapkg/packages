@@ -1,6 +1,6 @@
 Name:           logitech-trueforce
-Version:        0.42.6
-Release:        1%{?dist}
+Version:        0.43.6
+Release:        2%{?dist}
 Summary:        kernel driver for Logitech racing wheels (RS50, G PRO, G923)
 License:        GPL-2.0-only
 URL:            https://github.com/mescon/logitech-trueforce-linux-driver

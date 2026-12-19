@@ -1,7 +1,7 @@
-%global commit 982cbcb019ae4d2bee5ae69385223409ee555c88
+%global commit 36a2a87d9d3604a8ee61f50d846cdb72d96c9f7a
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global commitdate 20260314
-%global relver 0.5.7-ogc1
+%global commitdate 20261208
+%global relver 0.5.8-ogc1
 %global ver %(echo %{relver} | sed 's/-/~/g')
 %define buildforkernels akmod
 %global debug_package %{nil}
@@ -9,8 +9,8 @@
 
 Name:           %{modulename}-nightly-kmod
 Version:        %{ver}^%{commitdate}git.%{shortcommit}
-Release:        6%{?dist}
-%if 0%{?fedora} <= 46 || 0%{?rhel} <= 10
+Release:        2%{?dist}
+%if 0%{?fedora} <= 46 || (%{defined rhel} && 0%{?rhel} <= 10)
 Epoch:          2
 %endif
 Summary:        Linux kernel driver for Xbox One and Xbox Series X|S accessories
@@ -27,9 +27,6 @@ Conflicts:      %{modulename}-kmod
 Conflicts:      dkms-xone-nightly
 Conflicts:      xone-kmod
 Provides:       %{modulename}-nightly-kmod
-%if 0%{?fedora} <= 43 || 0%{?rhel} <= 10
-Obsoletes:      %{name} < %{?epoch:%{epoch}:}3.0^20250419git.c682b0c
-%endif
 Packager:       Kyle Gospodnetich <me@kylegospodneti.ch>
 
 %{expand:%(kmodtool --target %{_target_cpu} --repo terrapkg.com --kmodname %{name} %{?buildforkernels:--%{buildforkernels}} %{?kernels:--for-kernels "%{?kernels}"} 2>/dev/null) }

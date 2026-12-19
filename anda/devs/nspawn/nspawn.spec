@@ -1,5 +1,5 @@
 Name:           nspawn
-Version:        2.4.0
+Version:        3.4.0
 Release:        1%{?dist}
 Summary:        Docker-like management of systemd-nspawn machines
 

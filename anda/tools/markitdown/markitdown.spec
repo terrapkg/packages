@@ -11,8 +11,8 @@ the best option for high-fidelity document conversions for human consumption.
 }
 
 Name:			python-%{pypi_name}
-Version:		0.1.9
-Release:		1%{?dist}
+Version:		0.1.10
+Release:		2%{?dist}
 Summary:		Python tool for converting files to Markdown
 License:		MIT
 URL:			https://github.com/microsoft/markitdown
@@ -35,8 +35,12 @@ Packager:	    Its-J <jonah@fyralabs.com>
 
 %package -n     python3-%{pypi_name}
 Summary:        %{summary}
-Requires: python3-magika
-Requires: python3-markdownify
+Recommends:     python3-%{pypi_name}+pdf = %{evr}
+Recommends:     python3-%{pypi_name}+docx = %{evr}
+Recommends:     python3-%{pypi_name}+pptx = %{evr}
+Recommends:     python3-%{pypi_name}+xlsx = %{evr}
+Recommends:     python3-%{pypi_name}+xls = %{evr}
+Recommends:     python3-%{pypi_name}+outlook = %{evr}
 %{?python_provide:%python_provide python3-%{pypi_name}}
 
 %description -n python3-%{pypi_name}
@@ -65,74 +69,47 @@ Requires:   python3-%{pypi_name} = %{evr}
 
 %prep
 %autosetup -n markitdown-%{version}
+sed -i 's/<3\.15/<3.16/' packages/markitdown/pyproject.toml
+%pyproject_patch_dependency certifi:drop_constraints
+%pyproject_patch_dependency markitdown:ignore
+%pyproject_patch_dependency striprtf:drop_constraints
+%pyproject_patch_dependency mcp:drop_constraints
 
 %build
-pushd packages/%{pypi_name}
-%pyproject_wheel
-popd
-pushd packages/%{pypi_name}-mcp
-%pyproject_wheel
-popd
-pushd packages/%{pypi_name}-ocr
-%pyproject_wheel
-popd
-pushd packages/%{pypi_name}-sample-plugin
-%pyproject_wheel
-popd
+%pyproject_wheel -d packages/%{pypi_name}
+%pyproject_wheel -d packages/%{pypi_name}-mcp
+%pyproject_wheel -d packages/%{pypi_name}-ocr
+%pyproject_wheel -d packages/%{pypi_name}-sample-plugin
 
 %install
 %pyproject_install
-pushd packages/%{pypi_name}
-%pyproject_install
-popd
-pushd packages/%{pypi_name}-mcp
-%pyproject_install
-popd
-pushd packages/%{pypi_name}-ocr
-%pyproject_install
-popd
-pushd packages/%{pypi_name}-sample-plugin
-%pyproject_install
-popd
+%pyproject_save_files -D %{pypi_name} %{pypi_name}
+%pyproject_save_files -D %{pypi_name}-mcp %{pypi_name}_mcp
+%pyproject_save_files -D %{pypi_name}-ocr %{pypi_name}_ocr
+%pyproject_save_files -D %{pypi_name}-sample-plugin %{pypi_name}_sample_plugin
 
-%files -n python3-%{pypi_name}
+%files -n python3-%{pypi_name} -f %{pyproject_files -D %{pypi_name}}
 %license LICENSE
 %doc packages/%{pypi_name}/README.md
 %{_bindir}/%{pypi_name}
-%{python3_sitelib}/%{pypi_name}-*.dist-info/*
-%{python3_sitelib}/%{pypi_name}/converters/*.py
-%{python3_sitelib}/%{pypi_name}/converters/__pycache__/*.pyc
-%{python3_sitelib}/%{pypi_name}/*.py
-%{python3_sitelib}/%{pypi_name}/py.typed
-%{python3_sitelib}/%{pypi_name}/__pycache__/*.pyc
-%{python3_sitelib}/%{pypi_name}/converter_utils/*.py
-%{python3_sitelib}/%{pypi_name}/converter_utils/__pycache__/*.pyc
-%{python3_sitelib}/%{pypi_name}/converter_utils/docx/*.py
-%{python3_sitelib}/%{pypi_name}/converter_utils/docx/__pycache__/*.pyc
-%{python3_sitelib}/%{pypi_name}/converter_utils/docx/math/*.py
-%{python3_sitelib}/%{pypi_name}/converter_utils/docx/math/__pycache__/*.pyc
 
-%files -n python3-%{pypi_name}-mcp
+%files -n python3-%{pypi_name}-mcp -f %{pyproject_files -D %{pypi_name}-mcp}
 %doc packages/%{pypi_name}-mcp/README.md
 %{_bindir}/%{pypi_name}-mcp
-%{python3_sitelib}/%{pypi_name}_mcp/*.py
-%{python3_sitelib}/%{pypi_name}_mcp/__pycache__/*.pyc
-%{python3_sitelib}/%{pypi_name}_mcp/py.typed
-%{python3_sitelib}/%{pypi_name}_mcp-*.dist-info/*
 
-%files -n python3-%{pypi_name}-ocr
+%files -n python3-%{pypi_name}-ocr -f %{pyproject_files -D %{pypi_name}-ocr}
 %doc packages/%{pypi_name}-ocr/README.md
-%{python3_sitelib}/%{pypi_name}_ocr/*.py
-%{python3_sitelib}/%{pypi_name}_ocr/__pycache__/*.pyc
-%{python3_sitelib}/%{pypi_name}_ocr-*.dist-info/*
 
-%files -n python3-%{pypi_name}-sample-plugin
+%files -n python3-%{pypi_name}-sample-plugin -f %{pyproject_files -D %{pypi_name}-sample-plugin}
 %doc packages/%{pypi_name}-sample-plugin/README.md
-%{python3_sitelib}/%{pypi_name}_sample_plugin/*.py
-%{python3_sitelib}/%{pypi_name}_sample_plugin/__pycache__/*.pyc
-%{python3_sitelib}/%{pypi_name}_sample_plugin-*.dist-info/*
-%{python3_sitelib}/%{pypi_name}_sample_plugin/py.typed
+
+%pyproject_extras_subpkg -n python3-%{pypi_name} -D %{pypi_name} pdf docx pptx xlsx xls outlook
 
 %changelog
+* Tue Dec 15 2026 Owen Zimmerman <owen@fyralabs.com> - 0.1.10-2
+- Fix auto-generated python dependencies
+- Add subpackages
+- Python packaging spec updates
+
 * Sun Jun 28 2026 Its-J <jonah@fyralabs.com> - 0.1.6-1
 - Initial commit

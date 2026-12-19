@@ -1,5 +1,7 @@
 %global goipath         github.com/cloudflare/cloudflared
-Version:                2026.10.7
+Version:                2026.12.2
+
+%undefine _debugsource_packages
 
 %gometa -f
 
@@ -7,6 +9,8 @@ Version:                2026.10.7
 %if 0%{?fedora} && 0%{?fedora} < 45 || 0%{?rhel}
 %global debug_package %{nil}
 %endif
+
+%global gomodulesmode GO111MODULE=on
 
 Name:           cloudflared
 Release:        1%{?dist}
@@ -27,7 +31,7 @@ cloudflared is the command-line client for Cloudflare Tunnel, a tunneling
 daemon that proxies traffic from the Cloudflare network to your origins.
 
 %prep
-%goprep_online -A
+%goprep -A
 
 %build
 export GOFIPS140=off

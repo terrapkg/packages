@@ -3,8 +3,8 @@
 %global appid com.kesomannen.gale
 
 Name:           gale
-Version:        1.23.3
-Release:        1%{?dist}
+Version:        1.24.0
+Release:        2%{?dist}
 Summary:        A modern mod manager for Thunderstore
 Packager:       Jan200101 <sentrycraft123@gmail.com>
 
@@ -69,6 +69,9 @@ rm -rf %{buildroot}%{_datadir}/cargo/registry
 %{_hicolordir}/*/apps/gale.png
 
 %changelog
+* Thu Dec 10 2026 Jan200101 <sentrycraft123@gmail.com> - 1.24.0-2
+- rebuild
+
 * Sat Aug 22 2026 Jan200101 <sentrycraft123@gmail.com> - 1.21.0-1
 - initial package
 

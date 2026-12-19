@@ -1,12 +1,12 @@
-%global commit b94d405024b339e04f04099d0c4ee9a746beb035
-%global commit_date 20261011
+%global commit 3d1c235ea7cae14100b3e8115e7e34078ec7afc9
+%global commit_date 20261213
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 # Exclude input files from mangling
 %global __brp_mangle_shebangs_exclude_from ^/usr/src/.*$
 
 Name:           stardust-xr-armillary-nightly
 Version:        0~%{commit_date}git.%{shortcommit}
-Release:        2%{?dist}
+Release:        1%{?dist}
 Summary:        Model viewer for Stardust XR
 URL:            https://github.com/StardustXR/armillary
 Source0:        %url/archive/%commit/armillary-%commit.tar.gz

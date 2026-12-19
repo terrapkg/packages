@@ -4,7 +4,8 @@ project "pkg" {
         spec = "nvidia-580xx-kmod-common.spec"
     }
     labels = {
+        group = "nvidia-580"
         subrepo = "nvidia"
-        updbranch = 1
+        weekly = 4
     }
 }

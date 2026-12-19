@@ -2,8 +2,8 @@
 %global _desc installation vehicle for libusb shared libraries.
 
 Name:			python-%{pypi_name}
-Version:		1.0.30.0
-Release:		1%{?dist}
+Version:		1.0.30.1
+Release:		2%{?dist}
 Summary:		installation vehicle for libusb shared libraries
 License:		Apache-2.0
 URL:			https://github.com/pyocd/libusb-package

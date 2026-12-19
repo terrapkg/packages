@@ -1,0 +1,11 @@
+[Unit]
+Description=Session manager for niri
+After=niri.service
+PartOf=niri.service
+
+[Service]
+ExecStart=/usr/bin/nirinit
+Restart=on-failure
+
+[Install]
+WantedBy=niri.service

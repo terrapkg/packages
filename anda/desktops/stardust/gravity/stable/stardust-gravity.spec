@@ -2,7 +2,7 @@
 %global __brp_mangle_shebangs_exclude_from ^/usr/src/.*$
 
 Name:           stardust-xr-gravity
-Version:        0.53.0.rc.1
+Version:        0.52.0
 Release:        2%{?dist}
 Epoch:          1
 Summary:        Utility to launch apps and Stardust XR clients spatially

@@ -2,7 +2,7 @@
 %global _desc Create standalone executables from Python scripts.
 
 Name:			python-%{pypi_name}
-Version:		8.7.4
+Version:		8.8.0
 Release:		1%{?dist}
 Summary:		Create standalone executables from Python scripts
 License:		PSF-2.0

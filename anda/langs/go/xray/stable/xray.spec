@@ -1,10 +1,12 @@
 # Disabled because compiled without debug
 
 %global goipath         github.com/XTLS/Xray-core
-Version:                26.10.31
+Version:                26.11.9
 
 %global golicenses      LICENSE
 %global godocs          README.md SECURITY.md CODE_OF_CONDUCT.md
+
+%global gomodulesmode GO111MODULE=on
 
 Name:           xray
 Release:        1%{?dist}
@@ -30,7 +32,7 @@ BuildRequires:  go go-rpm-macros go-srpm-macros anda-srpm-macros
 %gopkg
 
 %prep
-%goprep_online -Ae
+%goprep -Ae
 %autosetup -n Xray-core-%{version}
 
 

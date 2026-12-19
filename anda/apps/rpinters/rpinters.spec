@@ -1,5 +1,5 @@
-%global commit c7ec153e36e1bd35088412dd1c032226559d1bb4
-%global commit_date 20260921
+%global commit 418677ab3741ada14ab3a028aa6c6d8f66f5e091
+%global commit_date 20261123
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 
 Name:           rpinters

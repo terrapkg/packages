@@ -2,7 +2,7 @@
 %global oldpkgname yt-dlp-nightly
 
 Name:           yt-dlp-git
-Version:        2026.11.04.071645
+Version:        2026.12.18.232056
 Release:        1%{?dist}
 Summary:        A command-line program to download videos from online video platforms
 
@@ -92,6 +92,9 @@ find -type f ! -executable -name '*.py' -print -exec sed -i -e '1{\@^#!.*@d}' '{
 
 # Update version number
 %{python3} devscripts/update-version.py %{version} -c master -r yt-dlp/yt-dlp-master-builds
+
+%pyproject_patch_dependency certifi:drop_constraints
+%pyproject_patch_dependency yt-dlp-ejs:drop_constraints
 
 %generate_buildrequires
 %pyproject_buildrequires -x default,curl-cffi

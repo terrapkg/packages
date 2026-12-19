@@ -1,0 +1,107 @@
+name: Group Build
+permissions:
+  contents: read
+  attestations: write
+  artifact-metadata: write
+  id-token: write
+on:
+  workflow_call:
+    inputs:
+      group:
+        description: "Value of the group label shared by every package in this unit"
+        required: true
+        type: string
+      packages:
+        description: "Every build entry in the group as JSON"
+        required: true
+        type: string
+      publish:
+        description: "Whether the group should be published once all of it builds"
+        required: false
+        type: boolean
+        default: true
+      bust_cache:
+        description: "Whether to bust the cache"
+        required: false
+        type: boolean
+        default: false
+
+jobs:
+  target:
+    runs-on: arc-runner-set
+    outputs:
+      image: ${{ steps.target.outputs.image }}
+      version: ${{ steps.target.outputs.version }}
+      repo: ${{ steps.target.outputs.repo }}
+    steps:
+      - name: Work out the target branch
+        id: target
+        shell: bash
+        env:
+          # pull requests and the merge queue run on refs that aren't the branch we're building for
+          REF: ${{ github.event.pull_request.base.ref || github.event.merge_group.base_ref || github.ref }}
+        run: |
+          branch=${REF#refs/heads/}
+          case $branch in
+            frawhide | f[0-9]*) image=ghcr.io/terrapkg/builder:$branch ;;
+            el[0-9]*) image=ghcr.io/terrapkg/el-builder:$branch ;;
+            *)
+              echo "::error::Can't build groups for $branch, it isn't a release branch"
+              exit 1
+              ;;
+          esac
+          version=${branch#f}
+          {
+            echo "image=$image"
+            echo "version=${version#el}"
+            echo "repo=terra${branch#f}"
+          } | tee -a "$GITHUB_OUTPUT"
+
+  versions:
+    needs: target
+    runs-on: arc-runner-set
+    container:
+      image: ${{ needs.target.outputs.image }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check that the group shares one version
+        env:
+          GROUP: ${{ inputs.group }}
+          PACKAGES: ${{ inputs.packages }}
+          PUBLISH: ${{ inputs.publish }}
+        run: bash .github/scripts/check-group-versions.sh
+
+  build:
+    uses: ./.github/workflows/json-build.yml
+    secrets: inherit
+    with:
+      packages: ${{ inputs.packages }}
+      publish: ${{ inputs.publish }}
+      bust_cache: ${{ inputs.bust_cache }}
+
+  publish:
+    needs: [target, versions, build]
+    if: inputs.publish
+    runs-on: arc-runner-set
+    container:
+      image: ${{ needs.target.outputs.image }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Download group artifacts
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: group-${{ inputs.group }}--*
+          path: ./artifacts
+      - name: Upload group to subatomic
+        env:
+          GROUP: ${{ inputs.group }}
+          PACKAGES: ${{ inputs.packages }}
+          VERSION: ${{ needs.target.outputs.version }}
+          REPO: ${{ needs.target.outputs.repo }}
+          SUBATOMIC_API_URL: https://kiritanpo.fyralabs.com
+          SUBATOMIC_API_TOKEN: ${{ secrets.KIRITANPO_TOKEN }}
+          SUBATOMIC_SERVER: https://subatomic.fyralabs.com
+          SUBATOMIC_TOKEN: ${{ secrets.SUBATOMIC_TOKEN }}
+        run: bash .github/scripts/publish-group.sh

@@ -1,13 +1,13 @@
-%global commit ad6748ac8b2ebbfae7d0c5608434f60592d61edc
+%global commit 476e2d56b0374c643c50bc37ab5cfee3012e2144
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global commit_date 20250303
-%global ver 0.2.1
+%global commit_date 20260325
+%global ver 0.2.2
 
 Name:       libfreeaptx
 Version:    %{ver}^%{commit_date}git.%{shortcommit}
-Release:    2%?dist
+Release:    1%{?dist}
 Summary:    Free implementation of Audio Processing Technology codec (aptX)
-License:    LGPLv2+
+License:    LGPL-2.1-or-later
 URL:        https://github.com/iamthehorker/libfreeaptx
 Source0:    %{url}/archive/%{commit}/libfreeaptx-%{commit}.tar.gz
 BuildRequires:  gcc
@@ -48,7 +48,6 @@ The %{name}-tools package contains command line encoder and decoder utilities.
 
 %files devel
 %{_includedir}/freeaptx.h
-%{_libdir}/%{name}.a
 %{_libdir}/%{name}.so
 %{_libdir}/pkgconfig/%{name}.pc
 
@@ -58,4 +57,5 @@ The %{name}-tools package contains command line encoder and decoder utilities.
 %{_bindir}/freeaptxdec
 
 %changelog
-%autochangelog
+* Mon Nov 30 2026 Owen Zimmerman <owen@fyralabs.com>
+- update ver, use SPDX license

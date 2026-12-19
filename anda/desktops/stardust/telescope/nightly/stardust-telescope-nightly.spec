@@ -1,5 +1,5 @@
-%global commit 7cc4ad218557200e7cef53da48dc62ff9d0571ca
-%global commit_date 20260318
+%global commit 247702d59312ffad2b9ca02506dbc0aaa27f7f56
+%global commit_date 20261209
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 
 Name:           stardust-xr-telescope-nightly
