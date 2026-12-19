@@ -1,20 +1,20 @@
+%global submodule_3rdparty_vboot f691f7675d46c8f4726146803543a095b68477c5
+
 Name:           coreboot-utils
 Version:        26.12
 Release:        1%{?dist}
 Summary:        Various coreboot utilities
 URL:            https://doc.coreboot.org
+Source0:        https://github.com/coreboot/coreboot/archive/refs/tags/%{version}.tar.gz
+Source1:        https://github.com/coreboot/vboot/archive/%{submodule_3rdparty_vboot}.tar.gz
 License:        BSD-3-Clause AND Apache-2.0 AND CC-BY-SA-3.0 AND GPL-2.0-only AND GPL-3.0-or-later AND ISC AND BSD-2-Clause-Patent AND BSD-4-Clause-UC AND CC-PDDC AND GPL-2.0-or-later AND HPND-sell-variant AND LGPL-2.1-or-later AND BSD-2-Clause AND CC-BY-4.0 AND GPL-3.0-only AND HPND AND X11 AND MIT
 Packager:	    Owen Zimmerman <owen@fyralabs.com>
 
-Patch0:         spdtool-python3.patch
-Patch1:         elf_segment_extractor-python3.patch
-
-BuildRequires:  anda-srpm-macros
 BuildRequires:  go-rpm-macros
 BuildRequires:  pkg-config
 
 BuildRequires:  gcc
-BuildRequires:  g++
+BuildRequires:  gcc-g++
 BuildRequires:  gcc-gnat
 BuildRequires:  bison
 BuildRequires:  meson
@@ -42,7 +42,7 @@ BuildRequires:  inkscape
 BuildRequires:  flex
 BuildRequires:  acpica-tools
 BuildRequires:  binutils
-BuildRequires:  python3
+BuildRequires:  python3-devel
 
 %description
 %summary.
@@ -84,11 +84,15 @@ Requires:       %{name}-intelp2m
 %ifarch x86_64
 Requires:       %{name}-inteltool
 %endif
+%ifarch x86_64
 Requires:       %{name}-intelvbttool
+%endif
 Requires:       %{name}-kbc1126
 Requires:       %{name}-mediatek-coreboot-utilities
 Requires:       %{name}-mma
+%ifarch x86_64
 Requires:       %{name}-msrtool
+%endif
 %ifarch x86_64
 Requires:       %{name}-nvramtool
 %endif
@@ -505,9 +509,9 @@ Requires:       coreboot-utils = %{evr}
 %summary.
 
 %prep
-%git_clone https://review.coreboot.org/coreboot.git %{version}
-%patch -P0 -p1
-%patch -P1 -p1
+%autosetup -C
+%py3_shebang_fix util/spdtool/spdtool.py util/qualcomm/elf_segment_extractor.py
+%submodule_setup 3rdparty/vboot
 
 %conf
 %ifarch x86_64
@@ -522,28 +526,29 @@ popd
 
 %build
 pushd util
-%make_build -C amdfwtool LDFLAGS="-fPIE -lcrypto"
+export CFLAGS="%{build_cflags}" LDFLAGS="%{build_ldflags}"
+%make_build -C amdfwtool HOSTCC="gcc -fPIE"
 %make_build -C archive CFLAGS="-O2 -Wall -Wextra -Wshadow -Werror -Wno-nonnull"
 %make_build -C bincfg
 %ifarch x86_64
 %make_build -C bucts LDFLAGS="-fPIE"
 %endif
-%make_build -C cbmem CFLAGS="$CFLAGS" CXXFLAGS="$CXXFLAGS"
+%make_build -C cbmem
 %make_build -C cbfstool
 %ifarch x86_64
 %make_build -C ectool LDFLAGS="-fPIE"
 %endif
-%make_build -C futility CFLAGS="$CFLAGS -DEC_EFS=0"
+%make_build -C futility
 %make_build -C hda-decoder
 %make_build -C ifdtool
 %ifarch x86_64
-%make_build -C intelmetool CFLAGS="%{optflags} -I %{_builddir}/coreboot/src/commonlib/bsd/include"
+%make_build -C intelmetool CFLAGS="%{optflags} -I$PWD/../src/commonlib/bsd/include"
 %endif
 %ifarch x86_64
 %make_build -C intelp2m
 %endif
 %ifarch x86_64
-%make_build -C inteltool CFLAGS="-O2 -fkeep-inline-functions"
+%make_build -C inteltool
 %endif
 %ifarch x86_64
 %make_build -C intelvbttool
@@ -561,9 +566,9 @@ pushd util
 %ifarch x86_64
 %make_build -C post
 %endif
-%make_build -C riscv/starfive-jh7110-spl-tool LDFLAGS="-fPIE"
+%make_build -C riscv/starfive-jh7110-spl-tool CC="gcc -fPIE"
 %ifarch x86_64
-%make_build -C smmstoretool CFLAGS="$CFLAGS -U_FORTIFY_SOURCE"
+%make_build -C smmstoretool
 %endif
 %make_build -C spd_tools
 %make_build -C spkmodem_recv
@@ -572,6 +577,7 @@ pushd util
 %endif
 
 pushd autoport
+unset CFLAGS LDFLAGS
 export GOFLAGS="-buildmode=pie -trimpath -ldflags=-linkmode=external -mod=readonly -modcacherw"
 %gobuild -o %{_builddir}/autoport
 popd
@@ -1174,6 +1180,14 @@ cp Documentation/util/smmstoretool/index.md %{buildroot}%{_pkgdocdir}/smmstoreto
 %doc util/xcompile/description.md
 
 %changelog
+* Sat Dec 19 2026 Owen Zimmerman <owen@fyralabs.com>
+- Update for 26.12
+- Use submodule source macros
+- Drop patches in favor of %%py3_shebang_fix
+- Change build flag application, update some build flags
+- Use proper gcc-c++ package name
+- Fix coreboot-utils-all to have all needed %%ifarchs
+
 * Thu Jun 25 2026 Owen Zimmerman <owen@fyralabs.com>
 - Add more subpackages, add more cbfstool files
 
