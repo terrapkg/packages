@@ -12,7 +12,7 @@ Summary:        %{_summary} (waywallen)
 URL:            https://github.com/waywallen/waywallen
 Source0:        %{url}/archive/refs/tags/v%{version}.tar.gz
 Source1:        rstd-core.patch
-Source1:        rstd-serde.patch
+Source2:        rstd-serde.patch
 
 BuildRequires:  anda-srpm-macros
 BuildRequires:  rust
