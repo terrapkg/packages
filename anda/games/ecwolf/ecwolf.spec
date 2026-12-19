@@ -2,7 +2,7 @@
 
 Name:           ecwolf
 Version:        1.4.2
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        An opensource implementation of Wolfenstein3D engine
 License:        GPL-2.0-only
 Url:            https://maniacsvault.net/ecwolf
@@ -41,6 +41,7 @@ sed -e 's|/usr/local/share/games/wolf3d|%_datadir/wolf3d|g' -i docs/ecwolf.6
 
 %install -a
 %terra_appstream
+%{__ln_s} %{buildroot}%{_prefix}/games/ecwolf %{buildroot}%{_bindir}/ecwolf
 
 %files
 %doc docs/license-gpl.txt docs/license-id.txt
@@ -53,6 +54,7 @@ sed -e 's|/usr/local/share/games/wolf3d|%_datadir/wolf3d|g' -i docs/ecwolf.6
 %{_mandir}/man6/*
 # Yes this is a real directory
 %{_prefix}/games/ecwolf
+%{_bindir}/ecwolf
 %{_metainfodir}/%{appid}.metainfo.xml
 %{_appsdir}/%{appid}.desktop
 
