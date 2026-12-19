@@ -1,7 +1,7 @@
 diff --git a/src/derive.cppm b/src/derive.cppm
 --- a/src/derive.cppm
 +++ b/src/derive.cppm
-@@ -13,1 +13,18 @@
+@@ -13,1 +13,17 @@
 -using namespace rstd::literals;
 +using namespace rstd::literals;
 +
@@ -20,21 +20,21 @@ diff --git a/src/derive.cppm b/src/derive.cppm
 +export struct no_enum_iter_definition {};
 +export auto rstd_enum_iter_definition(...) -> no_enum_iter_definition;
 +} // namespace rstd::derive
-@@ -261,2 +282,4 @@
+@@ -261,2 +277,4 @@
 -concept DerivedDebug =
 -    (! mtp::trait_default_tag<T>) && requires { rstd_debug_definition(static_cast<T*>(nullptr)); };
 +concept DerivedDebug = (! mtp::trait_default_tag<T>) && requires {
 +    requires (! __is_same(decltype(rstd_debug_definition(static_cast<T*>(nullptr))),
 +                          no_debug_definition));
 +};
-@@ -510,2 +533,4 @@
+@@ -510,2 +528,4 @@
 -concept DerivedError =
 -    (! mtp::trait_default_tag<T>) && requires { rstd_error_definition(static_cast<T*>(nullptr)); };
 +concept DerivedError = (! mtp::trait_default_tag<T>) && requires {
 +    requires (! __is_same(decltype(rstd_error_definition(static_cast<T*>(nullptr))),
 +                          no_error_definition));
 +};
-@@ -649,8 +674,14 @@
+@@ -649,9 +669,15 @@
 -concept DerivedDisplay = (! mtp::trait_default_tag<T>) &&
 -                         requires { rstd_display_definition(static_cast<T*>(nullptr)); };
 +concept DerivedDisplay = (! mtp::trait_default_tag<T>) && requires {
