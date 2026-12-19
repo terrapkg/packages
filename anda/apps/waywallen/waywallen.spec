@@ -182,7 +182,6 @@ rmdir %{buildroot}%{_prefix}/lib
 %{_appsdir}/%{appid}.desktop
 %{_scalableiconsdir}/%{appid}.svg
 %{_datadir}/metainfo/%{appid}.metainfo.xml
-%{_datadir}/qml/waywallen/
 
 %files bridge
 %license LICENSE
