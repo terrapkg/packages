@@ -5,7 +5,7 @@ Version: 1.4.7
 Release: 1%{?dist}
 Summary: Qt based cross-platform GUI proxy configuration manager (backend: sing-box)
 URL: https://github.com/throneproj/Throne
-License: GPLv3
+License: GPL-3.0-or-later
 
 Obsoletes: nekoray < 4.3.7-2
 
@@ -49,7 +49,6 @@ Summary: %{summary}
 %prep
 %autosetup -p1 -n Throne-%{version}
 sed -i 's~find_package(Protobuf CONFIG REQUIRED)~find_package(Protobuf REQUIRED)~' cmake/myproto.cmake
-sed -i 's~add_library(qhotkey 3rdparty/QHotkey/qhotkey.cpp)~add_library(qhotkey STATIC 3rdparty/QHotkey/qhotkey.cpp)~' cmake/QHotkey.cmake
 # sed -i 's~ImageFormat::BGRA~ImageFormat::BGR~' 3rdparty/ZxingQtReader.hpp
 pushd core/server
 export GOBIN=$(pwd)/gobin
