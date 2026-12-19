@@ -5,7 +5,7 @@
 %global plugin_summary plugin %{subpkg_summary}
 
 Name:           waywallen
-Version:        0.7.2
+Version:        0.7.1
 Release:        1%{?dist}
 License:        MIT
 Summary:        %{_summary} (waywallen)
