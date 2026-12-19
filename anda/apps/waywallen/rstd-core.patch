@@ -1,0 +1,23 @@
+diff --git a/src/core/src/derive.cppm b/src/core/src/derive.cppm
+--- a/src/core/src/derive.cppm
++++ b/src/core/src/derive.cppm
+@@ -12,2 +12,15 @@
+ import :convert.base;
+ using namespace rstd::literals;
++
++namespace rstd::derive
++{
++// Never-matching fallback, so the ADL probe for `rstd_comparison_definition` always has a viable
++// candidate. A failed probe makes Clang build and sort every derived type's overload (from many
++// modules) for a diagnostic nobody sees, and that sort crashes Clang 22/23.
++struct no_comparison_definition {};
++auto rstd_comparison_definition(...) -> no_comparison_definition;
++template<typename Definition>
++struct comparison_definition_result { using type = Definition; };
++template<>
++struct comparison_definition_result<no_comparison_definition> {};
++} // namespace rstd::derive
+@@ -138 +151,2 @@
+-    decltype(rstd_comparison_definition(static_cast<T*>(nullptr), static_cast<Trait*>(nullptr)));
++    typename comparison_definition_result<decltype(rstd_comparison_definition(
++        static_cast<T*>(nullptr), static_cast<Trait*>(nullptr)))>::type;
