@@ -12,6 +12,12 @@ URL:                    https://sonorahq.org/
 Source0:                https://github.com/sonorahq/sonora/archive/refs/tags/v%{version}.tar.gz
 BuildSystem:            terra_cargo
 BuildRequires:          cargo-rpm-macros
+BuildRequires:          cmake
+BuildRequires:          pkgconfig(alsa)
+BuildRequires:          pkgconfig(dbus-1)
+BuildRequires:          pkgconfig(sqlcipher)
+BuildRequires:          pkgconfig(sqlite3)
+BuildRequires:          pkgconfig(wayland-client)
 BuildRequires:          pkgconfig(openssl)
 BuildRequires:          pkgconfig(fontconfig)
 BuildRequires:          pkgconfig(xkbcommon)
