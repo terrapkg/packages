@@ -1,5 +1,5 @@
 %global goipath github.com/tigrisdata/tigrisfs
-Version:        1.2.7
+Version:        1.2.8
 
 %gometa -f
 

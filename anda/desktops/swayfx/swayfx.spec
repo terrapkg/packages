@@ -1,7 +1,7 @@
 %global swayVersion 1.12
 
 Name:           swayfx
-Version:        0.6.1
+Version:        0.6.2
 Release:        1%{?dist}
 
 Summary:        SwayFX: Sway, but with eye candy!
