@@ -12,6 +12,7 @@ Summary:        %{_summary} (waywallen)
 URL:            https://github.com/waywallen/waywallen
 Source0:        %{url}/archive/refs/tags/v%{version}.tar.gz
 Source1:        rstd-core.patch
+Source1:        rstd-serde.patch
 
 BuildRequires:  anda-srpm-macros
 BuildRequires:  rust
@@ -143,8 +144,10 @@ mkdir -p %{_builddir}/pkgconfig
 ln -sf %{_libdir}/pkgconfig/lua.pc %{_builddir}/pkgconfig/lua5.5.pc
 lito fetch --all-features
 for d in "$HOME"/.local/share/lito/registry/tree/rstd-core-0.1.23-*/; do
-    ls "$d"
     patch -d "$d" -p1 < %{SOURCE1}
+done
+for d in "$HOME"/.local/share/lito/registry/tree/rstd-serde-0.1.23-*/; do
+    patch -d "$d" -p1 < %{SOURCE2}
 done
 
 %build
