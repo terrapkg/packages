@@ -11,7 +11,7 @@ License:        MIT
 Summary:        %{_summary} (waywallen)
 URL:            https://github.com/waywallen/waywallen
 Source0:        %{url}/archive/refs/tags/v%{version}.tar.gz
-Source1:        vui.patch
+Source1:        rstd-core.patch
 
 BuildRequires:  anda-srpm-macros
 BuildRequires:  rust
@@ -142,7 +142,7 @@ Requires:        %{name}%{?_isa} = %{evr}
 mkdir -p %{_builddir}/pkgconfig
 ln -sf %{_libdir}/pkgconfig/lua.pc %{_builddir}/pkgconfig/lua5.5.pc
 lito fetch --all-features
-for d in "$HOME"/.local/share/lito/registry/tree/vui-0.1.6-*/; do
+for d in "$HOME"/.local/share/lito/registry/tree/rstd-core-0.1.23-*/; do
     patch -d "$d" -p1 < %{SOURCE1}
 done
 
