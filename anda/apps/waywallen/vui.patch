@@ -91,3 +91,25 @@ diff --git a/src/types.cppm b/src/types.cppm
 +    }
 +};
 +} // namespace rstd
+diff --git a/src/text/edit.cppm b/src/text/edit.cppm
+--- a/src/text/edit.cppm
++++ b/src/text/edit.cppm
+@@ -63,7 +63,17 @@ struct TextEditState {
+     bool composing {}, can_undo {}, can_redo {};
+     Option<TextPreeditCursor> preedit_cursor;
+     Option<TextSelection> display_selection;
+-    auto operator==(const TextEditState &) const -> bool = default;
++    // Hand-written instead of `= default`, to avoid Option<T>::operator== (rstd trait probe).
++    template <class T>
++    static auto same_opt(const Option<T> &a, const Option<T> &b) -> bool {
++        return a.is_some() == b.is_some() && (!a.is_some() || *a == *b);
++    }
++    auto operator==(const TextEditState &o) const -> bool {
++        return text == o.text && display == o.display && selection == o.selection && composition == o.composition &&
++               same_opt(preedit_selection, o.preedit_selection) && caret == o.caret && composing == o.composing &&
++               can_undo == o.can_undo && can_redo == o.can_redo && same_opt(preedit_cursor, o.preedit_cursor) &&
++               same_opt(display_selection, o.display_selection);
++    }
+     auto selected_text() const -> ref<str> {
+         auto range = selection.range();
+         return text.text()->get(usize(range.start), usize(range.end)).unwrap();
