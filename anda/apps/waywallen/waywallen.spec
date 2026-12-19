@@ -5,7 +5,7 @@
 %global plugin_summary plugin %{subpkg_summary}
 
 Name:           waywallen
-Version:        0.7.1
+Version:        0.7.2
 Release:        1%{?dist}
 License:        MIT
 Summary:        %{_summary} (waywallen)
@@ -142,10 +142,8 @@ Requires:        %{name}%{?_isa} = %{evr}
 mkdir -p %{_builddir}/pkgconfig
 ln -sf %{_libdir}/pkgconfig/lua.pc %{_builddir}/pkgconfig/lua5.5.pc
 lito fetch --all-features
-patch -d . < %{SOURCE1}
 
 %build
-export PATH=/usr/lib64/llvm22/bin:$PATH
 export LIBSQLITE3_SYS_USE_PKG_CONFIG=1
 export ZSTD_SYS_USE_PKG_CONFIG=1
 export RUSTFLAGS="%{build_rustflags} -C link-arg=-fuse-ld=lld"
