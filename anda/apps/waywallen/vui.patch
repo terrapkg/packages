@@ -1,16 +1,37 @@
-diff --git a/lito.lock b/lito.lock
-index 396de23a..cc077544 100644
---- a/lito.lock
-+++ b/lito.lock
-@@ -562,9 +562,9 @@ dependencies = [
+--- a/src/types.cppm
++++ b/src/types.cppm
+@@ -206,15 +206,33 @@
+ using UiId = Identity<UiTag>;
+ using RenderId = Identity<RenderTag>;
+-struct [[pmacro::derive("rstd::PartialEq", "rstd::Eq", "rstd::Hash")]] UiRelation {
++struct UiRelation {
+     UiId parent, child;
+     Serial generation {};
++    friend auto operator==(const UiRelation &, const UiRelation &) -> bool = default;
+ };
  
- [[packages]]
- name = "vui"
--version = "0.1.3"
-+version = "0.1.4"
- source = "registry+https://registry.litocpp.org/"
--checksum = "35048f25d46ec94182fa0851547c59a9b82173a0956e86b2a60fdcbe3d90ba6c"
-+checksum = "32e0872141afa8637844140395b5defb94ff94a0fa6252e3169702c29a1aa1db"
- dependencies = [
-   "licolor",
-   "licrypto",
+ inline auto new_session() -> Serial {
+     static constinit Atomic<Serial> next { 1 };
+     auto result = next.fetch_add(1, Ordering::Relaxed);
+     if (!result)
+         rstd::panic("vui session identity exhausted");
+     return result;
+ }
+ } // namespace vui
++
++export namespace rstd {
++template <>
++struct Impl<cmp::PartialEq<vui::UiRelation>, vui::UiRelation> : cmp::PartialEqFromOperator<vui::UiRelation> {};
++template <>
++struct Impl<cmp::Eq, vui::UiRelation> {};
++template <>
++struct Impl<hash::Hash, vui::UiRelation> : ImplBase<vui::UiRelation> {
++    template <Impled<hash::Hasher> H>
++    void hash(H &state) const noexcept {
++        const auto &r = this->self();
++        hash::hash_into(r.parent, state);
++        hash::hash_into(r.child, state);
++        hash::hash_into(r.generation, state);
++    }
++};
++} // namespace rstd
