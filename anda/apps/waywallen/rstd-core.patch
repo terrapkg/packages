@@ -1,6 +1,6 @@
-diff --git a/src/core/src/derive.cppm b/src/core/src/derive.cppm
---- a/src/core/src/derive.cppm
-+++ b/src/core/src/derive.cppm
+diff --git a/src/derive.cppm b/src/derive.cppm
+--- a/src/derive.cppm
++++ b/src/derive.cppm
 @@ -12,2 +12,15 @@
  import :convert.base;
  using namespace rstd::literals;
