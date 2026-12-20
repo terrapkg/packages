@@ -52,7 +52,7 @@ and manually added titles into one library.
 
 %package sign-in
 Summary:        Irori's store sign-in window
-Requires:       irori = %{version}-%{release}
+Requires:       %{name} = %{evr}
 
 %description sign-in
 Optional WebKitGTK helper window that lets Irori show store sign-in pages
