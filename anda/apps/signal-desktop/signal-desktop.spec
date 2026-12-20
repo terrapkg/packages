@@ -3,7 +3,7 @@
 
 Name:			signal-desktop
 %electronmeta -D
-Version:		8.39.2
+Version:		8.39.3
 Release:		1%{?dist}
 Summary:		A private messenger for Windows, macOS, and Linux
 URL:			https://signal.org
