@@ -1,7 +1,7 @@
 %global forgeurl https://gitlab.com/ubports/development/core/lomiri
 
 Name:          lomiri
-Version:       0.6.2
+Version:       0.6.90
 
 %forgemeta
 Release:       1%{?dist}

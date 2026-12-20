@@ -1,7 +1,7 @@
 %global debug_package   %{nil}
 
 Name:   	umbriel
-Version:	1.0.0
+Version:	1.1.0
 Release:	1%{?dist}
 Summary:	A Wayland compositor built on wlroots
 

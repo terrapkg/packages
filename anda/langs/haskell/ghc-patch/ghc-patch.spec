@@ -5,7 +5,7 @@
 %bcond tests 1
 
 Name:           ghc-%{pkg_name}
-Version:        0.0.8.4
+Version:        0.0.9.0
 Release:        1%{?dist}
 Summary:        Data structures for describing changes to other data structures
 

@@ -1,7 +1,7 @@
 %global debug_package   %{nil}
 
 Name:   	xdg-desktop-portal-umbriel
-Version:	1.0.0
+Version:	1.1.0
 Release:	1%{?dist}
 Summary:    An xdg-desktop-portal backend for the Umbriel compositor
 

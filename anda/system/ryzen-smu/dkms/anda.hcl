@@ -4,6 +4,7 @@ project pkg {
 		spec = "dkms-ryzen_smu.spec"
 	}
 	labels {
-		nightly = 1
+		nightly = 2
+		group = "ryzen_smu"
 	}
 }

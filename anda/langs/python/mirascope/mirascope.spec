@@ -2,8 +2,8 @@
 %global _desc       Use any frontier LLM with one unified interface.
 
 Name:			    python-%{pypi_name}
-Version:		    2.8.2
-Release:		    2%{?dist}
+Version:		    2.8.4
+Release:		    1%{?dist}
 Summary:		    Use any frontier LLM with one unified interface
 License:		    MIT
 URL:			    https://mirascope.com/

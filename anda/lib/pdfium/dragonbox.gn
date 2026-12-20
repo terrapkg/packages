@@ -1,0 +1,8 @@
+config("dragonbox_config") {
+  defines = [ "USE_SYSTEM_DRAGONBOX" ]
+  include_dirs = [ "@DRAGONBOX_INCLUDEDIR@" ]
+}
+
+group("dragonbox") {
+  public_configs = [ ":dragonbox_config" ]
+}

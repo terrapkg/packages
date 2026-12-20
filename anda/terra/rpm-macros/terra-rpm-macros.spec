@@ -1,5 +1,5 @@
 Name:           terra-rpm-macros
-Version:        0.4.18
+Version:        0.4.19
 Release:        1%{?dist}
 Summary:        Terra-specific RPM macros
 License:        GPL-3.0-or-later

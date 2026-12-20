@@ -4,5 +4,6 @@ project pkg {
 	}
 	labels {
 		mock = 1
+		group = "hid-hori"
 	}
 }

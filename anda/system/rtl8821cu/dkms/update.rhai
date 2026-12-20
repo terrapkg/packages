@@ -1,12 +1,7 @@
-let c = sh("cat anda/system/rtl8821cu/kmod-common/rtl8821cu-kmod-common.spec | grep '%global commit ' | sed -E 's/.+commit //'", #{"stdout": "piped"}).ctx.stdout;
-c.pop();
-rpm.global("commit", c);
+rpm.global("commit", gh_commit("morrownr/8821cu-20210916"));
 if rpm.changed() {
-    rpm.release();
-    let d = sh("cat anda/system/rtl8821cu/kmod-common/rtl8821cu-kmod-common.spec | grep '%global commit_date' | sed -E 's/.+commit_date //'", #{"stdout": "piped"}).ctx.stdout;
-    d.pop();
-    rpm.global("commit_date", d);
-    let v = sh("cat anda/system/rtl8821cu/kmod-common/rtl8821cu-kmod-common.spec | grep '%global ver' | sed -E 's/.+ver //'", #{"stdout": "piped"}).ctx.stdout;
-    v.pop();
-    rpm.global("ver", v);
+  rpm.global("commit_date", date());
+  rpm.release();
+  let v = find(`PACKAGE_VERSION="([\d.]+)"`, gh_rawfile("morrownr/8821cu-20210916", "main", "dkms.conf"), 1);
+  rpm.global("ver", v);
 }
