@@ -73,6 +73,7 @@ Shadowplay-like screen recorder for Linux. Uses GPU acceleration to record in H.
 %{_mandir}/man1/gsr-cli.1*
 %{_mandir}/man1/gsr-kms-server.1*
 %{_mandir}/man1/%{name}.1*
+%{_defaultlicensedir}/gpu-screen-recorder/LICENSE-*
 
 %changelog
 * Thu Jun 04 2026 Cypress Reed <cypress@fyralabs.com>
