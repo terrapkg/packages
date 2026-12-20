@@ -74,6 +74,7 @@ Requires:       kf6-plasma
 %{_qt6_plugindir}/org.kde.kdecoration3/org.kde.darkly.so
 %{_qt6_plugindir}/org.kde.kdecoration3.kcm/kcm_darklydecoration.so
 %{_qt6_plugindir}/styles/darkly6.so
+%{_qt6_plugindir}/kwin/effects/plugins/floatingTitlebar.so
 
 %changelog
 * Tue Jun 02 2026 Owen Zimmerman <owen@fyralabs.com> - 0.5.37-1
