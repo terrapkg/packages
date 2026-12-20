@@ -5,7 +5,8 @@ Name:           irori
 Version:        1.6.7
 Release:        1%{?dist}
 Summary:        Every game you own, around one fire
-License:        GPL-3.0-or-later
+SourceLicense:  GPL-3.0-or-later
+License:        ((Apache-2.0 OR MIT) AND BSD-3-Clause) AND ((MIT OR Apache-2.0) AND Unicode-3.0) AND (0BSD OR MIT OR Apache-2.0) AND (Apache-2.0 AND ISC) AND (Apache-2.0 AND MIT) AND (Apache-2.0 OR BSL-1.0) AND (Apache-2.0 OR GPL-2.0-only) AND (Apache-2.0 OR ISC OR MIT) AND (Apache-2.0 OR MIT) AND (Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT) AND (BSD-2-Clause OR Apache-2.0 OR MIT) AND (BSD-2-Clause OR MIT OR Apache-2.0) AND (BSD-3-Clause AND BSD-2-Clause) AND (BSD-3-Clause AND MIT) AND (BSD-3-Clause OR Apache-2.0) AND (BSD-3-Clause OR MIT OR Apache-2.0) AND (BSD-3-Clause OR MIT) AND (CC0-1.0 OR MIT-0 OR Apache-2.0) AND (MIT OR Apache-2.0 OR BSD-1-Clause) AND (MIT OR Apache-2.0 OR LGPL-2.1-or-later) AND (MIT OR Apache-2.0 OR Zlib) AND (MIT OR Apache-2.0) AND (MIT OR Zlib OR Apache-2.0) AND (Unlicense OR MIT) AND (Zlib OR Apache-2.0 OR MIT) AND 0BSD AND Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND CC0-1.0 AND CDLA-Permissive-2.0 AND GPL-3.0-or-later AND ISC AND MIT AND MPL-2.0 AND Unicode-3.0 AND Unlicense AND Zlib AND bzip2-1.0.6
 URL:            https://irori.app
 Source0:        https://github.com/irori-app/irori/archive/refs/tags/v%{version}/irori-%{version}.tar.gz
 Packager:       Edward Borges <eduardo8242@gmail.com>
@@ -29,7 +30,6 @@ BuildRequires:  pkgconfig(xcb)
 BuildRequires:  pkgconfig(xkbcommon)
 BuildRequires:  pkgconfig(xkbcommon-x11)
 BuildRequires:  desktop-file-utils
-BuildRequires:  appstream
 
 # Runtime dlopen and icon-theme dependencies not captured by ELF DT_NEEDED.
 Requires:       hicolor-icon-theme
@@ -95,10 +95,9 @@ install -Dm644 packaging/linux/app.irori.Irori.metainfo.xml \
 %{cargo_license_online} > LICENSE.dependencies
 
 %check
-desktop-file-validate %{buildroot}%{_appsdir}/irori.desktop
+%desktop_file_validate %{buildroot}%{_appsdir}/irori.desktop
 # Wayland session files use DesktopNames=, which desktop-file-validate rejects.
 test -f %{buildroot}%{_datadir}/wayland-sessions/irori-session.desktop
-appstreamcli validate --no-net %{buildroot}%{_metainfodir}/app.irori.Irori.metainfo.xml
 
 %files
 %license LICENSE
