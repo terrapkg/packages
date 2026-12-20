@@ -12,8 +12,6 @@ Source0:        https://github.com/vicrodh/chilpa/archive/refs/tags/v%{version}.
 Patch0:         use-system-opus.patch
 Packager:       XOKIX <80292506+XOKIX@users.noreply.github.com>
 
-ExclusiveArch:  x86_64 aarch64
-
 BuildRequires: anda-srpm-macros
 BuildRequires: cargo-rpm-macros
 BuildRequires: cargo >= 1.96
