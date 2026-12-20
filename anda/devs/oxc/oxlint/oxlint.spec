@@ -50,5 +50,5 @@ Development libraries for %{name}.
 %{_libdir}/lib%{name}.so
 
 %changelog
-* Sat Dec 19 2026 Gilver E. <roachy@fyralabs.com> - 1.98.0-1
+* Sun Dec 20 2026 Gilver E. <roachy@fyralabs.com> - 1.98.0-1
 - Initial package
