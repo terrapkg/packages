@@ -24,6 +24,7 @@ BuildRequires:  kf6-kirigami-devel
 BuildRequires:  kf6-kcmutils-devel
 BuildRequires:  kdecoration-devel
 BuildRequires:  cmake(kwin)
+BuildRequires:  pkgconfig(epoxy)
 
 Requires:       hicolor-icon-theme
 Requires:       kdecoration
