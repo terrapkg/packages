@@ -35,57 +35,104 @@ jobs:
       - name: Redistribute Nightly Packages
         run: |
           python3 - <<'PY'
+          from collections import Counter, defaultdict
           from pathlib import Path
           import re
 
+          RUNS = 4
           nightly_pattern = re.compile(
               r"(?P<prefix>(?:^|(?<=\{))[ \t]*nightly[ \t]*=[ \t]*)"
               r"(?P<quote>[\"']?)(?P<value>\d+)(?P=quote)",
               re.MULTILINE,
           )
-          records = []
+          def label_pattern(name):
+              return re.compile(
+                  rf"(?:^|(?<=\{{))[ \t]*{name}[ \t]*=[ \t]*[\"'](?P<value>[^\"']+)[\"']",
+                  re.MULTILINE,
+              )
+
+          # group covers kmod-common/akmod/dkms style families. update_group is
+          # the manual override for packages that have to bump together but
+          # don't build as a group
+          link_labels = {name: label_pattern(name) for name in ("group", "update_group")}
+
+          parent = {}
+
+          def find(key):
+              parent.setdefault(key, key)
+              while parent[key] != key:
+                  parent[key] = parent[parent[key]]
+                  key = parent[key]
+              return key
+
+          def union(a, b):
+              parent[find(a)] = find(b)
+
+          records_by_path = {}
           files = {}
           for path in sorted(Path("anda").rglob("anda.hcl")):
               text = path.read_text()
               files[path] = text
-              for match in nightly_pattern.finditer(text):
-                  value = int(match.group("value"))
-                  if value != 0:
-                      records.append((path, match.start(), value))
+              records = [
+                  (path, match.start(), int(match.group("value")))
+                  for match in nightly_pattern.finditer(text)
+                  if int(match.group("value")) != 0
+              ]
+              if not records:
+                  continue
+              records_by_path[path] = records
+              find(f"path:{path}")
+              for name, pattern in link_labels.items():
+                  for match in pattern.finditer(text):
+                      union(f"path:{path}", f"{name}:{match.group('value')}")
 
-          if not records:
+          units = defaultdict(list)
+          for path, records in records_by_path.items():
+              units[find(f"path:{path}")].extend(records)
+
+          if not units:
               raise SystemExit("No packages with nightly != 0 found")
 
-          package_count = len(records)
-          targets = [package_count // 4 + (run < package_count % 4) for run in range(4)]
-          retained = [0, 0, 0, 0]
-          changes = {}
+          def current_run(records):
+              valid = Counter(value for _, _, value in records if 1 <= value <= RUNS)
+              if not valid:
+                  return None
+              return min(valid, key=lambda run: (-valid[run], run))
+
+          package_count = sum(len(records) for records in units.values())
+          targets = [package_count // RUNS + (run < package_count % RUNS) for run in range(RUNS)]
+          load = [0] * RUNS
+          placement = {}
           pending = []
 
-          # Keep existing valid assignments whenever their run is not overfull.
-          for path, start, value in records:
-              if 1 <= value <= 4 and retained[value - 1] < targets[value - 1]:
-                  retained[value - 1] += 1
+          # big groups claim their spot first so they're less likely to get bumped
+          ordered = sorted(units.items(), key=lambda item: (-len(item[1]), item[0]))
+          for unit, records in ordered:
+              run = current_run(records)
+              if run is not None and load[run - 1] + len(records) <= targets[run - 1]:
+                  load[run - 1] += len(records)
+                  placement[unit] = run
               else:
-                  pending.append((path, start, value))
+                  pending.append((unit, records, run))
 
-          # Only move packages needed to fill the underfull runs.
-          for path, start, old_value in pending:
-              run = next(run for run in range(4) if retained[run] < targets[run])
-              retained[run] += 1
-              new_value = run + 1
-              if old_value != new_value:
-                  changes[(path, start)] = new_value
+          for unit, records, old_run in pending:
+              run = max(
+                  range(1, RUNS + 1),
+                  key=lambda run: (targets[run - 1] - load[run - 1], run == old_run, -run),
+              )
+              load[run - 1] += len(records)
+              placement[unit] = run
 
-          assigned = [0, 0, 0, 0]
+          changes = {}
+          for unit, records in units.items():
+              for path, start, value in records:
+                  if value != placement[unit]:
+                      changes[(path, start)] = placement[unit]
+
           for path, text in files.items():
               def assign_run(match):
-                  value = int(match.group("value"))
-                  if value == 0:
-                      return match.group(0)
-                  new_value = changes.get((path, match.start()), value)
-                  assigned[new_value - 1] += 1
-                  if new_value == value:
+                  new_value = changes.get((path, match.start()))
+                  if new_value is None:
                       return match.group(0)
                   return (
                       f"{match.group('prefix')}{match.group('quote')}"
@@ -97,8 +144,8 @@ jobs:
                   path.write_text(updated)
 
           print(
-              f"Balanced {package_count} nightly packages across runs: {assigned}; "
-              f"changed {len(changes)} labels"
+              f"Balanced {package_count} nightly packages ({len(units)} units) "
+              f"across runs: {load}; changed {len(changes)} labels"
           )
           PY
 
