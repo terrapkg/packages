@@ -19,6 +19,7 @@ BuildRequires:  cargo4rpm
 BuildRequires:  cargo-rpm-macros
 BuildRequires:  pkgconfig(libzstd)
 BuildRequires:  pkgconfig(wayland-client)
+BuildRequires:  cmake
 BuildRequires:  appstream
 BuildRequires:  desktop-file-utils
 BuildRequires:  terra-appstream-helper
