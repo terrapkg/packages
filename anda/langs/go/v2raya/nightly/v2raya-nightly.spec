@@ -1,18 +1,20 @@
-%global commit  b693e5fc45b9fa425aa4b4f61050287f1231b0e9
+%global commit  479c0850f71323d8267d2a9ee89b671a535d98bb
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global ver v2.5.10
-%global commit_date 20261031
+%global ver v2.5.17
+%global commit_date 20261217
 
 %global goipath         github.com/v2rayA/v2rayA
 Version:                %{ver}^%{commit_date}git.%{shortcommit}
 
 %global golicenses      LICENSE
-%global godocs          README.md 
+%global godocs          README.md
 
 %gometa -f
 
+%global gomodulesmode GO111MODULE=on
+
 Name:           v2raya-nightly
-Release:        2%{?dist}
+Release:        1%{?dist}
 Summary:        A web GUI client of Project V which supports VMess, VLESS, SS, SSR, Trojan, Tuic and Juicity protocols
 License:        AGPL-3.0-only
 Packager:       veuxit <erroor234@gmail.com>
@@ -31,7 +33,7 @@ BuildRequires:  systemd-rpm-macros
 %gopkg
 
 %prep
-%goprep_online -A
+%goprep -A
 
 %build
 pushd gui

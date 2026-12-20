@@ -1,15 +1,17 @@
-%global commit  ec5ce8ba78e8a70167b5b1f003287f1340ecc19a
+%global commit  1d5839f89560ae1fab46679f029f092511660d24
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 %global ver v5.53.0
-%global commit_date 20261104
+%global commit_date 20261201
 
 %global goipath         github.com/v2fly/v2ray-core
 Version:                %(echo %ver | sed -E 's/^v//')^%{commit_date}git.%{shortcommit}
 
 %global golicenses      LICENSE
-%global godocs          README.md SECURITY.md 
+%global godocs          README.md SECURITY.md
 
 %gometa -f
+
+%global gomodulesmode GO111MODULE=on
 
 Name:           v2ray-nightly
 Release:        1%{?dist}
@@ -30,7 +32,7 @@ BuildRequires:  go go-rpm-macros go-srpm-macros anda-srpm-macros
 %gopkg
 
 %prep
-%goprep_online -A
+%goprep -A
 
 
 %build

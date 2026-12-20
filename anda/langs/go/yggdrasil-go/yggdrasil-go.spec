@@ -1,10 +1,12 @@
 %global goipath     github.com/yggdrasil-network/yggdrasil-go
-Version:            0.5.15
+Version:            0.5.16
 
 %global golicenses  LICENSE
 %global godocs      README.md
 
 %gometa -f
+
+%global gomodulesmode GO111MODULE=on
 
 Name:           yggdrasil-go
 Release:        1%{?dist}
@@ -31,7 +33,7 @@ use of a global spanning tree to form a scalable IPv6 encrypted mesh network.
 %gopkg
 
 %prep
-%goprep_online -A
+%goprep -A
 
 %build
 %global currentgoldflags %{?currentgoldflags} -X github.com/yggdrasil-network/yggdrasil-go/src/version.buildName=yggdrasil

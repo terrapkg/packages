@@ -4,7 +4,7 @@
 %global crate halloy
 
 Name:           halloy
-Version:        2026.10
+Version:        2026.10.1
 Release:        1%{?dist}
 Summary:        An open-source IRC client written in Rust, with the Iced GUI library
 Packager:      Yoong jin <solomoncyj@gmail.com>
@@ -49,7 +49,7 @@ cp -r assets/linux/icons -t %{buildroot}%{_datadir}
 
 %files
 %license LICENSE
-%license wix/license.rtf
+%license inno/license.rtf
 %license LICENSE.dependencies
 %doc CHANGELOG.md
 %doc README.md

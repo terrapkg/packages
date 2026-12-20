@@ -1,13 +1,15 @@
-%global commit  f781c68715cda8a896dde7a19966980a15e53071
+%global commit  8822721443495f2e03a5eb468924d522b87d6b7d
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 %global ver v26.11.9
-%global commit_date 20261116
+%global commit_date 20261217
 
 %global goipath         github.com/XTLS/Xray-core
 Version:                %{ver}^%{commit_date}git.%{shortcommit}
 
 %global golicenses      LICENSE
 %global godocs          README.md SECURITY.md CODE_OF_CONDUCT.md
+
+%global gomodulesmode GO111MODULE=on
 
 Name:           xray-nightly
 Release:        1%{?dist}
@@ -35,7 +37,7 @@ BuildRequires:  go-rpm-macros go-srpm-macros anda-srpm-macros
 
 %prep
 %autosetup -n Xray-core-%{commit}
-%goprep_online -Ae
+%goprep -Ae
 
 %build
 %define gomodulesmode GO111MODULE=on

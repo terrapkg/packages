@@ -6,7 +6,7 @@
 
 Name:           libnvfatbin
 Epoch:          1
-Version:        13.5.37
+Version:        13.5.76
 Release:        1%{?dist}
 Summary:        CUDA Fatbin Creator API
 License:        CUDA Toolkit

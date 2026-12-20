@@ -1,5 +1,5 @@
 Name:           terra-cli-tools
-Version:        0.3.6
+Version:        0.3.10
 Release:        1%{?dist}
 Summary:        Helpful scripts for contributing to Terra
 License:        AGPL-3.0-or-later
@@ -38,6 +38,20 @@ Requires:   jq
 %description -n terra-maintainer-cli-tools
 %{summary}.
 
+%package -n terra-cabal-freeze
+Summary:    Freeze a Terra project's cabal dependencies
+Requires:   %{name} = %{evr}
+Requires:   cabal-install
+Requires:   ghc9.12
+Requires:   rpmdevtools
+Requires:   dnf5
+Requires:   jq
+Requires:   rpm-build
+Requires:   anda-srpm-macros
+
+%description -n terra-cabal-freeze
+%{summary}.
+
 %prep
 %autosetup -n cli-tools-%{version}
 
@@ -48,17 +62,20 @@ install -Dm 755 changelog.sh            %{buildroot}%{_bindir}/changelog
 install -Dm 755 getcommit.sh            %{buildroot}%{_bindir}/getcommit
 install -Dm 755 panda.sh                %{buildroot}%{_bindir}/panda
 install -Dm 755 icedtea-fetch.sh        %{buildroot}%{_bindir}/icedtea-fetch
+install -Dm 755 getsubmodules.sh        %{buildroot}%{_bindir}/getsubmodules
 install -Dm 644 changelog.conf          %{buildroot}%{_sysconfdir}/xdg/terra-scripts/changelog.conf
 
 # Maintainer scripts
 install -Dm 755 satm-grepdel.fish       %{buildroot}%{_bindir}/satm-grepdel
 install -Dm 755 satm-rm-stdin.sh        %{buildroot}%{_bindir}/satm-rm-stdin
-install -Dm 755 sync-branches-ssh.sh    %{buildroot}%{_bindir}/sync-branches-ssh
 install -Dm 755 sync-branches.sh        %{buildroot}%{_bindir}/sync-branches
 install -Dm 755 terra-subtree-build.sh  %{buildroot}%{_bindir}/terra-subtree-build
 install -Dm 755 terra_mass_rebuild.py   %{buildroot}%{_bindir}/terra_mass_rebuild
 install -Dm 755 check-fedora-overlaps.py %{buildroot}%{_bindir}/check-fedora-overlaps
 install -Dm 755 backports.sh            %{buildroot}%{_bindir}/backports
+
+# Cabal freeze
+install -Dm 755 cabalfreeze.sh          %{buildroot}%{_bindir}/cabalfreeze
 
 %files
 %doc README.md
@@ -69,19 +86,28 @@ install -Dm 755 backports.sh            %{buildroot}%{_bindir}/backports
 %{_bindir}/getcommit
 %{_bindir}/panda
 %{_bindir}/icedtea-fetch
+%{_bindir}/getsubmodules
 %{_sysconfdir}/xdg/terra-scripts/changelog.conf
 
 %files -n terra-maintainer-cli-tools
 %{_bindir}/backports
 %{_bindir}/satm-grepdel
 %{_bindir}/satm-rm-stdin
-%{_bindir}/sync-branches-ssh
 %{_bindir}/sync-branches
 %{_bindir}/terra-subtree-build
 %{_bindir}/terra_mass_rebuild
 %{_bindir}/check-fedora-overlaps
 
+%files -n terra-cabal-freeze
+%{_bindir}/cabalfreeze
+
 %changelog
+* Mon Dec 07 2026 Cypress Reed <cypress@fyralabs.com>
+- Move cabalfreeze to subpackage
+
+* Mon Dec 07 2026 Cypress Reed <cypress@fyralabs.com>
+- Add cabalfreeze.sh
+
 * Sat Oct 03 2026 Cypress Reed <cypress@fyralabs.com>
 - Add check-fedora-overlaps.py
 

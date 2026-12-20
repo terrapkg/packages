@@ -1,6 +1,6 @@
-%global commit 30317da0e6ddedefdedde780d8b40be0dc7118ce
+%global commit 19b408742c2055144f268bc47ed6544c81c97687
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global commitdate 20261116
+%global commitdate 20261218
 %global ver 0.5.8
 %global modulename xone
 %global _dracutconfdir %{_prefix}/lib/dracut/dracut.conf.d
@@ -12,7 +12,7 @@
 Name:           xone-nightly
 Version:        %{ver}^%{commitdate}git.%{shortcommit}
 Release:        1%{?dist}
-%if 0%{?fedora} <= 43 || 0%{?rhel} <= 10
+%if 0%{?fedora} <= 43 || (%{defined rhel} && 0%{?rhel} <= 10)
 Epoch:          1
 %endif
 Summary:        Linux kernel driver for Xbox One and Xbox Series X|S accessories common files

@@ -3,7 +3,7 @@
 
 Name:			python-%{pypi_name}
 Version:		0.4.1
-Release:		2%?dist
+Release:		4%?dist
 Summary:		Source separation evaluation tools for python
 License:		MIT
 URL:			https://github.com/sigsep/sigsep-mus-eval
@@ -29,6 +29,7 @@ Summary:        %{summary}
 
 %prep
 %autosetup -n museval-%{version}
+sed -i '/SourceFileLoader(/,/load_module()/c\import runpy, types\nversion = types.SimpleNamespace(**runpy.run_path("museval/version.py"))' setup.py
 
 %build
 %pyproject_wheel

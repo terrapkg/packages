@@ -4,7 +4,7 @@
 Name:           librepods
 Summary:        AirPods liberated from Apple's ecosystem
 Version:        %(echo "%{ver}" | sed 's/v//g;s/-hotfix//g')
-Release:        1%{?dist}
+Release:        2%{?dist}
 License:        GPL-3.0-only
 URL:            https://github.com/kavishdevar/librepods
 Source0:        %url/archive/refs/tags/%{ver}.tar.gz

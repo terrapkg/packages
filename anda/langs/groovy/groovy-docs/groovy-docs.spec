@@ -1,5 +1,5 @@
 Name:		groovy-docs
-Version:	6.0.0
+Version:	6.0.1
 Release:	1%{?dist}
 Summary:	Documentation for the Groovy programming language
 URL:		https://groovy-lang.org/

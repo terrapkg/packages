@@ -1,0 +1,12 @@
+[Desktop Entry]
+Name=NiriMod
+GenericName=Compositor Settings
+Comment=GUI Configuration Manager for the Niri Wayland Compositor
+Exec=/usr/bin/nirimod
+Icon=nirimod
+Terminal=false
+Type=Application
+Categories=Utility;Settings;DesktopSettings;
+Keywords=compositor;windowmanager;wayland;niri;settings;config;
+StartupNotify=true
+StartupWMClass=nirimod

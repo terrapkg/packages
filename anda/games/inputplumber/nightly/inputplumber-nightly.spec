@@ -1,22 +1,23 @@
 %global __brp_mangle_shebangs %{nil}
 
-%global commit 6aca9202fb8dfd6f31241c3f98b72df4a775c1a1
-%global commit_date 20261109
+%global commit 1b56e81b22df93d3b43959cf782389355f43002e
+%global commit_date 20261217
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global ver v0.84.0
+%global ver v0.86.1
 
 Name:           inputplumber-nightly
 Version:        %{ver}^%{commit_date}git.%{shortcommit}
-Release:        2%{?dist}
+Release:        1%{?dist}
 Summary:        Open source input router and remapper daemon for Linux
 License:        GPL-3.0-or-later
 URL:            https://github.com/ShadowBlip/InputPlumber
 Source0:        %{url}/archive/%{commit}/InputPlumber-%{commit}.tar.gz
+# Cleaner spec file
 Patch0:         make-install-dont-build.patch
+# https://github.com/ShadowBlip/InputPlumber/pull/644
 Patch1:         gpd_fixup.patch
-Patch2:         legion-go2-gyro.patch
-Patch3:         evdev-capability-translations.patch
-Patch4:         udev-device-lifecycle.patch
+# https://github.com/ShadowBlip/InputPlumber/pull/784
+Patch2:         evdev-capability-translations.patch
 BuildRequires:  libevdev-devel libiio-devel git make cargo libudev-devel llvm-devel clang-devel
 BuildRequires:  rust-packaging cargo-rpm-macros rpm_macro(cargo_prep_online) systemd-rpm-macros
 Requires:       libevdev libiio
@@ -68,5 +69,5 @@ keyboards) and translate their input to a variety of virtual device formats.
 %{_datadir}/polkit-1/rules.d/org.shadowblip.InputPlumber.rules
 
 %changelog
-* Sun Nov 08 2026 Kyle Gospo <kyle@fyralabs.com>
+* Sun Nov 08 2026 Kyle Gospodnetich <me@kylegospodneti.ch>
 - Add nightly package with all downstream patches

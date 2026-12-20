@@ -1,6 +1,6 @@
 %global ver 0.1.0
-%global commitdate 20260714
-%global commit bed9d2a82543ab0c94baf1f0521dc2fbcb22e96d
+%global commitdate 20261201
+%global commit 5db556403130007a98097ea47d428c91ea093db1
 %global shortcommit %{sub %{commit} 0 7}
 %global appid dev.edfloreshz.Boards
 

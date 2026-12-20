@@ -13,7 +13,7 @@
 %global build_platform terra
 
 Name:             fjordlauncher
-Version:          11.1.1.0
+Version:          12.0.0.0
 Release:          1%{?dist}
 Summary:          Minecraft launcher with ability to manage multiple instances and support for alternative auth server
 # see COPYING.md for more information

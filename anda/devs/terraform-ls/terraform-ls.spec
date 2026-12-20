@@ -10,6 +10,8 @@ Terraform language server, providing IDE features for Terraform files.}
 %global golicenses      LICENSE
 %global godocs          README.md CHANGELOG.md
 
+%global gomodulesmode GO111MODULE=on
+
 Name:           terraform-ls
 Release:        1%{?dist}
 Summary:        Terraform language server
@@ -27,7 +29,7 @@ Packager:       Cypress Reed <cypress@fyralabs.com>
 
 %prep
 %autosetup -C
-%goprep_online -A
+%goprep -A
 
 %build
 %gobuild -o %{gobuilddir}/bin/%{name} .

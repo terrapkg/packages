@@ -3,8 +3,9 @@ project pkg {
 		spec = "dkms-nvidia.spec"
 	}
 	labels {
+		group = "nvidia"
 		subrepo = "nvidia"
-    updbranch = 1
-    mock = 1
+		mock = 1
+		weekly = 3
 	}
 }

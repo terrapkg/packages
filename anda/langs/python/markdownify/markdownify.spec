@@ -2,8 +2,8 @@
 %global _desc Convert HTML to Markdown.
 
 Name:			python-%{pypi_name}
-Version:		1.2.3
-Release:		1%{?dist}
+Version:		1.2.4
+Release:		2%{?dist}
 Summary:		Convert HTML to Markdown
 License:		MIT
 URL:			https://github.com/matthewwithanm/python-markdownify

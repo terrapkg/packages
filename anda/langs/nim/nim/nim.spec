@@ -1,12 +1,14 @@
 %global csrc_commit 561b417c65791cd8356b5f73620914ceff845d10
 %global debug_package %{nil}
+%global nimble_version 0.28.1
 
 Name:			nim
-Version:		2.4.2
-Release:		1%{?dist}
+Version:		2.4.4
+Release:		3%{?dist}
 Summary:		Imperative, multi-paradigm, compiled programming language
-License:		MIT and BSD
+License:		MIT and BSD-3-Clause
 URL:			https://nim-lang.org
+Source0:        https://github.com/nim-lang/Nim/archive/refs/tags/v%{version}.tar.gz
 Source1:		nim.1
 Source2:		nimgrep.1
 Source3:		nimble.1
@@ -14,8 +16,7 @@ Source4:		nimsuggest.1
 BuildRequires:	gcc git-core gcc-c++ nodejs openssl-devel pkgconfig(bash-completion) gc-devel pcre2-devel
 BuildRequires:  redhat-rpm-config anda-srpm-macros
 Requires:		gcc
-Recommends:		nim-tools
-Conflicts:		nimble
+Recommends:		nim-tools nimble
 
 
 %description
@@ -24,7 +25,28 @@ design that focuses on efficiency, expressiveness, and elegance (in that
 order of priority).
 
 
-%pkg_completion -B nim nimble
+%pkg_completion -B nim
+
+%package -n     nimble
+Version:        %{nimble_version}
+Release:        %{release}~bootstrap
+Requires:       nim
+Summary:        Package manager for the Nim programming language
+
+%description -n nimble
+Package manager for the Nim programming language.
+
+%package -n    nimble-bash-completion
+Version:       %{nimble_version}
+Release:       %{release}
+Summary:       Bash completion for nimble
+Requires:      nimble = %{version}-%{release}
+Requires:      bash-completion
+Supplements:   (nimble and bash-completion)
+BuildArch:     noarch
+
+%description -n nimble-bash-completion
+Bash command line completion support for nimble.
 
 %package tools
 Summary:	Tools for Nim programming language
@@ -50,8 +72,7 @@ and its standard library.
 
 
 %prep
-%git_clone https://github.com/nim-lang/Nim v%version
-
+%autosetup -C
 
 %build
 export CFLAGS="${CFLAGS} -Ofast -fuse-ld=lld"
@@ -128,22 +149,27 @@ cp -r %buildroot%_prefix/lib/nim/dist %buildroot%_datadir/nim/
 %license copying.txt dist/nimble/license.txt
 %doc doc/readme.txt
 %_sysconfdir/nim/
-%_bindir/atlas
+%exclude %_bindir/atlas
 %_bindir/nim_dbg
 %_bindir/nim-gdb
 %_bindir/testament
 %_bindir/nim
-%_bindir/nimble
 %_bindir/nim_csources_*
 %_bindir/nifler
 %_bindir/nifmake
 %_mandir/man1/nim.1*
-%_mandir/man1/nimble.1*
 %_prefix/lib/nim/
 %_prefix/lib/libnimrtl.so
 %_includedir/cycle.h
 %_includedir/nimbase.h
 %_datadir/nim
+
+%files -n nimble
+%_bindir/nimble
+%_mandir/man1/nimble.1*
+
+%files -n nimble-bash-completion
+%{bash_completions_dir}/nimble
 
 %files tools
 %license copying.txt

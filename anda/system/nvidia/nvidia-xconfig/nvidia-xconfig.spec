@@ -1,5 +1,5 @@
 Name:           nvidia-xconfig
-Version:        620.73.04
+Version:        620.85.02
 Release:        1%{?dist}
 Summary:        NVIDIA X configuration file editor
 Epoch:          3

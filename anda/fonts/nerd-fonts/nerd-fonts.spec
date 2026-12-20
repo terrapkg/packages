@@ -8,7 +8,7 @@ Version:	3.5.1
 %global flist %(curl -fsSL https://api.github.com/repos/ryanoasis/nerd-fonts/releases/tags/v%version |\
 	jq -r '[.assets.[].name | select(type == "string" and contains(".tar.xz")) | gsub(".tar.xz"; "")] | join(" ")')
 
-Release:	3%{?dist}
+Release:	4%{?dist}
 URL:		https://nerdfonts.com/
 Source0:	https://raw.githubusercontent.com/ryanoasis/nerd-fonts/v%version/readme.md
 Source1:	https://raw.githubusercontent.com/ryanoasis/nerd-fonts/v%version/LICENSE
@@ -42,7 +42,8 @@ local desc = rpm.expand("%desc")
 for font in (rpm.expand("%flist")):gmatch("[^ ]+") do
 	print("%package -n "..font:lower().."-nerd-fonts\n")
 	print("Summary:\tPatched Nerd fonts: "..font)
-	print("\n%description -n "..font:lower().."-nerd-fonts\n")
+	print("\nProvides:\tnerd-font\n")
+	print("%description -n "..font:lower().."-nerd-fonts\n")
 	print(desc..". The package contains the patched version of "..font..".\n")
 end
 }

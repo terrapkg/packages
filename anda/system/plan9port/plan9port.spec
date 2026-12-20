@@ -1,5 +1,5 @@
-%global commit 1f1396913fb5372408f442ed26933f5ae4b399cd
-%global commit_date 20261021
+%global commit e883f78e8c9dcb8ee6302f1c2c04087604194433
+%global commit_date 20261212
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 
 Name:           plan9port
@@ -18,8 +18,6 @@ BuildRequires:  fontconfig-devel
 BuildRequires:  desktop-file-utils
 Packager:       Owen Zimmerman <owen@fyralabs.com>
 AutoReq:        0
-Conflicts:      rubygem-bundler
-Conflicts:      fossil
 
 %description
 A port of many Plan 9 libraries and programs to Unix.
@@ -47,11 +45,11 @@ install -Dm755 bin/E                        %{buildroot}%{_bindir}/E
 install -Dm755 bin/Getdir                   %{buildroot}%{_bindir}/Getdir
 install -Dm755 bin/adict                    %{buildroot}%{_bindir}/adict
 install -Dm755 bin/awd                      %{buildroot}%{_bindir}/awd
-install -Dm755 bin/bundle                   %{buildroot}%{_bindir}/bundle
+install -Dm755 bin/bundle                   %{buildroot}%{_bindir}/9bundle
 install -Dm755 bin/disk/mkext               %{buildroot}%{_bindir}/disk/mkext
 install -Dm755 bin/disk/mkfs                %{buildroot}%{_bindir}/disk/9mkfs
 install -Dm755 bin/doctype                  %{buildroot}%{_bindir}/doctype
-install -Dm755 bin/fossil/fossil            %{buildroot}%{_bindir}/fossil/fossil
+install -Dm755 bin/fossil/fossil            %{buildroot}%{_bindir}/fossil/9fossil
 install -Dm755 bin/fossil/flchk             %{buildroot}%{_bindir}/fossil/flchk
 install -Dm755 bin/fossil/flfmt             %{buildroot}%{_bindir}/fossil/flfmt
 install -Dm755 bin/fossil/conf              %{buildroot}%{_bindir}/fossil/conf
@@ -135,7 +133,7 @@ install -Dm755 bin/web                      %{buildroot}%{_bindir}/web
 install -Dm755 bin/wintext                  %{buildroot}%{_bindir}/wintext
 install -Dm755 bin/wmail                    %{buildroot}%{_bindir}/wmail
 install -Dm755 bin/yesterday                %{buildroot}%{_bindir}/yesterday
-install -Dm755 bin/yacc                     %{buildroot}%{_bindir}/yacc
+install -Dm755 bin/yacc                     %{buildroot}%{_bindir}/9yacc
 install -Dm755 bin/import                   %{buildroot}%{_bindir}/9import
 install -Dm755 bin/9p                       %{buildroot}%{_bindir}/9p
 install -Dm755 bin/9pserve                  %{buildroot}%{_bindir}/9pserve
@@ -213,7 +211,7 @@ install -Dm755 bin/unicode                  %{buildroot}%{_bindir}/unicode
 install -Dm755 bin/uniq                     %{buildroot}%{_bindir}/9uniq
 install -Dm755 bin/units                    %{buildroot}%{_bindir}/units
 install -Dm755 bin/unutf                    %{buildroot}%{_bindir}/unutf
-install -Dm755 bin/usage                    %{buildroot}%{_bindir}/usage
+install -Dm755 bin/usage                    %{buildroot}%{_bindir}/9usage
 install -Dm755 bin/wc                       %{buildroot}%{_bindir}/9wc
 install -Dm755 bin/xd                       %{buildroot}%{_bindir}/xd
 install -Dm755 bin/zerotrunc                %{buildroot}%{_bindir}/zerotrunc
@@ -275,7 +273,7 @@ install -Dm755 bin/stats                    %{buildroot}%{_bindir}/stats
 install -Dm755 bin/statusbar                %{buildroot}%{_bindir}/statusbar
 install -Dm755 bin/tcolors                  %{buildroot}%{_bindir}/tcolors
 install -Dm755 bin/tweak                    %{buildroot}%{_bindir}/tweak
-install -Dm755 bin/eqn                      %{buildroot}%{_bindir}/9eqn
+%dnl install -Dm755 bin/eqn                      %{buildroot}%{_bindir}/9eqn
 install -Dm755 bin/fontsrv                  %{buildroot}%{_bindir}/fontsrv
 install -Dm755 bin/grap                     %{buildroot}%{_bindir}/grap
 install -Dm755 bin/graph                    %{buildroot}%{_bindir}/graph
@@ -384,7 +382,7 @@ install -Dm644 man/man1/diff.1            %{buildroot}%{_mandir}/man1/9diff.1
 install -Dm644 man/man1/doctype.1         %{buildroot}%{_mandir}/man1/9doctype.1
 install -Dm644 man/man1/echo.1            %{buildroot}%{_mandir}/man1/9echo.1
 install -Dm644 man/man1/ed.1              %{buildroot}%{_mandir}/man1/9ed.1
-install -Dm644 man/man1/eqn.1             %{buildroot}%{_mandir}/man1/9eqn.1
+%dnl install -Dm644 man/man1/eqn.1             %{buildroot}%{_mandir}/man1/9eqn.1
 install -Dm644 man/man1/factor.1          %{buildroot}%{_mandir}/man1/9factor.1
 install -Dm644 man/man1/fmt.1             %{buildroot}%{_mandir}/man1/9fmt.1
 install -Dm644 man/man1/fortune.1         %{buildroot}%{_mandir}/man1/9fortune.1
@@ -685,11 +683,11 @@ install -Dm644 lib/*.a                   -t %{buildroot}%{_libdir}/
 %{_bindir}/Getdir
 %{_bindir}/adict
 %{_bindir}/awd
-%{_bindir}/bundle
+%{_bindir}/9bundle
 %{_bindir}/disk/mkext
 %{_bindir}/disk/9mkfs
 %{_bindir}/doctype
-%{_bindir}/fossil/fossil
+%{_bindir}/fossil/9fossil
 %{_bindir}/fossil/flchk
 %{_bindir}/fossil/flfmt
 %{_bindir}/fossil/conf
@@ -773,7 +771,7 @@ install -Dm644 lib/*.a                   -t %{buildroot}%{_libdir}/
 %{_bindir}/wintext
 %{_bindir}/wmail
 %{_bindir}/yesterday
-%{_bindir}/yacc
+%{_bindir}/9yacc
 %{_bindir}/9import
 %{_bindir}/9p
 %{_bindir}/9pserve
@@ -851,7 +849,7 @@ install -Dm644 lib/*.a                   -t %{buildroot}%{_libdir}/
 %{_bindir}/9uniq
 %{_bindir}/units
 %{_bindir}/unutf
-%{_bindir}/usage
+%{_bindir}/9usage
 %{_bindir}/9wc
 %{_bindir}/xd
 %{_bindir}/zerotrunc
@@ -913,7 +911,7 @@ install -Dm644 lib/*.a                   -t %{buildroot}%{_libdir}/
 %{_bindir}/statusbar
 %{_bindir}/tcolors
 %{_bindir}/tweak
-%{_bindir}/9eqn
+%dnl %{_bindir}/9eqn
 %{_bindir}/fontsrv
 %{_bindir}/grap
 %{_bindir}/graph
@@ -1021,7 +1019,7 @@ install -Dm644 lib/*.a                   -t %{buildroot}%{_libdir}/
 %{_mandir}/man1/9doctype.1.*
 %{_mandir}/man1/9echo.1.*
 %{_mandir}/man1/9ed.1.*
-%{_mandir}/man1/9eqn.1.*
+%dnl %{_mandir}/man1/9eqn.1.*
 %{_mandir}/man1/9factor.1.*
 %{_mandir}/man1/9fmt.1.*
 %{_mandir}/man1/9fortune.1.*

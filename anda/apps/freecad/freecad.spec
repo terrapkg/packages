@@ -20,7 +20,7 @@
 %global __requires_exclude ^(libFreeCAD.*%{plugin_exclude})\\.so.*
 
 Name:           freecad
-Version:        1.1.4
+Version:        26.3
 Release:        1%{?dist}
 Summary:        A general purpose 3D CAD modeler
 # FreeCAD sources are LGPL-2.0-or-later (GNU Library GPL v2 or later) or

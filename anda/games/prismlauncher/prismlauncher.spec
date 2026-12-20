@@ -13,7 +13,7 @@
 %global build_platform terra
 
 Name:             prismlauncher
-Version:          11.1.1
+Version:          12.0.0
 Release:          1%{?dist}
 Summary:          Minecraft launcher with ability to manage multiple instances
 # see COPYING.md for more information

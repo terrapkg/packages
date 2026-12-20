@@ -1,10 +1,12 @@
 %global goipath         github.com/v2rayA/v2rayA
-Version:                2.5.16
+Version:                2.5.18
 
 %global golicenses      LICENSE
-%global godocs          README.md 
+%global godocs          README.md
 
 %gometa -f
+
+%global gomodulesmode GO111MODULE=on
 
 Name:           v2raya
 Release:        1%{?dist}
@@ -26,7 +28,7 @@ BuildRequires:  systemd-rpm-macros
 %gopkg
 
 %prep
-%goprep_online -A
+%goprep -A
 
 %build
 pushd gui

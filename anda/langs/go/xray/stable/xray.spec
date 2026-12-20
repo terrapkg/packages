@@ -6,6 +6,8 @@ Version:                26.11.9
 %global golicenses      LICENSE
 %global godocs          README.md SECURITY.md CODE_OF_CONDUCT.md
 
+%global gomodulesmode GO111MODULE=on
+
 Name:           xray
 Release:        1%{?dist}
 Summary:        High-performance, open-source network proxy engine and toolset designed to bypass internet censorship and enhance privacy
@@ -30,7 +32,7 @@ BuildRequires:  go go-rpm-macros go-srpm-macros anda-srpm-macros
 %gopkg
 
 %prep
-%goprep_online -Ae
+%goprep -Ae
 %autosetup -n Xray-core-%{version}
 
 

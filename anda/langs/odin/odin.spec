@@ -1,4 +1,4 @@
-%global ver dev-2026-11a
+%global ver dev-2026-12
 %global sanitized_ver %(echo %{ver} | sed 's/^dev-//;s/-/./')
 
 %global __requires_exclude_from ^%{_libexecdir}/Odin/vendor/.*$

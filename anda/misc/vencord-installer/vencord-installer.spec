@@ -19,6 +19,8 @@ A cross platform gui/cli app for installing Vencord.}
 %global golicenses      LICENSE
 %global godocs          README.md
 
+%global gomodulesmode GO111MODULE=on
+
 Name:           vencord-installer
 Release:        2%{?dist}
 Provides:       golang-github-vencord-installer = %{version}-%{release}
@@ -109,7 +111,7 @@ Automatic Discord integration for %{name} (ptb branch, OpenAsar).
 %gopkg
 
 %prep
-%goprep_online -A
+%goprep -A
 
 
 %build

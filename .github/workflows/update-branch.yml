@@ -15,7 +15,7 @@ jobs:
   autoupdate:
     permissions:
       contents: write
-    runs-on: arc-runner-set
+    runs-on: ubuntu-latest
     strategy:
       matrix:
         branch:
@@ -24,6 +24,7 @@ jobs:
           - f44
           - f43
           - el10
+      fail-fast: false
     container:
       image: ghcr.io/terrapkg/builder:frawhide
       options: --cap-add=SYS_ADMIN --privileged

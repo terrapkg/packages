@@ -3,12 +3,12 @@
 %global selinuxtype targeted
 %global debug_package %{nil}
 
-# Prevent RPM depdendency generation from the prepackaged waydroid images
+# Prevent RPM dependency generation from the prepackaged waydroid images
 %global __requires_exclude_from ^%{_prefix}/lib/waydroid-nvidia/.*$
 %global __provides_exclude_from ^%{_prefix}/lib/waydroid-nvidia/.*$
 
 Name:           waydroid-nvidia
-Version:        0.2.0
+Version:        0.4.0
 %global tag v%{version}
 
 Release:        1%{?dist}

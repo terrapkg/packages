@@ -1,7 +1,7 @@
 %global forgeurl https://gitlab.com/ubports/development/core/lomiri
 
 Name:          lomiri
-Version:       0.6.2
+Version:       0.6.90
 
 %forgemeta
 Release:       1%{?dist}
@@ -83,7 +83,7 @@ Lomiri, Previously Unity8 is a convergent desktop environment built with Qt.
 #BuildArch: noarch
 
 #description doc
-#The {name}-doc package contains documenation files for {name}.
+#The {name}-doc package contains documentation files for {name}.
 
 %package tests
 Summary: Test files for %{name}

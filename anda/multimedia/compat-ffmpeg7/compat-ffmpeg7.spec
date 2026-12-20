@@ -8,7 +8,7 @@
 %global swscale_soversion 8
 
 Name:           compat-ffmpeg7
-Version:        7.1.5
+Version:        7.1.6
 Release:        1%{?dist}
 Summary:        FFmpeg 7 compatibility runtime libraries
 License:        GPL-3.0-or-later

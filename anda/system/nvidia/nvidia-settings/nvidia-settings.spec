@@ -1,5 +1,5 @@
 Name:           nvidia-settings
-Version:        620.73.04
+Version:        620.85.02
 Release:        1%{?dist}
 Summary:        Configure the NVIDIA graphics driver
 Epoch:          3

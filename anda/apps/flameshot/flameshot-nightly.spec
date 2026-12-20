@@ -2,9 +2,9 @@
 #? https://github.com/flameshot-org/flameshot/blob/master/packaging/rpm/fedora/flameshot.spec
 
 %global ver 15.0.0
-%global commit 1dfa279786a89198d9de6465a283756596d92b0a
+%global commit b7919345ab5bc48651cbd5a5b6acc525f298ec5d
 %global shortcommit %{sub %{commit} 1 7}
-%global commit_date 20261117
+%global commit_date 20261216
 %global devel_name QtColorWidgets
 %global _distro_extra_cflags -fuse-ld=lld
 %global _distro_extra_cxxflags -fuse-ld=lld
