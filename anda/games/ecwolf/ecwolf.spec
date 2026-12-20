@@ -18,6 +18,7 @@ BuildOption:    -DINTERNAL_BZIP2=OFF
 BuildOption:    -DINTERNAL_JPEG=OFF
 BuildOption:    -DUSE_LIBTEXTSCREEN=OFF
 BuildOption:    -DGPL=ON
+BuildOption:    -DCMAKE_INSTALL_BINDIR=bin
 BuildRequires:  gcc-c++
 BuildRequires:  cmake
 BuildRequires:  cmake-rpm-macros
@@ -41,8 +42,6 @@ sed -e 's|/usr/local/share/games/wolf3d|%_datadir/wolf3d|g' -i docs/ecwolf.6
 
 %install -a
 %terra_appstream
-mkdir -p %{buildroot}%{_bindir}
-%{__ln_s} ../games/ecwolf %{buildroot}%{_bindir}/ecwolf
 
 %files
 %doc docs/license-gpl.txt docs/license-id.txt
@@ -53,8 +52,6 @@ mkdir -p %{buildroot}%{_bindir}
 %{_datadir}/doc/ecwolf/changelog.gz
 %{_datadir}/ecwolf/
 %{_mandir}/man6/*
-# Yes this is a real directory
-%{_prefix}/games/ecwolf
 %{_bindir}/ecwolf
 %{_metainfodir}/%{appid}.metainfo.xml
 %{_appsdir}/%{appid}.desktop
