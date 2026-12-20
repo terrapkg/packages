@@ -1,5 +1,5 @@
-%global commit 1db13ab02377a2a6eb8c1d2234de006d79e5d7f9
-%global commit_date 20261213
+%global commit 1be83b03863d699b652b0775ce930ecb78733ead
+%global commit_date 20261220
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 
 # Exclude input files from mangling
