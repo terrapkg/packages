@@ -24,23 +24,22 @@ BuildRequires: cmake
 BuildRequires: make
 BuildRequires: pkgconf-pkg-config
 BuildRequires: lld
-BuildRequires:  qt6-qtbase-devel >= 6.11
-BuildRequires:  qt6-qtbase-private-devel
-BuildRequires:  qt6-qtdeclarative-devel >= 6.11
+BuildRequires:  pkgconfig(Qt6Core) >= 6.11
+BuildRequires:  cmake(Qt6CorePrivate)
+BuildRequires:  pkgconfig(Qt6Qml) >= 6.11
 BuildRequires:  qt6-qtshadertools
-BuildRequires:  vulkan-headers
-BuildRequires:  libglvnd-devel
-BuildRequires:  libxkbcommon-devel
-BuildRequires:  wayland-devel
-BuildRequires:  alsa-lib-devel
-BuildRequires:  pipewire-jack-audio-connection-kit-devel
-BuildRequires:  pipewire-devel >= 1.0
-BuildRequires:  pulseaudio-libs-devel
-BuildRequires:  dbus-devel >= 1.6
-BuildRequires:  openssl-devel
-BuildRequires:  sqlite-devel >= 3.34.1
-BuildRequires:  turbojpeg-devel >= 3.0
-BuildRequires:  opus-devel
+BuildRequires:  cmake(VulkanHeaders)
+BuildRequires:  pkgconfig(opengl)
+BuildRequires:  pkgconfig(wayland-client)
+BuildRequires:  pkgconfig(alsa)
+BuildRequires:  pkgconfig(jack)
+BuildRequires:  pkgconfig(libpipewire-0.3)
+BuildRequires:  pkgconfig(xkbcommon)
+BuildRequires:  pkgconfig(dbus-1) >= 1.6
+BuildRequires:  pkgconfig(openssl)
+BuildRequires:  pkgconfig(sqlite3) >= 3.34.1
+BuildRequires:  pkgconfig(libturbojpeg) >= 3.0
+BuildRequires:  pkgconfig(opus)
 BuildRequires:  desktop-file-utils
 
 Requires:  qt6-qtdeclarative
