@@ -37,9 +37,9 @@ Requires:       libwayland-client.so.0()(64bit)
 Requires:       vulkan-loader
 
 # Keep WebKitGTK optional: Irori falls back to the system browser without irori-sign-in.
-Recommends:     irori-sign-in = %{version}-%{release}
+Recommends:     %{name}-sign-in = %{evr}
 Recommends:     aria2
-Suggests:       irori-session = %{version}-%{release}
+Suggests:       %{name}-session = %{evr}
 Suggests:       wine
 Suggests:       umu-launcher
 Suggests:       gamemode
@@ -110,11 +110,9 @@ test -f %{buildroot}%{_datadir}/wayland-sessions/irori-session.desktop
 %{_metainfodir}/app.irori.Irori.metainfo.xml
 
 %files sign-in
-%license LICENSE
 %{_bindir}/irori-sign-in
 
 %files session
-%license LICENSE
 %{_bindir}/irori-session
 %{_datadir}/wayland-sessions/irori-session.desktop
 
