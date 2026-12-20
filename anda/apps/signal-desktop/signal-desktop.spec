@@ -13,6 +13,7 @@ Source2:        org.signal.Signal.metainfo.xml
 License:		AGPL-3.0-only AND %{electron_license}
 
 BuildRequires:  nodejs24-devel
+BuildRequires:  nodejs24-full-i18n
 BuildRequires:  typescript
 
 BuildRequires:	pulseaudio-libs-devel
