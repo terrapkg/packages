@@ -23,6 +23,7 @@ BuildRequires:  kf6-kwindowsystem-devel
 BuildRequires:  kf6-kirigami-devel
 BuildRequires:  kf6-kcmutils-devel
 BuildRequires:  kdecoration-devel
+BuildRequires:  cmake(kwin)
 
 Requires:       hicolor-icon-theme
 Requires:       kdecoration
