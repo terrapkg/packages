@@ -17,6 +17,8 @@ Source2:        https://github.com/ics-jku/instruction-decoder/archive/%{submodu
 BuildSystem:    terra_cargo
 BuildRequires:  cargo4rpm
 BuildRequires:  cargo-rpm-macros
+BuildRequires:  pkgconfig(libzstd)
+BuildRequires:  pkgconfig(wayland-client)
 BuildRequires:  appstream
 BuildRequires:  desktop-file-utils
 BuildRequires:  terra-appstream-helper
