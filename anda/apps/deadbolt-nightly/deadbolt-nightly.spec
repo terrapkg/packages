@@ -42,9 +42,6 @@ vault. Includes the headless deadbolt CLI/daemon and the deadbolt-ui app.
 %prep -a
 sed -i '/^\[workspace\]$/a default-members = ["crates/cli", "crates/app"]' Cargo.toml
 
-%generate_buildrequires
-%{nil}
-
 %build -p
 export DEADBOLT_BUILD_CHANNEL=dev
 
