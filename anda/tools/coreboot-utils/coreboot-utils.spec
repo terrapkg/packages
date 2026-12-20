@@ -510,8 +510,8 @@ Requires:       coreboot-utils = %{evr}
 
 %prep
 %autosetup -C
-%py3_shebang_fix util/spdtool/spdtool.py util/qualcomm/elf_segment_extractor.py
 %submodule_setup 3rdparty/vboot
+%py3_shebang_fix util/spdtool/spdtool.py util/qualcomm/elf_segment_extractor.py
 
 %conf
 %ifarch x86_64
