@@ -1,5 +1,5 @@
 %global goipath github.com/arduino/arduino-app-cli
-Version:        0.14.1
+Version:        0.15.0
 
 %gometa -f
 

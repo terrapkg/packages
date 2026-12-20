@@ -1,6 +1,6 @@
-%global commit 75158dd141051af1fc7c74795a2f1b6dbcc07a59
+%global commit 853c3b8020b2c9e59115538022a5151803d2dfcc
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global commitdate 20261201
+%global commitdate 20261208
 %global ver 0.10.5
 %global modulename xpadneo
 

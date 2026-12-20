@@ -23,6 +23,7 @@ BuildRequires:  pkgconfig(libarchive)
 BuildRequires:  pkgconfig(sdl3)
 BuildRequires:  pkgconfig(libnotify)
 BuildRequires:  pkgconfig(appstream)
+BuildRequires:  pkgconfig(yaml-0.1)
 BuildRequires:  desktop-file-utils
 
 Provides:       ProtonPlus

@@ -1,5 +1,5 @@
-%global commit 5361825e8b35c6e95e8d3dc69aa4459ee8654195
-%global commit_date 20261203
+%global commit 612008904fc09290ee458568019be971475e5b13
+%global commit_date 20261207
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 
 Name:           appset

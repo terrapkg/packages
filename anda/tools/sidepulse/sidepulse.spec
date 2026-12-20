@@ -1,5 +1,5 @@
-%global commit 4ebe1a3849c8098b87e7ef9436d9d2f875df8e46
-%global commit_date 20261123
+%global commit d9d4ebc0052e9ab1eb53cfc3231fd7a3c3a25a43
+%global commit_date 20261212
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 
 %define _python_dist_allow_version_zero 1
@@ -36,6 +36,7 @@ Provides:       sidepulse
 
 %prep
 %autosetup -C
+%pyproject_patch_dependency tomlkit:drop_constraints
 
 %build
 %pyproject_wheel

@@ -1,6 +1,6 @@
-%global commit 657dfd667942b48d711d22cc24d22fd0ec7c68f2
+%global commit 88b7b2fe29807e07405e8960e393096bc231d514
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global commit_date 20261202
+%global commit_date 20261213
 %global ver 2.3.2^
 %global base_name goofcord
 %global git_name GoofCord

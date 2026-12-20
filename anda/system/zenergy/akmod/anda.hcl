@@ -5,6 +5,7 @@ project pkg {
 	}
 	labels {
 		mock = 1
-		nightly = 1
+		nightly = 3
+		group = "zenergy"
 	}
 }

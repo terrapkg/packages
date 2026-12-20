@@ -1,5 +1,5 @@
 Name:           gpu-screen-recorder-notification
-Version:        1.3.11
+Version:        1.3.12
 Release:        1%{?dist}
 Summary:        Notification in the style of ShadowPlay
 

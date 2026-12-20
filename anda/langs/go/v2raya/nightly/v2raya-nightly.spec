@@ -1,15 +1,17 @@
-%global commit  f08e45185bff0036a824785ebf521245bad73622
+%global commit  479c0850f71323d8267d2a9ee89b671a535d98bb
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 %global ver v2.5.17
-%global commit_date 20261204
+%global commit_date 20261217
 
 %global goipath         github.com/v2rayA/v2rayA
 Version:                %{ver}^%{commit_date}git.%{shortcommit}
 
 %global golicenses      LICENSE
-%global godocs          README.md 
+%global godocs          README.md
 
 %gometa -f
+
+%global gomodulesmode GO111MODULE=on
 
 Name:           v2raya-nightly
 Release:        1%{?dist}
@@ -31,7 +33,7 @@ BuildRequires:  systemd-rpm-macros
 %gopkg
 
 %prep
-%goprep_online -A
+%goprep -A
 
 %build
 pushd gui

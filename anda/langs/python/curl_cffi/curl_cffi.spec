@@ -2,11 +2,10 @@
 
 %global pypi_name curl_cffi
 %global _desc Python binding for curl-impersonate fork via cffi.
-%global _version 0.14.0b2
 
 Name:			python-%{pypi_name}
-Version:		0.17.0
-Release:		3%{?dist}
+Version:		0.17.1
+Release:		2%{?dist}
 Summary:		Python binding for curl-impersonate fork via cffi
 License:		MIT
 URL:			https://github.com/lexiforest/curl_cffi
@@ -15,7 +14,9 @@ Source0:                %{pypi_source}
 BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
 BuildRequires:  python3-pip
+BuildRequires:  python3-cffi
 BuildRequires:  curl-impersonate-chrome-devel
+BuildRequires:  gcc
 
 Packager:	    Olivia <git@olivia.sh>
 

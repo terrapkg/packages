@@ -1,7 +1,7 @@
 %define debug_package %nil
 
-%global commit 0fd4cffe552e9c323ca97d89ccdc25f63e112f8b
-%global commit_date 20260827
+%global commit 2ca16349e04aaa2c3298f9528eea07eae3e08ea8
+%global commit_date 20261212
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 
 Name:           rpi-update
