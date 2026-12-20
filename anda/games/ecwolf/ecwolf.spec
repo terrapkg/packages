@@ -42,7 +42,7 @@ sed -e 's|/usr/local/share/games/wolf3d|%_datadir/wolf3d|g' -i docs/ecwolf.6
 %install -a
 %terra_appstream
 mkdir -p %{buildroot}%{_bindir}
-%{__ln_s} %{buildroot}%{_prefix}/games/ecwolf %{_bindir}/ecwolf
+ln -s ../games/ecwolf %{buildroot}%{_bindir}/ecwolf
 
 %files
 %doc docs/license-gpl.txt docs/license-id.txt
