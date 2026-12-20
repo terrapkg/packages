@@ -28,6 +28,7 @@ BuildRequires:          pkgconfig(xkbcommon-x11)
 BuildRequires:          cargo4rpm
 BuildRequires:          gcc-c++
 BuildRequires:          desktop-file-utils
+BuildRequires:          terra-appstream-helper
 Packager:               Owen Zimmerman <owen@fyralabs.com>
 
 %description
@@ -37,6 +38,7 @@ Packager:               Owen Zimmerman <owen@fyralabs.com>
 install -Dm644 packaging/flatpak/%{appid}.metainfo.xml  %{buildroot}%{_metainfodir}/%{appid}.metainfo.xml
 install -Dm644 assets/linux/sonora.svg                  %{buildroot}%{_scalableiconsdir}/sonora.svg
 %desktop_file_install assets/linux/sonora.desktop
+%terra_appstream
 
 %files
 %doc README.md docs/*.md
