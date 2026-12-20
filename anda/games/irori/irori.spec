@@ -84,12 +84,12 @@ find %{_cargo_home}/registry/src -type f -name '*.rs' -exec chmod a-x {} +
 install -Dm755 target/rpm/irori %{buildroot}%{_bindir}/irori
 install -Dm755 target/rpm/irori-sign-in %{buildroot}%{_bindir}/irori-sign-in
 install -Dm755 target/rpm/irori-session %{buildroot}%{_bindir}/irori-session
-install -Dm644 packaging/irori.desktop %{buildroot}%{_appsdir}/irori.desktop
+install -Dm644 packaging/%{appid}.desktop %{buildroot}%{_appsdir}/%{appid}.desktop
 install -Dm644 packaging/session/irori-session.desktop \
   %{buildroot}%{_datadir}/wayland-sessions/irori-session.desktop
-install -Dm644 packaging/irori.svg %{buildroot}%{_scalableiconsdir}/irori.svg
-install -Dm644 packaging/irori-symbolic.svg \
-  %{buildroot}%{_hicolordir}/symbolic/apps/irori-symbolic.svg
+install -Dm644 packaging/%{appid}.svg %{buildroot}%{_scalableiconsdir}/%{appid}.svg
+install -Dm644 packaging/%{appid}-symbolic.svg \
+  %{buildroot}%{_hicolordir}/symbolic/apps/%{appid}-symbolic.svg
 install -Dm644 packaging/linux/%{appid}.metainfo.xml \
   %{buildroot}%{_metainfodir}/%{appid}.metainfo.xml
 %cargo_license_summary_online
@@ -97,7 +97,7 @@ install -Dm644 packaging/linux/%{appid}.metainfo.xml \
 %{cargo_license_online} > LICENSE.dependencies
 
 %check
-%desktop_file_validate %{buildroot}%{_appsdir}/irori.desktop
+%desktop_file_validate %{buildroot}%{_appsdir}/%{appid}.desktop
 # Wayland session files use DesktopNames=, which desktop-file-validate rejects.
 test -f %{buildroot}%{_datadir}/wayland-sessions/irori-session.desktop
 
@@ -106,9 +106,9 @@ test -f %{buildroot}%{_datadir}/wayland-sessions/irori-session.desktop
 %license LICENSE.dependencies
 %doc README.md THIRD-PARTY-NOTICES.md
 %{_bindir}/irori
-%{_appsdir}/irori.desktop
-%{_scalableiconsdir}/irori.svg
-%{_hicolordir}/symbolic/apps/irori-symbolic.svg
+%{_appsdir}/%{appid}.desktop
+%{_scalableiconsdir}/%{appid}.svg
+%{_hicolordir}/symbolic/apps/%{appid}-symbolic.svg
 %{_metainfodir}/%{appid}.metainfo.xml
 
 %files sign-in
@@ -119,5 +119,8 @@ test -f %{buildroot}%{_datadir}/wayland-sessions/irori-session.desktop
 %{_datadir}/wayland-sessions/irori-session.desktop
 
 %changelog
+* Sun Dec 20 2026 Edward Borges <eduardo8242@gmail.com> - 1.6.8-1
+- Update desktop and icon paths to use %{appid}
+
 * Sat Dec 19 2026 Edward Borges <eduardo8242@gmail.com> - 1.6.7-1
 - Initial Terra package
