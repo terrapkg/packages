@@ -14,11 +14,11 @@ on:
 
 jobs:
   test-update:
-    runs-on: arc-runner-set
+    runs-on: ubuntu-latest
     timeout-minutes: 30
     container:
       image: ghcr.io/terrapkg/builder:frawhide
-      options: --cap-add=SYS_ADMIN --privileged
+      options: --cap-add=SYS_ADMIN
     steps:
       - name: Set workspace as safe
         run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
