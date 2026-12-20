@@ -1,1 +1,1 @@
-rpm.version(gh("terrapkg/srpm-macros"));
+rpm.version(gh("terrapkg/terra-rpm-macros"));
