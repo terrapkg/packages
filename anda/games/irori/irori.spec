@@ -90,7 +90,7 @@ install -Dm644 packaging/session/irori-session.desktop \
 install -Dm644 packaging/irori.svg %{buildroot}%{_scalableiconsdir}/irori.svg
 install -Dm644 packaging/irori-symbolic.svg \
   %{buildroot}%{_hicolordir}/symbolic/apps/irori-symbolic.svg
-install -Dm644 packaging/linux/app.irori.Irori.metainfo.xml \
+install -Dm644 packaging/linux/%{appid}.metainfo.xml \
   %{buildroot}%{_metainfodir}/app.irori.Irori.metainfo.xml
 %cargo_license_summary_online
 %cargo_license_preamble_online
