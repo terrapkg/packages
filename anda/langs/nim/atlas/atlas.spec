@@ -6,6 +6,7 @@ License:        MIT
 URL:            https://github.com/nim-lang/atlas
 Source0:		%{url}/archive/refs/tags/%{version}.tar.gz
 BuildSystem:    nimble
+BuildRequires:  nimble
 BuildRequires:  nim
 
 %description
@@ -22,6 +23,5 @@ install -Dm755 bin/atlas-run %{buildroot}%{_bindir}/atlas-run
 %{_bindir}/atlas-run
 
 %changelog
-* Thu Dec 10 2026 Owen-sz <owen@fyralabs.com> - 0.17.1-1
+* Thu Dec 10 2026 Owen Zimmerman <owen@fyralabs.com> - 0.17.1-1
 - Initial commit
-

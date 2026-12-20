@@ -16,11 +16,13 @@ on:
       - el10
     paths:
       - comps.xml
+  schedule:
+    - cron: "0 0 * * *"
   workflow_dispatch:
 
 jobs:
   update-comps:
-    runs-on: arc-runner-set
+    runs-on: ubuntu-latest
     container:
       image: ghcr.io/terrapkg/builder:frawhide
     steps:

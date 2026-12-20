@@ -2,7 +2,7 @@
 %define debug_package %{nil}
 
 Name:           waydroid-helper
-Version:        0.3.3
+Version:        0.3.5
 Release:        1%{?dist}
 Summary:        User-friendly way to configure Waydroid and install extensions
 License:        GPL-3.0-or-later

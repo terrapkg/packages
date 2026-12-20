@@ -1,8 +1,8 @@
 %global appid org.opengamingcollective.cardwire
 
 Name:           cardwire
-Version:        0.12.3
-Release:        4%{?dist}
+Version:        0.12.4
+Release:        1%{?dist}
 Summary:        A GPU Manager for linux that uses eBPF LSM hooks to block GPUs
 URL:            https://opengamingcollective.github.io/cardwire/
 Source0:        https://github.com/OpenGamingCollective/cardwire/archive/refs/tags/v%{version}.tar.gz
