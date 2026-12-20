@@ -6,7 +6,7 @@
 
 Name:           ghc-%{pkg_name}
 Version:        0.10.0.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        DOM library that supports both GHCJS and GHC
 
 License:        MIT
