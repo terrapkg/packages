@@ -1,6 +1,6 @@
-%global commit  99cde8bde28579f70aeeadbaa338e7e85a2f3b40
+%global commit  091604b5a3d20aa5793bbb8fc92033f9c9f59208
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global ver 20261220040742
+%global ver 20261220104844
 %global commit_date 20261220
 
 Name:           v2ray-domain-list-community
