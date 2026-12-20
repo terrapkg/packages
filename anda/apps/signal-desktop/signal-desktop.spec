@@ -2,8 +2,8 @@
 %global pnpm_major 11
 
 Name:			signal-desktop
-%electronmeta -aD
-Version:		8.39.3
+%electronmeta -D
+Version:		8.39.2
 Release:		1%{?dist}
 Summary:		A private messenger for Windows, macOS, and Linux
 URL:			https://signal.org
@@ -11,6 +11,9 @@ Source0:		https://github.com/signalapp/Signal-Desktop/archive/refs/tags/v%{versi
 Source1:		signal.desktop
 Source2:        org.signal.Signal.metainfo.xml
 License:		AGPL-3.0-only AND %{electron_license}
+
+BuildRequires:  nodejs24-devel
+BuildRequires:  typescript
 
 BuildRequires:	pulseaudio-libs-devel
 BuildRequires:  libX11-devel
