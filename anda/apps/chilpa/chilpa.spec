@@ -31,10 +31,12 @@ BuildRequires:  pkgconfig(opengl)
 BuildRequires:  pkgconfig(wayland-client)
 BuildRequires:  pkgconfig(alsa)
 BuildRequires:  pkgconfig(jack)
-BuildRequires:  pkgconfig(libpipewire-0.3)
+BuildRequires:  pkgconfig(libpipewire-0.3) >= 1.0
 BuildRequires:  pkgconfig(xkbcommon)
 BuildRequires:  pkgconfig(dbus-1) >= 1.6
 BuildRequires:  pkgconfig(openssl)
+BuildRequires:  pkgconfig(libpulse)
+BuildRequires:  pkgconfig(libpulse-simple)
 BuildRequires:  pkgconfig(sqlite3) >= 3.34.1
 BuildRequires:  pkgconfig(libturbojpeg) >= 3.0
 BuildRequires:  pkgconfig(opus)
@@ -69,7 +71,7 @@ export TURBOJPEG_INCLUDE_DIR=%{_includedir}
 %cargo_build -- -p chilpa-qt
 
 %install
-install -Dpm755 target/rpm/chilpa-qt %{buildroot}%{_bindir}/chilpa-qt
+%terra_cargo_install
 install -Dpm644 packaging/linux/%{appid}.svg %{buildroot}%{_scalableiconsdir}/%{appid}.svg
 install -Dpm644 assets/logo.png %{buildroot}%{_hicolordir}/512x512/apps/%{appid}.png
 install -Dpm644 packaging/linux/%{appid}.metainfo.xml %{buildroot}%{_metainfodir}/%{appid}.metainfo.xml
