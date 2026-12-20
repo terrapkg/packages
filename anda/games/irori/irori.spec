@@ -107,7 +107,7 @@ test -f %{buildroot}%{_datadir}/wayland-sessions/irori-session.desktop
 %{_appsdir}/irori.desktop
 %{_scalableiconsdir}/irori.svg
 %{_hicolordir}/symbolic/apps/irori-symbolic.svg
-%{_metainfodir}/app.irori.Irori.metainfo.xml
+%{_metainfodir}/%{appid}.metainfo.xml
 
 %files sign-in
 %{_bindir}/irori-sign-in
