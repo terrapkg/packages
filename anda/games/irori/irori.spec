@@ -60,7 +60,7 @@ directly instead of opening them in the system browser.
 
 %package session
 Summary:        Standalone Wayland gaming session for Irori Big Picture
-Requires:       irori = %{version}-%{release}
+Requires:       %{name} = %{evr}
 Requires:       (kwin-wayland or sway or gamescope)
 
 %description session
