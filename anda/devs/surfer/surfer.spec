@@ -8,7 +8,7 @@ Release:        1%{?dist}
 Summary:        Waveform viewer with a focus on a snappy, usable interface and extensibility
 
 SourceLicense:  EUPL-1.2 AND MIT
-License:        (%{sourcelicense})
+License:        (%{sourcelicense}) AND Apache-2.0 WITH LLVM-exception AND (ISC AND (Apache-2.0 OR ISC)) AND (BSD-3-Clause OR MIT OR Apache-2.0) AND (Apache-2.0 OR ISC OR MIT) AND Apache-2.0 AND MIT AND (MIT OR Apache-2.0 OR Zlib) AND ((MIT OR Apache-2.0) AND OFL-1.1 AND Ubuntu-font-1.0) AND (0BSD OR MIT OR Apache-2.0) AND CDLA-Permissive-2.0 AND Zlib AND (ISC AND (Apache-2.0 OR ISC) AND Apache-2.0 AND MIT AND BSD-3-Clause AND (Apache-2.0 OR ISC OR MIT) AND (Apache-2.0 OR ISC OR MIT-0)) AND MIT AND (Apache-2.0 OR GPL-2.0-only) AND ((MIT OR Apache-2.0) AND Unicode-3.0) AND (Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT) AND Apache-2.0 AND MPL-2.0 AND Unicode-3.0 AND (BSD-2-Clause OR Apache-2.0 OR MIT) AND CC0-1.0 AND (BSD-3-Clause OR Apache-2.0) AND (Apache-2.0 OR BSL-1.0 OR MIT) AND BSL-1.0 AND ISC AND EUPL-1.2 AND ((Apache-2.0 OR MIT) AND BSD-3-Clause) AND 0BSD AND BSD-3-Clause AND (MIT OR Apache-2.0 OR LGPL-2.1-or-later) AND (Unlicense OR MIT)
 URL:            https://surfer-project.org
 Source0:        https://gitlab.com/surfer-project/surfer/-/archive/v%{version}/surfer-v%{version}.tar.gz
 Source1:        https://github.com/jkarns275/f128/archive/%{submodule_f128}.tar.gz
