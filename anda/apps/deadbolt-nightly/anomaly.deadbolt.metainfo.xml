@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>anomaly.deadbolt</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <launchable type="desktop-id">anomaly.deadbolt.desktop</launchable>
+  <keywords>
+    <keyword>password</keyword>
+    <keyword>password manager</keyword>
+    <keyword>passkey</keyword>
+    <keyword>vault</keyword>
+    <keyword>secrets</keyword>
+  </keywords>
+  <url type="bugtracker">https://github.com/anomalyco/deadbolt/issues</url>
+  <url type="vcs-browser">https://github.com/anomalyco/deadbolt</url>
+</component>
