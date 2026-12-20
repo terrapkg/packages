@@ -24,7 +24,7 @@ BuildRequires:          pkgconfig(wayland-client)
 BuildRequires:          pkgconfig(openssl)
 BuildRequires:          pkgconfig(fontconfig)
 BuildRequires:          pkgconfig(xkbcommon)
-BuildRequires:          libxkbcommon-x11-devel
+BuildRequires:          pkgconfig(xkbcommon-x11)
 BuildRequires:          cargo4rpm
 BuildRequires:          gcc-c++
 BuildRequires:          desktop-file-utils
