@@ -82,7 +82,6 @@ install -Dpm644 packaging/linux/%{appid}.metainfo.xml %{buildroot}%{_metainfodir
 %check
 %desktop_file_validate %{buildroot}%{_appsdir}/%{appid}.desktop
 
-
 %files
 %license LICENSE LICENSE.dependencies licenses/ crates/chilpa-qt-sources/third-party/LICENSE-circle-flags.md
 %doc README.md
