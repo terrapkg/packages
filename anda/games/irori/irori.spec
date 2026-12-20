@@ -1,6 +1,8 @@
 # Full DWARF (debuginfo=2) with LTO across GPUI exceeds typical builder RAM.
 %global rustflags_debuginfo 1
 
+%global appid app.irori.Irori
+
 Name:           irori
 Version:        1.6.7
 Release:        1%{?dist}
