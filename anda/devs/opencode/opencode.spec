@@ -57,7 +57,7 @@ export PATH=%{_builddir}/.npm-global/bin:$PATH
 
 %__bun install
 cd packages/%{pkgdir}
-OPENCODE_VERSION=%{version} OPENCODE_CHANNEL=latest %__bun run script/build.ts --single --skip-install
+OPENCODE_VERSION=%{version} OPENCODE_CHANNEL=latest %__bun run script/build.ts --single --skip-install --skip-web-ui
 
 %install
 export HOME=%{_builddir}/oc-home
