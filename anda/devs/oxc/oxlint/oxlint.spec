@@ -23,6 +23,7 @@ for JavaScript and TypeScript built on the Oxc compiler stack.
 
 %package        devel
 Summary:        Development libraries for %{name}
+Requires:       %{name} = %{evr}
 
 %description    devel
 Development libraries for %{name}.
