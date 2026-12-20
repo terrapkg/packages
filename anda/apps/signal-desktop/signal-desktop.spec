@@ -12,6 +12,7 @@ Source1:		signal.desktop
 Source2:        org.signal.Signal.metainfo.xml
 License:		AGPL-3.0-only AND %{electron_license}
 
+BuildRequires:  nodejs24-bin
 BuildRequires:  nodejs24-devel
 BuildRequires:  nodejs24-full-i18n
 BuildRequires:  typescript
