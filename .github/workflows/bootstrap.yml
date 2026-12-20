@@ -42,7 +42,7 @@ jobs:
       - name: Build terra-rpm-macros
         run: |
           mkdir -p anda-build/rpm/rpms
-          rpmbuild -bb anda/terra/rpm-macros/*.spec --undefine=_disable_source_fetch -D "_sourcedir $(pwd)/anda/terra/rpm-macros/" -D "_rpmdir $(pwd)/anda-build/rpm/rpms/"
+          rpmbuild -bb anda/terra/rpm-macros/*.spec --define="vendor Terra" --undefine=_disable_source_fetch -D "_sourcedir $(pwd)/anda/terra/rpm-macros/" -D "_rpmdir $(pwd)/anda-build/rpm/rpms/"
           mv ./anda-build/rpm/rpms/*/terra-*.rpm ./anda-build/rpm/rpms/
           dnf install -y ./anda-build/rpm/rpms/terra-*.rpm
 
@@ -51,7 +51,7 @@ jobs:
 
       - name: Install Anda
         run: |
-          rpmbuild -bb anda/buildsys/anda/*.spec --undefine=_disable_source_fetch -D "_sourcedir $(pwd)/anda/buildsys/anda/" -D "_rpmdir $(pwd)/anda-build/rpm/rpms/"
+          rpmbuild -bb anda/buildsys/anda/*.spec --define="vendor Terra" --undefine=_disable_source_fetch -D "_sourcedir $(pwd)/anda/buildsys/anda/" -D "_rpmdir $(pwd)/anda-build/rpm/rpms/"
           mv ./anda-build/rpm/rpms/*/anda-*.rpm ./anda-build/rpm/rpms/
           dnf install -y ./anda-build/rpm/rpms/anda-*.rpm
 
