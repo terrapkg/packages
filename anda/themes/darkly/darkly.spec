@@ -25,6 +25,7 @@ BuildRequires:  kf6-kcmutils-devel
 BuildRequires:  kdecoration-devel
 BuildRequires:  cmake(kwin)
 BuildRequires:  pkgconfig(epoxy)
+BuildRequires:  pkgconfig(libdrm)
 
 Requires:       hicolor-icon-theme
 Requires:       kdecoration
