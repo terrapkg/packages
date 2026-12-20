@@ -14,7 +14,7 @@ on:
 jobs:
   recent-dispatch:
     if: github.event_name == 'schedule'
-    runs-on: arc-runner-set
+    runs-on: ubuntu-latest
     permissions:
       actions: read
     outputs:
