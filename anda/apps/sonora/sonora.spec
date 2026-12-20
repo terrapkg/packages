@@ -37,7 +37,7 @@ Packager:               Owen Zimmerman <owen@fyralabs.com>
 %install -a
 install -Dm644 packaging/flatpak/%{appid}.metainfo.xml  %{buildroot}%{_metainfodir}/%{appid}.metainfo.xml
 install -Dm644 assets/linux/sonora.svg                  %{buildroot}%{_scalableiconsdir}/sonora.svg
-%desktop_file_install assets/linux/sonora.desktop
+install -Dn644 assets/linux/sonora.desktop              %{buildroot}%{_appsdir}/%{appid}.desktop
 %terra_appstream
 
 %files
@@ -46,7 +46,7 @@ install -Dm644 assets/linux/sonora.svg                  %{buildroot}%{_scalablei
 %{_bindir}/sonora
 %{_metainfodir}/%{appid}.metainfo.xml
 %{_scalableiconsdir}/sonora.svg
-%{_appsdir}/sonora.desktop
+%{_appsdir}/%{appid}.desktop
 
 %changelog
 * Thu Dec 17 2026 Owen Zimmerman <owen@fyralabs.com> - 0.54.0-1
