@@ -1,6 +1,6 @@
-%global commit 86f1e5b6dd9be643c8ceb1c6d41709382287ba5c
+%global commit 6468da0f1bde63fb3817a2ec916fce17b47598a5
 %global shortcommit %{sub %{commit} 1 7}
-%global commit_date 20261205
+%global commit_date 20261221
 %global appid anomaly.deadbolt
 %global name_pretty Deadbolt
 %global appstream_component desktop-application

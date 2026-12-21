@@ -2,9 +2,9 @@
 
 %global ver 5.8.0
 
-%global commit          c72e80d267182fa1db79b044cdcaaa4f8478c83c
+%global commit          8d0b311c9200c1e0aa4df0c62c4e2a88c406c93c
 %global shortcommit     %(c=%{commit}; echo ${c:0:7})
-%global commitdate      20261219
+%global commitdate      20261221
 
 Name:   	noctalia-nightly
 Version:	%{ver}^%{commitdate}git.%{shortcommit}
