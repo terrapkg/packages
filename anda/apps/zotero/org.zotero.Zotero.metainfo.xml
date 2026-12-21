@@ -9,7 +9,7 @@
   <description>
     <p>Zotero is a free, easy-to-use tool to help you collect, organize, cite, and share research sources.</p>
   </description>
-  <launchable type="desktop-id">zotero.desktop</launchable>
+  <launchable type="desktop-id">org.zotero.Zotero.desktop</launchable>
   <url type="homepage">https://www.zotero.org/</url>
   <url type="bugtracker">https://github.com/zotero/zotero/issues</url>
   <keywords>
