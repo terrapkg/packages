@@ -2,8 +2,8 @@
 %bcond check 0
 
 Name:           pbpctrl
-Version:        0.1.8
-Release:        %autorelease
+Version:        0.1.9
+Release:        1%{?dist}
 Summary:        Command-line utility for controlling Google Pixel Buds Pro
 
 SourceLicense:  MIT OR Apache-2.0
