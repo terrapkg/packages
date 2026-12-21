@@ -1,5 +1,5 @@
 Name:           oxlint
-Version:        1.98.0
+Version:        1.99.0
 Release:        1%{?dist}
 Summary:        A high-performance linter for JavaScript and TypeScript built on the Oxc compiler stack
 SourceLicense:  Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND ISC AND MIT
