@@ -1,5 +1,5 @@
 Name:           oxfmt
-Version:        0.83.0
+Version:        0.84.0
 Release:        1%{?dist}
 Summary:        A high-performance formatter for the JavaScript ecosystem
 SourceLicense:  Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND ISC AND MIT
