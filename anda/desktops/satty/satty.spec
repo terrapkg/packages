@@ -1,5 +1,5 @@
 Name:           satty
-Version:        0.23.0
+Version:        0.23.1
 Release:        1%{?dist}
 Summary:        Modern screenshot annotation tool
 URL:            https://github.com/Satty-org/Satty
