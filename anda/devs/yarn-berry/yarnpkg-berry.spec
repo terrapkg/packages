@@ -25,7 +25,7 @@ Packager:      Gilver E. <roachy@fyralabs.com>
 The next, actively developed version of Yarn.
 
 %package       doc
-Summary:       Extra documentation and contributor guides for Yarn Berry.
+Summary:       Extra documentation and contributor guides for Yarn Berry
 
 %description   doc
 This package contains extra doc files as well as contributor material for Yarn Berry.
