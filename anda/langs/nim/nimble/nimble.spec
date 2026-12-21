@@ -25,7 +25,7 @@ Source5:        https://github.com/arnetheduck/nim-results/archive/%{submodule_v
 Source6:        https://github.com/nim-lang/sat/archive/%{submodule_vendor_sat}.tar.gz
 Source7:        https://github.com/status-im/nim-stew/archive/%{submodule_vendor_stew}.tar.gz
 Source8:        https://github.com/guzba/zippy/archive/%{submodule_vendor_zippy}.tar.gz
-Source9:        https://github.com/status-im/BearSSL/%{submodule_vendor_bearssl_bearssl_csources}.tar.gz
+Source9:        https://github.com/status-im/BearSSL/archive/%{submodule_vendor_bearssl_bearssl_csources}.tar.gz
 Source10:       nimble.1
 # We use `nim` to get `nimble`… to build `nimble`
 BuildRequires:  nim
