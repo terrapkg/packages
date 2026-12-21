@@ -1,11 +1,12 @@
-%global submodule_vendor_bearssl   38a5622be728fb083f6fe55c124502995b2f4e3d
-%global submodule_vendor_checksums f8f6bd34bfa3fe12c64b919059ad856a96efcba0
-%global submodule_vendor_chronos   dcd20011df38c0cb603382f3d626471de71d19df
-%global submodule_vendor_httputils f142cb2e8bd812dd002a6493b6082827bb248592
-%global submodule_vendor_results   b319652e98a198fa881ca70a76754c2dd6f09804
-%global submodule_vendor_sat       e63eaea8baf00bed8bcd5a29ffd8823abb265b39
-%global submodule_vendor_stew      83eb1157963b7f49351dbdd858355fa990bbe23c
-%global submodule_vendor_zippy     bcb8c1e1be6abb0a0e35a3c6040cdd9391cc993f
+%global submodule_vendor_bearssl                  38a5622be728fb083f6fe55c124502995b2f4e3d
+%global submodule_vendor_checksums                f8f6bd34bfa3fe12c64b919059ad856a96efcba0
+%global submodule_vendor_chronos                  dcd20011df38c0cb603382f3d626471de71d19df
+%global submodule_vendor_httputils                f142cb2e8bd812dd002a6493b6082827bb248592
+%global submodule_vendor_results                  b319652e98a198fa881ca70a76754c2dd6f09804
+%global submodule_vendor_sat                      e63eaea8baf00bed8bcd5a29ffd8823abb265b39
+%global submodule_vendor_stew                     83eb1157963b7f49351dbdd858355fa990bbe23c
+%global submodule_vendor_zippy                    bcb8c1e1be6abb0a0e35a3c6040cdd9391cc993f
+%global submodule_vendor_bearssl_bearssl_csources 7bea48e5e850ab4cafbe68d3765cdaba13a86d6f
 
 Name:           nimble
 Version:        0.28.1
@@ -24,8 +25,8 @@ Source5:        https://github.com/arnetheduck/nim-results/archive/%{submodule_v
 Source6:        https://github.com/nim-lang/sat/archive/%{submodule_vendor_sat}.tar.gz
 Source7:        https://github.com/status-im/nim-stew/archive/%{submodule_vendor_stew}.tar.gz
 Source8:        https://github.com/guzba/zippy/archive/%{submodule_vendor_zippy}.tar.gz
-Source9:        nimble.1
-Patch0:         nimble-dont-fetch-submodules.patch
+Source9:        https://github.com/status-im/BearSSL/%{submodule_vendor_bearssl_bearssl_csources}.tar.gz
+Source10:       nimble.1
 # We use `nim` to get `nimble`… to build `nimble`
 BuildRequires:  nim
 BuildRequires:  %{name} <= %{evr}
@@ -37,7 +38,7 @@ BuildRequires:  git-core
 %pkg_completion -B
 
 %prep
-%autosetup -p1
+%autosetup
 %submodule_setup vendor/bearssl
 %submodule_setup vendor/checksums
 %submodule_setup vendor/chronos
@@ -46,15 +47,17 @@ BuildRequires:  git-core
 %submodule_setup vendor/sat
 %submodule_setup vendor/stew
 %submodule_setup vendor/zippy
+pushd vendor
+%submodule_setup bearssl/bearssl
+popd
 %nim_prep
-%{__nimble} install -y
 
 %build
 %nim_build src/nimble
 
 %install
 install -Dpm755 src/nimble %buildroot%_bindir/nimble
-install -Dpm644 -t%buildroot%_mandir/man1 %SOURCE9
+install -Dpm644 -t%buildroot%_mandir/man1 %SOURCE10
 install -Dpm644 nimble.bash-completion %buildroot%bash_completions_dir/nimble
 install -Dpm644 nimble.zsh-completion %buildroot%zsh_completions_dir/_nimble.zsh
 
