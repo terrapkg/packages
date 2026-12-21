@@ -106,6 +106,18 @@ sed -i "s|await exec('git rev-parse HEAD', { cwd: modulePath })|({ stdout: '%{su
 sed -i "s|await exec('git rev-parse HEAD', { cwd: modulePath })|({ stdout: '%{submodule_document_worker}' })|" js-build/document-worker.js
 ! grep -rn 'rev-parse' js-build/
 
+# Zotero's own update window doesn't know about policies.json, so it just fails with an empty error.
+# hide the menu item, and point the sync and startup error prompts at the package manager instead
+sed -i 's|<menuitem id="checkForUpdates"|& hidden="true"|' chrome/content/zotero/zoteroPane.xhtml
+grep -q 'id="checkForUpdates" hidden="true"' chrome/content/zotero/zoteroPane.xhtml
+sed -i '/^\tthis.openCheckForUpdatesWindow = function ({ modal } = {}) {$/a\
+\t\tif (!Services.policies.isAllowed("appUpdate")) {\
+\t\t\tServices.prompt.alert(null, Zotero.getString("general.checkForUpdates"),\
+\t\t\t\t"Zotero updates are installed through your system package manager.");\
+\t\t\treturn;\
+\t\t}' chrome/content/zotero/xpcom/zotero.js
+grep -q 'isAllowed("appUpdate")' chrome/content/zotero/xpcom/zotero.js
+
 %__npm install --no-audit --no-fund
 
 %build
