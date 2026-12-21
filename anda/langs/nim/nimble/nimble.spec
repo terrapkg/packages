@@ -57,7 +57,7 @@ BuildRequires:  git-core
 install -Dpm755 src/nimble %buildroot%_bindir/nimble
 install -Dpm644 -t%buildroot%_mandir/man1 %SOURCE10
 install -Dpm644 nimble.bash-completion %buildroot%bash_completions_dir/nimble
-install -Dpm644 nimble.zsh-completion %buildroot%zsh_completions_dir/_nimble.zsh
+install -Dpm644 nimble.zsh-completion %buildroot%zsh_completions_dir/_nimble
 
 %files
 %doc readme.markdown
