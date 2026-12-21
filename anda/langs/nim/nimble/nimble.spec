@@ -35,10 +35,10 @@ BuildRequires:  git-core
 %description
 %summary.
 
-%pkg_completion -B
+%pkg_completion -Bz
 
 %prep
-%autosetup
+%autosetup -S git
 %submodule_setup vendor/bearssl
 %submodule_setup vendor/checksums
 %submodule_setup vendor/chronos
