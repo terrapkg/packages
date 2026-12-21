@@ -47,9 +47,7 @@ BuildRequires:  git-core
 %submodule_setup vendor/sat
 %submodule_setup vendor/stew
 %submodule_setup vendor/zippy
-pushd vendor
-%submodule_setup bearssl/bearssl
-popd
+%submodule_setup vendor/bearssl/bearssl/csources
 %nim_prep
 
 %build
