@@ -22,11 +22,11 @@ High-performance type-aware linting for Oxlint.
 %gopkg
 
 %prep
-%goprep -S git_am
+%goprep -A
 %submodule_setup typescript
 pushd typescript
   # Recreating the SCM setup
-  %__scm_setup_git_am
+  %__scm_setup_git_am -q
   for patch in ../patches/*.patch; do
     %{__git} am --3way --no-gpg-sign $patch
   done
