@@ -9,8 +9,8 @@
 # GLIBCXX_ASSERTIONS is known to break RPCS3
 %global build_cflags %(echo "%{__build_flags_lang_c}" | sed 's|-Wp,-D_GLIBCXX_ASSERTIONS ||g') %{?_distro_extra_cflags}
 %global build_cxxflags %(echo "%{__build_flags_lang_cxx}" | sed 's|-Wp,-D_GLIBCXX_ASSERTIONS ||g') %{?_distro_extra_cflags}
-%global commit 291ceaf049480e54ccd23936c05811ef90934062
-%global ver 0.0.44-20781
+%global commit 717274790b958e4383e6311b86243d21d65ba390
+%global ver 0.0.44-20782
 # Submodule sources
 %global submodule_3rdparty_7zip_7zip                         d3296e39e1f1f92c7b41c0c3848e65640428d42d
 %global submodule_3rdparty_FAudio                            fc207d37223bc93d8e00e0db6f679b289d08e8e3
@@ -36,7 +36,7 @@
 %global submodule_3rdparty_pugixml                           c8033ce9d039e7f9d134877c363397b3cfe20816
 %global submodule_3rdparty_rtmidi_rtmidi                     7e31b5bfcc9350058fbaf81d62a8eb39dd29c5f7
 %global submodule_3rdparty_stblib_stb                        013ac3beddff3dbffafd5177e7972067cd2b5083
-%global submodule_3rdparty_wolfssl_wolfssl                   3c5eead44904df64e6a5a1f4ebdce377d35a849a
+%global submodule_3rdparty_wolfssl_wolfssl                   e45c9bb894c69176b7c1b8c45aa04fbe258a3370
 %global submodule_3rdparty_yaml_cpp_yaml_cpp                 51a5d623e3fde1f58829a56ba910f1cb33596222
 %global submodule_3rdparty_zlib_zlib                         99623ef7097352da7993ba614161fd6a311e046e
 %global submodule_3rdparty_zstd_zstd                         916e8e70b33317d469a41ee837e47317807815c8
