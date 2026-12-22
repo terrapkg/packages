@@ -1,5 +1,5 @@
 Name:           gpu-screen-recorder
-Version:        6.2.3
+Version:        6.2.4
 Release:        1%{?dist}
 Summary:        A shadowplay-like screen recorder for Linux
 
