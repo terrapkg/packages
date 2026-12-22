@@ -2,11 +2,11 @@
 
 %global ver 0
 
-%global commit          0005e9057087d3924fe3b6f061bb8d81057f8e19
+%global commit          36ce1a3913c47397f4da41cc68fe0b720d3ade15
 %global buildrevision   %(c=%{commit}; echo ${c:0:9})
 
 Name:       luciole
-Version:    1.2.0
+Version:    1.3.0
 Release:    1%{?dist}
 Summary:    A native file manager with list, grid, and Miller column support for Wayland
 
