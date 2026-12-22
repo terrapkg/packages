@@ -4,8 +4,8 @@
 %bcond tests 1
 
 Name:           oglyad
-Version:        0.1.7.0
-Release:        2%{?dist}
+Version:        0.1.7.1
+Release:        1%{?dist}
 Summary:        Repository metadata and health checker for Terra
 
 License:        GPL-3.0-or-later
