@@ -12,8 +12,8 @@
 
 # Naming variable as something other than "commit" is necessary
 # to stop %%gometa from putting commit hash in release
-%global commit_hash 4af7654b3e2a17475792bc8038ede07fa172443b
-%global commit_date 20261218
+%global commit_hash ffad6451538042ab22e809e317295db89b4d5e04
+%global commit_date 20261222
 %global shortcommit %{sub %{commit_hash} 1 7}
 %global ver 2.0.15
 
