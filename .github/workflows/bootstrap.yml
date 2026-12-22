@@ -79,15 +79,6 @@ jobs:
       - name: Install tavro
         run: dnf install -y ./anda-build/rpm/rpms/tavro*.rpm
 
-      - name: Build rozbir
-        run: anda build -D "vendor Terra" -rrpmbuild anda/langs/haskell/ghc-rozbir/pkg
-
-      - name: Install rozbir
-        shell: bash
-        run: |
-          export GLOBIGNORE="*debuginfo*:*debugsource*"
-          dnf install -y ./anda-build/rpm/rpms/ghc-rozbir*.rpm
-
       - name: Install oglyad build depdendencies
         run: dnf builddep -y anda/terra/oglyad/*.spec
 
