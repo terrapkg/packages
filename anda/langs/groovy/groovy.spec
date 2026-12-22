@@ -1,5 +1,5 @@
 Name:			groovy
-Version:		6.0.1
+Version:		6.0.2
 Release:		1%{?dist}
 Summary:		A multi-faceted language for the Java platform
 BuildArch:		noarch
