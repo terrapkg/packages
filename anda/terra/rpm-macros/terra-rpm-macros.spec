@@ -124,6 +124,7 @@ Summary:        Terra-specific RPM macros for building projects written in Nim
 Requires:       %{name} = %{?epoch:%{epoch}:}%{version}-%{release}
 Requires:       terra-nim-srpm-macros = %{?epoch:%{epoch}:}%{version}-%{release}
 Requires:       (nim or nim-nightly)
+Requires:       nimble
 # Default to stable Nim
 Recommends:     nim
 
