@@ -1,8 +1,8 @@
-%bcond bootstrap 1
+%bcond bootstrap 0
 
 Name:          yarnpkg-berry
 Version:       4.19.0
-Release:       2%{?dist}
+Release:       3%{?dist}
 Summary:       Active development version of Yarn
 License:       BSD-2-Clause
 URL:           https://yarnpkg.com
@@ -61,6 +61,8 @@ done
 %doc GOVERNANCE.md
 
 %changelog
+* Mon Dec 21 2026 Gilver E. <rockgrub@disroot.org> - 4.19.0-3
+- Ubootstrap build
 * Mon Dec 21 2026 Gilver E. <rockgrub@disroot.org> - 4.19.0-2
 - Trim down installed files
 - Bootstrap build for 45
