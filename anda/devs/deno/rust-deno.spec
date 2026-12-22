@@ -9,7 +9,7 @@
 %undefine _debugsource_packages
 
 Name:           rust-deno
-Version:        2.9.9
+Version:        2.9.10
 Release:        1%{?dist}
 Summary:        Deno executable
 
