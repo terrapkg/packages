@@ -3,7 +3,7 @@
 %global crate zellij
 
 Name:           zellij
-Version:        0.46.1
+Version:        0.46.2
 Release:        1%{?dist}
 Summary:        Terminal workspace with batteries included
 SourceLicense:  MIT
