@@ -33,7 +33,7 @@ cd avstplg
 %make_build
 
 %install
-nstall -Dm755 avstplg/build/Release/net6.0/bin/publish/avstplg %{buildroot}/%{_bindir}/avstplg
+install -Dm755 avstplg/build/Release/net6.0/bin/publish/avstplg %{buildroot}/%{_bindir}/avstplg
 install -Dm755 avstplg/build/Release/net6.0/bin/avstplg.dll %{buildroot}/%{_libdir}/avstplg.dll
 
 %files
