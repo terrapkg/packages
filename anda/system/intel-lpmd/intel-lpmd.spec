@@ -51,6 +51,7 @@ mv %buildroot{%_usr/sbin/*,%_bindir}
 %_usr%_sysconfdir/intel_lpmd/
 %_sysconfdir/dbus-1/system.d/org.freedesktop.intel_lpmd.conf
 %_unitdir/intel_lpmd.service
+%_datadir/dbus-1/system-services/org.freedesktop.intel_lpmd.service
 
 %changelog
 * Wed Dec 23 2026 Owen Zimmerman <owen@fyralabs.com> - 0.1.1-1
