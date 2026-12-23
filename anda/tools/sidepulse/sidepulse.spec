@@ -1,5 +1,5 @@
-%global commit d9d4ebc0052e9ab1eb53cfc3231fd7a3c3a25a43
-%global commit_date 20261212
+%global commit 7e2eff91587ea7e4ca1af8f1e5dfcdfb9afc6228
+%global commit_date 20261223
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 
 %define _python_dist_allow_version_zero 1
@@ -9,7 +9,7 @@
 
 Name:			python-%{real_name}
 Version:		0~%{commit_date}git.%{shortcommit}
-Release:		2%{?dist}
+Release:		1%{?dist}
 Summary:		CLI for sidepulse
 License:		MIT
 URL:			https://github.com/inteliwear/sidepulse
