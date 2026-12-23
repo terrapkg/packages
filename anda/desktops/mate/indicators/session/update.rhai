@@ -1,2 +1,1 @@
-let tags = git_tags("https://github.com/AyatanaIndicators/ayatana-indicator-session");
-rpm.version(tags[tags.len - 1]);
+rpm.version(gh_tag("https://repo.dec05eba.com/gpu-screen-recorder-gtk"));
