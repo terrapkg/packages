@@ -1,5 +1,5 @@
 %global goipath github.com/wailsapp/wails/v2
-Version:        3.1.0
+Version:        3.2.0
 
 %gometa -f
 
