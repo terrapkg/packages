@@ -4,7 +4,7 @@
 %global debug_package %{nil}
 %define __os_install_post %{nil}
 
-Name:           avstplg 
+Name:           avstplg
 Version:        %commit_date.%shortcommit
 Release:        1%{?dist}
 
@@ -13,13 +13,15 @@ Summary:        Set of tools designed to help develop and debug software and fir
 URL:            https://github.com/thesofproject/avsdk
 Source0:        https://github.com/thesofproject/avsdk/archive/%commit/avsdk-%commit.tar.gz
 
-Requires:       dotnet-runtime-8.0
-BuildRequires:  dotnet-sdk-8.0 make
+Requires:       dotnet-runtime-10.0
+BuildRequires:  dotnet-sdk-10.0 make
 
 %description
-Set of tools designed to help develop and debug software and firmware on Intel platforms with AudioDSP onboard.
+Set of tools designed to help develop and debug
+software and firmware on Intel platforms with AudioDSP onboard.
 
-Related to alsa-utils which is also set of utilities but targets AdvancedLinuxSoundArchitecture (ALSA) audience in more general fashion.
+Related to alsa-utils which is also set of utilities but targets
+AdvancedLinuxSoundArchitecture (ALSA) audience in more general fashion.
 
 %prep
 %autosetup -n avsdk-%commit
@@ -31,8 +33,8 @@ cd avstplg
 %make_build
 
 %install
-install -Dm755 avstplg/build/bin/Release/net6.0/publish/avstplg %{buildroot}/%{_bindir}/avstplg
-install -Dm755 avstplg/build/bin/Release/net6.0/avstplg.dll %{buildroot}/%{_libdir}/avstplg.dll
+nstall -Dm755 avstplg/build/Release/net6.0/bin/publish/avstplg %{buildroot}/%{_bindir}/avstplg
+install -Dm755 avstplg/build/Release/net6.0/bin/avstplg.dll %{buildroot}/%{_libdir}/avstplg.dll
 
 %files
 %doc README.md
@@ -41,5 +43,8 @@ install -Dm755 avstplg/build/bin/Release/net6.0/avstplg.dll %{buildroot}/%{_libd
 %_libdir/avstplg.dll
 
 %changelog
+* Wed Dec 23 2026 Owen Zimmerman <owen@fyralabs.com>
+- Update to support dotnet-sdk-10.0, new install locations
+
 * Tue Jan 2 2024 infinitebash <terra@infinitebash.com>
 - Initial package.
