@@ -2,7 +2,7 @@
 
 Name:           kontainer
 Version:        1.7.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        A Kirigami Distrobox GUI
 URL:            https://github.com/DenysMb/Kontainer
 Source0:        %{url}/archive/refs/tags/%{version}.tar.gz
@@ -20,6 +20,7 @@ BuildRequires:  kf6-qqc2-desktop-style
 BuildRequires:  kf6-kio-devel
 BuildRequires:  kf6-kirigami-addons-devel
 BuildRequires:  kf6-kirigami-addons
+BuildRequires:  kf6-rpm-macros
 
 Requires: kf6-kirigami-addons
 Requires: kf6-qqc2-desktop-style
@@ -36,7 +37,7 @@ A native KDE application for managing Distrobox containers with ease.
 %autosetup -n Kontainer-%{version}
 
 %conf
-%cmake
+%cmake_kf6
 
 %build
 %cmake_build
@@ -49,10 +50,10 @@ A native KDE application for managing Distrobox containers with ease.
 %files -f kontainer.lang
 %license LICENSES/
 %doc README.md
-%{_bindir}/kontainer
-%{_appsdir}/%{appid}.desktop
+%{_kf6_bindir}/kontainer
+%{_kf6_appsdir}/%{appid}.desktop
 %{_scalableiconsdir}/%{appid}.svg
-%{_metainfodir}/%{appid}.metainfo.xml
+%{_kf6_metainfodir}/%{appid}.metainfo.xml
 
 %changelog
 * Fri Jun 19 2026 Cayden Granger <caydengranger@safri.cloud>
