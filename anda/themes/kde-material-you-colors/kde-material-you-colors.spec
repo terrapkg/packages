@@ -80,7 +80,7 @@ Python files for KDE Material You Colors.
 %{_bindir}/%{name}
 
 %changelog
-* Tue Dec 22 2026 Gilver E. <roachy@fyralabs.com> - 2.3.0-5
+* Tue Dec 22 2026 Gilver E. <roachy@fyralabs.com> - 2.3.0-4
 - Rebuild using KF6 build macros
 * Tue May 5 2026 Gilver E. <roachy@fyralabs.com> - 2.2.0-4
 - Refactor build around new RPM macros
