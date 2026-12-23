@@ -1,6 +1,6 @@
-%global commit de19c2c3a18e9d1d3dc4e89eae13d8413e3353d2
+%global commit 431d0b63e2b7bbd51251f07a5a65adb67b980564
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global commitdate 20261128
+%global commitdate 20261223
 %global ver 0.83
 
 # Pinned to the hid-tminit submodule commit of the hid-tmff2 commit above
