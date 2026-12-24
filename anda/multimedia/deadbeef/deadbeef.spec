@@ -1,8 +1,8 @@
 #? https://github.com/rpmfusion/deadbeef
 
 %global toolchain clang
-%global _distro_extra_cxxflags -std=c++11 -Wno-unused-but-set-variable -Wno-unused-variable
-%global _distro_extra_cflags -Wno-unused-but-set-variable -Wno-unused-variable
+%global _pkg_extra_cxxflags -std=c++11 -Wno-unused-but-set-variable -Wno-unused-variable
+%global _pkg_extra_cflags -Wno-unused-but-set-variable -Wno-unused-variable
 
 Name:           deadbeef
 Version:        1.10.0
@@ -49,7 +49,7 @@ Requires:       %{name}-plugins%{?_isa} = %evr
 Recommends:     deadbeef-mpris2-plugin
 
 %description
-DeaDBeeF (as in 0xDEADBEEF) is an audio player for GNU/Linux systems with X11 
+DeaDBeeF (as in 0xDEADBEEF) is an audio player for GNU/Linux systems with X11
 (though now it also runs in plain console without X, in FreeBSD, and in
 OpenSolaris).
 
