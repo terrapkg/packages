@@ -1,5 +1,5 @@
-%global commit 9027729fb5b4dc3364d94b270a11aa2b156e7db6
-%global commit_date 20261223
+%global commit bca5d2d09529602d7701b653a846fa76ef67e8cb
+%global commit_date 20261224
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 
 Name:           cloud-hypervisor-nightly
