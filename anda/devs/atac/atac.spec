@@ -1,6 +1,6 @@
 %global crate atac
 
-%if 0%{?fedora}
+%if %{defined fedora}
 %global _pkg_extra_cflags -std=gnu18
 %endif
 %global __brp_mangle_shebangs %{nil}
