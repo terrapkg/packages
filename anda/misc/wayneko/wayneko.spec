@@ -1,4 +1,4 @@
-%global _distro_extra_cflags -Wno-sign-compare
+%global _pkg_extra_cflags -Wno-sign-compare
 
 %global commit 0d0d917a174deadcb6f1f56f96be38052fa76d97
 %global shortcommit %{sub %{commit} 0 7}
