@@ -1,5 +1,5 @@
-%global build_cflags %{__build_flags_lang_c} %{?_pkg_extra_cflags} -Wno-template-body
-%global build_cxxflags %{__build_flags_lang_cxx} %{?_pkg_extra_cxxflags} -Wno-template-body
+%global _pkg_extra_cflags -Wno-template-body
+%global _pkg_extra_cxxflags -Wno-template-body
 
 Name:           mjpegtools
 Version:        2.2.1
