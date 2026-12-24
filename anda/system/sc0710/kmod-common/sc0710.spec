@@ -1,6 +1,6 @@
-%global commit b1f213c837da52a9071cb24ba7a14d5d9609c18f
+%global commit f41a279f8abf7029a43662025e75172dfc4ac7d6
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global commitdate 20261219
+%global commitdate 20261224
 %global ver 0
 
 Name:           sc0710
