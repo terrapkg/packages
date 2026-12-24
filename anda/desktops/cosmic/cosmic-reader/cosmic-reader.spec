@@ -1,5 +1,5 @@
-%global commit 251763e9f524edfe45f5b03d13d649f9a5600ae6
-%global commit_date 20261216
+%global commit 8ce9c836f1c042e30efd56bc8abb88f3b2058a47
+%global commit_date 20261224
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 
 %global appid com.system76.CosmicReader
