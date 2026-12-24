@@ -32,7 +32,7 @@
 
 Name:           zen-browser
 Version:        1.28
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Calm and private web browser that is built on Firefox
 
 License:        MPL-2.0
@@ -138,6 +138,10 @@ Welcome to a calmer internet.
 
 %autosetup -c -p1 -n %{name}-%{version}
 
+# put version number where the build env expects it
+echo -n "%{download_ver}" > browser/config/version.txt
+echo -n "%{download_ver}" > browser/config/version_display.txt
+
 %build
 export MOZBUILD_STATE_PATH="%{rpmbuilddir}/mozbuild"
 export MOZ_NOSPAM=1
@@ -160,7 +164,12 @@ moz_filter_flags() {
 MOZ_CFLAGS=$(echo "%{build_cflags}" | moz_filter_flags)
 MOZ_CXXFLAGS=$(echo "%{build_cxxflags}" | moz_filter_flags)
 
+# add firefox version so autoupdates don't fail
+ZEN_FIREFOX_VERSION=$(grep -E '^[0-9]' config/milestone.txt)
+test -n "$ZEN_FIREFOX_VERSION"
+
 cat > .mozconfig <<EOF
+export ZEN_FIREFOX_VERSION=$ZEN_FIREFOX_VERSION
 ac_add_options --enable-application=browser
 mk_add_options MOZ_OBJDIR=@TOPSRCDIR@/objdir
 
@@ -325,6 +334,9 @@ done
 %{_metainfodir}/%{appid}.metainfo.xml
 
 %changelog
+* Thu Dec 24 2026 Riley Loo <dev@zackerthescar.com> - 1.28-2
+- Inject the firefox and zen versions so autoupdates work
+
 * Fri Dec 18 2026 Noa Virellia <i@nvirellia.im> - 1.26-2
 - Use upstream desktop file
 
