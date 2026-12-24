@@ -1,7 +1,7 @@
 %global coreutils_ver 9.3
 %if 0%{?fedora} >= 42
 ### Temporary solution, will be fixed on newer Oniguruma releases.
-%global build_cflags %{__build_flags_lang_c} %{?_pkg_extra_cflags} -std=c18 -std=gnu18
+%global _pkg_extra_cflags -std=c18 -std=gnu18
 %endif
 
 Name:           uutils-coreutils-replace
