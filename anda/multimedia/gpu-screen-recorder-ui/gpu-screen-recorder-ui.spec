@@ -51,18 +51,21 @@ setcap cap_setuid+ep /usr/bin/gsr-global-hotkeys
 %files
 %license LICENSE
 %doc README.md
-%_appsdir/gpu-screen-recorder.desktop
-%_bindir/gsr-game-tracker
-%_bindir/gsr-global-hotkeys
-%_bindir/gsr-gnome-helper
-%_bindir/gsr-kwin-helper
-%_bindir/gsr-ui
-%_bindir/gsr-ui-cli
-%_bindir/gsr-wayland-bridge
-%_datadir/gsr-ui
-%_hicolordir/*/apps/gpu-screen-recorder.png
-%_mandir/man1/gsr-ui-cli.1.*
-%_mandir/man1/gsr-ui.1.*
+%{_defaultlicensedir}/gpu-screen-recorder-ui/LICENSE-*
+%{_appsdir}/gpu-screen-recorder.desktop
+%{_bindir}/gsr-game-tracker
+%{_bindir}/gsr-global-hotkeys
+%{_bindir}/gsr-ui
+%{_bindir}/gsr-ui-cli
+%{_bindir}/gsr-wayland-bridge
+%{_datadir}/gsr-ui
+%{_hicolordir}/*/apps/gpu-screen-recorder.png
+%{_mandir}/man1/gsr-ui-cli.1.*
+%{_mandir}/man1/gsr-ui.1.*
+%{_libexecdir}/gsr-ui/gsr-video-editor
+%{_libexecdir}/gsr-ui/gsr-video-metadata
+%{_libexecdir}/gsr-ui/gsr-video-player
+%{_libexecdir}/gsr-ui/gsr-video-thumbnailer
 
 %changelog
 * Tue Aug 18 2026 madonuko <mado@fyralabs.com> - 1.13.5-1
