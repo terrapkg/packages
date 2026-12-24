@@ -1,5 +1,5 @@
-%global commit e883f78e8c9dcb8ee6302f1c2c04087604194433
-%global commit_date 20261212
+%global commit 5eb5c9fab5b89313c0ccc53e0fe48bddeb9fd33e
+%global commit_date 20261224
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 
 Name:           plan9port

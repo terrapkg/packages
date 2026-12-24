@@ -1,5 +1,5 @@
 Name:                   aurelia
-Version:                0.6.2
+Version:                0.7.1
 Release:                1%{?dist}
 Summary:                Headless command-line Steam client
 SourceLicense:          GPL-3.0-or-later AND MIT
@@ -11,6 +11,7 @@ BuildRequires:          cargo-rpm-macros
 BuildRequires:          cmake
 BuildRequires:          pkgconfig(openssl)
 BuildRequires:          pkgconfig(dbus-1)
+BuildRequires:          pkgconfig(libzstd)
 BuildRequires:          cargo4rpm
 Packager:               Owen Zimmerman <owen@fyralabs.com>
 

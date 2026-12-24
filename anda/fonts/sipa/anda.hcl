@@ -3,4 +3,7 @@ project pkg {
 	rpm {
 		spec = "sipa-fonts.spec"
 	}
+	labels {
+		oglyad_ignore = "no-autoupdate"
+	}
 }

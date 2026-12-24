@@ -1,10 +1,10 @@
-%global commit 30dc182391e2c002f6f7c988e76aa477a4772aa2
+%global commit 5eb8fa6a5d81000600e7d0aacb4d66e12977f86a
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 
 %define appid io.github.ilya_zlobintsev.LACT
 
 Name:           lact
-Version:        0.10.1
+Version:        0.10.2
 Release:        1%{?dist}
 Summary:        Linux GPU Configuration And Monitoring Tool
 URL:            https://github.com/ilya-zlobintsev/LACT

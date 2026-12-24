@@ -4,8 +4,8 @@
 %define debug_package %{nil}
 
 Name:			python-%{pypi_name}
-Version:		5.15.2
-Release:		2%{?dist}
+Version:		5.16.0
+Release:		1%{?dist}
 Summary:		Python bindings to PDFium, reasonably cross-platform
 License:		(Apache-2.0 OR BSD-3-Clause)
 URL:			https://github.com/pypdfium2-team/pypdfium2
