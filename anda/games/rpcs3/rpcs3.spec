@@ -7,8 +7,8 @@
 %global __cxx clang++-%{llvm_major}
 %endif
 # GLIBCXX_ASSERTIONS is known to break RPCS3
-%global build_cflags %(echo "%{__build_flags_lang_c}" | sed 's|-Wp,-D_GLIBCXX_ASSERTIONS ||g') %{?_distro_extra_cflags}
-%global build_cxxflags %(echo "%{__build_flags_lang_cxx}" | sed 's|-Wp,-D_GLIBCXX_ASSERTIONS ||g') %{?_distro_extra_cflags}
+%global build_cflags %(echo "%{__build_flags_lang_c}" | sed 's|-Wp,-D_GLIBCXX_ASSERTIONS ||g') %{?_pkg_extra_cflags}
+%global build_cxxflags %(echo "%{__build_flags_lang_cxx}" | sed 's|-Wp,-D_GLIBCXX_ASSERTIONS ||g') %{?_pkg_extra_cflags}
 %global commit 127867be7ace3eb40b2bdc0ac0b2e75bfedce18b
 %global ver 0.0.44-20783
 # Submodule sources
