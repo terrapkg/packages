@@ -6,8 +6,8 @@
 %global shortcommit %{sub %{commit} 1 7}
 %global commit_date 20261221
 %global devel_name QtColorWidgets
-%global _distro_extra_cflags -fuse-ld=lld
-%global _distro_extra_cxxflags -fuse-ld=lld
+%global _pkg_extra_cflags -fuse-ld=lld
+%global _pkg_extra_cxxflags -fuse-ld=lld
 
 Name:			flameshot.nightly
 Version:		%ver^%{commit_date}git.%shortcommit
