@@ -1,8 +1,8 @@
 %global commit 7ccab62d133e053c8628f3591b636a761f06c956
 %global commit_date 20260926
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global build_cflags %{__build_flags_lang_c} %{?_distro_extra_cflags} -Wno-alloc-size-larger-than
-%global build_cxxflags %{__build_flags_lang_cxx} %{?_distro_extra_cxxflags} -Wno-alloc-size-larger-than
+%global _pkg_extra_cflags -Wno-alloc-size-larger-than
+%global _pkg_extra_cxxflags -Wno-alloc-size-larger-than
 %global ver 1.0.1
 
 Name:           ipu6-camera-hal
