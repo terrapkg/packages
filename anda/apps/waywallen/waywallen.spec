@@ -142,7 +142,9 @@ Requires:        %{name}%{?_isa} = %{evr}
 %autosetup
 mkdir -p %{_builddir}/pkgconfig
 ln -sf %{_libdir}/pkgconfig/lua.pc %{_builddir}/pkgconfig/lua5.5.pc
+rm -f lito.lock
 lito fetch --all-features
+cat lito.lock
 for d in "$HOME"/.local/share/lito/registry/tree/rstd-core-0.1.23-*/; do
     patch -d "$d" -p1 < %{SOURCE1}
 done
