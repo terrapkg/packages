@@ -1,7 +1,7 @@
 %global appid app.chilpa.Chilpa
 
 Name:           chilpa
-Version:        0.1.5
+Version:        0.1.6
 Release:        1%{?dist}
 Summary:        A native Hi-Fi music player unifying local libraries and self-hosted services
 SourceLicense:  MIT
