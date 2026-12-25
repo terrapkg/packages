@@ -285,7 +285,6 @@ systemctl try-restart bluetooth.service >/dev/null 2>&1 || :
 %{_bindir}/bluetoothd
 %{_unitdir}/aptx-linkclock.service
 %{_unitdir}/bluetooth.service.d/50-aptx-adaptive.conf
-%{_presetdir}/90-aptx-adaptive.preset
 %{_tmpfilesdir}/aptx-adaptive.conf
 %{_userunitdir}/pipewire.service.d/50-aptx-adaptive.conf
 %{_userunitdir}/pipewire-pulse.service.d/50-aptx-adaptive.conf
