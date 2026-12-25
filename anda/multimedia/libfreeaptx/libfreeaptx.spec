@@ -3,7 +3,7 @@ Version:        0.2.2
 Release:        1%{?dist}
 Summary:        Open Source implementation of Audio Processing Technology codec (aptX)
 
-License:        LGPLv2+
+License:        LGPLv2.1-or-later
 URL:            https://github.com/iamthehorker/libfreeaptx
 Source0:        %{url}/archive/%{version}/%{name}-%{version}.tar.gz
 
