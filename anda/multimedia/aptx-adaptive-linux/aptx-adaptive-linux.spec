@@ -35,7 +35,6 @@ Source3:        https://www.kernel.org/pub/linux/bluetooth/bluez-%{bluez_ver}.ta
 Source4:        https://github.com/open-vela/external_libldac/archive/%{ldac_commit}.tar.gz#/libldac-%{ldac_commit}.tar.gz
 Source10:       aptx-linkclock.service
 Source11:       aptx-adaptive.tmpfiles.conf
-Source12:       90-aptx-adaptive.preset
 Source13:       bluetooth-50-aptx-adaptive.conf
 Source14:       pipewire-50-aptx-adaptive.conf
 Source15:       pipewire-pulse-50-aptx-adaptive.conf
@@ -251,7 +250,6 @@ popd
 
 install -Dpm644 %{SOURCE10} -t %{buildroot}%{_unitdir}
 install -Dpm644 %{SOURCE11} %{buildroot}%{_tmpfilesdir}/aptx-adaptive.conf
-install -Dpm644 %{SOURCE12} -t %{buildroot}%{_presetdir}
 install -Dpm644 %{SOURCE13} %{buildroot}%{_unitdir}/bluetooth.service.d/50-aptx-adaptive.conf
 install -Dpm644 %{SOURCE14} %{buildroot}%{_userunitdir}/pipewire.service.d/50-aptx-adaptive.conf
 install -Dpm644 %{SOURCE15} %{buildroot}%{_userunitdir}/pipewire-pulse.service.d/50-aptx-adaptive.conf
