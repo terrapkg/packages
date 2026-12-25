@@ -7,7 +7,7 @@
 
 Name:           ghc-%{pkg_name}
 Version:        0.10.0.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Higher-order Functional Reactive Programming
 
 License:        BSD-3-Clause
