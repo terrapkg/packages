@@ -87,7 +87,7 @@
  	pid_t pid;
  	if (posix_spawn(&pid, steam, NULL, NULL, args, environ) < 0) {
  		return;
-@@ -165,6 +190,21 @@
+@@ -165,6 +190,23 @@
  	}
  }
  
@@ -99,6 +99,8 @@
 +		int res;
 +		while (libevdev_has_event_pending(devs[i].dev) > 0) {
 +			res = libevdev_next_event(devs[i].dev, LIBEVDEV_READ_FLAG_NORMAL, &ev);
++			if (res < 0)
++				break;
 +			while (res == LIBEVDEV_READ_STATUS_SYNC) {
 +				res = libevdev_next_event(devs[i].dev, LIBEVDEV_READ_FLAG_SYNC, &ev);
 +			}
@@ -109,7 +111,7 @@
  int main(int argc, char* argv[]) {
  	struct sigaction sa = {0};
  
-@@ -191,6 +231,7 @@
+@@ -191,6 +233,7 @@
  		num_devs = find_devs(devs);
  	}
  	if (!num_devs) {
@@ -117,7 +119,7 @@
  		return 0;
  	}
  	size_t i;
-@@ -199,6 +240,13 @@
+@@ -199,6 +242,13 @@
  	}
  
  	bool press_active = false;
@@ -131,7 +133,7 @@
  	while (true) {
  		if (got_hup) {
  			got_hup = false;
-@@ -215,6 +263,30 @@
+@@ -215,6 +265,30 @@
  		}
  
  		int res = poll(pfds, num_devs, -1);
@@ -162,7 +164,7 @@
  		if (res < 0 && errno == EINTR && press_active && got_alarm) {
  			press_active = false;
  			steam_message("longpowerpress");
-@@ -242,15 +314,31 @@
+@@ -242,15 +316,31 @@
  				}
  				if (ev.type == EV_KEY) {
  					switch (ev.code) {

@@ -2,7 +2,7 @@
 
 Name:           powerbuttond
 Version:        4.2
-Release:        2%?dist
+Release:        3%?dist
 Summary:        Steam Deck power button daemon
 
 License:        BSD-2-clause
@@ -57,6 +57,13 @@ udevadm trigger
 %{_prefix}/lib/udev/hwdb.d/70-steamos-power-button.hwdb
 
 %changelog
+* Sun Dec 20 2026 Matthew Rothman <mlrothman@users.noreply.github.com> - 4.2-3
+- Bail out of the drain loop when libevdev_next_event() returns an error.
+  This is to fix an issue where the power button stops working after the first
+  suspend/resume and the daemon pins one core at 100% forever. Fixes the hang
+  reported in ublue-os/bazzite#6180. This issue is fixed upstream, but the
+  patch breaks it.
+
 * Fri Sep 25 2026 Nilesh Chakraborty <nilesh@users.noreply.github.com> - 4.2-2
 - Add post-resume debounce and press throttling to resolve sleep loop / boot lock on handhelds
 
