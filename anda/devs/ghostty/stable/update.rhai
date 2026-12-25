@@ -1,5 +1,5 @@
-let v = gh_tag("ghostty-org/ghostty");
+let tags = gh_tags("ghostty-org/ghostty").filter(|t| t.starts_with("v") && !t.starts_with("vt-"));
 
-if !v.starts_with("vt-") {
-  rpm.version(v);
+if tags.len() > 0 {
+  rpm.version(tags[-1]);
 }
