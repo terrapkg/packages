@@ -1,3 +1,9 @@
+%global submodule_src_3rdParty_GSL          543d0dd3fe966ddf20e884b44e5fdbf12cb43784
+%global submodule_src_3rdParty_OndselSolver 4be80eef02a3486cda0d78f3ccbb308d207a9639
+%global submodule_src_3rdParty_coin         db2ab4b2d181850c674fad7112bf20d8c0478a7c
+%global submodule_src_3rdParty_pivy         515f038d32f163a976acd8a8cd9e8d26e1d0b884
+%global submodule_src_Mod_AddonManager      745c1b1ebc8bc684439210c5fa237d2c6287153b
+
 %global appid org.freecad.FreeCAD
 %global appstream_component desktop-application
 %global name_pretty FreeCAD
@@ -13,7 +19,7 @@
 # Names are the installed SONAME stems, without ".so" and without a trailing "Gui".
 # The name filters drop those SONAMEs from the public dependency set. System
 # libraries that only a workbench links, such as PCL, stay as Requires.
-%global plugins AssemblyApp AssemblyGui CAMSimulator DraftUtils Fem FreeCAD Import Inspection MatGui Materials Measure Mesh MeshPart Part PartDesignGui PathApp PathGui PathSimulator Points QtUnitGui ReverseEngineering Robot Sketcher Spreadsheet Start Surface TechDraw Web _PartDesign area flatmesh libDriver libDriverDAT libDriverSTL libDriverUNV libMEFISTO2 libSMDS libSMESH libSMESHDS libStdMeshers libarea-native
+%global plugins AssemblyApp AssemblyGui CAMSimulator DraftUtils Fem FreeCAD Import Inspection MatGui Materials Measure Mesh MeshPart Part PartDesignGui PathApp PathGui PathSimulator Points QtUnitGui ReverseEngineering Robot Sketcher Spreadsheet Start Surface TechDraw Web _PartDesign area flatmesh libDriver libDriverDAT libDriverSTL libDriverUNV libMEFISTO2 libSMDS libSMESH libSMESHDS libStdMeshers libarea-native libCoin libOndselSolver
 %global plugin_exclude %(for i in %{plugins}; do echo -n "\\|${i}\\(Gui\\)\\?"; done)
 %global __provides_exclude_from ^%{_libdir}/%{name}/Mod/.*
 %global __provides_exclude ^(libFreeCAD.*%{plugin_exclude})\\.so.*
@@ -30,10 +36,18 @@ Summary:        A general purpose 3D CAD modeler
 # clipper and WildMagic4 are BSL-1.0. The DXF reader is BSD-3-Clause.
 # GSL, nlohmann-json, lru-cache, and the Khronos OpenGL headers are MIT.
 # lazy_loader is Apache-2.0. The base64 code is Zlib.
+# The bundled Coin fork is BSD-3-Clause and the bundled Pivy is ISC.
 # libkdtree ships in the source tree and is not compiled.
-License:        LGPL-2.0-or-later AND LGPL-2.1-or-later AND LGPL-2.1-only AND BSL-1.0 AND BSD-3-Clause AND MIT AND Apache-2.0 AND Zlib
+License:        LGPL-2.0-or-later AND LGPL-2.1-or-later AND LGPL-2.1-only AND BSL-1.0 AND BSD-3-Clause AND MIT AND Apache-2.0 AND Zlib AND ISC
 URL:            https://www.freecad.org/
-Source0:        https://raw.githubusercontent.com/licenses/license-templates/master/templates/zlib.txt
+Source0:        https://github.com/FreeCAD/FreeCAD/archive/refs/tags/%{version}.tar.gz
+Source1:        https://github.com/microsoft/GSL/archive/%{submodule_src_3rdParty_GSL}.tar.gz
+Source2:        https://github.com/FreeCAD/OndselSolver/archive/%{submodule_src_3rdParty_OndselSolver}.tar.gz
+Source3:        https://github.com/FreeCAD/coin/archive/%{submodule_src_3rdParty_coin}.tar.gz
+Source4:        https://github.com/FreeCAD/pivy/archive/%{submodule_src_3rdParty_pivy}.tar.gz
+Source5:        https://github.com/FreeCAD/AddonManager/archive/%{submodule_src_Mod_AddonManager}.tar.gz
+Source6:        https://raw.githubusercontent.com/licenses/license-templates/master/templates/zlib.txt
+
 Packager:       Utkarsh Verma <hi@utkarshverma.com>
 
 # The external switch skips the bundled copy, but nothing calls
@@ -54,7 +68,6 @@ BuildRequires:  swig
 BuildRequires:  terra-appstream-helper
 
 BuildRequires:  boost-devel
-BuildRequires:  Coin4-devel
 BuildRequires:  eigen3-devel
 BuildRequires:  fmt-devel
 BuildRequires:  freeimage-devel
@@ -67,13 +80,13 @@ BuildRequires:  libXmu-devel
 BuildRequires:  med-devel
 BuildRequires:  mesa-libEGL-devel
 BuildRequires:  mesa-libGLU-devel
-BuildRequires:  ondselsolver-devel
+BuildRequires:  pkgconfig(expat)
+BuildRequires:  pkgconfig(freetype2)
 BuildRequires:  opencascade-devel
 BuildRequires:  openmpi-devel
 BuildRequires:  pcl-devel
 BuildRequires:  python3-devel
 BuildRequires:  python3-matplotlib
-BuildRequires:  python3-pivy
 BuildRequires:  python3-pybind11
 BuildRequires:  python3-pycxx-devel
 BuildRequires:  python3-pyside6-devel
@@ -103,7 +116,6 @@ Requires:       python3-defusedxml
 Requires:       python3-matplotlib
 Requires:       python3-numpy
 Requires:       python3-pip
-Requires:       python3-pivy
 Requires:       python3-ply
 Requires:       python3-pyside6
 Requires:       python3-pyyaml
@@ -113,6 +125,13 @@ Requires:       qt6-assistant
 Requires:       qt6-qtwayland
 
 Provides:       bundled(smesh) = %{bundled_smesh_version}
+# 26.x builds its own Coin fork and Pivy by default. Mixing system pivy with
+# the bundled Coin would load two Coins into one process, so stay bundled
+Provides:       bundled(coin) = 4.0.10^git%{sub %{submodule_src_3rdParty_coin} 1 7}
+Provides:       bundled(python3-pivy) = 0.6.11^git%{sub %{submodule_src_3rdParty_pivy} 1 7}
+# Fedora's ondselsolver is a Jan 2025 snapshot and is missing APIs the Assembly
+# workbench uses now, like ASMTGearJoint::setMarkerK, so use the submodule
+Provides:       bundled(ondselsolver) = 1.0.1^git%{sub %{submodule_src_3rdParty_OndselSolver} 1 7}
 
 %description
 FreeCAD is an open source parametric 3D CAD modeler for product design,
@@ -121,13 +140,15 @@ drawings, and meshes are built from the model history, and the workbenches
 cover FEM, BIM, and CAM.
 
 %prep
-# Git is required so the GSL and AddonManager submodules are present.
-# GitHub release archives omit them. OndselSolver and libE57Format come from
-# the system packages.
-%git_clone https://github.com/FreeCAD/FreeCAD %{version}
+%autosetup -N -n FreeCAD-%{version}
+%submodule_setup src/3rdParty/GSL
+%submodule_setup src/3rdParty/OndselSolver
+%submodule_setup src/3rdParty/coin
+%submodule_setup src/3rdParty/pivy
+%submodule_setup src/Mod/AddonManager
 %autopatch -p1
 sed -e 's/{{ year }}/2004-2008/' -e 's/{{ organization }}/René Nyffenegger/' \
-    %{SOURCE0} > LICENSE.Base64
+    %{SOURCE6} > LICENSE.Base64
 
 %conf
 # PCL 1.15 asks for Eigen3 3.3. Eigen 5 treats that as "3.3.x only" and
@@ -148,7 +169,7 @@ sed -i 's/set(PACKAGE_VERSION_COMPATIBLE FALSE)/set(PACKAGE_VERSION_COMPATIBLE T
     -DRESOURCEDIR=%{_datadir}/%{name} \
     -DFREECAD_QT_VERSION=6 \
     -DFREECAD_USE_EXTERNAL_FMT=ON \
-    -DFREECAD_USE_EXTERNAL_PIVY=ON \
+    -DFREECAD_USE_EXTERNAL_COIN_PIVY=OFF \
     -DFREECAD_USE_EXTERNAL_PYCXX=ON \
     -DFREECAD_USE_PCL=ON \
     -DEigen3_DIR:PATH=${PWD}/eigen-prefix/share/cmake/eigen3 \
@@ -157,7 +178,7 @@ sed -i 's/set(PACKAGE_VERSION_COMPATIBLE FALSE)/set(PACKAGE_VERSION_COMPATIBLE T
     -DBUILD_GUI=ON \
     -DOpenGL_GL_PREFERENCE=GLVND \
     -DFREECAD_USE_EXTERNAL_E57FORMAT=ON \
-    -DFREECAD_USE_EXTERNAL_ONDSELSOLVER=ON \
+    -DFREECAD_USE_EXTERNAL_ONDSELSOLVER=OFF \
     -DENABLE_DEVELOPER_TESTS=OFF
 
 %build
@@ -172,6 +193,8 @@ ln -s ../%{_lib}/%{name}/bin/FreeCADCmd %{buildroot}%{_bindir}/FreeCADCmd
 
 # Headers from bundled third-party libraries that are not part of the public API.
 rm -rf %{buildroot}%{_libdir}/%{name}/include/E57Format
+rm -rf %{buildroot}%{_includedir}/OndselSolver
+rm -f %{buildroot}%{_libdir}/%{name}/share/pkgconfig/OndselSolver.pc
 rm -rf %{buildroot}%{_libdir}/%{name}/%{_lib}/cmake
 rm -rf %{buildroot}%{_libdir}/%{name}/%{_lib}/pkgconfig
 
@@ -217,6 +240,9 @@ done
 %license src/3rdParty/salomesmesh/LICENCE.lgpl.txt
 %license src/3rdParty/lru-cache/LICENSE
 %license src/3rdParty/GSL/LICENSE
+%license src/3rdParty/OndselSolver/LICENSE
+%license src/3rdParty/coin/COPYING
+%license src/3rdParty/pivy/LICENSE
 %license LICENSE.Base64
 %doc README.md
 %{_bindir}/FreeCAD
@@ -240,5 +266,10 @@ done
 %{_docdir}/%{name}/ThirdPartyLibraries.html
 
 %changelog
+* Fri Dec 25 2026 Cypress Reed <cypress@fyralabs.com> - 26.3-1
+- Pull submodules as sources
+- Use the bundled OndselSolver, Fedora's is too old
+- Use the bundled Coin and Pivy like upstream does now
+
 * Sat Oct 03 2026 Utkarsh Verma <hi@utkarshverma.com> - 1.1.4-1
 - Initial package, built from source against the system libraries
