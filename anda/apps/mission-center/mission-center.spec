@@ -5,16 +5,21 @@ Version:        1.2.0
 %global tag0 v%{version}
 %global commit1 a5272b3c1d853caa4044b737cf49257bfc4c86f2
 
+%global submodule_subprojects_magpie a5272b3c1d853caa4044b737cf49257bfc4c86f2
+%global submodule_subprojects_magpie_platform_linux_crates_app_rummage 26b93b8c6f0de6912f0a17022f7ece76bad87612
+
 %forgemeta -a
 
 Name:           mission-center
-Release:        2%{?dist}
+Release:        4%{?dist}
 Summary:        Monitor your CPU, Memory, Disk, Network and GPU usage
 SourceLicense:  GPL-3.0-or-later
 License:        %{sourcelicense} AND (Apache-2.0 OR MIT) AND MIT AND Apache-2.0 AND BSL-1.0 AND (MIT OR Apache-2.0 OR LGPL-2.1-or-later) AND (Unlicense OR MIT)
 
 URL:            %{forgeurl0}
 Source0:        %{forgesource0}
+Source1:        https://gitlab.com/mission-center-devs/gng/-/archive/%{submodule_subprojects_magpie}/gng-%{submodule_subprojects_magpie}.tar.gz
+Source2:        https://gitlab.com/mission-center-devs/app-detection/-/archive/%{submodule_subprojects_magpie_platform_linux_crates_app_rummage}/app-detection-%{submodule_subprojects_magpie_platform_linux_crates_app_rummage}.tar.gz
 Provides:       bundled(mission-center-magpie)
 Provides:       bundled(nvtop) = 3.2.0
 #mission centere uses a patched version of nvtop
@@ -48,7 +53,9 @@ Packager:      Owen Zimmerman <owen@fyralabs.com>
 Monitor your CPU, Memory, Disk, Network and GPU usage
 
 %prep
-%git_clone %{url}.git v%{version}
+%autosetup -C
+%submodule_setup subprojects/magpie
+%submodule_setup subprojects/magpie/platform-linux/crates/app-rummage
 mkdir -p ./subprojects/magpie
 pushd ./subprojects/magpie/
 %cargo_prep_online -u
@@ -90,5 +97,8 @@ fi
 %{_bindir}/missioncenter
 
 %changelog
+* Sat Dec 12 2026 Owen Zimmerman <owen@fyralabs.com> - 1.2.0-3
+- Switch to submodule sources
+
 * Thu Jul 30 2026 Owen Zimmerman <owen@fyralabs.com> - 1.2.0-1
 - Update for 1.2.0

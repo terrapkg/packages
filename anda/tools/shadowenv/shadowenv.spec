@@ -1,5 +1,5 @@
 Name:           shadowenv
-Version:        3.6.0
+Version:        4.0.0
 Release:        1%{?dist}
 License:        MIT
 Summary:        Reversible directory-local environment variable manipulations

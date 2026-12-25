@@ -3,7 +3,7 @@
 %{?mingw_package_header}
 
 %global libdisplay_ver 0.5.0-dev
-%global libdisplay_commit 43d274a81abd3196725b2e6f9d0e9145f7e6d4d3
+%global libdisplay_commit 2ecf5bc90a18faf8ed54d2e54f5bb973fdfc445f
 %global libdisplay_shortcommit %(c=%{libdisplay_commit}; echo ${c:0:7})
 
 %ifarch x86_64
@@ -23,7 +23,7 @@
 %global wine_lib_dir %{_datadir}/wine-staging/lib64
 
 Name:           terra-wine-dxvk
-Version:        3.2
+Version:        3.2.1
 Release:        1%{?dist}
 Summary:        Vulkan-based implementation of D3D8, 9, 10 and 11 for Linux / Wine
 

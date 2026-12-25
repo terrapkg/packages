@@ -1,8 +1,8 @@
 Name:           klassy
 
 %global forgeurl https://github.com/paulmcauley/%{name}
-%global tag v6.7.3
-%global date 20260918
+%global tag v6.7.4
+%global date 20261215
 %forgemeta
 
 Version:        %{tag}

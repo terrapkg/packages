@@ -3,6 +3,6 @@ project pkg {
     spec = "piclone.spec"
   }
   labels {
-    nightly = 3
+    nightly = 2
   }
 }

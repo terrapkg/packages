@@ -1,7 +1,7 @@
 %global forgeurl https://gitlab.com/ubports/development/core/lomiri-schemas
 
 Name:       lomiri-schemas
-Version:    0.1.13
+Version:    0.1.14
 
 %forgemeta
 Release:    1%{?dist}

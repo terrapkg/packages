@@ -1,5 +1,7 @@
 %global appid io.github.cosmic_utils.camera
 
+%undefine __brp_mangle_shebangs
+
 Name:           cosmic-ext-camera
 Version:        1.12.0
 Release:        1%{?dist}
@@ -14,6 +16,7 @@ BuildRequires:  pkgconfig(libcamera)
 BuildRequires:  pkgconfig(glib-2.0)
 BuildRequires:  pkgconfig(gstreamer-1.0)
 BuildRequires:  pkgconfig(gstreamer-app-1.0)
+BuildRequires:  pkgconfig(dav1d)
 BuildRequires:  gcc-c++
 BuildRequires:  cmake
 BuildRequires:  clang-devel

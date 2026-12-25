@@ -2,8 +2,8 @@
 %global _desc Python functions for encoding and decoding COBS.
 
 Name:			python-%{pypi_name}
-Version:		1.2.2
-Release:		4%{?dist}
+Version:		1.2.3
+Release:		1%{?dist}
 Summary:		Python functions for encoding and decoding COBS
 License:		MIT
 URL:			https://pypi.org/project/cobs/

@@ -1,7 +1,7 @@
-From 9a6dc8b223e2bbc1ec82339e994ee4ddad70361d Mon Sep 17 00:00:00 2001
+From a6f88be029ac3c0a356e2676261a13cdb13b868a Mon Sep 17 00:00:00 2001
 From: "Derek J. Clark" <derekjohn.clark@gmail.com>
 Date: Mon, 14 Sep 2026 12:00:44 -0700
-Subject: [PATCH 1/7] fix(Hardware Support): Condense GPD Capability maps
+Subject: [PATCH 1/8] fix(Hardware Support): Condense GPD Capability maps
 
 The current GPD Cabability maps have lots of duplication. Deduplicate them.
 As these are refrenced by multiple models, fix those in separate commits.
@@ -166,13 +166,11 @@ index 89694dd..0000000
 -
 -# List of events to filter from the source devices
 -filtered_events: []
--- 
-2.56.0
 
-From 405d1639479869707f097b3117b14a10ed44f185 Mon Sep 17 00:00:00 2001
+From 5d0cfcad54af095b469f6136e1897184d3af7588 Mon Sep 17 00:00:00 2001
 From: "Derek J. Clark" <derekjohn.clark@gmail.com>
 Date: Mon, 14 Sep 2026 11:41:46 -0700
-Subject: [PATCH 2/7] fix(Hardware Support): Expand GPD Win 4 support
+Subject: [PATCH 2/8] fix(Hardware Support): Expand GPD Win 4 support
 
 Adds support for GPD Win 4 2023 (7640u/7840u) versions.
 Adds support for GPD Win 4 2024 (8840u) version.
@@ -472,13 +470,11 @@ index cfb29e7..eeb0453 100644
 -
 -# The ID of a device event mapping in the 'event_maps' folder
 -capability_map_id: gpd3
--- 
-2.56.0
 
-From 0ebc1c3f95e71302e4e222fbbd73a79cecabaaad Mon Sep 17 00:00:00 2001
+From ddd4f86e53f64c9f2c03d3db7a06f51e7725cb39 Mon Sep 17 00:00:00 2001
 From: "Derek J. Clark" <derekjohn.clark@gmail.com>
 Date: Mon, 14 Sep 2026 11:45:21 -0700
-Subject: [PATCH 3/7] fix(Hardware Support): Expand GPD Win Mini support
+Subject: [PATCH 3/8] fix(Hardware Support): Expand GPD Win Mini support
 
 Separated GPD Win Mini 2023, 2024
 Added support for GPD Win Mini 2025
@@ -493,10 +489,10 @@ Added support for GPD Win Mini 2025
  create mode 100644 rootfs/usr/share/inputplumber/devices/50-gpd_winmini_2025.yaml
 
 diff --git a/rootfs/usr/lib/udev/hwdb.d/60-inputplumber-autostart.hwdb b/rootfs/usr/lib/udev/hwdb.d/60-inputplumber-autostart.hwdb
-index 7f0f696..914cbe4 100644
+index ccc049b..efa2ba3 100644
 --- a/rootfs/usr/lib/udev/hwdb.d/60-inputplumber-autostart.hwdb
 +++ b/rootfs/usr/lib/udev/hwdb.d/60-inputplumber-autostart.hwdb
-@@ -70,6 +70,7 @@ dmi:*svnGPD:pnG1618-05:*
+@@ -73,6 +73,7 @@ dmi:*svnGPD:pnG1618-05:*
  dmi:*svnGPD:pnG1619-04:*
  # GPD Win Mini
  dmi:*svnGPD:pnG1617-01:*
@@ -756,13 +752,11 @@ index 0000000..66f8f70
 +  - mouse
 +  - keyboard
 +  - touchpad
--- 
-2.56.0
 
-From 424e641d7856d64887a82cc2c0056769346b2ae9 Mon Sep 17 00:00:00 2001
+From d0ed027eb2a8b6764db126f5f99bdc95aa3adfde Mon Sep 17 00:00:00 2001
 From: "Derek J. Clark" <derekjohn.clark@gmail.com>
 Date: Mon, 14 Sep 2026 11:47:32 -0700
-Subject: [PATCH 4/7] fix(Hardware Support): Add GPD Win Max Support
+Subject: [PATCH 4/8] fix(Hardware Support): Add GPD Win Max Support
 
 ---
  .../hwdb.d/60-inputplumber-autostart.hwdb     |  2 +
@@ -771,10 +765,10 @@ Subject: [PATCH 4/7] fix(Hardware Support): Add GPD Win Max Support
  create mode 100644 rootfs/usr/share/inputplumber/devices/50-gpd_winmax.yaml
 
 diff --git a/rootfs/usr/lib/udev/hwdb.d/60-inputplumber-autostart.hwdb b/rootfs/usr/lib/udev/hwdb.d/60-inputplumber-autostart.hwdb
-index 914cbe4..97b356d 100644
+index efa2ba3..0def8b2 100644
 --- a/rootfs/usr/lib/udev/hwdb.d/60-inputplumber-autostart.hwdb
 +++ b/rootfs/usr/lib/udev/hwdb.d/60-inputplumber-autostart.hwdb
-@@ -66,6 +66,8 @@ dmi:*svnGPD:pnG1618-03:*
+@@ -69,6 +69,8 @@ dmi:*svnGPD:pnG1618-03:*
  dmi:*svnGPD:pnG1618-04:*
  # GPD Win 5
  dmi:*svnGPD:pnG1618-05:*
@@ -831,13 +825,11 @@ index 0000000..38b70b6
 +  - xbox-elite
 +  - mouse
 +  - keyboard
--- 
-2.56.0
 
-From 04e4cfaa24be9a0f5308c8602ddf6e62fe25e4a4 Mon Sep 17 00:00:00 2001
+From e21ab80e9bd22a89c70723a99c4ccbd940929282 Mon Sep 17 00:00:00 2001
 From: "Derek J. Clark" <derekjohn.clark@gmail.com>
 Date: Mon, 14 Sep 2026 11:56:13 -0700
-Subject: [PATCH 5/7] fix(Hardware Support): Expand GPD Win Max 2 Support
+Subject: [PATCH 5/8] fix(Hardware Support): Expand GPD Win Max 2 Support
 
 Adds GPD Win Max 2 2025 support
 Separate 2022, 2023, and unknown year into their own files.
@@ -854,10 +846,10 @@ Separate 2022, 2023, and unknown year into their own files.
  rename rootfs/usr/share/inputplumber/devices/{50-gpd_winmax2.yaml => 55-gpd_winmax2.yaml} (64%)
 
 diff --git a/rootfs/usr/lib/udev/hwdb.d/60-inputplumber-autostart.hwdb b/rootfs/usr/lib/udev/hwdb.d/60-inputplumber-autostart.hwdb
-index 97b356d..cc2c9e8 100644
+index 0def8b2..229423e 100644
 --- a/rootfs/usr/lib/udev/hwdb.d/60-inputplumber-autostart.hwdb
 +++ b/rootfs/usr/lib/udev/hwdb.d/60-inputplumber-autostart.hwdb
-@@ -70,6 +70,7 @@ dmi:*svnGPD:pnG1618-05:*
+@@ -73,6 +73,7 @@ dmi:*svnGPD:pnG1618-05:*
  dmi:*svnGPD:pnG1619-01:*
  # GPD Win Max 2
  dmi:*svnGPD:pnG1619-04:*
@@ -1141,13 +1133,11 @@ index 87a48ad..7bc7d1f 100644
 -
 -# The ID of a device event mapping in the 'event_maps' folder
 -capability_map_id: gpd2
--- 
-2.56.0
 
-From 3404d04cc70e52603cb101f0b9205420e2aa78ad Mon Sep 17 00:00:00 2001
+From de99831e1d48e783ad8e58f0336d10280c0aebfc Mon Sep 17 00:00:00 2001
 From: "Derek J. Clark" <derekjohn.clark@gmail.com>
 Date: Mon, 14 Sep 2026 11:57:47 -0700
-Subject: [PATCH 6/7] fix(Hardware Support): Add support for GPD Win 5 2025 (HX
+Subject: [PATCH 6/8] fix(Hardware Support): Add support for GPD Win 5 2025 (HX
  370) version
 
 ---
@@ -1155,10 +1145,10 @@ Subject: [PATCH 6/7] fix(Hardware Support): Add support for GPD Win 5 2025 (HX
  1 file changed, 22 insertions(+), 6 deletions(-)
 
 diff --git a/rootfs/usr/share/inputplumber/devices/50-gpd_win5.yaml b/rootfs/usr/share/inputplumber/devices/50-gpd_win5.yaml
-index 997c2df..600c91c 100644
+index a56c9f3..c5c285f 100644
 --- a/rootfs/usr/share/inputplumber/devices/50-gpd_win5.yaml
 +++ b/rootfs/usr/share/inputplumber/devices/50-gpd_win5.yaml
-@@ -28,21 +28,37 @@ source_devices:
+@@ -28,16 +28,20 @@ source_devices:
        phys_path: usb-0000:66:00.0-5.1/input0
        handler: event*
      capability_map_id: gpd_menu
@@ -1182,7 +1172,9 @@ index 997c2df..600c91c 100644
 +        - Keyboard:KeyLeftCtrl
 +        - Keyboard:KeyLeftShift
    - group: keyboard
-     evdev:
+     hidraw:
+       vendor_id: 0x2f24
+@@ -49,6 +53,18 @@ source_devices:
        name: AT Translated Set 2 keyboard
        phys_path: isa0060/serio0/input0
        handler: event*
@@ -1201,19 +1193,17 @@ index 997c2df..600c91c 100644
    - group: imu
      iio:
        name: "{i2c-BMI0160:00,bmi260}"
-@@ -67,4 +83,4 @@ target_devices:
+@@ -73,4 +89,4 @@ target_devices:
    - keyboard
  
  # The ID of a device event mapping in the 'event_maps' folder
 -capability_map_id: gpd4
 +capability_map_id: gpd2
--- 
-2.56.0
 
-From 3358640757d48a97fc15c9dbdf966c1a51d853ac Mon Sep 17 00:00:00 2001
+From 11f7fd6e72e3852b07a159b3604eff66cfdc69e5 Mon Sep 17 00:00:00 2001
 From: Kyle Gospodnetich <me@kylegospodneti.ch>
 Date: Sun, 11 Oct 2026 09:21:37 -0700
-Subject: [PATCH 7/7] fix(Hardware Support): Move GPD mount_matrix under
+Subject: [PATCH 7/8] fix(Hardware Support): Move GPD mount_matrix under
  config.imu
 
 ---
@@ -1329,5 +1319,62 @@ index 66f8f70..a53d96a 100644
  
  # Optional configuration for the composite device
  options:
--- 
-2.56.0
+
+From 00837d64ccd39d15eb6f81cb1af81a372fe70b1e Mon Sep 17 00:00:00 2001
+From: Kyle Gospodnetich <me@kylegospodneti.ch>
+Date: Sun, 13 Dec 2026 22:48:42 -0800
+Subject: [PATCH 8/8] fix(GPD): Correct Win Mini keyboard capability exclusions
+
+Apply the Keyboard capitalization suggested by YifePlayte in ShadowBlip/InputPlumber#644.
+
+---
+ .../usr/share/inputplumber/devices/50-gpd_winmini_2023.yaml   | 4 ++--
+ .../usr/share/inputplumber/devices/50-gpd_winmini_2024.yaml   | 4 ++--
+ .../usr/share/inputplumber/devices/50-gpd_winmini_2025.yaml   | 4 ++--
+ 3 files changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/rootfs/usr/share/inputplumber/devices/50-gpd_winmini_2023.yaml b/rootfs/usr/share/inputplumber/devices/50-gpd_winmini_2023.yaml
+index 16aab4f..f1ad84c 100644
+--- a/rootfs/usr/share/inputplumber/devices/50-gpd_winmini_2023.yaml
++++ b/rootfs/usr/share/inputplumber/devices/50-gpd_winmini_2023.yaml
+@@ -39,8 +39,8 @@ source_devices:
+       handler: event*
+     events:
+       exclude:
+-        - keyboard:KeySysrq
+-        - keyboard:KeyPause
++        - Keyboard:KeySysrq
++        - Keyboard:KeyPause
+   # All devices
+   - group: mouse
+     unique: false
+diff --git a/rootfs/usr/share/inputplumber/devices/50-gpd_winmini_2024.yaml b/rootfs/usr/share/inputplumber/devices/50-gpd_winmini_2024.yaml
+index 9c7e860..dbf9aa2 100644
+--- a/rootfs/usr/share/inputplumber/devices/50-gpd_winmini_2024.yaml
++++ b/rootfs/usr/share/inputplumber/devices/50-gpd_winmini_2024.yaml
+@@ -39,8 +39,8 @@ source_devices:
+       handler: event*
+     events:
+       exclude:
+-        - keyboard:KeySysrq
+-        - keyboard:KeyPause
++        - Keyboard:KeySysrq
++        - Keyboard:KeyPause
+   # All devices
+   - group: mouse
+     unique: false
+diff --git a/rootfs/usr/share/inputplumber/devices/50-gpd_winmini_2025.yaml b/rootfs/usr/share/inputplumber/devices/50-gpd_winmini_2025.yaml
+index a53d96a..4f0b022 100644
+--- a/rootfs/usr/share/inputplumber/devices/50-gpd_winmini_2025.yaml
++++ b/rootfs/usr/share/inputplumber/devices/50-gpd_winmini_2025.yaml
+@@ -40,8 +40,8 @@ source_devices:
+       handler: event*
+     events:
+       exclude:
+-        - keyboard:KeySysrq
+-        - keyboard:KeyPause
++        - Keyboard:KeySysrq
++        - Keyboard:KeyPause
+   - group: keyboard
+     hidraw:
+       vendor_id: 0x2f24

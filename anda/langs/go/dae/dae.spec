@@ -20,6 +20,7 @@ EBPF-based Linux high-performance transparent proxy solution.}
 %global golicenses      LICENSE
 %global godocs          docs .markdownlint-cli2.jsonc CHANGELOGS.md README.md\\\
                         hack/templates/example-config.md
+%global gomodulesmode GO111MODULE=on
 
 Name:           dae
 Release:        1%{?dist}
@@ -37,7 +38,7 @@ BuildRequires:  clang
 
 %prep
 %git_clone
-%goprep_online -Ae
+%goprep -Ae
 
 %if %{without bootstrap}
 %build

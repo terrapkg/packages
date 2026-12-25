@@ -3,7 +3,7 @@
 %global debug_package %{nil}
 
 Name:           stud
-Version:        2.0.9
+Version:        2.1.4
 Release:        1%{?dist}
 Summary:        Play and create games on Roblox
 
@@ -22,6 +22,7 @@ Requires:       SDL3 >= 3.4.0
 Requires:       libvulkan.so.1()(64bit)
 Requires:       libcrypto.so.3()(64bit)
 Requires:       libsecret-1.so.0()(64bit)
+Requires:       libKF6WindowSystem.so.6()(64bit)
 Requires:       (libavcodec-free or ffmpeg-libs)
 Requires:       (libavutil-free or ffmpeg-libs)
 Requires:       gamemode
@@ -72,6 +73,24 @@ cp -a usr %{buildroot}/
 %{_mandir}/man1/%{name}.1*
 
 %changelog
+* Sun Dec 13 2026 CatPieLeaf <catpieleaf@proton.me> - 2.1.1-2
+- Require KF6 WindowSystem, which Stud links against
+
+* Sat Dec 12 2026 CatPieLeaf <catpieleaf@proton.me> - 2.1.1-1
+- Removed: the Customize page. Roblox's reminder about third-party apps says replacing the client's files breaks its Terms, so Stud no longer does it, and puts back any file an earlier version changed
+- Changed: FFlags that aren't on Roblox's allowlist are left out entirely, not just warned about
+- New: export your settings and FFlags to one file and import them back, in Settings > Debug
+- New: pick Stud's font and its monospaced font from any font on your system
+- New: Spanish translation
+- New: window corner radius, background overlay, shadow blur and opacity, an outlines switch, a compact title bar with your own button colours, title bar opacity, and the legacy look
+- Changed: rounded corners now reach everything: text boxes, lists, dropdowns, menus, sliders and value boxes, and they are smooth
+- Fixed: Home's large game cards overlapped when Roblox opened maximized (#60)
+- Fixed: with OpenGL on Intel and AMD graphics, terrain, grass and many textures were black
+- Changed: game and server history are off until you turn them on
+- Fixed: Settings lagged while changing Appearance settings
+- Fixed: web pages and Studio's web widgets lagged
+- Fixed: Stud crashed when switching the title bar style, or opening Settings
+
 * Tue Nov 24 2026 CatPieLeaf <catpieleaf@proton.me> - 2.0.8-1
 - Fixed: the AppImage crashed when Roblox opened a web page, such as signing in
 - Fixed: frames jittered back and forth on older NVIDIA cards under Wayland (#39)

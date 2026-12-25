@@ -3,7 +3,7 @@
 %{?haskell_setup}
 
 Name:           ghc-%{pkg_name}
-Version:        0.6.8.0
+Version:        0.6.9.0
 Release:        1%{?dist}
 Summary:        Containers with monoidal accumulation
 

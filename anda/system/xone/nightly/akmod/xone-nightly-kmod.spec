@@ -1,7 +1,7 @@
-%global commit 62b42ed95944578c5c52912436259eec57b490e7
+%global commit a8da16a3e1f90266c32b3fc35326a1ffb00ad6fe
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global commitdate 20261130
-%global ver 0.5.8
+%global commitdate 20261224
+%global ver 0.6.0
 %define buildforkernels akmod
 %global debug_package %{nil}
 %global modulename xone
@@ -9,7 +9,7 @@
 Name:           %{modulename}-nightly-kmod
 Version:        %{ver}^%{commitdate}git.%{shortcommit}
 Release:        1%{?dist}
-%if 0%{?fedora} <= 43 || 0%{?rhel} <= 10
+%if 0%{?fedora} <= 43 || (%{defined rhel} && 0%{?rhel} <= 10)
 Epoch:          1
 %endif
 Summary:        Linux kernel driver for Xbox One and Xbox Series X|S accessories
@@ -23,7 +23,7 @@ Requires:       %{modulename}-nightly-akmod-modules = %{?epoch:%{epoch}:}%{versi
 Requires:       akmods
 Conflicts:      dkms-%{modulename}-nightly
 Conflicts:      %{modulename}-kmod
-%if 0%{?fedora} <= 43 || 0%{?rhel} <= 10
+%if 0%{?fedora} <= 43 || (%{defined rhel} && 0%{?rhel} <= 10)
 Obsoletes:      %{name} < %{?epoch:%{epoch}:}3.0^20250419git.c682b0c
 %endif
 Packager:       Gilver E. <roachy@fyralabs.com>

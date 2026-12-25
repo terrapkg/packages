@@ -1,11 +1,11 @@
 %global appid dev.noctalia.luciole
 
-%global ver 0
+%global ver 1.3.0
 
-%global commit          d3072d8ac9ddc6a02dd9c5bc911a40f1acd5b090
+%global commit          a464c8ffe9d1814eccd499f53a93901bef4ddc02
 %global shortcommit     %(c=%{commit}; echo ${c:0:7})
 %global buildrevision   %(c=%{commit}; echo ${c:0:9})
-%global commitdate      20261203
+%global commitdate      20261225
 
 Name:   	luciole-nightly
 Version:	%{ver}^%{commitdate}git.%{shortcommit}
@@ -58,6 +58,8 @@ Recommends:     7zip
 Recommends:     gvfs-smb
 Recommends:     xdg-terminal-exec
 Recommends:     xdg-desktop-portal
+Recommends:     gvfs-mtp
+Recommends:     gvfs-afc
 
 BuildSystem:    meson
 BuildOption:    --buildtype=release
@@ -85,10 +87,14 @@ rm %{buildroot}%{_defaultlicensedir}/luciole/LICENSE
 %files
 %license LICENSE
 %doc README.md CONTRIBUTING.md PACKAGING.md docs/
-%{_datadir}/luciole/assets/fonts/tabler-icons-license.txt
+%license %{_datadir}/luciole/assets/fonts/tabler-icons-license.txt
 %{_bindir}/luciole
+%dir %{_datadir}/luciole
+%dir %{_datadir}/luciole/assets
+%dir %{_datadir}/luciole/assets/fonts
 %{_datadir}/luciole/assets/fonts/noctalia-tabler.ttf
 %{_datadir}/luciole/assets/fonts/tabler.json
+%{_datadir}/luciole/assets/translations/
 %{_datadir}/dbus-1/services/dev.noctalia.luciole.FileManager1.service
 %{_datadir}/dbus-1/services/org.freedesktop.impl.portal.desktop.luciole.service
 %{_datadir}/xdg-desktop-portal/portals/luciole.portal
@@ -98,6 +104,10 @@ rm %{buildroot}%{_defaultlicensedir}/luciole/LICENSE
 %{_metainfodir}/%{appid}.metainfo.xml
 
 %changelog
+* Sat Dec 05 2026 Owen Zimmerman <owen@fyralabs.com>
+- Fix files ownership and add new folder
+- Proper font license handling
+
 * Fri Nov 27 2026 Cypress Reed <cypress@fyralabs.com>
 - update reqs and files
 

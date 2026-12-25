@@ -1,5 +1,5 @@
 Name:           darkly
-Version:        0.5.49
+Version:        0.6.3
 Release:        1%{?dist}
 License:        GPL-2.0-or-later
 Summary:        Forked from the lightly theme, this style brings a fresh and unique look to your applications
@@ -23,6 +23,9 @@ BuildRequires:  kf6-kwindowsystem-devel
 BuildRequires:  kf6-kirigami-devel
 BuildRequires:  kf6-kcmutils-devel
 BuildRequires:  kdecoration-devel
+BuildRequires:  cmake(kwin)
+BuildRequires:  pkgconfig(epoxy)
+BuildRequires:  pkgconfig(libdrm)
 
 Requires:       hicolor-icon-theme
 Requires:       kdecoration
@@ -71,6 +74,7 @@ Requires:       kf6-plasma
 %{_qt6_plugindir}/org.kde.kdecoration3/org.kde.darkly.so
 %{_qt6_plugindir}/org.kde.kdecoration3.kcm/kcm_darklydecoration.so
 %{_qt6_plugindir}/styles/darkly6.so
+%{_qt6_plugindir}/kwin/effects/plugins/floatingTitlebar.so
 
 %changelog
 * Tue Jun 02 2026 Owen Zimmerman <owen@fyralabs.com> - 0.5.37-1

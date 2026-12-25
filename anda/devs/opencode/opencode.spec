@@ -14,7 +14,7 @@ ExclusiveArch:  x86_64 aarch64
 %global appid ai.opencode.opencode
 
 Name:			opencode-cli
-Version:		2.4.4
+Version:		2.6.7
 Release:		1%{?dist}
 
 # v2 renamed the CLI package dir from packages/opencode to packages/cli,
@@ -57,7 +57,7 @@ export PATH=%{_builddir}/.npm-global/bin:$PATH
 
 %__bun install
 cd packages/%{pkgdir}
-OPENCODE_VERSION=%{version} OPENCODE_CHANNEL=latest %__bun run script/build.ts --single --skip-install
+OPENCODE_VERSION=%{version} OPENCODE_CHANNEL=latest %__bun run script/build.ts --single --skip-install --skip-web-ui
 
 %install
 export HOME=%{_builddir}/oc-home

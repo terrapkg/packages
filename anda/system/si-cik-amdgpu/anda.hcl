@@ -3,4 +3,7 @@ project pkg {
   rpm {
     spec = "si-cik-amdgpu.spec"
   }
+  labels {
+    oglyad_ignore = "no-autoupdate"
+  }
 }

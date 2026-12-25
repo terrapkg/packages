@@ -5,7 +5,7 @@
 %global zen_app_name    zen
 %global zendir          %{_libdir}/%{zen_app_name}
 %global brandingdir     browser/branding/release
-%global download_ver    1.25b
+%global download_ver    1.28b
 
 # Fedora rustc gives more than one valid target triple.
 # `x86_64-oe-linux-gnu` and `x86_64-unknown-linux-gnu` both agree with
@@ -31,7 +31,7 @@
 %global toolchain clang
 
 Name:           zen-browser
-Version:        1.25
+Version:        1.28
 Release:        2%{?dist}
 Summary:        Calm and private web browser that is built on Firefox
 
@@ -40,11 +40,17 @@ URL:            https://zen-browser.app
 
 Source0:        %{giturl}/releases/download/%{download_ver}/zen.source.tar.zst
 Source1:        zen.sh.in
-Source2:        %{appid}.desktop
+Source2:        https://raw.githubusercontent.com/zen-browser/desktop/%{download_ver}/build/AppDir/zen.desktop
 Source3:        zen-browser-default-prefs.js
 Source4:        distribution.ini
 Source5:        policies.json
 Source6:        %{appid}.metainfo.xml
+
+# Fedora NSS disallows SHA-1, and some extenstions use SHA-1 for their PKCS#7 
+# signature. Official builds ship their own NSS with SHA-1 enabled, so this 
+# hack isn't an issue. 
+# More: https://bugzilla.redhat.com/show_bug.cgi?id=1908018
+Patch0:         firefox-nss-addon-hack.patch
 
 ExclusiveArch:  x86_64 aarch64
 
@@ -130,7 +136,11 @@ Welcome to a calmer internet.
 
 %prep
 
-%autosetup -c -n %{name}-%{version}
+%autosetup -c -p1 -n %{name}-%{version}
+
+# put version number where the build env expects it
+echo -n "%{download_ver}" > browser/config/version.txt
+echo -n "%{download_ver}" > browser/config/version_display.txt
 
 %build
 export MOZBUILD_STATE_PATH="%{rpmbuilddir}/mozbuild"
@@ -154,7 +164,12 @@ moz_filter_flags() {
 MOZ_CFLAGS=$(echo "%{build_cflags}" | moz_filter_flags)
 MOZ_CXXFLAGS=$(echo "%{build_cxxflags}" | moz_filter_flags)
 
+# add firefox version so autoupdates don't fail
+ZEN_FIREFOX_VERSION=$(grep -E '^[0-9]' config/milestone.txt)
+test -n "$ZEN_FIREFOX_VERSION"
+
 cat > .mozconfig <<EOF
+export ZEN_FIREFOX_VERSION=$ZEN_FIREFOX_VERSION
 ac_add_options --enable-application=browser
 mk_add_options MOZ_OBJDIR=@TOPSRCDIR@/objdir
 
@@ -278,12 +293,14 @@ unzip -p %{buildroot}%{zendir}/omni.ja res/multilocale.txt | grep -qw de
          -e 's,__APP_DIR__,%{zen_app_name},g' \
          -e 's,__APP_FILE__,%{zen_app_name},g' \
          -e 's,__APP_NAME__,%{zen_app_name},g' \
-         %{S:1} > %{buildroot}%{_bindir}/%{name}
-%{__chmod} 755 %{buildroot}%{_bindir}/%{name}
-%{__ln_s} -f %{name} %{buildroot}%{_bindir}/%{zen_app_name}
+         %{S:1} > %{buildroot}%{_bindir}/%{zen_app_name}
+%{__chmod} 755 %{buildroot}%{_bindir}/%{zen_app_name}
+%{__ln_s} -f %{zen_app_name} %{buildroot}%{_bindir}/%{name}
 
-# Desktop entry
-%desktop_file_install %{S:2}
+# Keep upstream launch commands and translations with the RPM's desktop ID.
+%{__install} -Dpm644 %{S:2} %{buildroot}%{_appsdir}/%{appid}.desktop
+desktop-file-edit --set-icon=%{appid} --remove-key=X-AppImage-Version \
+    %{buildroot}%{_appsdir}/%{appid}.desktop
 
 # Icons
 for size in 16 22 24 32 48 64 128 256; do
@@ -317,5 +334,14 @@ done
 %{_metainfodir}/%{appid}.metainfo.xml
 
 %changelog
+* Thu Dec 24 2026 Riley Loo <dev@zackerthescar.com> - 1.28-2
+- Inject the firefox and zen versions so autoupdates work
+
+* Fri Dec 18 2026 Noa Virellia <i@nvirellia.im> - 1.26-2
+- Use upstream desktop file
+
+* Fri Dec 4 2026 Riley Loo <dev@zackerthescar.com> - 1.25b
+- Apply NSS patch to allow some extensions that use SHA-1 signatures
+
 * Thu Sep 7 2026 Riley Loo <dev@zackerthescar.com> - 1.21.16b-1
 - Initial package

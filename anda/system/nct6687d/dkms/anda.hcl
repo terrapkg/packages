@@ -4,7 +4,8 @@ project pkg {
 		spec = "dkms-nct6687d.spec"
 	}
 	labels {
-		updbranch = 1
+		nightly = 3
+		group = "nct6687d"
 		mock = 1
 	}
 }

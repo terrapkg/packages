@@ -1,5 +1,5 @@
-%global commit 14c12340d24ae776b8fe091ae86685c60e7c2d35
-%global commit_date 20261204
+%global commit 256d5070139fd9016aff5c7b8a68e9242a21dde7
+%global commit_date 20261224
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 
 %global extension   multi-monitors-bar

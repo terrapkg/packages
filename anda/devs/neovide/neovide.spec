@@ -2,7 +2,7 @@
 %global raw_forgeurl https://raw.githubusercontent.com/%{crate}/%{crate}
 
 Name:           rust-neovide
-Version:        0.17.6
+Version:        0.17.7
 Release:        1%{?dist}
 Summary:        No Nonsense Neovim Client in Rust
 

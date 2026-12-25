@@ -1,8 +1,8 @@
 %define debug_package %nil
 
-%global commit 08e65a62ed3d7acc6ae17db637091d402a55ae2a
+%global commit c285a78040e3cc4ec8bbd8b45d497379f664628c
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global commit_date 20261002
+%global commit_date 20261211
 
 Name:           gamescope-session
 Version:        0~%{commit_date}git.%{shortcommit}

@@ -120,6 +120,10 @@ Packager:   Terra Packaging Team <terra@fyralabs.com>
 %obsolete katsu-systemd-sysusers-presets-polkit 1.0-2
 %obsolete katsu-systemd-sysusers-presets-rpcbind 1.0-2
 
+%obsolete_ticket https://github.com/terrapkg/packages/pull/21719
+%obsolete noctalia-legacy 4.7.7-4
+%obsolete noctalia-qs 0.0.12-8
+
 %obsolete_ticket https://github.com/terrapkg/packages/issues/991
 %obsolete iosevka-fusion-fonts 25.1.1-2
 

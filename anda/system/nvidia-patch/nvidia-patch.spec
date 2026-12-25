@@ -1,7 +1,7 @@
 %global debug_package %{nil}
-%global commit 7cff7e2aace504f46fa088cd5ee02889350494fb
+%global commit e7ecf274935d67fbe3d7acbf507af23e2cb45a25
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global commit_date 20261201
+%global commit_date 20261221
 
 
 %global patches %{_datadir}/src/nvidia-patch

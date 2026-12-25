@@ -9,7 +9,7 @@ Type=Application
 Categories=System;TerminalEmulator;
 Keywords=terminal;tty;pty;
 StartupNotify=true
-StartupWMClass=ratty
+StartupWMClass=Ratty
 X-GNOME-UsesNotifications=true
 X-TerminalArgExec=-e
 X-TerminalArgTitle=--title=

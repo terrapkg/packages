@@ -1,4 +1,4 @@
-%global tag                 ensu-v0.1.22
+%global tag                 ensu-v0.1.23
 %global appid               io.ente.ensu
 %global developer           "Ente"
 %global org                 "io.ente"

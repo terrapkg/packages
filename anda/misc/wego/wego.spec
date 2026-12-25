@@ -1,5 +1,5 @@
 %global goipath github.com/schachmat/wego
-Version:        2.4
+Version:        3.0.1
 
 %gometa -f
 
