@@ -8,8 +8,6 @@ SourceLicense:  MIT
 License:        Apache-2.0 AND Apache-2.0 WITH LLVM-exception AND BSD-2-Clause AND BSD-3-Clause AND CC0-1.0 AND CDLA-Permissive-2.0 AND ISC AND MIT AND MPL-2.0 AND OFL-1.1 AND Unicode-3.0 AND Unlicense AND Zlib
 URL:            https://chilpa.app
 Source0:        https://github.com/vicrodh/chilpa/archive/refs/tags/v%{version}.tar.gz
-#Disabling bundled Opus in order to use the system's
-Patch0:         use-system-opus.patch
 Packager:       XOKIX <80292506+XOKIX@users.noreply.github.com>
 
 BuildRequires: anda-srpm-macros
@@ -57,7 +55,7 @@ Recommends: qt6-qtimageformats
 Chilpa plays music from local and remote sources, including streaming platforms.
 
 %prep
-%autosetup -p1
+%autosetup
 rm -f crates/*/assets/shaders/*.qsb crates/chilpa-plugin/tests/fixtures/fixture.wasm
 sed -i 's|$(git rev-parse --show-toplevel)|$PWD|' tools/shaders/build
 %cargo_prep_online
@@ -68,7 +66,7 @@ export TURBOJPEG_SOURCE=explicit
 export TURBOJPEG_DYNAMIC=1
 export TURBOJPEG_LIB_DIR=%{_libdir}
 export TURBOJPEG_INCLUDE_DIR=%{_includedir}
-%cargo_build -- -p chilpa-qt
+%cargo_build -- -p chilpa-qt --no-default-features
 
 %install
 %terra_cargo_install
@@ -92,5 +90,8 @@ install -Dpm644 packaging/linux/%{appid}.metainfo.xml %{buildroot}%{_metainfodir
 %{_metainfodir}/%{appid}.metainfo.xml
 
 %changelog
+* Fri Dec 25 2026 XOKIX <80292506+XOKIX@users.noreply.github.com> - 0.1.6-1
+- Updated to 0.1.6 and dropped use-system-opus.patch in favor of the newly added argument --no-default-features
+
 * Sun Dec 20 2026 XOKIX <80292506+XOKIX@users.noreply.github.com> - 0.1.5-1
 - Add the package to Terra
