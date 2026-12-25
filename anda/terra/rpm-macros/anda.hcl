@@ -1,6 +1,6 @@
 project pkg {
 	arches = ["x86_64"]
 	rpm {
-		spec = "anda-srpm-macros.spec"
+		spec = "terra-rpm-macros.spec"
 	}
 }

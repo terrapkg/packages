@@ -35,4 +35,42 @@
       <packagereq type="default">stardust-xr-telescope</packagereq>
     </packagelist>
   </group>
+  <group>
+    <id>terra-macros</id>
+    <name>Terra RPM and SRPM macros</name>
+    <description>All custom Terra RPM and SRPM macro packages.</description>
+    <default>false</default>
+    <uservisible>true</uservisible>
+    <packagelist>
+      <packagereq type="default">terra-rpm-macros</packagereq>
+      <packagereq type="default">terra-srpm-macros</packagereq>
+      <packagereq type="default">terra-assembly-rpm-macros</packagereq>
+      <packagereq type="default">terra-cabal-rpm-macros</packagereq>
+      <packagereq type="default">terra-cabal-srpm-macros</packagereq>
+      <packagereq type="default">terra-caching-rpm-macros</packagereq>
+      <packagereq type="default">terra-cargo-rpm-macros</packagereq>
+      <packagereq type="default">terra-cargo-srpm-macros</packagereq>
+      <packagereq type="default">terra-desktop-files-rpm-macros</packagereq>
+      <packagereq type="default">terra-go-task-rpm-macros</packagereq>
+      <packagereq type="default">terra-holyc-rpm-macros</packagereq>
+      <packagereq type="default">terra-kf6-rpm-macros</packagereq>
+      <packagereq type="default">terra-nim-rpm-macros</packagereq>
+      <packagereq type="default">terra-nim-srpm-macros</packagereq>
+      <packagereq type="default">terra-zig-rpm-macros</packagereq>
+      <packagereq type="default">terra-npm-rpm-macros</packagereq>
+      <packagereq type="default">terra-bun-rpm-macros</packagereq>
+      <packagereq type="default">terra-deno-rpm-macros</packagereq>
+      <packagereq type="default">terra-pnpm-rpm-macros</packagereq>
+      <packagereq type="default">terra-yarn-rpm-macros</packagereq>
+      <packagereq type="default">terra-electron-rpm-macros</packagereq>
+      <packagereq type="default">terra-electron-srpm-macros</packagereq>
+      <packagereq type="default">terra-wails-rpm-macros</packagereq>
+      <packagereq type="default">terra-wails-srpm-macros</packagereq>
+      <packagereq type="default">terra-webapp-rpm-macros</packagereq>
+      <packagereq type="default">terra-tauri-rpm-macros</packagereq>
+      <packagereq type="default">terra-tauri-srpm-macros</packagereq>
+      <packagereq type="default">terra-nodejs-rpm-macros</packagereq>
+      <packagereq type="default">terra-appstream-helper</packagereq>
+    </packagelist>
+  </group>
 </comps>
