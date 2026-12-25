@@ -1,7 +1,7 @@
-%global commit 853c3b8020b2c9e59115538022a5151803d2dfcc
+%global commit b4af7636ed62c952e8ac1c7e224cc57709afc01c
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global commitdate 20261208
-%global ver 0.10.5
+%global commitdate 20261225
+%global ver 0.10.6
 %define buildforkernels akmod
 %global debug_package %{nil}
 %global modulename xpadneo
