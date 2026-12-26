@@ -1,8 +1,7 @@
-rpm.version(gh("waydroid-helper/waydroid-helper"));
+let tag = gh("waydroid-helper/waydroid-helper");
+rpm.version(tag);
 
-if rpm.changed () {
-    rpm.global("casilda_ver", gh("waydroid-helper/casilda"));
-    rpm.global("libmanette_ver", gh("waydroid-helper/libmanette"));
-    // rpm.global(`casilda_commit`, commit);
-    // rpm.global(`libmanette_commit`, commit);
+if rpm.changed() {
+  let wrapfile = gh_rawfile("waydroid-helper/waydroid-helper", tag, "subprojects/casilda.wrap");
+  rpm.global("casilda_commit", find(`revision = ([a-zA-Z0-9]+)`, wrapfile, 1));
 }
