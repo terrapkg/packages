@@ -1,0 +1,11 @@
+--- a/spa/plugins/bluez5/a2dp-codec-ldac.c
++++ b/spa/plugins/bluez5/a2dp-codec-ldac.c
+@@ -474,7 +474,7 @@
+ #endif
+ 
+ #ifdef ENABLE_LDAC_ABR
+-	this->ldac_abr = ldac_ABR_get_handle();
++	this->ldac_abr = ldac_ABR_get_handle(NULL);
+ 	if (this->ldac_abr == NULL)
+ 		goto error_errno;
+ #endif
