@@ -1,14 +1,14 @@
-%global submodule_app_modules_zotero_libreoffice_integration 227551c1644c6cb1156226d4db5d1b293fdb271d
-%global submodule_chrome_content_zotero_locale_csl           bc0a222b4ca526126faf892c35b2b7b1215c10eb
-%global submodule_chrome_content_zotero_xpcom_translate      d08300c2c01a4d6ef325f05cbefc6c138a99f811
-%global submodule_chrome_content_zotero_xpcom_utilities      1dd38e27edf81e9d9c4161c957b7efb7f5681ac3
-%global submodule_document_worker                            8fb70af4000873561c82b2f4eb88be190efb9979
-%global submodule_note_editor                                2a79d17545ac078999622670c5e0a2ac63a0bc4a
-%global submodule_reader                                     c3d467bfcb9e3a8cacfbbe04c5c7fd1369030a36
+%global submodule_app_modules_zotero_libreoffice_integration 2e78b1010ad49b4dde70ec9f0094b34a7b6f8965
+%global submodule_chrome_content_zotero_locale_csl           1d8cae8dcf374f0afc637d4b2085ccba99efde97
+%global submodule_chrome_content_zotero_xpcom_translate      c7d9c18facb341d10505295e8c0fb662871dbe77
+%global submodule_chrome_content_zotero_xpcom_utilities      0cb70fd48b6849cf23ddab866b5c2bd315bc274a
+%global submodule_document_worker                            a8bab24c82a41435f125a17a4865951b74518117
+%global submodule_note_editor                                a17b7c5fdb78309fc5ffa2408f148cbe7cfdff8e
+%global submodule_reader                                     bd8fdb86dc88fbce38fc4496195f0b67a6643470
 %global submodule_resource_SingleFile                        0bca0227851348ef9bbaec780e88deb32b1cc03d
-%global submodule_resource_schema_global                     70c3aa98627413d6a30dca955886eafbde085ce9
-%global submodule_styles                                     dff7452b247935809c93c993f92ad135ffb1dd91
-%global submodule_translators                                b8ffbf0fae5f4017ecf6250b95072e25ca7f6d5d
+%global submodule_resource_schema_global                     d090a8bb9967e135e8c2951002abd13a14275ca8
+%global submodule_styles                                     33d297e0d75c790f64b9e9efa3de9b2bb62119d8
+%global submodule_translators                                3c096d46a0716fd7ec2a243d9eee275f9cae7d08
 
 %global debug_package %{nil}
 %global appid org.zotero.Zotero
@@ -22,8 +22,8 @@
 %endif
 
 Name:           zotero
-Version:        10.0.10
-Release:        2%{?dist}
+Version:        11.0.0
+Release:        1%{?dist}
 Summary:        Collect, organize, cite, and share your research sources
 URL:            https://www.zotero.org/
 # translators are mostly AGPL, but 29 are GPL and Intellixir.js is Apache-2.0.
