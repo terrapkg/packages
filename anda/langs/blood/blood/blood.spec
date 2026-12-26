@@ -50,7 +50,7 @@ mkdir -p %{buildroot}%{blooddir}
 cp -pr blood std-store %{buildroot}%{blooddir}
 
 mkdir %{buildroot}%{_bindir}
-ln -s ../%{_lib}/blood/blood %{buildroot}%{_bindir}
+%{__ln_s} ../%{_lib}/blood/blood %{buildroot}%{_bindir}
 
 
 %files
