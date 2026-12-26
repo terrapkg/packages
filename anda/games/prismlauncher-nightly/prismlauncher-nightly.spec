@@ -6,7 +6,7 @@
 %global commit 40dc36e340238f6966c5f343d2ecd05712079fbc
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 
-%global commit_date 20261223
+%global commit_date 20261225
 %global snapshot_info %{commit_date}.%{shortcommit}
 
 # Change this variables if you want to use custom keys
