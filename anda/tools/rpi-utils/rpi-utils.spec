@@ -1,5 +1,5 @@
-%global commit 0042bc493d71c86f15c502c3cf34a1e2bab62842
-%global commit_date 20261216
+%global commit c766eb31efe79da8ad9043ca058351f3811f0382
+%global commit_date 20261225
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 
 Name:			rpi-utils
