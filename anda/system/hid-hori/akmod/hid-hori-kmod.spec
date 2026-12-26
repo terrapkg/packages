@@ -3,7 +3,7 @@
 %global modulename hid-hori
 
 Name:           %{modulename}-kmod
-Version:        1.1.3
+Version:        1.1.4
 Release:        1%{?dist}
 Summary:        HORI Truck Control System kernel module
 License:        GPL-2.0-only
