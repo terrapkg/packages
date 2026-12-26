@@ -1,5 +1,5 @@
 %global pypi_name modern_colorthief
-%bcond bootstrap 1
+%bcond bootstrap 0
 %bcond docs %{without bootstrap}
 
 # The srcrpm is not prefixed with Python because the source is mostly Rust
@@ -22,6 +22,7 @@ BuildRequires: python3dist(setuptools)
 %if %{with docs}
 BuildRequires: python3dist(modern-colorthief)
 BuildRequires: python3dist(myst-parser)
+BuildRequires: python3dist(pygments)
 BuildRequires: python3dist(shibuya)
 BuildRequires: python3dist(sphinx)
 %endif
