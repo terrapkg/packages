@@ -177,7 +177,7 @@ Cflags: -I\${includedir} -I%{ldac_dir}/inc
 EOF
 export PKG_CONFIG_PATH="$ldac_pc${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
 
-%build -a
+%conf -a
 pushd %{bluez_dir}
 %configure \
     --enable-external-ell \
@@ -199,6 +199,10 @@ pushd %{bluez_dir}
     --disable-obex \
     --with-systemdsystemunitdir=%{_unitdir} \
     --with-systemduserunitdir=%{_userunitdir}
+popd
+
+%build -a
+pushd %{bluez_dir}
 # building bluetoothd directly skips automake's BUILT_SOURCES
 %make_build src/builtin.h
 %make_build src/bluetoothd
