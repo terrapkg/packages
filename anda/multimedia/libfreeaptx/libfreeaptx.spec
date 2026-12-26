@@ -5,7 +5,7 @@
 
 Name:       libfreeaptx
 Version:    %{ver}^%{commit_date}git.%{shortcommit}
-Release:    1%{?dist}
+Release:    2%{?dist}
 Summary:    Free implementation of Audio Processing Technology codec (aptX)
 License:    LGPL-2.1-or-later
 URL:        https://github.com/regularhunter/libfreeaptx
