@@ -11,6 +11,8 @@ Source0:        %url/archive/refs/tags/%version.tar.gz
 
 BuildRequires:  cargo-rpm-macros
 
+Packager:       Owen Zimmerman <owen@fyralabs.com>
+
 %description
 %summary.
 
