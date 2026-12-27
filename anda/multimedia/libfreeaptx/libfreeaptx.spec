@@ -1,58 +1,58 @@
-Name:           libfreeaptx
-Version:        0.2.2
-Release:        1%{?dist}
-Summary:        Open Source implementation of Audio Processing Technology codec (aptX)
+%global commit 476e2d56b0374c643c50bc37ab5cfee3012e2144
+%global shortcommit %(c=%{commit}; echo ${c:0:7})
+%global commit_date 20260325
+%global ver 0.2.2
 
-License:        LGPL-2.1-or-later
-URL:            https://github.com/iamthehorker/libfreeaptx
-Source0:        %{url}/archive/%{version}/%{name}-%{version}.tar.gz
-
+Name:       libfreeaptx
+Version:    %{ver}^%{commit_date}git.%{shortcommit}
+Release:    2%{?dist}
+Summary:    Free implementation of Audio Processing Technology codec (aptX)
+License:    LGPL-2.1-or-later
+URL:        https://github.com/regularhunter/libfreeaptx
+Source0:    %{url}/archive/%{commit}/libfreeaptx-%{commit}.tar.gz
 BuildRequires:  gcc
 BuildRequires:  make
 
-Packager:       Cypress Reed <cypress@fyralabs.com>
-
 %description
-This is Open Source implementation of Audio Processing Technology codec (aptX)
-derived from ffmpeg 4.0 project and licensed under LGPLv2.1+. This codec is
-mainly used in Bluetooth A2DP profile.
+This is an Open Source implementation of Audio Processing Technology codec
+(aptX). This codec is mainly used in Bluetooth A2DP profile.
 
-%package        devel
+%package devel
 %pkg_devel_files
 
-%description    devel
-The %{name}-devel package contains libraries and header files for
-developing applications that use %{name}.
+%description devel
+The %{name}-devel package contains libraries and header files for developing
+applications that use %{name}.
 
-%package        tools
-Summary:        %{name} encoder and decoder utilities
-Requires:       %{name}%{?_isa} = %{version}-%{release}
+%package tools
+Summary:    %{name} encoder and decoder utilities
+Requires:   %{name}%{?_isa} = %{evr}
 
-%description    tools
-The %{name}-tools package contains openaptxenc encoder and openaptxdec decoder
-command-line utilities.
+%description tools
+The %{name}-tools package contains command line encoder and decoder utilities.
 
 %prep
-%autosetup
+%autosetup -n libfreeaptx-%{commit} -p1
 
 %build
-# Skip building static binaries
-# Environment variable CFLAGS are overridden in makefile so we override that
-%make_build STATIC_UTILITIES= LDFLAGS="%{build_ldflags}" CFLAGS="%{optflags}"
+%make_build LDFLAGS="%{build_ldflags}" "CFLAGS=%{build_cflags}"
 
 %install
-# Skip build in install phase
-%make_install PREFIX= LIBDIR="%{_libdir}" INCDIR="%{_includedir}" BINDIR="%{_bindir}"
+%make_install PREFIX=%{_prefix} LIBDIR=%{_lib}
 
 %files
 %license COPYING
 %{_libdir}/%{name}.so.0
-%{_libdir}/%{name}.so.%{version}
+%{_libdir}/%{name}.so.%{ver}
 
 %files tools
+%doc README
 %{_bindir}/freeaptxenc
 %{_bindir}/freeaptxdec
 
 %changelog
-* Fri Dec 25 2026 Cypress Reed <cypress@fyralabs.com>
-- Port to Terra from RPMFusion
+* Sat Dec 26 2026 Cypress Reed <cypress@fyralabs.com>
+- Update URL
+
+* Mon Nov 30 2026 Owen Zimmerman <owen@fyralabs.com>
+- update ver, use SPDX license
