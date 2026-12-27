@@ -37,7 +37,7 @@ help2man --no-info %{buildroot}%{_bindir}/%{name} > %{buildroot}%{_mandir}/man1/
 rm -r %{buildroot}%{ghclibdir}/lib
 
 %files
-%license LICENSE.md licenses/{th-env,Cabal-syntax}
+%license LICENSE.md LICENSE.dependencies
 %doc CHANGELOG.md README.md
 %{_bindir}/%{name}
 %{_mandir}/man1/%{name}.1*
