@@ -13,6 +13,7 @@ BuildOption(prep): -f %{SOURCE1}
 
 BuildRequires:  anda-srpm-macros
 BuildRequires:  %{cabal_buildrequires}
+BuildRequires:  pkgconfig(zlib)
 
 Packager:       Jamie Murphy <hello@itsjamie.dev>
 
