@@ -8,12 +8,18 @@
 # Fedora has no salomesmesh package. FreeCAD's FEM meshers are built from
 # the sources in src/3rdParty/salomesmesh.
 %global bundled_smesh_version 7.7.1.0
+# The system OndselSolver snapshot is too old for the 26.3 Assembly API.
+# See src/3rdParty/OndselSolver/CMakeLists.txt.
+%global bundled_ondsel_solver_version 1.0.1
+# Fedora CMake macros set BUILD_SHARED_LIBS=ON, so bundled Clipper2 installs
+# libClipper2Z.so. CAM modules link that private library.
+%global bundled_clipper2_version 2.0.1
 
 # Private modules and libraries under %%{_libdir}/%%{name}/lib.
 # Names are the installed SONAME stems, without ".so" and without a trailing "Gui".
 # The name filters drop those SONAMEs from the public dependency set. System
 # libraries that only a workbench links, such as PCL, stay as Requires.
-%global plugins AssemblyApp AssemblyGui CAMSimulator DraftUtils Fem FreeCAD Import Inspection MatGui Materials Measure Mesh MeshPart Part PartDesignGui PathApp PathGui PathSimulator Points QtUnitGui ReverseEngineering Robot Sketcher Spreadsheet Start Surface TechDraw Web _PartDesign area flatmesh libDriver libDriverDAT libDriverSTL libDriverUNV libMEFISTO2 libSMDS libSMESH libSMESHDS libStdMeshers libarea-native
+%global plugins AssemblyApp AssemblyGui CAMSimulator DraftUtils Fem FreeCAD Import Inspection MatGui Materials Measure Mesh MeshPart Part PartDesignGui PathApp PathGui PathSimulator Points QtUnitGui ReverseEngineering Robot Sketcher Spreadsheet Start Surface TechDraw Web _PartDesign area flatmesh libClipper2Z libDriver libDriverDAT libDriverSTL libDriverUNV libMEFISTO2 libOndselSolver libSMDS libSMESH libSMESHDS libStdMeshers libarea-native surface_generator tsp_solver
 %global plugin_exclude %(for i in %{plugins}; do echo -n "\\|${i}\\(Gui\\)\\?"; done)
 %global __provides_exclude_from ^%{_libdir}/%{name}/Mod/.*
 %global __provides_exclude ^(libFreeCAD.*%{plugin_exclude})\\.so.*
@@ -26,12 +32,14 @@ Summary:        A general purpose 3D CAD modeler
 # FreeCAD sources are LGPL-2.0-or-later (GNU Library GPL v2 or later) or
 # LGPL-2.1-or-later. AddonManager is LGPL-2.1-or-later.
 # Vendored zipios++ is the Lesser GPL, version 2 or later.
+# Bundled OndselSolver is LGPL-2.1-or-later.
 # salomesmesh contains both LGPL-2.1-only and LGPL-2.1-or-later files.
 # clipper and WildMagic4 are BSL-1.0. The DXF reader is BSD-3-Clause.
 # GSL, nlohmann-json, lru-cache, and the Khronos OpenGL headers are MIT.
 # lazy_loader is Apache-2.0. The base64 code is Zlib.
+# Bundled URW Gothic Demi is OFL-1.1.
 # libkdtree ships in the source tree and is not compiled.
-License:        LGPL-2.0-or-later AND LGPL-2.1-or-later AND LGPL-2.1-only AND BSL-1.0 AND BSD-3-Clause AND MIT AND Apache-2.0 AND Zlib
+License:        LGPL-2.0-or-later AND LGPL-2.1-or-later AND LGPL-2.1-only AND BSL-1.0 AND BSD-3-Clause AND MIT AND Apache-2.0 AND Zlib AND OFL-1.1
 URL:            https://www.freecad.org/
 Source0:        https://raw.githubusercontent.com/licenses/license-templates/master/templates/zlib.txt
 Packager:       Utkarsh Verma <hi@utkarshverma.com>
@@ -67,11 +75,11 @@ BuildRequires:  libXmu-devel
 BuildRequires:  med-devel
 BuildRequires:  mesa-libEGL-devel
 BuildRequires:  mesa-libGLU-devel
-BuildRequires:  ondselsolver-devel
 BuildRequires:  opencascade-devel
 BuildRequires:  openmpi-devel
 BuildRequires:  pcl-devel
 BuildRequires:  python3-devel
+BuildRequires:  python3-lark
 BuildRequires:  python3-matplotlib
 BuildRequires:  python3-pivy
 BuildRequires:  python3-pybind11
@@ -92,7 +100,7 @@ BuildRequires:  pkgconfig(libusb-1.0)
 Requires:       hicolor-icon-theme
 Requires:       shared-mime-info
 
-# Runtime tools and Python modules the 1.1.4 sources import.
+# Runtime tools and Python modules the 26.3 sources import.
 # CalculiX, the Netgen mesher, IfcOpenShell, OpenCAMLib, pythonOCC,
 # debugpy, and xlutils are not in Fedora 44.
 Requires:       gmsh
@@ -112,6 +120,8 @@ Requires:       qt6-assistant
 Requires:       qt6-qtwayland
 
 Provides:       bundled(smesh) = %{bundled_smesh_version}
+Provides:       bundled(libondselsolver) = %{bundled_ondsel_solver_version}
+Provides:       bundled(clipper2) = %{bundled_clipper2_version}
 
 %description
 FreeCAD is an open source parametric 3D CAD modeler for product design,
@@ -120,9 +130,9 @@ drawings, and meshes are built from the model history, and the workbenches
 cover FEM, BIM, and CAM.
 
 %prep
-# Git is required so the GSL and AddonManager submodules are present.
-# GitHub release archives omit them. OndselSolver and libE57Format come from
-# the system packages.
+# Git is required so the GSL, AddonManager, and OndselSolver submodules are
+# present. GitHub release archives omit them. libE57Format comes from the
+# system package.
 %git_clone https://github.com/FreeCAD/FreeCAD %{version}
 %autopatch -p1
 sed -e 's/{{ year }}/2004-2008/' -e 's/{{ organization }}/René Nyffenegger/' \
@@ -147,7 +157,7 @@ sed -i 's/set(PACKAGE_VERSION_COMPATIBLE FALSE)/set(PACKAGE_VERSION_COMPATIBLE T
     -DRESOURCEDIR=%{_datadir}/%{name} \
     -DFREECAD_QT_VERSION=6 \
     -DFREECAD_USE_EXTERNAL_FMT=ON \
-    -DFREECAD_USE_EXTERNAL_PIVY=ON \
+    -DFREECAD_USE_EXTERNAL_COIN_PIVY=ON \
     -DFREECAD_USE_EXTERNAL_PYCXX=ON \
     -DFREECAD_USE_PCL=ON \
     -DEigen3_DIR:PATH=${PWD}/eigen-prefix/share/cmake/eigen3 \
@@ -156,7 +166,6 @@ sed -i 's/set(PACKAGE_VERSION_COMPATIBLE FALSE)/set(PACKAGE_VERSION_COMPATIBLE T
     -DBUILD_GUI=ON \
     -DOpenGL_GL_PREFERENCE=GLVND \
     -DFREECAD_USE_EXTERNAL_E57FORMAT=ON \
-    -DFREECAD_USE_EXTERNAL_ONDSELSOLVER=ON \
     -DENABLE_DEVELOPER_TESTS=OFF
 
 %build
@@ -173,6 +182,16 @@ ln -s ../%{_lib}/%{name}/bin/FreeCADCmd %{buildroot}%{_bindir}/FreeCADCmd
 rm -rf %{buildroot}%{_libdir}/%{name}/include/E57Format
 rm -rf %{buildroot}%{_libdir}/%{name}/%{_lib}/cmake
 rm -rf %{buildroot}%{_libdir}/%{name}/%{_lib}/pkgconfig
+# Bundled Clipper2 is a private CAM dependency. Keep libClipper2Z.so and drop
+# the devel files. CMAKE_INSTALL_INCLUDEDIR points at the system include dir.
+rm -rf %{buildroot}%{_includedir}/clipper2
+rm -rf %{buildroot}%{_libdir}/%{name}/include/clipper2
+rm -f %{buildroot}%{_libdir}/%{name}/%{_lib}/libClipper2Z.a
+# Bundled OndselSolver is a private Assembly dependency. Drop the devel files.
+rm -rf %{buildroot}%{_includedir}/OndselSolver
+rm -rf %{buildroot}%{_libdir}/%{name}/include/OndselSolver
+rm -f %{buildroot}%{_libdir}/%{name}/share/pkgconfig/OndselSolver.pc
+rm -f %{buildroot}%{_datadir}/pkgconfig/OndselSolver.pc
 
 # CMake installs desktop integration under the FreeCAD prefix. Move it onto
 # the system data dirs so menus, icons, and MIME types are picked up.
@@ -216,6 +235,7 @@ done
 %license src/3rdParty/salomesmesh/LICENCE.lgpl.txt
 %license src/3rdParty/lru-cache/LICENSE
 %license src/3rdParty/GSL/LICENSE
+%license src/3rdParty/OndselSolver/LICENSE
 %license LICENSE.Base64
 %doc README.md
 %{_bindir}/FreeCAD
@@ -236,8 +256,16 @@ done
 %{python3_sitelib}/freecad/
 %{_datadir}/%{name}/
 %license %{_docdir}/%{name}/LICENSE.html
+%license %{_docdir}/%{name}/URWGothic-LICENSE.OFL
 %{_docdir}/%{name}/ThirdPartyLibraries.html
 
 %changelog
+* Fri Dec 25 2026 Utkarsh Verma <hi@utkarshverma.com> - 26.3-1
+- Update to 26.3
+- Build against system Coin and Pivy, require python3-lark, and package the new CAM libraries
+- Use the bundled OndselSolver; the system package is missing the 26.3 Assembly API
+- Package bundled libClipper2Z as a private FreeCAD library
+- Package the bundled URW Gothic OFL license
+
 * Sat Oct 03 2026 Utkarsh Verma <hi@utkarshverma.com> - 1.1.4-1
 - Initial package, built from source against the system libraries
