@@ -1,30 +1,22 @@
+# upstream master dropped all the upper bounds, but 0.0.13.1 still caps base <4.20
+%global cabal_project_extra allow-newer: sv2v:*
+
 Name:           sv2v
 Version:        0.0.13.1
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        SystemVerilog to Verilog conversion
 
-License:        BSD-3-Clause
+SourceLicense:  BSD-3-Clause
+License:        %{sourcelicense} AND BSD-2-Clause
 URL:            https://hackage.haskell.org/package/sv2v
-# Begin cabal-rpm sources:
 Source0:        https://hackage.haskell.org/package/%{name}-%{version}/%{name}-%{version}.tar.gz
-# End cabal-rpm sources
+Source1:        cabal.project.freeze
 
-# Begin cabal-rpm deps:
-BuildRequires:  ghc-rpm-macros
-BuildRequires:  ghc-Cabal-devel
-BuildRequires:  ghc-array-devel
-BuildRequires:  ghc-base-devel
-BuildRequires:  ghc-cmdargs-devel
-BuildRequires:  ghc-containers-devel
-BuildRequires:  ghc-directory-devel
-BuildRequires:  ghc-filepath-devel
-BuildRequires:  ghc-githash-devel
-BuildRequires:  ghc-hashable-devel
-BuildRequires:  ghc-mtl-devel
-BuildRequires:  ghc-vector-devel
-BuildRequires:  alex
-BuildRequires:  happy
-# End cabal-rpm deps
+BuildSystem:    terra_cabal
+BuildOption(prep): -f %{SOURCE1}
+
+BuildRequires:  anda-srpm-macros
+BuildRequires:  %{cabal_buildrequires}
 
 Packager:       Cypress Reed <cypress@fyralabs.com>
 
@@ -32,37 +24,17 @@ Packager:       Cypress Reed <cypress@fyralabs.com>
 A tool for converting SystemVerilog to Verilog. Originally forked from the
 Verilog parser found at https://github.com/tomahawkins/verilog.
 
-
-%prep
-# Begin cabal-rpm setup:
-%autosetup
-# End cabal-rpm setup
-for dep in base containers filepath hashable; do
-  cabal-tweak-remove-upperbound $dep
-done
-
-
-%build
-# Begin cabal-rpm build:
-%ghc_bin_build
-# End cabal-rpm build
-
-
-%install
-# Begin cabal-rpm install
-%ghc_bin_install
-# End cabal-rpm install
-
+%install -a
+%{cabal_license_online} > LICENSE.dependencies
 
 %files
-# Begin cabal-rpm files:
-%license LICENSE
-%license NOTICE
+%license LICENSE LICENSE.dependencies NOTICE
 %doc CHANGELOG.md README.md
 %{_bindir}/%{name}
-# End cabal-rpm files
-
 
 %changelog
+* Sun Dec 27 2026 Cypress Reed <cypress@fyralabs.com>
+- Move to cabal buildsystem
+
 * Fri Nov 6 2026 Cypress Reed <cypress@fyralabs.com>
 - initial package
