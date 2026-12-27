@@ -1,6 +1,6 @@
-%global commit da247eb378287b435fa2963bfaee634bda96caac
+%global commit 1b76b2a430279b35cffe6689fe4cd92492f04fb1
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global commitdate 20260627
+%global commitdate 20261219
 %global ver 1.0
 %global modulename xpad-noone
 %global debug_package %{nil}
@@ -10,7 +10,7 @@ This is the original upstream xpad driver from the Linux kernel with support for
 
 Name:          %{modulename}-kmod
 Version:       %{ver}^%{commitdate}git.%{shortcommit}
-Release:       7%{?dist}
+Release:       1%{?dist}
 License:       GPL-2.0-or-later
 Summary:       xpad driver with support for XBox One controllers removed
 URL:           https://github.com/Jan200101/xpad-noone
