@@ -11,11 +11,10 @@ Summary:        Multi-layer keyboard customization
 License:        LGPL-3.0-only
 URL:            https://crates.io/crates/kanata
 Source:         %{terra_crates_source}
-# Automatically generated patch to strip dependencies and normalize metadata
-Patch:          kanata-fix-metadata-auto.diff
 Packager:       madonuko <mado@fyralabs.com>
 
 BuildRequires:  cargo-rpm-macros >= 24
+BuildRequires:  pkgconfig(libudev)
 
 %global _description %{expand:
 Multi-layer keyboard customization.}
@@ -24,7 +23,7 @@ Multi-layer keyboard customization.}
 
 %package     -n %{crate}
 Summary:        %{summary}
-License:        (0BSD OR MIT OR Apache-2.0) AND Apache-2.0 AND (Apache-2.0 OR BSL-1.0) AND (Apache-2.0 OR MIT) AND (Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT) AND BSD-3-Clause AND BSL-1.0 AND ISC AND LGPL-3.0-only AND MIT AND (MIT OR Apache-2.0) AND (MIT OR Zlib OR Apache-2.0) AND MPL-2.0 AND (Unlicense OR MIT) AND (Zlib OR Apache-2.0 OR MIT)
+License:        (0BSD OR MIT OR Apache-2.0) AND (Apache-2.0 OR BSL-1.0) AND (Apache-2.0 OR MIT) AND (Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT) AND (MIT OR Apache-2.0 OR LGPL-2.1-or-later) AND (MIT OR Apache-2.0) AND (MIT OR Zlib OR Apache-2.0) AND (Unlicense OR MIT) AND (Zlib OR Apache-2.0 OR MIT) AND Apache-2.0 AND BSL-1.0 AND ISC AND LGPL-3.0 AND LGPL-3.0-only AND MIT AND MPL-2.0 AND Zlib
 # LICENSE.dependencies contains a full license breakdown
 
 %description -n %{crate} %{_description}
@@ -237,10 +236,10 @@ use the "zippychord" feature of the "%{crate}" crate.
 
 %prep
 %autosetup -n %{crate}-%{version} -p1
-%cargo_prep_online
+%cargo_prep_online -u
 
 %build
-%{cargo_license_summary_online}
+%{cargo_license_preamble_online}
 %{cargo_license_online} > LICENSE.dependencies
 
 %install
