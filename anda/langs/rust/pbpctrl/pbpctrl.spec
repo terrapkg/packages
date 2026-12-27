@@ -1,5 +1,5 @@
 Name:           pbpctrl
-Version:        0.1.9
+Version:        0.2.0
 Release:        1%{?dist}
 Summary:        Command-line utility for controlling Google Pixel Buds Pro
 
