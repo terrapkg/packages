@@ -13,6 +13,7 @@ BuildSystem:    terra_cabal
 BuildOption(prep): -f %{SOURCE1}
 
 BuildRequires:  anda-srpm-macros
+BuildRequires:  help2man
 BuildRequires:  %{cabal_buildrequires}
 
 Packager:       Cypress Reed <cypress@fyralabs.com>
