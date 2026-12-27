@@ -14,6 +14,7 @@ Source:         %{terra_crates_source}
 Packager:       madonuko <mado@fyralabs.com>
 
 BuildRequires:  cargo-rpm-macros >= 24
+BuildRequires:  pkgconfig(libudev)
 
 %global _description %{expand:
 Multi-layer keyboard customization.}
