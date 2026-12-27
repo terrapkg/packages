@@ -69,6 +69,7 @@ It started life as a Wallpaper Engine plugin for KDE.
 
 %package bridge
 Summary:         Bridge .so to enable plugin support %{subpkg_summary}bridge)
+Obsoletes:       waywallen-libs
 %description bridge
 %{summary}.
 
