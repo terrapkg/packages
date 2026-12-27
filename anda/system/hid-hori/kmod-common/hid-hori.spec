@@ -1,5 +1,5 @@
 Name:           hid-hori
-Version:        1.1.5
+Version:        1.1.6
 Release:        1%{?dist}
 Summary:        HORI Truck Control System driver common files
 License:        GPL-2.0-only
