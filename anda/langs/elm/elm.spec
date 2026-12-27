@@ -24,7 +24,7 @@ Packager:       Jamie Murphy <hello@itsjamie.dev>
 
 %files
 %{_bindir}/elm
-%license LICENSE
+%license LICENSE LICENSE.dependencies
 %doc README.md
 
 %changelog
