@@ -2,8 +2,8 @@
 %global _desc Core (offline) functionality for the apeye library.
 
 Name:			python-%{pypi_name}
-Version:		1.1.5
-Release:		3%?dist
+Version:		1.2.0
+Release:		1%{?dist}
 Summary:		Core (offline) functionality for the apeye library
 License:		BSD-3-Clause
 URL:			https://github.com/domdfcoding/apeye-core

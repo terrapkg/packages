@@ -1,7 +1,7 @@
 %global appid com.github.framework-settings
 
 Name:           framework-settings
-Version:        1.1.0
+Version:        1.2.0
 Release:        1%{?dist}
 Summary:        Framework laptop settings and hardware service
 

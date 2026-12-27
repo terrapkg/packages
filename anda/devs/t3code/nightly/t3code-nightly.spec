@@ -4,11 +4,11 @@
 
 %global pnpm_major 11
 
-%global ver 0.1.18
+%global ver 0.1.19
 %global commit 0fcd5f90611451cca842689faea53b5450c022da
-%global date 20261224
-%global run 6720
-%global tag 0.1.18-nightly.20261224.6720
+%global date 20261227
+%global run 6872
+%global tag 0.1.19-nightly.20261227.6872
 %global electron_version %{ver}-nightly.%{date}.%{run}
 
 Name:           t3code-nightly

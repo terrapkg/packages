@@ -12,7 +12,7 @@
 
 # https://github.com/asdf-vm/asdf
 %global goipath         github.com/asdf-vm/asdf
-Version:                0.20.2
+Version:                0.20.3
 
 %gometa -f
 
