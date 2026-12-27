@@ -4,7 +4,7 @@ Release:        2%{?dist}
 Summary:        An advanced keyboard manager
 
 SourceLicense:  MIT
-License:        %{sourcelicense}
+License:        %{sourcelicense} BSD-2-Clause AND BSD-3-Clause AND ISC
 URL:            https://hackage.haskell.org/package/%{name}
 Source0:        https://github.com/%{name}/%{name}/archive/%{version}.tar.gz
 Source1:        cabal.project.freeze
@@ -33,7 +33,6 @@ install -Dm644 startup/kmonad@.service -t %{buildroot}%{_unitdir}
 %doc doc/faq.md doc/quick-reference.md
 %{_bindir}/%{name}
 %{_unitdir}/%{name}@.service
-%doc %{_docdir}/ghc/html/libraries/kmonad-%{version}/
 
 %changelog
 * Sun Dec 27 2026 Cypress Reed <cypress@fyralabs.com>
