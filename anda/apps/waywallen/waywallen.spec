@@ -139,7 +139,7 @@ Requires:        %{name}%{?_isa} = %{evr}
 %{summary}.
 
 %prep
-%autosetup
+%autosetup -N
 mkdir -p %{_builddir}/pkgconfig
 ln -sf %{_libdir}/pkgconfig/lua.pc %{_builddir}/pkgconfig/lua5.5.pc
 lito fetch --all-features
