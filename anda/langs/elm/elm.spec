@@ -11,6 +11,7 @@ License:        %{sourcelicense}
 BuildSystem:    terra_cabal
 BuildOption(prep): -f %{SOURCE1}
 
+BuildRequires:  gcc-c++
 BuildRequires:  anda-srpm-macros
 BuildRequires:  %{cabal_buildrequires}
 BuildRequires:  pkgconfig(zlib)
