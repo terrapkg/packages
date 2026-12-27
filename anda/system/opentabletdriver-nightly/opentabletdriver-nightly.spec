@@ -1,6 +1,6 @@
 %global commit 3b3c521252996ec7a11c9f69d603b70c85efba21
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global commit_date 20261223
+%global commit_date 20261225
 %global ver 0.6.8.1
 
 # We aren't using Mono but RPM expected Mono
