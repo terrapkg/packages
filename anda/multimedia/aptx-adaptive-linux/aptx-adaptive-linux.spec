@@ -76,7 +76,6 @@ BuildRequires:  pkgconfig(libfreeaptx)
 BuildRequires:  pkgconfig(fdk-aac)
 BuildRequires:  pkgconfig(lc3)
 BuildRequires:  pkgconfig(spandsp)
-BuildRequires:  pkgconfig(libspa-0.2)
 BuildRequires:  pkgconfig(ell)
 BuildRequires:  pkgconfig(lua)
 
@@ -124,10 +123,10 @@ Requires:       systemd
 %description
 Unofficial clean-room implementation of aptX Adaptive for Linux. The package
 ships a private patched PipeWire %{pw_ver} and WirePlumber runtime under
-%{pwprefix} with LDAC decode enabled, a patched BlueZ bluetoothd at
-%{_bindir}/bluetoothd, the standalone aptX Adaptive SPA codec plugin, the
-aptx-linkclock service, and systemd drop-ins that point the distribution
-PipeWire and WirePlumber user services at the private runtime. Distribution
+%{pwprefix} with LDAC decode enabled, a patched BlueZ bluetoothd, the
+standalone aptX Adaptive SPA codec plugin, the aptx-linkclock service, and
+systemd drop-ins that point the distribution BlueZ, PipeWire and WirePlumber
+services at the patched binaries. Distribution
 PipeWire and BlueZ files are not replaced.
 
 %prep
@@ -144,12 +143,6 @@ for p in %{aptx_dir}/patches/bluez/*.patch; do
 done
 
 %conf -p
-%make_build -C %{ldac_dir}/gcc -f libldacBT.mk \
-    CC=%{__cc} CDEBUGFLAGS="%{build_cflags}" \
-    ENCODE_ONLY=FALSE DECODE_ONLY=FALSE
-%make_build -C %{ldac_dir}/abr/gcc -f libldacBT_abr.mk \
-    CC=%{__cc} CDEBUGFLAGS="%{build_cflags}" DEFINES=
-
 # libldac doesn't ship pkg-config files, but pipewire's meson looks for them
 ldac_pc=%{builddir}/ldac-pc
 mkdir -p "$ldac_pc"
@@ -201,6 +194,15 @@ pushd %{bluez_dir}
     --with-systemduserunitdir=%{_userunitdir}
 popd
 
+%build -p
+# the libldac makefiles never pass LDFLAGS to the linker, so the flags ride along in LINKER
+%make_build -C %{ldac_dir}/gcc -f libldacBT.mk \
+    CC=%{__cc} CDEBUGFLAGS="%{build_cflags}" LINKER="%{__cc} %{build_ldflags}" \
+    ENCODE_ONLY=FALSE DECODE_ONLY=FALSE
+%make_build -C %{ldac_dir}/abr/gcc -f libldacBT_abr.mk \
+    CC=%{__cc} CDEBUGFLAGS="%{build_cflags}" DEFINES= \
+    LINKER="%{__cc} %{build_ldflags} -Wl,--no-as-needed"
+
 %build -a
 pushd %{bluez_dir}
 # building bluetoothd directly skips automake's BUILT_SOURCES
@@ -208,21 +210,26 @@ pushd %{bluez_dir}
 %make_build src/bluetoothd
 popd
 
-for dir in native native/plugin; do
-    %make_build -C %{aptx_dir}/$dir \
+aptx_make() {
+    %make_build -C %{aptx_dir}/native "$@" \
         CC=%{__cc} \
         CFLAGS="%{build_cflags} -std=c11 -Wno-unused-parameter" \
         LDFLAGS="%{build_ldflags}" \
         PIPEWIRE=%{pw_dir}
-done
+}
+aptx_make libaptx_clean.a libaptx_native.a tools/aptx-linkclock
+# spa is header-only and the in-tree headers match the private runtime, unlike the system ones
+aptx_make -C plugin \
+    SPA_CFLAGS= SPA_LIBS= \
+    SPA_PLUGINDIR=%{pwprefix}/lib64/spa-0.2
 
 %install -a
 pwroot=%{buildroot}%{pwprefix}
 
 install -Dpm755 %{ldac_dir}/gcc/libldacBT.so.%{ldac_ver} -t "$pwroot/lib64"
-ln -sf libldacBT.so.%{ldac_ver} "$pwroot/lib64/libldacBT.so.2"
+%{__ln_s} -f libldacBT.so.%{ldac_ver} "$pwroot/lib64/libldacBT.so.2"
 install -Dpm755 %{ldac_dir}/abr/gcc/libldacBT_ABR.so.2.0.0 -t "$pwroot/lib64"
-ln -sf libldacBT_ABR.so.2.0.0 "$pwroot/lib64/libldacBT_ABR.so.2"
+%{__ln_s} -f libldacBT_ABR.so.2.0.0 "$pwroot/lib64/libldacBT_ABR.so.2"
 
 rm -rf \
     "$pwroot/include" \
@@ -248,7 +255,7 @@ install -Dpm755 native/plugin/libspa-codec-bluez5-aptx_adaptive.so "$stock"
 install -Dpm644 wireplumber/90-aptx-adaptive-guard.conf -t "$pwroot/share/wireplumber/wireplumber.conf.d"
 install -Dpm644 wireplumber/aptx-adaptive-guard.lua -t "$pwroot/share/wireplumber/scripts/aptx-linux"
 install -Dpm755 native/tools/aptx-linkclock -t %{buildroot}%{_bindir}
-install -Dpm755 %{bluez_dir}/src/bluetoothd -t %{buildroot}%{_bindir}
+install -Dpm755 %{bluez_dir}/src/bluetoothd -t %{buildroot}%{_libexecdir}/%{name}
 
 popd
 
@@ -258,6 +265,11 @@ install -Dpm644 %{SOURCE13} %{buildroot}%{_unitdir}/bluetooth.service.d/50-aptx-
 install -Dpm644 %{SOURCE14} %{buildroot}%{_userunitdir}/pipewire.service.d/50-aptx-adaptive.conf
 install -Dpm644 %{SOURCE15} %{buildroot}%{_userunitdir}/pipewire-pulse.service.d/50-aptx-adaptive.conf
 install -Dpm644 %{SOURCE16} %{buildroot}%{_userunitdir}/wireplumber.service.d/50-aptx-adaptive.conf
+sed -i \
+    -e 's|@PWPREFIX@|%{pwprefix}|g' \
+    -e 's|@LIBEXECDIR@|%{_libexecdir}/%{name}|g' \
+    %{buildroot}%{_unitdir}/bluetooth.service.d/50-aptx-adaptive.conf \
+    %{buildroot}%{_userunitdir}/*.service.d/50-aptx-adaptive.conf
 
 lic=%{buildroot}%{_licensedir}/%{name}
 install -Dpm644 %{aptx_dir}/LICENSE -t "$lic"
@@ -284,7 +296,7 @@ systemctl try-restart bluetooth.service >/dev/null 2>&1 || :
 %license %{_licensedir}/%{name}/
 %doc %{_docdir}/%{name}/
 %{_bindir}/aptx-linkclock
-%{_bindir}/bluetoothd
+%{_libexecdir}/%{name}/
 %{_unitdir}/aptx-linkclock.service
 %{_unitdir}/bluetooth.service.d/50-aptx-adaptive.conf
 %{_tmpfilesdir}/aptx-adaptive.conf
