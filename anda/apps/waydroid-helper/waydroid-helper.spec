@@ -74,7 +74,6 @@ way to configure Waydroid and install extensions,
 including Magisk and ARM translation.
 
 %prep
-%prep
 %autosetup
 tar -xf %{S:1} -C subprojects
 tar -xf %{S:2} -C subprojects
