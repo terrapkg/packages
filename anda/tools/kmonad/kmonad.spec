@@ -1,10 +1,10 @@
 Name:           kmonad
 Version:        0.4.5
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        An advanced keyboard manager
 
 SourceLicense:  MIT
-License:        %{sourcelicense} BSD-2-Clause AND BSD-3-Clause AND ISC
+License:        %{sourcelicense} AND BSD-2-Clause AND BSD-3-Clause AND ISC
 URL:            https://hackage.haskell.org/package/%{name}
 Source0:        https://github.com/%{name}/%{name}/archive/%{version}.tar.gz
 Source1:        cabal.project.freeze
