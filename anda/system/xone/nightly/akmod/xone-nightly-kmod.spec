@@ -1,7 +1,7 @@
-%global commit a8da16a3e1f90266c32b3fc35326a1ffb00ad6fe
+%global commit fbabef5c168d4de2d0e6212d60e7279e1a71220b
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global commitdate 20261224
-%global ver 0.6.0
+%global commitdate 20261228
+%global ver 0.6.2
 %define buildforkernels akmod
 %global debug_package %{nil}
 %global modulename xone

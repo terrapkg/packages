@@ -3,8 +3,8 @@
 %global debug_package %{nil}
 
 Name:           stud
-Version:        2.1.4
-Release:        1%{?dist}
+Version:        2.1.5
+Release:        2%{?dist}
 Summary:        Play and create games on Roblox
 
 License:        AGPL-3.0-or-later
@@ -23,6 +23,7 @@ Requires:       libvulkan.so.1()(64bit)
 Requires:       libcrypto.so.3()(64bit)
 Requires:       libsecret-1.so.0()(64bit)
 Requires:       libKF6WindowSystem.so.6()(64bit)
+Requires:       libLayerShellQtInterface.so.6()(64bit)
 Requires:       (libavcodec-free or ffmpeg-libs)
 Requires:       (libavutil-free or ffmpeg-libs)
 Requires:       gamemode
@@ -36,6 +37,7 @@ Provides:       bundled(fidelityfx-fsr1)
 Provides:       bundled(snapdragon-gsr)
 Provides:       bundled(mpv-prescalers)
 Provides:       bundled(miniz)
+Provides:       bundled(mimalloc)
 
 %description
 Stud runs the real, unmodified Roblox macOS client on your Linux desktop, in
@@ -73,6 +75,66 @@ cp -a usr %{buildroot}/
 %{_mandir}/man1/%{name}.1*
 
 %changelog
+* Mon Dec 28 2026 CatPieLeaf <catpieleaf@proton.me> - 2.1.5-2
+- Require LayerShellQt, which Stud links against
+
+* Mon Dec 28 2026 CatPieLeaf <catpieleaf@proton.me> - 2.1.5-1
+- New: themes. Make your own with colours, gradients, icons, backgrounds and window borders, or install one somebody shared
+- New: 13 welcome screens, 11 loading screens and 6 Settings layouts
+- New: Roblox's notifications show on the desktop while you're in another window
+- New: Keymapping, to make a key, mouse button or controller button act as another in Roblox
+- New: Roblox and Studio can be open at the same time
+- New: Roblox's screenshots go to Pictures/Roblox, or a folder you choose
+- New: snow falls over Stud's background for Christmas. You can turn it off in Themes
+- Changed: Roblox's shaders are prepared while it loads, once per update, so there's less of that while you play
+- Fixed: Roblox's Maximum Frame Rate was empty in its menu, and a limit above the screen's rate did nothing with VSync
+- Fixed: holding Ctrl to run didn't work while moving left
+- Fixed: a crash around the login screen (#84)
+- Fixed: on OpenGL, textures were broken and lights only reached a short way
+- Fixed: Gentoo's packages couldn't be installed
+
+* Thu Dec 24 2026 CatPieLeaf <catpieleaf@proton.me> - 2.1.4-1
+- Fixed: opening the Servers page froze Roblox on some NVIDIA GPUs
+- Fixed: on AZERTY keyboards, holding Ctrl while strafing left quit Roblox (#82)
+- Fixed: Studio crashed after inserting a model from the Toolbox (#80)
+- Fixed: Studio's dropdowns couldn't be clicked (#77)
+- Fixed: going into first person during or just after a right-click drag turned the camera
+- Fixed: on X11, the cursor could wander and snap back while dragging the camera
+- Fixed: voice chat could stay delayed after a single hiccup in the microphone's audio
+- Fixed: A and B, and X and Y, were swapped on Switch Pro controllers and paired Joy-Cons
+- Fixed: letters typed quickly in chat could go missing
+- Fixed: a frame rate limit chosen in Roblox's menu was lost after changing the renderer, presentation or frame generation in Settings
+- Fixed: an NVIDIA GPU on nouveau was refused with "Couldn't find the NVIDIA Vulkan driver" (#78)
+- New: Render resolution works on OpenGL too
+- New: when Stud is already running, it can close that one and reopen in a new session
+- Changed: fast shader blending is on by default
+- Changed: importing settings shows any launch wrapper and environment variables in the file, and asks before taking them
+
+* Fri Dec 18 2026 CatPieLeaf <catpieleaf@proton.me> - 2.1.3-1
+- Fixed: Roblox 0.751 crashed about a second after joining a game (#74)
+- Fixed: web pages like the Servers tab, sign-in checks and Studio's Toolbox stayed black or frozen on some NVIDIA GPUs (#66, #67)
+- Fixed: building Stud from source failed when the system's build flags turn on LTO, as makepkg and CachyOS do (#71)
+- Fixed: saved logins that span several lines broke in GNOME Keyring (#69)
+- Changed: Roblox's main thread hands its GPU work to a thread of its own, for higher frame rates
+- Changed: transparent huge pages are off, so Roblox and Studio use less memory and don't stall on a busy system
+- Fixed: Studio's panels dock again after being dragged out
+- Changed: Settings now sets Roblox's frame rate cap from the presentation mode you save, and launching leaves it alone
+- New: Polish translation
+
+* Mon Dec 14 2026 CatPieLeaf <catpieleaf@proton.me> - 2.1.2-1
+- Fixed: on keyboards that aren't US, keys like ABNT's ' (inventory) did nothing in Roblox, and Studio's shortcuts sat on the wrong keys on AZERTY (#64)
+- Fixed: Studio refused to open with "Maximum studio windows open" (#64)
+- Fixed: Stud sometimes signed you out when two Roblox sessions closed together
+- Fixed: turning shift lock on while holding right click spun the camera
+- New: join a game from a pasted game link, share link or place ID in the Servers tab
+- New: German translation
+- Changed: Stud's fonts are now Inter and mononoki
+- Fixed: the first web page Roblox opened froze the game for a moment
+- Fixed: voice chat sent your microphone in bursts
+- Fixed: NVIDIA's Vulkan driver was reported missing on NixOS and Flatpak (#63)
+- Fixed: choosing a Mesa GPU, including an integrated one, now runs Roblox on that GPU
+- Changed: OpenFG puts real frames first, so Roblox keeps more of its own frame rate and generated frames fill the gaps
+
 * Sun Dec 13 2026 CatPieLeaf <catpieleaf@proton.me> - 2.1.1-2
 - Require KF6 WindowSystem, which Stud links against
 
@@ -90,6 +152,37 @@ cp -a usr %{buildroot}/
 - Fixed: Settings lagged while changing Appearance settings
 - Fixed: web pages and Studio's web widgets lagged
 - Fixed: Stud crashed when switching the title bar style, or opening Settings
+
+* Thu Dec 10 2026 CatPieLeaf <catpieleaf@proton.me> - 2.1.0-1
+- New: Stud is completely redesigned, inspired by Quadra's Grid and Komi Store's Manga themes.
+- New: a Themes page: light mode, your own colours or rainbow, a background picture, and blurred, see-through windows
+- New: frame generation with MAKO FG or OpenFG, which adds the frames missing between your frame rate and your screen's
+- New: you can change the spinning stud's texture, colours, animation, speed and corners
+- New: Brazilian Portuguese translation
+- New: Gentoo packages, and Nix's on Cachix.
+- Changed: less work per frame, mostly on dedicated GPUs
+- Changed: the game keeps showing while you resize its window, where the picture used to freeze
+- Fixed: the camera stuttered and the mouse lagged behind
+- Fixed: mouse and keyboard could stop working for seconds at a time with VSync on
+- Fixed: the camera slid when turning with VSync off
+- Fixed: the cursor flickered over menus
+- Fixed: login, Robux and group pages could lock up on some GPUs
+- Fixed: Roblox could quit by itself right after starting
+- Fixed: on the Flatpak, signing in to Studio from the browser opened a second Studio instead
+
+* Tue Dec 01 2026 CatPieLeaf <catpieleaf@proton.me> - 2.0.9-1
+- Fixed: the slash key on ABNT2 and other layouts, the numpad slash and AltGr+Q didn't open Roblox's chat, and the numpad didn't type into it (#8)
+- Fixed: keys could arrive late or go missing while the mouse moved during slow frames (#42, #43)
+- Fixed: drags inside games could fail to start (#50)
+- Fixed: VSync could hold the game at 20 fps
+- Fixed: Roblox Studio's MCP proxy failed to start (#49)
+- Fixed: Roblox's web pages stayed blank with the OpenGL renderer
+- Fixed: Ctrl+left click reached games as a right click
+- Fixed: closing gamescope left Roblox behind
+- New: Portuguese, Ukrainian and Russian translations, a language selector, and translations on Weblate
+- New: Exit in the tray ends Roblox and its whole session at once
+- New: the Settings window remembers its size
+- Changed: Stud now lives at github.com/CatPieLeaf/Stud
 
 * Tue Nov 24 2026 CatPieLeaf <catpieleaf@proton.me> - 2.0.8-1
 - Fixed: the AppImage crashed when Roblox opened a web page, such as signing in
@@ -133,7 +226,7 @@ cp -a usr %{buildroot}/
 - Fixed: Roblox could crash right after leaving a game
 
 * Thu Nov 19 2026 CatPieLeaf <catpieleaf@proton.me> - 2.0.3-1
-- New: classic cursors (2006 and 2013), character sounds and avatar editor background, downloaded from Bloxstrap
+- New: classic cursors (2006 and 2013), character sounds and avatar editor background, downloaded from Corestrap
 - New: a Code font setting, separate from the game font
 - New: your Roblox avatar in Discord Rich Presence, in games and on the home screen
 - New: Close Roblox when leaving a game
@@ -169,7 +262,7 @@ cp -a usr %{buildroot}/
 - No more APKs: Stud downloads Roblox from Roblox's own servers and keeps it up to date before every launch
 - Stud now has a welcome screen, offering to choose between Roblox Studio and Roblox Player
 - .rbxl and .rbxlx place files open straight in Studio
-- Customizations: textures, sounds, fonts and cursors, plus import from Bloxstrap, Fishstrap and Froststrap
+- Customizations: textures, sounds, fonts and cursors, plus import from Corestrap, Fishstrap and Froststrap
 - FastFlags: profiles, presets, and a warning for non whitelisted fflags.
 - Roblox's own settings (volume, sensitivity, camera...) editable from Stud
 - Server history: see where each server was, and rejoin it
