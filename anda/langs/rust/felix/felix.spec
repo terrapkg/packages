@@ -12,6 +12,8 @@ Source:         %{terra_crates_source}
 
 BuildRequires:  cargo-rpm-macros
 
+Packager:       Owen Zimmerman <owen@fyralabs.com>
+
 %description
 Tui file manager with vim-like key mapping.
 
