@@ -1,9 +1,6 @@
 %bcond_with check
 %bcond_without lld
 
-# prevent library files from being installed
-%global cargo_install_lib 0
-
 Name:           katsu
 Version:        0.11.1
 Release:        2%{?dist}
