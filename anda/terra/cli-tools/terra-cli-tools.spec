@@ -56,27 +56,18 @@ Requires:   anda-srpm-macros
 %autosetup -n cli-tools-%{version}
 
 %install
-install -Dm 755 format-license.sh       %{buildroot}%{_bindir}/format-license
-install -Dm 755 ldd-dnf.sh              %{buildroot}%{_bindir}/ldd-dnf
-install -Dm 755 changelog.sh            %{buildroot}%{_bindir}/changelog
-install -Dm 755 getcommit.sh            %{buildroot}%{_bindir}/getcommit
-install -Dm 755 panda.sh                %{buildroot}%{_bindir}/panda
-install -Dm 755 icedtea-fetch.sh        %{buildroot}%{_bindir}/icedtea-fetch
-install -Dm 755 getsubmodules.sh        %{buildroot}%{_bindir}/getsubmodules
-install -Dm 644 changelog.conf          %{buildroot}%{_sysconfdir}/xdg/terra-scripts/changelog.conf
-install -Dm 755 zig-fetch.sh            %{buildroot}%{_bindir}/zig-fetch
-
-# Maintainer scripts
-install -Dm 755 satm-grepdel.fish       %{buildroot}%{_bindir}/satm-grepdel
-install -Dm 755 satm-rm-stdin.sh        %{buildroot}%{_bindir}/satm-rm-stdin
-install -Dm 755 sync-branches.sh        %{buildroot}%{_bindir}/sync-branches
-install -Dm 755 terra-subtree-build.sh  %{buildroot}%{_bindir}/terra-subtree-build
-install -Dm 755 terra_mass_rebuild.py   %{buildroot}%{_bindir}/terra_mass_rebuild
-install -Dm 755 check-fedora-overlaps.py %{buildroot}%{_bindir}/check-fedora-overlaps
-install -Dm 755 backports.sh            %{buildroot}%{_bindir}/backports
-
-# Cabal freeze
-install -Dm 755 cabalfreeze.sh          %{buildroot}%{_bindir}/cabalfreeze
+for script in *.sh; do
+  install -Dm755 $script %{buildroot}%{_bindir}/${script%%.sh}
+done
+for script in *.fish; do
+  install -Dm755 $script %{buildroot}%{_bindir}/${script%%.fish}
+done
+for script in *.py; do
+  install -Dm755 $script %{buildroot}%{_bindir}/${script%%.py}
+done
+for config in *.conf; do
+  install -Dm644 $config -t %{buildroot}%{_sysconfdir}/xdg/terra-scripts
+done
 
 %files
 %doc README.md
