@@ -1,4 +1,5 @@
 %global features "sound,clipboard"
+%global crate bacon
 
 Name:           bacon
 Version:        3.27.0
