@@ -2,7 +2,7 @@
 %define debug_package %{nil}
 %global __provides_exclude_from ^%{_libdir}/waydroid-helper/.*$
 %global __requires_exclude ^(libcasilda-1[.]0[.]so[.]1($|[(])|libwaydroid-helper-manette-0[.]2[.]so[.]0($|[(])|typelib[(](Casilda|Manette|Shumate|Rsvg)[)])
-%global casilda_commit abb43362fc6ffcb24ffd5c0def2bc4a853ab9c33
+%global casilda_commit a1b4de68907073c92b66ce1f810f94ade698f546
 %global casilda_ver 1.6.0
 %global libmanette_commit f04d4ebaac8043dc54570769f441ef421ba7042a
 %global libmanette_ver 0.2.13
@@ -74,10 +74,10 @@ way to configure Waydroid and install extensions,
 including Magisk and ARM translation.
 
 %prep
+%prep
 %autosetup
-mkdir -p subprojects/casilda subprojects/libmanette
-tar -xf %{S:1} -C subprojects/casilda --strip-components=1
-tar -xf %{S:2} -C subprojects/libmanette --strip-components=1
+tar -xf %{S:1} -C subprojects
+tar -xf %{S:2} -C subprojects
 
 %conf
 %meson \
