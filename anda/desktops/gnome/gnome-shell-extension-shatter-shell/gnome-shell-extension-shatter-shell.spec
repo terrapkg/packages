@@ -14,6 +14,7 @@ BuildArch:      noarch
 Source0:        %{url}/archive/refs/tags/%{version}/%{extension}-%{version}.tar.gz
 
 BuildRequires:  anda-srpm-macros
+BuildRequires:  gettext
 BuildRequires:  nodejs
 BuildRequires:  nodejs-npm
 BuildRequires:  nodejs-packaging
