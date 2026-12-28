@@ -45,9 +45,11 @@ BuildRequires:  qt6-qtbase-private-devel
 BuildRequires:  sqlite-devel
 BuildRequires:  glslang
 BuildRequires:  git-lfs
-BuildRequires:  pkgconfig(lua) >= 5.5
 BuildRequires:  llvm-devel
 BuildRequires:  clang-devel
+%if 0%{?fedora} >= 45
+BuildRequires:  pkgconfig(lua) >= 5.5
+%endif
 
 Requires:       waywallen-display
 Requires:       vulkan-loader >= 1.1
@@ -143,8 +145,10 @@ Requires:        %{name}%{?_isa} = %{evr}
 
 %prep
 %autosetup -N
+%if 0%{?fedora} >= 45
 mkdir -p %{_builddir}/pkgconfig
 ln -sf %{_libdir}/pkgconfig/lua.pc %{_builddir}/pkgconfig/lua5.5.pc
+%endif
 lito fetch --all-features
 for d in "$HOME"/.local/share/lito/registry/tree/rstd-core-0.1.23-*/; do
     %patch 0 -d "$d" -p1
@@ -157,12 +161,20 @@ done
 export LIBSQLITE3_SYS_USE_PKG_CONFIG=1
 export ZSTD_SYS_USE_PKG_CONFIG=1
 export RUSTFLAGS="%{build_rustflags} -C link-arg=-fuse-ld=lld"
+%if 0%{?fedora} >= 45
 export PKG_CONFIG_PATH="%{_builddir}/pkgconfig:${PKG_CONFIG_PATH}"
 lito build --locked --offline --profile release 
+%else
+lito build --locked --offline --profile release --features luato/vendored
+%endif
 
 %install
+%if 0%{?fedora} >= 45
 export PKG_CONFIG_PATH="%{_builddir}/pkgconfig:${PKG_CONFIG_PATH}"
 lito install --prefix %{buildroot}%{_prefix} --profile release
+%else
+lito install --prefix %{buildroot}%{_prefix} --profile release --features luato/vendored
+%endif
 mkdir -p %{buildroot}%{_libdir}
 mv %{buildroot}%{_prefix}/lib/* %{buildroot}%{_libdir}/
 rmdir %{buildroot}%{_prefix}/lib
