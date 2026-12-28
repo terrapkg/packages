@@ -11,6 +11,8 @@ URL:            https://crates.io/crates/bandwhich
 Source:         %{terra_crates_source}
 BuildSystem:    terra_cargo
 BuildRequires:  cargo-rpm-macros
+BuildRequires:  pkgconfig(libzstd)
+BuildRequires:  pkgconfig(openssl)
 
 Packager:       Owen Zimmerman <owen@fyralabs.com>
 
