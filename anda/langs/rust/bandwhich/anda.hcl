@@ -1,5 +1,5 @@
 project pkg {
 	rpm {
-		spec = "rust-bandwhich.spec"
+		spec = "bandwhich.spec"
 	}
 }
