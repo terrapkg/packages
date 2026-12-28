@@ -1,8 +1,8 @@
 %global features "sound,clipboard"
 
-Name:           rust-bacon
+Name:           bacon
 Version:        3.27.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Background rust compiler
 Packager:       Olivia <git@olivia.sh>, Owen Zimmerman <owen@fyralabs.com>
 
@@ -13,6 +13,7 @@ Source:         %{terra_crates_source}
 BuildSystem:    terra_cargo
 BuildRequires:  cargo-rpm-macros
 BuildRequires:  alsa-lib-devel
+Obsoletes:      rust-bacon < %{evr}
 
 %description
 %{summary}.
