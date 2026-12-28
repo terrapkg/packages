@@ -29,6 +29,7 @@ Obsoletes:      rust-bacon+sound-devel < %{evr}
 %{cargo_build -f %{features}}
 %{cargo_license_online -f %{features}} > LICENSE.dependencies
 
+%files
 %license LICENSE LICENSE.dependencies
 %doc CHANGELOG.md CONTRIBUTING.md README.md
 %{_bindir}/bacon
