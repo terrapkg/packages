@@ -24,7 +24,7 @@ Packager:       Gilver E. <roachy@fyralabs.com>
 %cargo_build
 
 %install
-%terra_install_install
+%terra_cargo_install
 %dnl %{cargo_license_online -f cli} > LICENSE.dependencies
 %{cargo_license_online} > LICENSE.dependencies
 
