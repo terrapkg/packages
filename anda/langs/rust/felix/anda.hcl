@@ -1,5 +1,5 @@
 project pkg {
 	rpm {
-		spec = "rust-felix.spec"
+		spec = "felix.spec"
 	}
 }
