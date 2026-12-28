@@ -9,6 +9,8 @@ License:        GPL-2.0-only
 Summary:        Open source wallpaper engine implement mostly for linux
 URL:            https://github.com/waywallen/open-wallpaper-engine
 Source0:        %{url}/archive/refs/tags/v%{version}.tar.gz
+Patch0:        rstd-core.patch
+Patch1:        rstd-serde.patch
 
 BuildRequires:  cmake >= 4.0
 BuildRequires:  lito >= 0.3.0
@@ -71,6 +73,13 @@ source = "installed"
 [tools.cmake.overrides.CEF]
 source = "installed"
 EOF
+lito fetch --all-features
+for d in "$HOME"/.local/share/lito/registry/tree/rstd-core-0.1.23-*/; do
+    %patch 0 -d "$d" -p1
+done
+for d in "$HOME"/.local/share/lito/registry/tree/rstd-serde-0.1.23-*/; do
+    %patch 1 -d "$d" -p1
+done
 
 %build
 OWE_WAYWALLEN_PLUGIN_BUNDLE_LAYOUT=ON
