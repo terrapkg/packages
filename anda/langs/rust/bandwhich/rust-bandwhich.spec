@@ -24,4 +24,5 @@ connection and remote IP/hostname.
 %{_bindir}/bandwhich
 
 %changelog
-%autochangelog
+* Mon Dec 28 2026 Owen Zimmerman <owen@fyralabs.com> - 0.23.1-2
+- Switch to terra_cargo BuildSystem
