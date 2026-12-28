@@ -4,7 +4,7 @@
 Name:           felix
 Version:        2.16.1
 Release:        2%?dist
-Summary:        Tui file manager with vim-like key mapping
+Summary:        TUI file manager with vim-like key mapping
 
 License:        MIT
 URL:            https://crates.io/crates/felix
@@ -12,12 +12,12 @@ Source:         %{terra_crates_source}
 BuildSystem:    terra_cargo
 BuildRequires:  cargo-rpm-macros
 BuildRequires:  pkgconfig(libgit2)
-BuildRequires:   pkgconfig(libzstd)
+BuildRequires:  pkgconfig(libzstd)
 
 Packager:       Owen Zimmerman <owen@fyralabs.com>
 
 %description
-Tui file manager with vim-like key mapping.
+TUI file manager with vim-like key mapping.
 
 %files
 %license LICENSE
