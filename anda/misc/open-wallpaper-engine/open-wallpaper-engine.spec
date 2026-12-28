@@ -33,6 +33,10 @@ BuildRequires:  quickjs-ng-devel
 BuildRequires:  waywallen-devel
 BuildRequires:  waywallen-bridge
 BuildRequires:  glslang
+BuildRequires:  lld
+BuildRequires:  git
+BuildRequires:  clang-devel
+BuildRequires:  llvm-devel
 
 Requires:       cef
 
@@ -82,6 +86,7 @@ ln -sf ./weweb/owe-web %{buildroot}%{_bindir}/owe-web
 %{_bindir}/owe-web
 %{_bindir}/owe-scene
 %{_bindir}/weweb
+%dir %{_bindir}/weweb
 
 %files -n waywallen-%{name}
 %{_datadir}/waywallen/plugins/org.waywallen.open-wallpaper-engine
