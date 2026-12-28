@@ -64,6 +64,7 @@ install -Dm 755 panda.sh                %{buildroot}%{_bindir}/panda
 install -Dm 755 icedtea-fetch.sh        %{buildroot}%{_bindir}/icedtea-fetch
 install -Dm 755 getsubmodules.sh        %{buildroot}%{_bindir}/getsubmodules
 install -Dm 644 changelog.conf          %{buildroot}%{_sysconfdir}/xdg/terra-scripts/changelog.conf
+install -Dm 755 zig-fetch.sh            %{buildroot}%{_bindir}/zig-fetch
 
 # Maintainer scripts
 install -Dm 755 satm-grepdel.fish       %{buildroot}%{_bindir}/satm-grepdel
@@ -88,6 +89,7 @@ install -Dm 755 cabalfreeze.sh          %{buildroot}%{_bindir}/cabalfreeze
 %{_bindir}/icedtea-fetch
 %{_bindir}/getsubmodules
 %{_sysconfdir}/xdg/terra-scripts/changelog.conf
+%{_bindir}/zig-fetch
 
 %files -n terra-maintainer-cli-tools
 %{_bindir}/backports
@@ -102,6 +104,9 @@ install -Dm 755 cabalfreeze.sh          %{buildroot}%{_bindir}/cabalfreeze
 %{_bindir}/cabalfreeze
 
 %changelog
+* Sun Dec 27 2026 Gilver E. <roachy@fyralabs.com>
+- Add zig-fetch.sh
+
 * Mon Dec 07 2026 Cypress Reed <cypress@fyralabs.com>
 - Move cabalfreeze to subpackage
 
