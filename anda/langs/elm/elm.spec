@@ -1,3 +1,5 @@
+%global __cabal_semaphore 0
+
 Name:           elm
 Version:        0.19.3
 Release:        2%{?dist}
@@ -14,7 +16,7 @@ BuildOption(prep): -f %{SOURCE1}
 BuildRequires:  gcc-c++
 BuildRequires:  anda-srpm-macros
 BuildRequires:  %{cabal_buildrequires}
-BuildRequires:  pkgconfig(zlib)
+BuildRequires:  zlib-ng-compat-devel
 
 Packager:       Jamie Murphy <hello@itsjamie.dev>
 
