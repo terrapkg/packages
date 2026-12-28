@@ -58,7 +58,7 @@ Supplements:     (%{name} and waywallen)
 %{waywallen_plugin_summary}.
 
 %prep
-%autosetup
+%autosetup -N
 mkdir -p .lito
 cat > .lito/config.toml <<'EOF'
 [tools.cmake.overrides.Eigen3]
