@@ -62,6 +62,7 @@ Recommends:     waywallen-pixiv-plugin
 Recommends:     waywallen-sketchfab-plugin
 Recommends:     waywallen-video-plugin
 Recommends:     waywallen-wallhaven-plugin
+Recommends:     waywallen-web-helper
 
 Packager:       L1oly <lid2011@ukr.net>
 
