@@ -24,16 +24,13 @@ Packager:       Gilver E. <roachy@fyralabs.com>
 %cargo_build
 
 %install
-%crate_install_bin
+%terra_cargo_install
 %dnl %{cargo_license_online -f cli} > LICENSE.dependencies
 %{cargo_license_online} > LICENSE.dependencies
 
 %files
-%doc README.md
-%doc SECURITY.md
-%license LICENSE-APACHE
-%license LICENSE-MIT
-%license LICENSE.dependencies
+%doc README.md SECURITY.md
+%license LICENSE-APACHE LICENSE-MIT LICENSE.dependencies
 %{_bindir}/%{name}
 
 %changelog
