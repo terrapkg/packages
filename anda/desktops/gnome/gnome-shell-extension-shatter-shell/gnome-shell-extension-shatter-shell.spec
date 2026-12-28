@@ -3,7 +3,7 @@
 %global appid       org.gnome.shell.extensions.%{extension}
 
 Name:           gnome-shell-extension-%{extension}
-Version:        2.7.4
+Version:        2.7.5
 Release:        1%{?dist}
 Summary:        Advanced tiling window management extension for GNOME
 License:        GPL-3.0-only
@@ -14,6 +14,7 @@ BuildArch:      noarch
 Source0:        %{url}/archive/refs/tags/%{version}/%{extension}-%{version}.tar.gz
 
 BuildRequires:  anda-srpm-macros
+BuildRequires:  gettext
 BuildRequires:  nodejs
 BuildRequires:  nodejs-npm
 BuildRequires:  nodejs-packaging
