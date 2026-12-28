@@ -1,4 +1,4 @@
-%global _distro_extra_cflags -Wno-parenthesis -Wno-implicit-int
+%global _pkg_extra_cflags -Wno-parenthesis -Wno-implicit-int
 
 Name:           xcur2png
 Version:        0.7.1

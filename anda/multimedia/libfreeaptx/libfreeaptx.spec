@@ -5,10 +5,10 @@
 
 Name:       libfreeaptx
 Version:    %{ver}^%{commit_date}git.%{shortcommit}
-Release:    1%{?dist}
+Release:    2%{?dist}
 Summary:    Free implementation of Audio Processing Technology codec (aptX)
 License:    LGPL-2.1-or-later
-URL:        https://github.com/iamthehorker/libfreeaptx
+URL:        https://github.com/regularhunter/libfreeaptx
 Source0:    %{url}/archive/%{commit}/libfreeaptx-%{commit}.tar.gz
 BuildRequires:  gcc
 BuildRequires:  make
@@ -18,8 +18,7 @@ This is an Open Source implementation of Audio Processing Technology codec
 (aptX). This codec is mainly used in Bluetooth A2DP profile.
 
 %package devel
-Summary:    Development files for %{name}
-Requires:   %{name}%{?_isa} = %{version}-%{release}
+%pkg_devel_files
 
 %description devel
 The %{name}-devel package contains libraries and header files for developing
@@ -27,7 +26,7 @@ applications that use %{name}.
 
 %package tools
 Summary:    %{name} encoder and decoder utilities
-Requires:   %{name}%{?_isa} = %{version}-%{release}
+Requires:   %{name}%{?_isa} = %{evr}
 
 %description tools
 The %{name}-tools package contains command line encoder and decoder utilities.
@@ -46,16 +45,14 @@ The %{name}-tools package contains command line encoder and decoder utilities.
 %{_libdir}/%{name}.so.0
 %{_libdir}/%{name}.so.%{ver}
 
-%files devel
-%{_includedir}/freeaptx.h
-%{_libdir}/%{name}.so
-%{_libdir}/pkgconfig/%{name}.pc
-
 %files tools
 %doc README
 %{_bindir}/freeaptxenc
 %{_bindir}/freeaptxdec
 
 %changelog
+* Sat Dec 26 2026 Cypress Reed <cypress@fyralabs.com>
+- Update URL
+
 * Mon Nov 30 2026 Owen Zimmerman <owen@fyralabs.com>
 - update ver, use SPDX license

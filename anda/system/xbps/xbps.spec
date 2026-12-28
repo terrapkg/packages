@@ -1,4 +1,4 @@
-%global _distro_extra_cflags -Wno-discarded-qualifiers
+%global _pkg_extra_cflags -Wno-discarded-qualifiers
 
 Name:           xbps
 Version:        0.60.7

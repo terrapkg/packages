@@ -6,7 +6,7 @@
 %global rustflags_debuginfo 1
 
 Name:                   sonora
-Version:                0.55.1
+Version:                0.55.2
 Release:                1%{?dist}
 Summary:                A native, familiar music streaming client
 SourceLicense:          GPL-3.0-or-later

@@ -1,6 +1,6 @@
-%global commit 61d40031a8a0ff4e5ed3cdecdcdc406c4a4336c5
+%global commit 653d9b9fb1201edc55902db5996e190e260f720c
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global commit_date 20261224
+%global commit_date 20261228
 %global ver 1.36.0
 
 %bcond_with check

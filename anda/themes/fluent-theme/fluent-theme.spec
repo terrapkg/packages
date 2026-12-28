@@ -1,8 +1,8 @@
-%global tag 2025-04-17
+%global tag 2026-12-26
 
 Name:           fluent-theme
-Version:        20250417
-Release:        2%?dist
+Version:        20261226
+Release:        1%{?dist}
 Summary:        Fluent design theme for GNOME/GTK based desktop environments
 
 License:        GPL-3.0-or-later

@@ -1,5 +1,5 @@
-%global build_cflags %{__build_flags_lang_c} %{?_distro_extra_cflags} -Wno-template-body
-%global build_cxxflags %{__build_flags_lang_cxx} %{?_distro_extra_cxxflags} -Wno-template-body
+%global _pkg_extra_cflags -Wno-template-body
+%global _pkg_extra_cxxflags -Wno-template-body
 
 Name:           mjpegtools
 Version:        2.2.1
@@ -68,7 +68,7 @@ Requires:       %{name}-devel%{?_isa} = %{version}-%{release}
 This package contains development files for building applications that use
 %{name} lavpipe libraries.
 
-%prep 
+%prep
 %autosetup -p1
 
 sed -i -e 's/ARCHFLAGS=.*/ARCHFLAGS=/g' configure*

@@ -1,5 +1,5 @@
 Name:           uwsm
-Version:        0.27.3
+Version:        0.28.0
 Release:        1%{?dist}
 Summary:        Universal Wayland Session Manager
 URL:            https://github.com/Vladimir-csp/uwsm
@@ -85,6 +85,8 @@ manage standalone Wayland compositor sessions.
 %{_userunitdir}/*-graphical.slice
 %{_userunitdir}/wayland-*.service
 %{_userunitdir}/wayland-*.target
+%{_userunitdir}/app-.scope.d/50-uwsm.conf
+%{_userunitdir}/app-.service.d/50-uwsm.conf
 %{_userpresetdir}/80-fumon.preset
 
 %changelog

@@ -19,7 +19,7 @@ BuildRequires: anda-srpm-macros
 BuildRequires: cargo
 BuildRequires: cargo-rpm-macros
 %if %{with dist}
-BuildRequires: perl
+BuildRequires: perl-interpreter
 %endif
 BuildRequires: rust
 BuildRequires: rust-srpm-macros
@@ -37,9 +37,7 @@ Packager:      Gilver E. <roachy@fyralabs.com>
 %cargo_build -f all%{?with_dist:,dist-server}
 
 %install
-find target/rpm \
-    -maxdepth 1 -type f -executable ! -name '*.so' \
-    -exec install -Dm755 -t %{buildroot}%{_bindir} {} +
+%terra_cargo_install
 
 %cargo_license_summary_online -f all%{?with_dist:,dist-server}
 %{cargo_license_online -f all%{?with_dist:,dist-server}} > LICENSE.dependencies
@@ -49,9 +47,9 @@ find target/rpm \
 %license LICENSE.dependencies
 %doc CODE_OF_CONDUCT.md
 %doc README.md
-%{_bindir}/sccache
+%{_bindir}/%{crate}
 %if %{with dist}
-%{_bindir}/sccache-dist
+%{_bindir}/%{crate}-dist
 %endif
 
 %changelog

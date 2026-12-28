@@ -8,7 +8,7 @@
 %global libmanette_ver 0.2.13
 
 Name:           waydroid-helper
-Version:        0.3.5
+Version:        0.3.6
 Release:        1%{?dist}
 Summary:        User-friendly way to configure Waydroid and install extensions
 License:        GPL-3.0-or-later AND LGPL-2.1-only AND LGPL-2.1-or-later
