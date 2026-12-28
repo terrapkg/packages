@@ -176,6 +176,7 @@ rmdir %{buildroot}%{_prefix}/lib
 %{_bindir}/waywallen-probe
 %{_bindir}/waywallen-i18n
 %dir %{_datadir}/waywallen
+%dir %{_datadir}/waywallen/plugins
 
 %files cli
 %{_bindir}/waywallen-switch
