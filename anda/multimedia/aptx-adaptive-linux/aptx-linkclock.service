@@ -1,0 +1,24 @@
+[Unit]
+Description=aptX Adaptive Bluetooth piconet link-clock publisher
+After=bluetooth.service
+Wants=bluetooth.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/aptx-linkclock --file /run/aptx-adaptive/linkclock
+RuntimeDirectory=aptx-adaptive
+RuntimeDirectoryMode=0755
+RuntimeDirectoryPreserve=yes
+Restart=on-failure
+RestartSec=2
+CapabilityBoundingSet=CAP_NET_ADMIN CAP_NET_RAW CAP_DAC_OVERRIDE
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=full
+MemoryDenyWriteExecute=yes
+RestrictAddressFamilies=AF_BLUETOOTH AF_UNIX
+RestrictNamespaces=yes
+LockPersonality=yes
+
+[Install]
+WantedBy=multi-user.target
