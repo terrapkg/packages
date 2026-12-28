@@ -1,5 +1,5 @@
-%global commit e5d2a3895c2450dc1324d82a0a0bf036ecd84f84
-%global date 20261214
+%global commit 068507c4e6b09879be4ddc51e26b3b6e0ce0864a
+%global date 20261228
 %global short %(c=%{commit}; echo ${c:0:7})
 %global ver 1.2.0
 
