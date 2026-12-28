@@ -19,6 +19,8 @@ The latest detailed instructions are available in our docs: https://docs.terrapk
 sudo dnf install --nogpgcheck --repofrompath 'terra,https://repos.fyralabs.com/terra$releasever' terra-release
 ```
 
+This command is for Fedora only. Rocky Linux 9 / EL9 is not supported; only EL10 is supported.
+
 If you are using immutable/atomic editions of Fedora, run the following commands instead:
 
 ```bash
