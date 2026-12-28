@@ -11,6 +11,8 @@ URL:            https://crates.io/crates/felix
 Source:         %{terra_crates_source}
 BuildSystem:    terra_cargo
 BuildRequires:  cargo-rpm-macros
+BuildRequires:  pkgconfig(libgit2)
+BuildRequires:   pkgconfig(libzstd)
 
 Packager:       Owen Zimmerman <owen@fyralabs.com>
 
