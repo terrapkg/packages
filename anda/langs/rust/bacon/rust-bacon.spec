@@ -14,9 +14,20 @@ BuildSystem:    terra_cargo
 BuildRequires:  cargo-rpm-macros
 BuildRequires:  alsa-lib-devel
 Obsoletes:      rust-bacon < %{evr}
+Obsoletes:      rust-bacon-devel < %{evr}
+Obsoletes:      rust-bacon+default-devel < %{evr}
+Obsoletes:      rust-bacon+arboard-devel < %{evr}
+Obsoletes:      rust-bacon+clipboard-devel < %{evr}
+Obsoletes:      rust-bacon+rodio-devel < %{evr}
+Obsoletes:      rust-bacon+sound-devel < %{evr}
 
 %description
 %{summary}.
+
+%build
+%{cargo_build -f %{features}}
+%{cargo_license_summary_online -f %{features}}
+%{cargo_license_online -f %{features}} > LICENSE.dependencies
 
 %license LICENSE LICENSE.dependencies
 %doc CHANGELOG.md CONTRIBUTING.md README.md
