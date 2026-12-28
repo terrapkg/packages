@@ -27,7 +27,6 @@ Obsoletes:      rust-bacon+sound-devel < %{evr}
 
 %build
 %{cargo_build -f %{features}}
-%{cargo_license_summary_online -f %{features}}
 %{cargo_license_online -f %{features}} > LICENSE.dependencies
 
 %license LICENSE LICENSE.dependencies
