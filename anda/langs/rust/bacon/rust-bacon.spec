@@ -35,7 +35,8 @@ Obsoletes:      rust-bacon+sound-devel < %{evr}
 %{_bindir}/bacon
 
 %changelog
-* Mon Dec 28 2026 Owen Zimmerman <owen@fyralabs.com> - 3.27.0-1
+* Mon Dec 28 2026 Owen Zimmerman <owen@fyralabs.com> - 3.27.0-2
 - Switch to terra_cargo BuildSystem
+
 * Sun Jul 19 2026 Olivia <git@olivia.sh> - 3.24.0-2
 - Update packager
