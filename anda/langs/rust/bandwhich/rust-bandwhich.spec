@@ -1,4 +1,6 @@
-Name:          bandwhich
+%global crate bandwhich
+
+Name:           bandwhich
 Version:        0.23.1
 Release:        2%?dist
 Summary:        Display current network utilization by process, connection and remote IP/hostname
