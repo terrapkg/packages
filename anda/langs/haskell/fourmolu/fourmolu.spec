@@ -35,8 +35,6 @@ mkdir -p %{buildroot}{%{bash_completions_dir},%{fish_completions_dir},%{zsh_comp
 mkdir -p %{buildroot}%{_mandir}/man1/
 help2man --no-info %{buildroot}%{_bindir}/%{name} > %{buildroot}%{_mandir}/man1/%{name}.1
 
-rm -r %{buildroot}%{ghclibdir}/lib
-
 %files
 %license LICENSE.md LICENSE.dependencies
 %doc CHANGELOG.md README.md
