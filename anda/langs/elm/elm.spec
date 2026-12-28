@@ -8,7 +8,7 @@ URL:            https://elm-lang.org
 Source0:        https://github.com/elm/compiler/archive/refs/tags/%{version}.tar.gz
 Source1:        cabal.project.freeze
 SourceLicense:  BSD-3-Clause
-License:        %{sourcelicense}
+License:        %{sourcelicense} AND BSD-2-Clause AND CC0-1.0 AND MIT
 
 BuildSystem:    terra_cabal
 BuildOption(prep): -f %{SOURCE1}
