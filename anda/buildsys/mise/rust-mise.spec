@@ -5,7 +5,7 @@
 %global crate mise
 
 Name:           rust-mise
-Version:        2026.12.20
+Version:        2026.12.21
 Release:        1%{?dist}
 Summary:        Front-end to your dev env
 
