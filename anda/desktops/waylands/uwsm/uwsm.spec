@@ -85,6 +85,8 @@ manage standalone Wayland compositor sessions.
 %{_userunitdir}/*-graphical.slice
 %{_userunitdir}/wayland-*.service
 %{_userunitdir}/wayland-*.target
+%{_userunitdir}/app-.scope.d/50-uwsm.conf
+%{_userunitdir}/app-.service.d/50-uwsm.conf
 %{_userpresetdir}/80-fumon.preset
 
 %changelog
