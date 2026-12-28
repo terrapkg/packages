@@ -9,7 +9,7 @@ Summary:        Tui file manager with vim-like key mapping
 License:        MIT
 URL:            https://crates.io/crates/felix
 Source:         %{terra_crates_source}
-
+BuildSystem:    terra_cargo
 BuildRequires:  cargo-rpm-macros
 
 Packager:       Owen Zimmerman <owen@fyralabs.com>
