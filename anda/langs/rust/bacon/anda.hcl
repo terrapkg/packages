@@ -1,5 +1,5 @@
 project pkg {
   rpm {
-    spec = "rust-bacon.spec"
+    spec = "bacon.spec"
   }
 }
