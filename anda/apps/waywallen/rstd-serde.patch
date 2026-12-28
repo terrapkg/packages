@@ -1,0 +1,14 @@
+diff --git a/src/derive.cppm b/src/derive.cppm
+--- a/src/derive.cppm
++++ b/src/derive.cppm
+@@ -1128,2 +1128,8 @@
+-template<typename T>
+-concept Derived = requires { rstd_serde_definition(static_cast<T*>(nullptr)); };
++// Catch-all so the ADL probe is always viable; see core/src/derive.cppm.
++struct no_serde_definition {};
++auto rstd_serde_definition(...) -> no_serde_definition;
++template<typename T>
++concept Derived = requires {
++    requires (! __is_same(decltype(rstd_serde_definition(static_cast<T*>(nullptr))),
++                          no_serde_definition));
++};
