@@ -8,7 +8,7 @@ Summary:        Background rust compiler
 Packager:       Olivia <git@olivia.sh>, Owen Zimmerman <owen@fyralabs.com>
 
 SourceLicense:  AGPL-3.0-or-later
-License:        %{sourcelicense}
+License:        %{sourcelicense} AND ((MIT OR Apache-2.0) AND Unicode-3.0) AND (Apache-2.0 OR MIT) AND (Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT) AND (CC0-1.0 OR MIT-0 OR Apache-2.0) AND (MIT OR Apache-2.0 OR LGPL-2.1-or-later) AND (MIT OR Apache-2.0 OR Zlib) AND (MIT OR Apache-2.0) AND (Unlicense OR MIT) AND (Zlib OR Apache-2.0 OR MIT) AND AGPL-3.0 AND Apache-2.0 AND CC0-1.0 AND ISC AND MIT AND Zlib
 URL:            https://crates.io/crates/bacon
 Source:         %{terra_crates_source}
 BuildSystem:    terra_cargo
