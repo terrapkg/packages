@@ -11,7 +11,7 @@ Name:           wineasio
 %define debug_package %{nil}
 
 Version:        %{version_tag}
-Release:        %autorelease
+Release:        1%{?dist}
 Summary:        Wine ASIO driver
 
 License:        GPL-2.0-or-later AND LGPL-2.1-or-later
