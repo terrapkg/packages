@@ -3,7 +3,7 @@
 
 %global goipath         charm.land/glow/v3
 %global forgeurl        https://github.com/charmbracelet/glow
-Version:                3.1.0
+Version:                3.1.1
 
 %gometa -f
 
