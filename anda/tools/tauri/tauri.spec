@@ -4,7 +4,7 @@
 # rustix 0.37.x enables the obsolete rustc_attrs cfg when RUSTC_BOOTSTRAP=1.
 # The cargo macros set that variable for -Z avoid-dev-deps, which is not
 # needed here and is incompatible with the system compiler.
-%global __cargo_common_opts %{?_smp_mflags}
+%global __cargo_common_opts %{?_smp_mflags} --frozen
 
 Name:           tauri
 Version:        2.13.1
