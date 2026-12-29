@@ -20,7 +20,7 @@ Packager:       Owen Zimmerman <owen@fyralabs.com>
 
 %prep
 %autosetup -n gurk-rs-%{version}
-%cargo_prep_online -u
+%cargo_prep_online
 
 %build
 export LC_ALL=C.UTF-8
