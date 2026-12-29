@@ -80,6 +80,7 @@ BuildRequires:  rust
 BuildRequires:  /usr/bin/winegcc
 BuildRequires: (wine-devel or wine-staging-devel or wine-stable-devel or wine-dev-devel)
 BuildRequires:  xcb-util-wm-devel
+BuildRequires:  libatomic
 %if %{with_32bit}
 #BuildRequires:  asio-devel(x86-32)
 BuildRequires:  boost-devel(x86-32)
