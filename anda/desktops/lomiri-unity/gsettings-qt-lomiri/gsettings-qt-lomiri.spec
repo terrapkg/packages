@@ -4,7 +4,7 @@
 
 Name:       gsettings-qt-lomiri
 Version:    0.2
-Release:    %autorelease
+Release:    1%{?dist}
 Summary:    QML Bindings for GSettings
 License:    LGPL-3.0
 URL:        https://gitlab.com/ubports/development/core/gsettings-qt

@@ -1,6 +1,6 @@
 Name:       naikai-fonts
 Version:    1.89
-Release:    %autorelease
+Release:    1${?dist}
 URL:        https://github.com/max32002/naikaifont
 Source0:    %{url}/archive/refs/tags/%{version}.tar.gz
 License:    OFL-1.1
