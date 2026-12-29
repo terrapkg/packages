@@ -7,7 +7,8 @@ Version:        0.15.4
 Release:        2%{?dist}
 Summary:        CLI for Typstyle
 
-License:        Apache-2.0
+SourceLicense:  Apache-2.0
+License:        ((MIT OR Apache-2.0) AND Unicode-3.0) AND (Apache-2.0 OR MIT) AND (MIT OR Apache-2.0 OR LGPL-2.1-or-later) AND (MIT OR Apache-2.0) AND (Unlicense OR MIT) AND (Zlib OR Apache-2.0 OR MIT) AND Apache-2.0 AND MIT AND MPL-2.0 AND Unicode-3.0
 URL:            https://crates.io/crates/typstyle
 Source:         %{terra_crates_source}
 Source1:        https://raw.githubusercontent.com/typstyle-rs/typstyle/v%{version}/LICENSE
