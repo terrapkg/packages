@@ -1,5 +1,5 @@
 project pkg {
 	rpm {
-		spec = "rust-gping.spec"
+		spec = "gping.spec"
 	}
 }
