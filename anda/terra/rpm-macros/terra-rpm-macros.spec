@@ -269,6 +269,7 @@ Summary:        Terra-specific RPM macros for building applications with Tauri
 Requires:       %{name} = %{?epoch:%{epoch}:}%{version}-%{release}
 Requires:       terra-cargo-rpm-macros = %{?epoch:%{epoch}:}%{version}-%{release}
 Requires:       terra-npm-rpm-macros = %{?epoch:%{epoch}:}%{version}-%{release}
+Requires:       terra-webapp-rpm-macros = %{?epoch:%{epoch}:}%{version}-%{release}
 
 %description -n terra-tauri-rpm-macros
 Terra-specific RPM macros for building applications with Tauri.
