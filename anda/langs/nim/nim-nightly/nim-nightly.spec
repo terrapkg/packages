@@ -157,7 +157,7 @@ cp -r %buildroot%_prefix/lib/nim/dist %buildroot%_datadir/nim/
 
 %files tools
 %license copying.txt
-%exlclude %_bindir/atlas
+%exclude %_bindir/atlas
 %_bindir/nim{grep,suggest,pretty}
 %_mandir/man1/{nimsuggest,nimpretty}.1*
 
