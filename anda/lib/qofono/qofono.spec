@@ -1,7 +1,7 @@
 Name:       qofono
 Summary:    A library of Qt5 bindings for ofono
 Version:    0.120
-Release:    %autorelease
+Release:    1%{?dist}
 License:    LGPLv2
 URL:        https://github.com/sailfishos/libqofono
 Source0:    %{url}/archive/refs/tags/%{version}.tar.gz

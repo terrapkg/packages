@@ -1,7 +1,7 @@
 Name:    qt5-pim
 Summary: Qt5 PIM Framework
 Version: 5.15
-Release: %autorelease
+Release: 1%{?dist}
 
 License: GPL-3.0
 URL:     https://invent.kde.org/qt/qt/qtpim
