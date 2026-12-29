@@ -29,9 +29,10 @@ falcond-gui provides a user-friendly graphical interface for managing falcond. I
 %cargo_prep_online
 
 %build
+%cargo_build
 
 %install
-%cargo_install
+%terra_cargo_install
 %desktop_file_install res/%{appid}.desktop
 install -Dm644 res/%{appid}.png -t %{buildroot}%{_hicolordir}/512x512/apps/
 %{cargo_license_online} > LICENSE.dependencies
