@@ -22,6 +22,7 @@ BuildSystem:    terra_cargo
 BuildRequires:  cmake
 BuildRequires:  cargo-rpm-macros
 BuildRequires:  pkgconfig(openssl)
+BuildRequires:  pkgconfig(libzstd)
 BuildRequires:  cargo4rpm
 
 %description
