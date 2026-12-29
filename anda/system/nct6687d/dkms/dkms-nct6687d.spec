@@ -1,8 +1,8 @@
-%global commit de1cd51a66d31cf1030208aa62de6837121fe498
+%global commit f18b0044537d6d2bfcf699fadfb8f3a7c1c4bf89
 %global debug_package %{nil}
 %global modulename nct6687d
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global commitdate 20261222
+%global commitdate 20261229
 
 Name:           dkms-%{modulename}
 Version:        1.0^%{commitdate}git.%{shortcommit}
