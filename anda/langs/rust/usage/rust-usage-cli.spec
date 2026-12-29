@@ -4,7 +4,7 @@
 %global crate usage-cli
 
 Name:           rust-usage-cli
-Version:        7.8.0
+Version:        8.0.0
 Release:        1%{?dist}
 Summary:        CLI for working with usage-based CLIs
 
