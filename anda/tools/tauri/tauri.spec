@@ -44,7 +44,7 @@ target/rpm/cargo-tauri completions --shell bash --output %{buildroot}%{bash_comp
 target/rpm/cargo-tauri completions --shell fish --output %{buildroot}%{fish_completions_dir}/tauri.fish
 target/rpm/cargo-tauri completions --shell zsh --output %{buildroot}%{zsh_completions_dir}/_tauri
 
-%files -n tauri
+%files
 %license LICENSE-APACHE-2.0
 %license LICENSE-MIT
 %license LICENSE.dependencies
