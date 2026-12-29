@@ -70,7 +70,7 @@ This subpackage contains scripts that patch Steam's scripts to load Extest. This
 %cargo_build
 
 %install
-%cargo_install
+%terra_cargo_install
 mkdir -p %{buildroot}%{_libdir}/extest/
 install -D -p -m0755 target/rpm/libextest.so %{buildroot}%{_libdir}/extest/libextest.so
 
