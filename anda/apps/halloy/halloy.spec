@@ -13,11 +13,16 @@ URL:            https://github.com/squidowl/halloy
 Source:         %{url}/archive/refs/tags/%{version}.tar.gz
 
 BuildSystem:    terra_cargo
+BuildRequires:  cmake
 BuildRequires:  alsa-lib-devel
 BuildRequires:  cargo-rpm-macros
 BuildRequires:  desktop-file-utils
 BuildRequires:  openssl-devel
 BuildRequires:  pkgconfig(xcb)
+BuildRequires:  pkgconfig(libzstd)
+BuildRequires:  pkgconfig(sqlcipher)
+BuildRequires:  pkgconfig(sqlite3)
+BuildRequires:  pkgconfig(wayland-client)
 
 %description
 %{summary}.
