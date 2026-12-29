@@ -41,7 +41,7 @@ Release:        0.%{release}.%{gitdate}.git%{shortcommit}%{?dist}
 Release:        %{release}%{?dist}
 %endif
 Summary:        Yet Another VST bridge, run Windows VST2 plugins under Linux
-License:        GPLv3
+License:        GPL-3.0-or-later
 Packager:       Cappy Ishihara <cappy@fyralabs.com>
 URL:            https://github.com/robbert-vdh/yabridge
 %if %{beta_or_rc}
@@ -218,7 +218,7 @@ install -D -m 0755 %{_vpath_builddir}/libyabridge-clap*.so %{buildroot}%{_libdir
 
 # install tool
 pushd tools/yabridgectl
-%cargo_install
+%terra_cargo_install
 #install -D -m 0755 tools/yabridgectl/target/release/yabridgectl %{buildroot}%{_bindir}/
 popd
 
