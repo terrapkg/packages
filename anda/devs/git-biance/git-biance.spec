@@ -2,40 +2,38 @@
 
 Name:           git-biance
 Version:        0.1.2
-Release:        1%?dist
-Summary:        Visualize code contributions in a GitHub-style graph.
+Release:        2%?dist
+Summary:        Visualize code contributions in a GitHub-style graph
 
-License:        GPL-3.0
+License:        GPL-3.0-or-later
 URL:            https://crates.io/crates/git-biance
 Source:         %{terra_crates_source}
 
 Packager:       xiaoshihou <xiaoshihou@tutamail.com>
-BuildRequires:  anda-srpm-macros cargo-rpm-macros
+BuildRequires:  cargo-rpm-macros
 
-%global _description %{expand:
+%description
 biance（鞭策，biān cè，spur）is a small rust
 program that shows and visualizes code contributions
 in a git repository.
-}
-
-%description %{_description}
-
-%description -n %{crate} %{_description}
-
-%files       -n %{crate}
-%license LICENSE
-%license LICENSE.dependencies
-%doc README.md README-zh.md
-%{_bindir}/%{crate}
-
 
 %prep
 %autosetup -n %{crate}-%{version} -p1
 %cargo_prep_online
 
 %build
+%cargo_build
 %{cargo_license_summary_online}
 %{cargo_license_online} > LICENSE.dependencies
 
 %install
-%cargo_install
+%terra_cargo_install
+
+%files
+%license LICENSE LICENSE.dependencies
+%doc README.md README-zh.md
+%{_bindir}/%{crate}
+
+%changelog
+* Tue Dec 29 2026 Owen Zimmerman <owen@fyralabs.com> - 0.1.2-2
+- Clean up spec
