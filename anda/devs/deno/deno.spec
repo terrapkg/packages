@@ -1,5 +1,4 @@
 %undefine __brp_mangle_shebangs
-%bcond check 1
 %global appid land.deno.deno
 %global appstream_component runtime
 %global crate deno
