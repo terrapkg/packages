@@ -17,6 +17,8 @@ Source1:        https://github.com/orf/gping/blob/gping-v%version/LICENSE
 BuildSystem:    terra_cargo
 BuildRequires:  cargo-rpm-macros
 
+Packager:       Owen Zimmerman <owen@fyralabs.com>
+
 %description
 %{summary}.
 
