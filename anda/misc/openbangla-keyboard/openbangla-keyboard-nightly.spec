@@ -1,6 +1,6 @@
 %global ver 2.0.0
-%global commit 98f58f86f9f3bbfef05b12835dedb789e2592c11
-%global commit_date 20261224
+%global commit b91be93d06a181149edfe70316a2f798b60ccc50
+%global commit_date 20261229
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 
 Name:           openbangla-keyboard-nightly
