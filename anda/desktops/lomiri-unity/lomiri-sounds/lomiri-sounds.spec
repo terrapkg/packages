@@ -5,7 +5,7 @@
 Name:       lomiri-sounds
 Summary:    Ring-tones and notification tones included with Ubuntu Touch
 Version:    22.02
-Release:    %autorelease
+Release:    1%{?dist}
 License:    CC-BY-SA-3.0 AND CC-BY-4.0 AND CC0-1.0 AND CC-BY-3.0
 URL:        https://gitlab.com/ubports/development/core/lomiri-sounds
 Source0:    %{url}/-/archive/%commit/lomiri-sounds-%commit.tar.gz
