@@ -24,14 +24,9 @@ Packager:       Gilver E. <roachy@fyralabs.com>
 %{cargo_license_online} > LICENSE.dependencies
 
 %files
-%license LICENSE.spdx
-%license LICENSE_APACHE-2.0
-%license LICENSE_MIT
-%license LICENSE.dependencies
-%doc CHANGELOG.md
-%doc CONTRIBUTING.md
-%doc README.md
-%{_bindir}/%{crate}
+%license LICENSE.spdx LICENSE_APACHE-2.0 LICENSE_MIT LICENSE.dependencies
+%doc CHANGELOG.md CONTRIBUTING.md README.md
+%{_bindir}/%{name}
 
 %changelog
 * Fri Dec 26 2025 Gilver E. <roachy@fyralabs.com> - 4.6.2-1
