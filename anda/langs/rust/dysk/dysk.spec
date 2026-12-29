@@ -12,7 +12,7 @@ License:        (Apache-2.0 OR BSL-1.0) AND (Apache-2.0 OR MIT) AND (Apache-2.0 
 URL:            https://crates.io/crates/dysk
 Source:         %{terra_crates_source}
 Packager:       madonuko <mado@fyralabs.com>, Owen Zimmerman <owen@fyralabs.com>
-
+BuildSystem:    terra_cargo
 BuildRequires:  cargo-rpm-macros
 
 %description
