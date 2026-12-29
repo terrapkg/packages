@@ -26,6 +26,7 @@ Source3:        helium.desktop
 ExclusiveArch:  x86_64 aarch64
 
 BuildRequires:  terra-appstream-helper
+BuildRequires:  terra-desktop-files-rpm-macros
 BuildRequires:  desktop-file-utils
 
 Requires:       xdg-utils

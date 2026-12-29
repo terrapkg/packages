@@ -6,6 +6,7 @@ URL:            discord.com
 Source0:        https://dl-canary.discordapp.net/apps/linux/%{version}/%{name}-%{version}.tar.gz
 Source1:        https://discord.com/terms#/terms.html
 License:        Proprietary
+BuildRequires:  terra-desktop-files-rpm-macros
 Requires:       zenity
 Group:          Applications/Internet
 ExclusiveArch:  x86_64

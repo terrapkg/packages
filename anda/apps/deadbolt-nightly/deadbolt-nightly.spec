@@ -21,8 +21,8 @@ Source0:       https://github.com/anomalyco/deadbolt/archive/%{commit}/deadbolt-
 Source1:       %{appid}.desktop
 Source2:       %{appid}.metainfo.xml
 BuildSystem:   terra_cargo
-BuildRequires: cargo4rpm
 BuildRequires: terra-cargo-rpm-macros
+BuildRequires: terra-desktop-files-rpm-macros
 BuildRequires: cargo-rpm-macros
 BuildRequires: desktop-file-utils
 BuildRequires: gcc

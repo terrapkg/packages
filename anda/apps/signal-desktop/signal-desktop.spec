@@ -27,6 +27,8 @@ BuildRequires:  libatomic
 %endif
 BuildRequires:  python3
 BuildRequires:  terra-appstream-helper
+BuildRequires:  terra-electron-rpm-macros
+BuildRequires:  terra-pnpm-rpm-macros
 BuildRequires:  libxcrypt-compat
 
 Requires:		libwayland-cursor

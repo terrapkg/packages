@@ -18,6 +18,7 @@ BuildRequires:  nodejs-npm
 BuildRequires:  nodejs-packaging
 BuildRequires:  desktop-file-utils
 BuildRequires:  terra-appstream-helper
+BuildRequires:  terra-electron-rpm-macros
 BuildRequires:  appstream
 
 Packager:       Cypress Reed <cypress@fyralabs.com>

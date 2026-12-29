@@ -19,6 +19,8 @@ Obsoletes:      youtube-music < 3.11.0-2
 BuildRequires:  git-core gcc make desktop-file-utils
 BuildRequires:  nodejs nodejs-npm
 BuildRequires:  python3 gcc-c++ python-unversioned-command
+BuildRequires:  terra-electron-rpm-macros
+BuildRequires:  terra-pnpm-rpm-macros
 
 Requires:       nss
 Requires:       libXext.so.6

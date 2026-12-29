@@ -26,6 +26,7 @@ BuildRequires:  cmake
 BuildRequires:  ninja-build
 BuildRequires:  desktop-file-utils
 BuildRequires:  boost-devel
+BuildRequires:  terra-desktop-files-rpm-macros
 BuildRequires:  cmake(Qt6Concurrent)
 BuildRequires:  cmake(Qt6Core)
 BuildRequires:  cmake(Qt6Gui)

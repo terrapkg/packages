@@ -14,8 +14,10 @@ Summary:       A privacy-minded Legcord fork.
 Group:         Applications/Internet
 URL:           https://github.com/Milkshiift/%{git_name}
 Source0:       %{url}/archive/%{commit}/%{git_name}-%{commit}.tar.gz
-BuildRequires: terra-bun-rpm-macros terra-electron-rpm-macros >= 0.2.26
 BuildRequires: bun-bin
+BuildRequires: terra-bun-rpm-macros
+BuildRequires: terra-desktop-files-rpm-macros
+BuildRequires: terra-electron-rpm-macros
 Packager:      Gilver E. <roachy@fyralabs.com>
 
 %electronmeta -D
@@ -30,6 +32,8 @@ sed -i '/\"x64\",/d' electron-builder.ts
 %endif
 
 sed -i 's|<name>GoofCord</name>|<name>GoofCord Nightly</name>|g;s|<id>%{appid}</id>|<id>%{appid}-Nightly</id>|g' assetsDev/io.github.milkshiift.GoofCord.metainfo.xml
+
+%bun_prep
 
 %build
 %bun_build

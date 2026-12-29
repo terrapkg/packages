@@ -12,7 +12,7 @@ Source1:		https://raw.githubusercontent.com/uwu/shelter-builds/main/shelter.js
 Packager:		madonuko <mado@fyralabs.com>
 BuildRequires:	pnpm rpm_macro(cargo_install) rust-packaging
 BuildRequires:  terra-pnpm-rpm-macros
-BuildRequires:  terra-tauri-pnpm-macros
+BuildRequires:  terra-tauri-rpm-macros
 BuildRequires:	cmake gcc-c++
 BuildRequires:	pkgconfig(gtk+-3.0)
 BuildRequires:	pkgconfig(webkit2gtk-web-extension-4.1)
