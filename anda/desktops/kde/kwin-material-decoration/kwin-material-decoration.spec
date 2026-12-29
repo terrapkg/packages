@@ -1,5 +1,5 @@
 Name:          kwin-material-decoration
-Version:       2026.12.21
+Version:       26.12.29
 Release:       1%{?dist}
 Summary:       Material-ish window decoration theme for KWin
 License:       GPL-2.0-only
