@@ -33,7 +33,7 @@ Build smaller, faster, and more secure desktop and mobile applications with a we
 %cargo_build
 
 %install
-install -Dpm755 target/rpm/cargo-tauri %{buildroot}%{_bindir}/tauri
+%{__install} -Dpm755 target/rpm/cargo-%{name} %{buildroot}%{_bindir}/%{name}
 
 # cargo_license_online uses -Z avoid-dev-deps and needs bootstrap.
 %global __cargo /usr/bin/env CARGO_HOME=%{_cargo_home} RUSTC_BOOTSTRAP=1 RUSTFLAGS='%{build_rustflags}' /usr/bin/cargo
