@@ -30,6 +30,11 @@ BuildRequires:  gcc
 BuildRequires:  clang
 BuildRequires:  clang-devel
 BuildRequires:  cargo4rpm
+BuildRequires:  pkgconfig(dbus-1)
+BuildRequires:  pkgconfig(openssl)
+BuildRequires:  pkgconfig(sqlcipher)
+BuildRequires:  pkgconfig(sqlite3)
+BuildRequires:  pkgconfig(wayland-client)
 
 Packager:       Owen Zimmerman <owen@fyralabs.com>
 
