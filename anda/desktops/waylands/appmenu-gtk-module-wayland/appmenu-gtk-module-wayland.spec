@@ -13,6 +13,7 @@ BuildRequires:  cmake-rpm-macros
 BuildRequires:  gcc
 BuildRequires:  gcc-c++
 BuildRequires:  pkgconfig(dbusmenu-gtk3-0.4)
+BuildRequires:  pkgconfig(gtk4-wayland)
 Packager:       Owen Zimmerman <owen@fyralabs.com>
 
 %description
