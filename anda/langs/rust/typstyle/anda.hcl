@@ -1,5 +1,5 @@
 project pkg {
   rpm {
-    spec = "rust-typstyle.spec"
+    spec = "typstyle.spec"
   }
 }
