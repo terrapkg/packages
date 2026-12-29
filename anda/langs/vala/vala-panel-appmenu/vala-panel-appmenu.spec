@@ -1,9 +1,9 @@
 %global forgeurl https://gitlab.com/vala-panel-project/vala-panel-appmenu
-%global commit 34d3989de4ea9f24624d5f7634693f1d80da3ba1
+%global commit 771e9c1d306335bad110e7289aaec37f079c88c6
 %forgemeta
 
 Name:    vala-panel-appmenu
-Version: 26.12
+Version: 26.12.1
 Release: 1%{?dist}
 License: LGPL-3.0-or-later
 Summary: Application Menu plugin for vala-panel
