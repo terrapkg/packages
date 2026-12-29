@@ -1,7 +1,7 @@
 %global crate matugen
 %undefine __brp_mangle_shebangs
 
-Name:           rust-matugen
+Name:           matugen
 Version:        4.2.0
 Release:        2%{?dist}
 Summary:        Material you color generation tool with templates
