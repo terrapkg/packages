@@ -1,7 +1,7 @@
 %undefine _debugsource_packages
 
 Name: dart
-Version: 3.14.4
+Version: 3.14.5
 Release: 1%{?dist}
 Summary: The Dart Language
 License: BSD-3-Clause

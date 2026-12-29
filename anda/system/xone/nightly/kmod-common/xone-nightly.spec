@@ -1,7 +1,7 @@
-%global commit 19b408742c2055144f268bc47ed6544c81c97687
+%global commit b39587c621df268ef8aaa94171b7c968069acfe5
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global commitdate 20261218
-%global ver 0.5.8
+%global commitdate 20261229
+%global ver 0.6.2
 %global modulename xone
 %global _dracutconfdir %{_prefix}/lib/dracut/dracut.conf.d
 %global firmware_hash0 080ce4091e53a4ef3e5fe29939f51fd91f46d6a88be6d67eb6e99a5723b3a223

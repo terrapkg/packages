@@ -3,4 +3,7 @@ project pkg {
   rpm {
     spec = "ivsc-firmware.spec"
   }
+  labels {
+    oglyad_ignore = "no-autoupdate"
+  }
 }

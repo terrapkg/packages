@@ -1,6 +1,6 @@
 Name:          krabby
 Version:       0.3.0
-Release:       2%{?dist}
+Release:       3%{?dist}
 SourceLicense: GPL-3.0-or-later
 License:       (MIT OR Apache-2.0) AND GPL-3.0-or-later AND MIT AND (Unlicense OR MIT) AND (BSD-2-Clause OR Apache-2.0 OR MIT) AND (Apache-2.0 OR BSL-1.0) AND MPL-2.0 AND (Apache-2.0 OR BSL-1.0) AND (Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT)
 Summary:       Print Pokémon sprites in your terminal
@@ -18,9 +18,10 @@ Krabby is mostly a Rust rewrite of phoney badger's pokemon-colorscripts with som
 %cargo_prep_online
 
 %build
+%cargo_build
 
 %install
-%cargo_install
+%terra_cargo_install
 %{cargo_license_online} > LICENSE.dependencies
 
 %files

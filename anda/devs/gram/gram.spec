@@ -8,7 +8,7 @@
 %global appid app.liten.Gram
 
 Name:          gram
-Version:       3.7.0
+Version:       3.8.1
 Release:       1%{?dist}
 Summary:       The Gram Code Editor
 # This changes next release. :))))

@@ -1,7 +1,7 @@
 %global pypi_name app-bricks-py
 %global _desc The code of the Arduino App Lab Bricks
 
-%global ver bricks/0.14.1
+%global ver libcamera/0.8.0-qcom1
 %global sanitized_ver %(echo %{ver} | sed 's|bricks/||')
 
 Name:			%{pypi_name}

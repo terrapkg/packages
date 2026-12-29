@@ -48,10 +48,12 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         shell: bash
         run: |
+          report_name="oglyad_$(date -u +%d-%m-%Y).md"
+          echo "REPORT_NAME=$report_name" >> "$GITHUB_ENV"
           common=(-m . -u --fedora -v --fail-on never)
-          oglyad "${common[@]}" --format markdown > "$RUNNER_TEMP/report.md"
+          oglyad "${common[@]}" --format markdown > "$RUNNER_TEMP/$report_name"
           oglyad "${common[@]}" --format json > "$RUNNER_TEMP/report.json"
-          cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"
+          cat "$RUNNER_TEMP/$report_name" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Save cache
         if: always()
@@ -67,7 +69,7 @@ jobs:
         with:
           name: oglyad-report
           path: |
-            ${{ runner.temp }}/report.md
+            ${{ runner.temp }}/${{ env.REPORT_NAME }}
             ${{ runner.temp }}/report.json
           retention-days: 30
 
@@ -86,5 +88,5 @@ jobs:
           jq --arg url "$RUN_URL" -f .github/scripts/oglyad-discord.jq "$RUNNER_TEMP/report.json" > "$RUNNER_TEMP/payload.json"
           curl -sS --fail-with-body \
             -F "payload_json=<$RUNNER_TEMP/payload.json;type=application/json" \
-            -F "files[0]=@$RUNNER_TEMP/report.md;filename=oglyad-report.md;type=text/markdown" \
+            -F "files[0]=@$RUNNER_TEMP/$REPORT_NAME;filename=$REPORT_NAME;type=text/markdown" \
             "$WEBHOOK" > /dev/null

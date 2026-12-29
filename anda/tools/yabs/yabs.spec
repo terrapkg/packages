@@ -1,5 +1,5 @@
-%global commit 77af031702958e401040332b42da9068836e998e
-%global commit_date 20261104
+%global commit 8d3c930c2e47d88327599321d8c1b500ef3fd0df
+%global commit_date 20261229
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 
 Name:           yabs

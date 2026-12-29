@@ -17,7 +17,7 @@ A simple, higher level interface for Go web scraping.}
 
 Name:           golang-%{goname}
 Version:        0
-Release:        %autorelease -p
+Release:        1%{?dist}
 Summary:        A simple, higher level interface for Go web scraping
 
 License:        BSD-2-Clause

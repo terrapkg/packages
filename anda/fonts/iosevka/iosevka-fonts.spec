@@ -52,7 +52,7 @@
 %global fontdescription   %{expand:
 Versatile typeface for code, from code.}
 
-Version:		34.9.2
+Version:		34.10.0
 Release:		1%{?dist}
 Packager:       Cappy Ishihara <cappy@fyralabs.com>
 Summary:		Versatile typeface for code, from code.

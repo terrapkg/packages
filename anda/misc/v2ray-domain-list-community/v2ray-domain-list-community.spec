@@ -1,7 +1,7 @@
-%global commit  99cde8bde28579f70aeeadbaa338e7e85a2f3b40
+%global commit  1562aa1665db6f69a959bbe9b737bc3999f4fea0
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global ver 20261220040742
-%global commit_date 20261220
+%global ver 20261229055302
+%global commit_date 20261229
 
 Name:           v2ray-domain-list-community
 Version:        %{ver}^%{commit_date}git.%{shortcommit}

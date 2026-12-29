@@ -1,5 +1,5 @@
 project pkg {
     rpm {
-        spec = "rust-jellyfin-rpc-cli.spec"
+        spec = "jellyfin-rpc-cli.spec"
     }
 }

@@ -6,5 +6,6 @@ project pkg {
     labels {
         mock = 1
         subrepo = "mesa"
+        oglyad_ignore = "no-autoupdate"
     }
 }

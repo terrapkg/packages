@@ -1,10 +1,10 @@
 Name:           msm-firmware-loader
 Version:        1.10.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Loads DSP/modem/WiFi firmware from Qualcomm firmware partitions
 
 License:        MIT
-URL:            https://gitlab.postmarketos.org/postmarketOS/msm-firmware-loader
+URL:            https://gitlab.nura.eco/nura/msm-firmware-loader
 Source0:        %{url}/-/archive/%{version}/msm-firmware-loader-%{version}.tar.gz
 
 BuildArch:      noarch

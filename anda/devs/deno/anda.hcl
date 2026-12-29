@@ -1,6 +1,6 @@
 project pkg {
 	rpm {
-		spec = "rust-deno.spec"
+		spec = "deno.spec"
 	}
     labels {
         large = 1

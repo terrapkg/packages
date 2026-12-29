@@ -1,8 +1,8 @@
 %global debug_package   %{nil}
 
-%global commit          920f4fb27fb49f900dc3b89e8bef3b35304f47b0
+%global commit          fb76e86f631b8aa6a74bb8400578dcf777d43215
 %global shortcommit     %(c=%{commit}; echo ${c:0:7})
-%global commitdate      20261219
+%global commitdate      20261229
 
 %global ver 1.1.0
 
@@ -83,6 +83,7 @@ install -d %{buildroot}%{bash_completions_dir} %{buildroot}%{zsh_completions_dir
 %doc README.md
 %license LICENSE
 %{_bindir}/{,start-}umbriel
+%{_bindir}/start-umbriel-desktop
 %{_datadir}/umbriel/
 %{_datadir}/wayland-sessions/umbriel.desktop
 %{_userunitdir}/umbriel{.service,-session.target,-shutdown.target}

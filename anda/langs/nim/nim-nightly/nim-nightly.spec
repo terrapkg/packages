@@ -1,15 +1,15 @@
 %global csrc_commit 561b417c65791cd8356b5f73620914ceff845d10
-%global commit 8f68e32285e4d07684225f5ba6093afd50595287
+%global commit 83d1d23c73b52cb960157a567d005e0a53ba36f1
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 %global ver 2.4.5
-%global commit_date 20261220
+%global commit_date 20261229
 %global debug_package %nil
 
 Name:			nim-nightly
 Version:		%ver^%commit_date.%shortcommit
-Release:		1%{?dist}
+Release:		2%{?dist}
 Summary:		Imperative, multi-paradigm, compiled programming language
-License:		MIT and BSD
+License:		MIT and BSD-3-Clause
 URL:			https://nim-lang.org
 Source0:		https://github.com/nim-lang/Nim/archive/%commit.tar.gz
 BuildRequires:	gcc git gcc-c++ nodejs openssl-devel pkgconfig(bash-completion) gc-devel help2man
@@ -108,8 +108,6 @@ help2man --name='Nim Language Compiler' "${h2m_args[@]}" -o nim.1 ./bin/nim
 help2man --name='Nimsuggest' "${h2m_args[@]}" -o nimsuggest.1 ./bin/nimsuggest
 #help2man --name='Nimgrep' "${h2m_args[@]}" -o nimgrep.1 ./bin/nimgrep
 help2man --name='Nimpretty' "${h2m_args[@]}" -o nimpretty.1 ./bin/nimpretty
-help2man --name='Nim Package Installer' "${h2m_args[@]}" -o nimble.1 ./bin/nimble
-help2man --name='Atlas' "${h2m_args[@]}" -o atlas.1 ./bin/atlas
 
 mkdir -p %buildroot/%_bindir %buildroot/%_datadir/bash-completion/completions %buildroot/usr/lib/nim %buildroot%_datadir
 install -Dpm755 bin/nim{grep,suggest,pretty} bin/atlas %buildroot/%_bindir
@@ -152,16 +150,16 @@ cp -r %buildroot%_prefix/lib/nim/dist %buildroot%_datadir/nim/
 %license copying.txt dist/nimble/license.txt
 %doc doc/readme.txt
 %_bindir/nim
-%_mandir/man1/nim{,ble}.1.*
+%_mandir/man1/nim.1.*
 %_datadir/nim/
 %_prefix/lib/nim/
 %_sysconfdir/nim/
 
 %files tools
 %license copying.txt
-%_bindir/atlas
+%exclude %_bindir/atlas
 %_bindir/nim{grep,suggest,pretty}
-%_mandir/man1/{atlas,nimsuggest,nimpretty}.1*
+%_mandir/man1/{nimsuggest,nimpretty}.1*
 
 %ifarch x86_64
 %files doc

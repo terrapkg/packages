@@ -7,7 +7,7 @@ An editor that pays homage to the classic MS-DOS Editor, but with a modern inter
 %global appstream_component console-application
 
 Name:          %{crate}
-Version:       2.0.0
+Version:       2.1.0
 Release:       1%{?dist}
 Summary:       A simple editor for simple needs.
 SourceLicense: MIT

@@ -3,4 +3,7 @@ project pkg {
     rpm {
         spec = "codium-marketplace.spec"
     }
+    labels {
+        oglyad_ignore = "no-autoupdate"
+    }
 }

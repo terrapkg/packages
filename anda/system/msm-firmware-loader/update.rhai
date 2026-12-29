@@ -1,1 +1,1 @@
-rpm.version(gitlab_tag("gitlab.postmarketos.org", "182"));
+rpm.version(gitlab_tag("gitlab.nura.eco", "182"));

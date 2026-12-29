@@ -1,7 +1,7 @@
 %global crate atac
 
-%if 0%{?fedora} >= 42
-%global build_cflags %{__build_flags_lang_c} %{?_distro_extra_cflags} -std=gnu18
+%if %{defined fedora}
+%global _pkg_extra_cflags -std=gnu18
 %endif
 %global __brp_mangle_shebangs %{nil}
 

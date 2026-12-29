@@ -3,6 +3,6 @@ project pkg {
 		spec = "avstplg.spec"
 	}
   labels {
-    nightly = "3"
+    nightly = "4"
   }
 }

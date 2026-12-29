@@ -9,8 +9,8 @@
 %global __requires_exclude_from ^%{_dbeaver_dir}/.*$
 
 Name:           dbeaver-bin
-Version:        26.3.0
-Release:        2%{?dist}
+Version:        26.3.1
+Release:        1%{?dist}
 Summary:        Free universal database tool and SQL client
 License:        Apache-2.0
 URL:            https://dbeaver.io
