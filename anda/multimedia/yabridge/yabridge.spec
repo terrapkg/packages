@@ -82,11 +82,9 @@ BuildRequires: (wine-devel or wine-staging-devel or wine-stable-devel or wine-de
 BuildRequires:  xcb-util-wm-devel
 %if %{with_32bit}
 #BuildRequires:  asio-devel(x86-32)
-BuildRequires:  boost(x86-32)
 BuildRequires:  boost-devel(x86-32)
 BuildRequires:  boost-filesystem(x86-32)
 BuildRequires:  boost-iostreams(x86-32)
-BuildRequires:  boost-system(x86-32)
 BuildRequires:  dbus-devel(x86-32)
 BuildRequires:  glibc-devel(x86-32)
 BuildRequires:  libstdc++-devel(x86-32)
