@@ -45,11 +45,9 @@ target/rpm/cargo-tauri completions --shell fish --output %{buildroot}%{fish_comp
 target/rpm/cargo-tauri completions --shell zsh --output %{buildroot}%{zsh_completions_dir}/_tauri
 
 %files
-%license LICENSE-APACHE-2.0
-%license LICENSE-MIT
-%license LICENSE.dependencies
+%license LICENSE-APACHE-2.0 LICENSE-MIT LICENSE.dependencies
 %doc README.md
-%{_bindir}/tauri
+%{_bindir}/%{name}
 
 %changelog
 * Thu Jan 1 2026 <rockgrub@disroot.org> - 4.6.2-3
