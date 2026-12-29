@@ -1,4 +1,4 @@
-%global repoversion 0.43.7
+%global repoversion 0.43.8
 
 Name:           libtrueforce
 Version:        1.3.11^%{repoversion}
