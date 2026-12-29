@@ -16,7 +16,7 @@ BuildRequires:  clang
 BuildRequires:  gcc
 %endif
 BuildRequires:  rust-packaging >= 21
-BuildRequires:  anda-srpm-macros
+BuildRequires:  terra-cargo-rpm-macros
 BuildRequires:  openssl-devel
 BuildRequires:  git-core
 BuildRequires:  pkgconfig(libgit2)
@@ -25,9 +25,7 @@ Requires:       mock
 Requires:       rpm-build
 Requires:       createrepo_c
 Requires:       git-core
-%if 0%{?fedora} >= 42
 Requires:       mock-filesystem
-%endif
 Packager:       Terra Packaging Team <terra@fyralabs.com>
 
 %description

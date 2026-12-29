@@ -20,7 +20,7 @@ Source4:        https://raw.githubusercontent.com/jdx/mise/main/completions/_mis
 Packager:       madonuko <mado@fyralabs.com>
 BuildSystem:    terra_cargo
 BuildRequires:  cmake
-BuildRequires:  cargo-rpm-macros
+BuildRequires:  terra-cargo-rpm-macros
 BuildRequires:  pkgconfig(openssl)
 BuildRequires:  pkgconfig(libzstd)
 BuildRequires:  cargo4rpm

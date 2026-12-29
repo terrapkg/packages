@@ -8,7 +8,7 @@ Packager:		madonuko <mado@fyralabs.com>
 License:		Apache-2.0
 Requires:		java coreutils findutils sed which bash
 BuildRequires:	java-25-openjdk-devel asciidoc xmlto groovy unzip git
-BuildRequires:  temurin-17-jdk temurin-17-jre temurin-8-jdk anda-srpm-macros
+BuildRequires:  temurin-17-jdk temurin-17-jre temurin-8-jdk
 BuildArch:		noarch
 Recommends:		gradle-doc gradle-src
 
