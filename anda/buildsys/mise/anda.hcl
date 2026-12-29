@@ -1,6 +1,6 @@
 project pkg {
     rpm {
-        spec = "rust-mise.spec"
+        spec = "mise.spec"
     }
     labels {
 		    large = 1
