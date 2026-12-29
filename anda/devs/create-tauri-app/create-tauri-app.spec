@@ -23,7 +23,7 @@ Packager:       Gilver E. <roachy@fyralabs.com>
 %terra_cargo_install
 %{cargo_license_online} > LICENSE.dependencies
 
-%files -n %{crate}
+%files
 %license LICENSE.spdx
 %license LICENSE_APACHE-2.0
 %license LICENSE_MIT
