@@ -5,7 +5,7 @@
 
 Name:           rust-xdvdfs-cli
 Version:        0.8.3
-Release:        %autorelease
+Release:        1%{?dist}
 Summary:        Tool for interacting with XISO/XDVDFS images
 
 License:        MIT

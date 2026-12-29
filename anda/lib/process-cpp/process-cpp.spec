@@ -4,7 +4,7 @@
 
 Name:          process-cpp
 Version:       3.0.2
-Release:       %autorelease
+Release:       1%{?dist}
 Summary:       A simple convenience library for handling processes in C++
 
 License:       LGPL-3.0-or-later

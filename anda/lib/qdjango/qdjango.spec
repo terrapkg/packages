@@ -1,6 +1,6 @@
 Name:       qdjango
 Version:    0.6.2
-Release:    %autorelease
+Release:    1%{?dist}
 Summary:    A web framework written in C++ and built on top of the Qt library
 License:    LGPLv2
 URL:        https://github.com/jlaine/qdjango
