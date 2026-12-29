@@ -3,7 +3,7 @@
 Name:           git-biance
 Version:        0.1.2
 Release:        2%?dist
-Summary:        Visualize code contributions in a GitHub-style graph.
+Summary:        Visualize code contributions in a GitHub-style graph
 
 License:        GPL-3.0-or-later
 URL:            https://crates.io/crates/git-biance
