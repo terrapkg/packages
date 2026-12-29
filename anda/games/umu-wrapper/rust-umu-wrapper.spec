@@ -5,7 +5,7 @@
 
 Name:           rust-umu-wrapper
 Version:        0.2.0
-Release:        %autorelease
+Release:        1%{?dist}
 Summary:        Simplified wrapper for UMU-Launcher
 
 License:        MIT

@@ -1,6 +1,6 @@
 Name:			grail
 Version:		3.1.1
-Release:		%autorelease
+Release:		1%{?dist}
 Summary:		Gesture Recognition And Instantiation Library
 
 License:		GPL-3.0 AND LGPL-3.0-or-later
