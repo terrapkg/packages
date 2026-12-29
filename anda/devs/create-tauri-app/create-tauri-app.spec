@@ -1,8 +1,8 @@
 %global crate create-tauri-app
 
-Name:           rust-create-tauri-app
+Name:           create-tauri-app
 Version:        4.8.1
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Rapidly scaffold out a new tauri app project
 License:        Apache-2.0 OR MIT
 URL:            https://crates.io/crates/create-tauri-app
@@ -12,16 +12,6 @@ BuildRequires:  cargo-rpm-macros
 Suggests:       tauri
 Packager:       Gilver E. <roachy@fyralabs.com>
 
-%description
-%{summary}.
-
-%package -n     %{crate}
-Summary:        %{summary}
-License:        Apache-2.0 AND (Apache-2.0 OR BSL-1.0 OR MIT) AND (Apache-2.0 OR MIT) AND (Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT) AND (BSD-2-Clause OR Apache-2.0 OR MIT) AND MIT AND (MIT OR Apache-2.0) AND (Unlicense OR MIT) AND Zlib
-
-%description -n %{crate}
-%{summary}.
-
 %prep
 %autosetup -n %{crate}-%{version} -p1
 %cargo_prep_online
@@ -30,7 +20,7 @@ License:        Apache-2.0 AND (Apache-2.0 OR BSL-1.0 OR MIT) AND (Apache-2.0 OR
 %cargo_build
 
 %install
-install -Dpm755 target/rpm/cargo-%{crate} %{buildroot}%{_bindir}/%{crate}
+%terra_cargo_install
 %{cargo_license_online} > LICENSE.dependencies
 
 %files -n %{crate}
