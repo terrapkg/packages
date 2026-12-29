@@ -83,6 +83,7 @@ install -d %{buildroot}%{bash_completions_dir} %{buildroot}%{zsh_completions_dir
 %doc README.md
 %license LICENSE
 %{_bindir}/{,start-}umbriel
+%{_bindir}/start-umbriel-desktop
 %{_datadir}/umbriel/
 %{_datadir}/wayland-sessions/umbriel.desktop
 %{_userunitdir}/umbriel{.service,-session.target,-shutdown.target}
