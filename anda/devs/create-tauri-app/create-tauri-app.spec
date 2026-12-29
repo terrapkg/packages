@@ -24,7 +24,7 @@ Packager:       Gilver E. <roachy@fyralabs.com>
 %cargo_build
 
 %install
-%terra_cargo_install
+%{__install} -Dm755 target/rpm/cargo-create-tauri-app %{buildroot}%{_bindir}/%{name}
 %{cargo_license_online} > LICENSE.dependencies
 
 %files
