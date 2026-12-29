@@ -71,7 +71,6 @@ BuildRequires:  gcc-c++
 BuildRequires:  boost
 BuildRequires:  boost-devel
 BuildRequires:  boost-filesystem
-BuildRequires:  boost-system
 BuildRequires:  dbus-devel
 BuildRequires:  git-core
 BuildRequires:  glibc-devel
