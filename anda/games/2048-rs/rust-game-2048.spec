@@ -5,7 +5,7 @@
 
 Name:           rust-game-2048
 Version:        0.5.1
-Release:        %autorelease
+Release:        1%{?dist}
 Summary:        Cli implementation of the popular 2048 game written in rust
 
 License:        MIT

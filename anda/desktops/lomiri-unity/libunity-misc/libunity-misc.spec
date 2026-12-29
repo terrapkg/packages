@@ -1,6 +1,6 @@
 Name:			libunity-misc
 Version:		4.0.5
-Release:		%autorelease
+Release:		1%{?dist}
 Summary:		Misc Unity shell libraries
 
 License:		LGPL-2.0 AND LGPL-2.0 AND GPL-2.0
