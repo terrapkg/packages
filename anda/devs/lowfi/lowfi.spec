@@ -12,6 +12,7 @@ Source:         %{terra_crates_source}
 
 Packager:       sadlerm <lerm@chromebooks.lol>, Owen Zimmerman <owen@fyralabs.com>
 
+BuildSystem:    terra_cargo
 BuildRequires:  cargo-rpm-macros
 BuildRequires:  pkgconfig(alsa)
 BuildRequires:  pkgconfig(openssl)
