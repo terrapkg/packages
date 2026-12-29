@@ -42,8 +42,10 @@ Terra-specific RPM macros for building Assembly packages.
 Summary:        Terra-specific RPM macros for building packages with Cabal
 Requires:       %{name} = %{?epoch:%{epoch}:}%{version}-%{release}
 Requires:       terra-cabal-srpm-macros = %{?epoch:%{epoch}:}%{version}-%{release}
+Requires:       ghc-rpm-macros
 Requires:       cabal-install
 Requires:       tavro
+Supplements:    (%{name} and ghc-rpm-macros)
 
 %description -n terra-cabal-rpm-macros
 Terra-specific RPM macros for building packages with Cabal.
@@ -51,6 +53,7 @@ Terra-specific RPM macros for building packages with Cabal.
 %package -n     terra-cabal-srpm-macros
 Summary:        Terra-specific SRPM macros for building packages with Cabal
 Requires:       %{name} = %{?epoch:%{epoch}:}%{version}-%{release}
+Requires:       ghc-srpm-macros
 
 %description -n terra-cabal-srpm-macros
 Terra-specific SRPM macros for building packages with Cabal.
@@ -75,6 +78,7 @@ Requires:       sed
 Requires:       toml-cli
 # Suggest but don't hard require Rustup.
 Suggests:       rustup
+Supplements:    (%{name} and cargo-rpm-macros)
 
 %description -n terra-cargo-rpm-macros
 Terra-specific RPM macros for building packages with Cargo.
@@ -115,6 +119,7 @@ Terra-specific RPM macros for projects written in HolyC.
 Summary:        Terra-specific RPM macros for KF6 projects
 Requires:       %{name} = %{?epoch:%{epoch}:}%{version}-%{release}
 Requires:       kf6-rpm-macros
+Supplements:    (%{name} and kf6-rpm-macros)
 
 %description -n terra-kf6-rpm-macros
 Terra-specific RPM macros for KF6 projects.
@@ -147,6 +152,9 @@ Requires:       rpm_macro(zig_build)
 # Default to Fedora's default Zig and default Zig macros.
 Recommends:     zig
 Recommends:     zig-rpm-macros
+Supplements:    (%{name} and zig-rpm-macros)
+Supplements:    (%{name} and zig0.15-rpm-macros)
+Supplements:    (%{name} and zig0.16-rpm-macros)
 
 %description -n terra-zig-rpm-macros
 Terra-specific RPM macros for building projects written in Zig.
@@ -285,6 +293,7 @@ Recommends:     nodejs
 Recommends:     nodejs-npm
 # Suggest but don't hard require NVM.
 Suggests:       nvm
+Supplements:    (%{name} and nodejs-packaging)
 Provides:       terra-nodejs-packaging
 
 %description -n terra-nodejs-rpm-macros
