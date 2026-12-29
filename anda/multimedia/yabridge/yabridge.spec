@@ -1,3 +1,4 @@
+
 # Original credits to Patrick Laimbock for the original spec,
 # this one is cleaned up because the the COPR version is messy as hell
 
@@ -80,7 +81,6 @@ BuildRequires:  rust
 BuildRequires:  /usr/bin/winegcc
 BuildRequires: (wine-devel or wine-staging-devel or wine-stable-devel or wine-dev-devel)
 BuildRequires:  xcb-util-wm-devel
-BuildRequires:  libatomic
 %if %{with_32bit}
 #BuildRequires:  asio-devel(x86-32)
 BuildRequires:  boost-devel(x86-32)
@@ -90,6 +90,7 @@ BuildRequires:  dbus-devel(x86-32)
 BuildRequires:  glibc-devel(x86-32)
 BuildRequires:  libstdc++-devel(x86-32)
 BuildRequires:  libxcb-devel(x86-32)
+BuildRequires:  libatomic(x86-32)
 # We need shell32 and ole32, for some reason terra wine just doesn't have it
 %dnl BuildRequires:  (wine-devel(x86-32) or wine-staging-devel(x86-32) or wine-stable-devel(x86-32) or wine-dev-devel(x86-32))
 BuildRequires:  wine-devel(x86-32)
