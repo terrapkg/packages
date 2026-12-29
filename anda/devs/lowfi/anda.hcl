@@ -1,5 +1,5 @@
 project pkg {
     rpm {
-        spec = "rust-lowfi.spec"
+        spec = "lowfi.spec"
     }
 }
