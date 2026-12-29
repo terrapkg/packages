@@ -14,7 +14,7 @@ Source0:        %{url}/archive/refs/tags/v%{version}.tar.gz
 Patch0:        rstd-core.patch
 Patch1:        rstd-serde.patch
 
-BuildRequires:  anda-srpm-macros
+BuildRequires:  terra-rpm-macros
 BuildRequires:  rust
 BuildRequires:  lito >= 0.8.1
 BuildRequires:  cargo

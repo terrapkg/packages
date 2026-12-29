@@ -30,7 +30,8 @@ BuildRequires:  libudev-devel
 BuildRequires:  systemd-rpm-macros
 BuildRequires:  terra-appstream-helper
 BuildRequires:  cargo-rpm-macros
-BuildRequires:  anda-srpm-macros
+BuildRequires:  terra-cargo-rpm-macros
+BuildRequires:  terra-kf6-rpm-macros
 
 # Installing the meta-package guarantees both interfaces, their shared
 # translations, and the service. Subpackages do not depend back on this

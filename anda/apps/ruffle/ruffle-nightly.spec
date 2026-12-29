@@ -11,7 +11,7 @@ URL:            https://ruffle.rs/
 Source0:        https://github.com/ruffle-rs/ruffle/archive/refs/tags/nightly-%ver.tar.gz
 Provides:       ruffle
 BuildRequires:  cargo-rpm-macros >= 24
-BuildRequires:  anda-srpm-macros
+BuildRequires:  terra-cargo-rpm-macros
 BuildRequires:  gcc-c++ cmake
 BuildRequires:  java-latest-openjdk-headless
 BuildRequires:  pkgconfig(alsa)

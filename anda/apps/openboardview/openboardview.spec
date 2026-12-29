@@ -20,7 +20,7 @@ Patch0:         sqlite-found-variable.patch
 
 Packager:       Utkarsh Verma <hi@utkarshverma.com>
 
-BuildRequires:  anda-srpm-macros
+BuildRequires:  terra-desktop-files-rpm-macros
 BuildRequires:  cmake
 BuildRequires:  desktop-file-utils
 BuildRequires:  gcc

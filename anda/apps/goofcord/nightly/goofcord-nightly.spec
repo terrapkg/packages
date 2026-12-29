@@ -14,7 +14,7 @@ Summary:       A privacy-minded Legcord fork.
 Group:         Applications/Internet
 URL:           https://github.com/Milkshiift/%{git_name}
 Source0:       %{url}/archive/%{commit}/%{git_name}-%{commit}.tar.gz
-BuildRequires: anda-srpm-macros >= 0.2.26
+BuildRequires: terra-bun-rpm-macros terra-electron-rpm-macros >= 0.2.26
 BuildRequires: bun-bin
 Packager:      Gilver E. <roachy@fyralabs.com>
 

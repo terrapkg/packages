@@ -49,7 +49,7 @@ Packager:       Utkarsh Verma <hi@utkarshverma.com>
 # promoted, so Points never gets /usr/include/E57Format.
 Patch0:         use-system-e57format.patch
 
-BuildRequires:  anda-srpm-macros
+BuildRequires:  terra-desktop-files-rpm-macros
 BuildRequires:  cmake
 BuildRequires:  desktop-file-utils
 BuildRequires:  gcc-c++

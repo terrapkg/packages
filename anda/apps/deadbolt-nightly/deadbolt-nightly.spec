@@ -22,7 +22,7 @@ Source1:       %{appid}.desktop
 Source2:       %{appid}.metainfo.xml
 BuildSystem:   terra_cargo
 BuildRequires: cargo4rpm
-BuildRequires: anda-srpm-macros
+BuildRequires: terra-cargo-rpm-macros
 BuildRequires: cargo-rpm-macros
 BuildRequires: desktop-file-utils
 BuildRequires: gcc

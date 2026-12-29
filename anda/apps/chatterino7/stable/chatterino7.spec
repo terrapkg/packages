@@ -13,7 +13,7 @@ Source0:        %{url}/archive/v%{version}/chatterino7-%{version}.tar.gz
 
 Packager:       ammix <maxim@ammix.dev>
 
-BuildRequires:  anda-srpm-macros
+BuildRequires:  anda-desktop-files-rpm-macros
 BuildRequires:  terra-appstream-helper
 BuildRequires:  gcc-c++
 BuildRequires:  git-core

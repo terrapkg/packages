@@ -54,7 +54,7 @@ Patch0:         firefox-nss-addon-hack.patch
 
 ExclusiveArch:  x86_64 aarch64
 
-BuildRequires:  anda-srpm-macros
+BuildRequires:  terra-desktop-files-rpm-macros
 BuildRequires:  terra-appstream-helper
 BuildRequires:  desktop-file-utils
 BuildRequires:  libappstream-glib
