@@ -4,8 +4,8 @@
 %global _desc Python binding for curl-impersonate fork via cffi.
 
 Name:			python-%{pypi_name}
-Version:		0.17.1
-Release:		2%{?dist}
+Version:		0.18.0
+Release:		1%{?dist}
 Summary:		Python binding for curl-impersonate fork via cffi
 License:		MIT
 URL:			https://github.com/lexiforest/curl_cffi

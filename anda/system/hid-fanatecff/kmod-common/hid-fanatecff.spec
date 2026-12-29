@@ -1,6 +1,6 @@
-%global commit 426b20fa841d959645ebe8cb2b90f1df1357541d
+%global commit dca5181f72fc6088fcbdd9c300af7d7483a58527
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global commitdate 20261213
+%global commitdate 20261229
 %global ver 0.3.2
 
 Name:           hid-fanatecff
