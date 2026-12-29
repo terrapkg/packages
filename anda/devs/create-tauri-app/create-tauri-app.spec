@@ -3,14 +3,18 @@
 Name:           create-tauri-app
 Version:        4.8.1
 Release:        2%{?dist}
-Summary:        Rapidly scaffold out a new tauri app project
-License:        Apache-2.0 OR MIT
-URL:            https://crates.io/crates/create-tauri-app
+Summary:        Rapidly scaffold out a new Tauri app project
+SourceLicense:  Apache-2.0 OR MIT
+License:        Apache-2.0 AND (Apache-2.0 OR BSL-1.0 OR MIT) AND (Apache-2.0 OR MIT) AND (Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT) AND (BSD-2-Clause OR Apache-2.0 OR MIT) AND MIT AND (MIT OR Apache-2.0) AND (Unlicense OR MIT) AND Zlib
+URL:            https://v2.tauri.app/start/create-project
 Source:         %{terra_crates_source}
 BuildRequires:  anda-srpm-macros
 BuildRequires:  cargo-rpm-macros
 Suggests:       tauri
 Packager:       Gilver E. <roachy@fyralabs.com>
+
+%description
+%{summary}.
 
 %prep
 %autosetup -n %{crate}-%{version} -p1
