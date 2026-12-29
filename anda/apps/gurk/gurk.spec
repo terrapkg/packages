@@ -28,6 +28,7 @@ export LANG=C
 %cargo_build
 
 %install
+%terra_cargo_install
 %{cargo_license_online} > LICENSE.dependencies
 
 %files
