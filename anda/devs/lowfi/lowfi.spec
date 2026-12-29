@@ -14,6 +14,7 @@ Packager:       sadlerm <lerm@chromebooks.lol>, Owen Zimmerman <owen@fyralabs.co
 
 BuildSystem:    terra_cargo
 BuildRequires:  cargo-rpm-macros
+BuildRequires:  cmake
 BuildRequires:  pkgconfig(alsa)
 BuildRequires:  pkgconfig(openssl)
 
