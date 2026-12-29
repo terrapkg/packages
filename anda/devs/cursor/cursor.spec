@@ -2,7 +2,7 @@
 %global __strip /bin/true
 %global _build_id_links none
 
-%global commit 5c09263f429eb7cf507fe340eafd085d06af34b3
+%global commit f95ea8356c851019b59cc1c68184dccdb45b10a9
 
 %ifarch x86_64
 %global platform x64
@@ -13,7 +13,7 @@
 %endif
 
 Name:           cursor
-Version:        3.36.17
+Version:        3.36.19
 %electronmeta -D
 Release:        1%{?dist}
 Summary:        The AI Code Editor
