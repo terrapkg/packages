@@ -22,6 +22,7 @@ BuildRequires:  libayatana-appindicator-gtk3-devel
 BuildRequires:  libxdo-devel
 BuildRequires:  opus-devel
 BuildRequires:  pkgconf-pkg-config
+BuildRequires:  terra-cargo-rpm-macros
 BuildRequires:  pkgconfig(glib-2.0)
 BuildRequires:  pkgconfig(gdk-3.0)
 BuildRequires:  pkgconfig(openssl)

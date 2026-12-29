@@ -6,6 +6,7 @@ URL:            https://github.com/jasonwitty/socktop
 Source0:        %{url}/archive/refs/tags/v%{version}.tar.gz
 License:        MIT
 BuildRequires:  rust libdrm-devel systemd-rpm-macros cargo-rpm-macros
+BuildRequires:  terra-cargo-rpm-macros
 Requires:       libdrm
 Packager:       lux8149 <julianbashirisasimp@gmail.com>
 

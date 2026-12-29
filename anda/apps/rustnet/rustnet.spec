@@ -13,6 +13,7 @@ BuildRequires:  libpcap-devel
 BuildRequires:  elfutils-libelf-devel
 BuildRequires:  clang
 BuildRequires:  llvm
+BuildRequires:  terra-cargo-rpm-macros
 
 Requires:       libpcap
 Requires:       elfutils-libelf

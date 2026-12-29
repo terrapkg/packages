@@ -22,6 +22,7 @@ BuildRequires:  gcc
 BuildRequires:  make
 BuildRequires:  libtrueforce-devel
 BuildRequires:  libtrueforce-static
+BuildRequires:  terra-cargo-rpm-macros
 # logi-wheel-gui's yeslogic-fontconfig-sys dependency links fontconfig/freetype
 # at build time (build.rs calls pkg_config::find_library, no dlopen), so the
 # devel package and pkg-config must be present or `cargo build` panics and
