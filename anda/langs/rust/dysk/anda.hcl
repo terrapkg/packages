@@ -1,5 +1,5 @@
 project pkg {
   rpm {
-    spec = "rust-dysk.spec"
+    spec = "dysk.spec"
   }
 }
