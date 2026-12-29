@@ -1,11 +1,6 @@
 %global ver 2026-12-29
 %global goodver %(echo %ver | sed 's/-//g')
 %global __brp_mangle_shebangs %{nil}
-%bcond_without lld
-
-%global _description %{expand:
-Ruffle is an Adobe Flash Player emulator written in the Rust programming
-language. Ruffle targets both the desktop and the web using WebAssembly.}
 
 Name:           ruffle-nightly
 Version:        %goodver
@@ -26,16 +21,9 @@ BuildRequires:  pkgconfig(xcb-cursor)
 BuildRequires:  pkgconfig(openssl)
 Packager:       madonuko <mado@fyralabs.com>
 
-%description %_description
-
-%files
-%doc README.md
-%license LICENSE.md
-%license LICENSE.dependencies
-%_bindir/ruffle
-%_datadir/applications/rs.ruffle.Ruffle.desktop
-%_iconsdir/hicolor/scalable/apps/rs.ruffle.Ruffle.svg
-%_metainfodir/rs.ruffle.Ruffle.metainfo.xml
+%description
+Ruffle is an Adobe Flash Player emulator written in the Rust programming
+language. Ruffle targets both the desktop and the web using WebAssembly.
 
 %prep
 %autosetup -n ruffle-nightly-%ver -p1
@@ -52,6 +40,14 @@ install -Dm644 desktop/packages/linux/rs.ruffle.Ruffle.desktop %buildroot%_datad
 install -Dm644 desktop/packages/linux/rs.ruffle.Ruffle.metainfo.xml %buildroot%_metainfodir/rs.ruffle.Ruffle.metainfo.xml
 
 %{cargo_license_online} > LICENSE.dependencies
+
+%files
+%doc README.md
+%license LICENSE.md LICENSE.dependencies
+%_bindir/ruffle
+%_appsdir/rs.ruffle.Ruffle.desktop
+%_iconsdir/hicolor/scalable/apps/rs.ruffle.Ruffle.svg
+%_metainfodir/rs.ruffle.Ruffle.metainfo.xml
 
 %changelog
 * Mon Jul 29 2024 madonuko <mado@fyralabs.com>
