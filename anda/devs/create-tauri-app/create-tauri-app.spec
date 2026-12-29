@@ -1,11 +1,12 @@
 %global crate create-tauri-app
 
-Name:           rust-create-tauri-app
+Name:           create-tauri-app
 Version:        4.8.1
-Release:        1%{?dist}
-Summary:        Rapidly scaffold out a new tauri app project
-License:        Apache-2.0 OR MIT
-URL:            https://crates.io/crates/create-tauri-app
+Release:        2%{?dist}
+Summary:        Rapidly scaffold out a new Tauri app project
+SourceLicense:  Apache-2.0 OR MIT
+License:        Apache-2.0 AND (Apache-2.0 OR BSL-1.0 OR MIT) AND (Apache-2.0 OR MIT) AND (Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT) AND (BSD-2-Clause OR Apache-2.0 OR MIT) AND MIT AND (MIT OR Apache-2.0) AND (Unlicense OR MIT) AND Zlib
+URL:            https://v2.tauri.app/start/create-project
 Source:         %{terra_crates_source}
 BuildRequires:  anda-srpm-macros
 BuildRequires:  cargo-rpm-macros
@@ -13,13 +14,6 @@ Suggests:       tauri
 Packager:       Gilver E. <roachy@fyralabs.com>
 
 %description
-%{summary}.
-
-%package -n     %{crate}
-Summary:        %{summary}
-License:        Apache-2.0 AND (Apache-2.0 OR BSL-1.0 OR MIT) AND (Apache-2.0 OR MIT) AND (Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT) AND (BSD-2-Clause OR Apache-2.0 OR MIT) AND MIT AND (MIT OR Apache-2.0) AND (Unlicense OR MIT) AND Zlib
-
-%description -n %{crate}
 %{summary}.
 
 %prep
@@ -30,18 +24,13 @@ License:        Apache-2.0 AND (Apache-2.0 OR BSL-1.0 OR MIT) AND (Apache-2.0 OR
 %cargo_build
 
 %install
-install -Dpm755 target/rpm/cargo-%{crate} %{buildroot}%{_bindir}/%{crate}
+%{__install} -Dm755 target/rpm/cargo-%{crate} %{buildroot}%{_bindir}/%{name}
 %{cargo_license_online} > LICENSE.dependencies
 
-%files -n %{crate}
-%license LICENSE.spdx
-%license LICENSE_APACHE-2.0
-%license LICENSE_MIT
-%license LICENSE.dependencies
-%doc CHANGELOG.md
-%doc CONTRIBUTING.md
-%doc README.md
-%{_bindir}/%{crate}
+%files
+%license LICENSE.spdx LICENSE_APACHE-2.0 LICENSE_MIT LICENSE.dependencies
+%doc CHANGELOG.md CONTRIBUTING.md README.md
+%{_bindir}/%{name}
 
 %changelog
 * Fri Dec 26 2025 Gilver E. <roachy@fyralabs.com> - 4.6.2-1
