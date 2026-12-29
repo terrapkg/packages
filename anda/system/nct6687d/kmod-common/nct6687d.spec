@@ -1,6 +1,6 @@
-%global commit de1cd51a66d31cf1030208aa62de6837121fe498
+%global commit f18b0044537d6d2bfcf699fadfb8f3a7c1c4bf89
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global commitdate 20261222
+%global commitdate 20261229
 
 Name:           nct6687d
 Version:        1.0^%{commitdate}git.%{shortcommit}
