@@ -1,7 +1,3 @@
-# Make electron_license macro properly work
-%bcond bundled_electron 1
-
-
 Name:			qiqis-notebook
 %electronmeta -D
 Version:		1.1.6
@@ -15,6 +11,7 @@ Packager:   Yoong Jin <solomoncyj@gmail.com>
 
 BuildRequires:	 nodejs-npm
 BuildRequires:	 squashfs-tools
+BuildRequires:   terra-electron-rpm-macros
 
 Provides:       qnb-client
 
@@ -25,6 +22,7 @@ Wuthering Waves
 
 %prep
 %autosetup -n  qnb-client-%{version}
+%npm_prep
 
 %build
 %npm_build -r package

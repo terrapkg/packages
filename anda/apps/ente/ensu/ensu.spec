@@ -40,11 +40,12 @@ pushd web
 npm ci
 popd
 cd rust/apps/ensu
+%npm_prep
 %tauri_prep
 
 %build
 cd rust/apps/ensu
-%npm_build -Bc
+%npm_build -B
 
 %install
 install -Dpm755 rust/target/rpm/Ensu -t %buildroot%_bindir
