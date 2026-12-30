@@ -14,7 +14,7 @@ License:        %{sourcelicense} AND (ISC AND (Apache-2.0 OR ISC)) AND (BSD-3-Cl
 URL:            https://github.com/cosmic-utils/cosmic-ext-applet-sysinfo
 Source0:        %{url}/archive/%{commit}.tar.gz
 
-BuildRequires:  cargo-rpm-macros
+BuildRequires:  terra-cargo-rpm-macros
 BuildRequires:  pkgconfig(wayland-client)
 BuildRequires:  pkgconfig(xkbcommon)
 Requires:       cosmic-osd

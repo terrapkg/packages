@@ -14,7 +14,7 @@ Source:         %{url}/archive/refs/tags/v%{version}.tar.gz
 Packager:       madonuko <mado@fyralabs.com>
 Requires:       elephant
 BuildSystem:    terra_cargo
-BuildRequires:  cargo-rpm-macros >= 26
+BuildRequires:  terra-cargo-rpm-macros
 BuildRequires:  pkgconfig(gtk4)
 BuildRequires:  pkgconfig(gtk4-layer-shell-0)
 BuildRequires:  pkgconfig(cairo)

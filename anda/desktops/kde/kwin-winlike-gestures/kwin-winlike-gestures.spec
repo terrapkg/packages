@@ -18,6 +18,7 @@ BuildRequires:  cmake(KF6I18n)
 BuildRequires:  cmake(KF6KCMUtils)
 BuildRequires:  pkgconfig(epoxy)
 BuildRequires:  pkgconfig(libdrm)
+BuildRequires:  terra-kf6-rpm-macros
 
 Packager:       Owen Zimmerman <owen@fyralabs.com>
 

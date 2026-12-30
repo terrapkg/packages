@@ -15,7 +15,7 @@ License:        %{sourcelicense} AND (BSD-3-Clause OR MIT OR Apache-2.0) AND LGP
 URL:            https://github.com/cosmic-utils/cosmic-ext-storage
 Source0:        %{url}/archive/%{commit}.tar.gz
 
-BuildRequires:  cargo-rpm-macros
+BuildRequires:  terra-cargo-rpm-macros
 BuildRequires:  pkgconfig(wayland-client)
 BuildRequires:  pkgconfig(xkbcommon)
 BuildRequires:  clang-devel

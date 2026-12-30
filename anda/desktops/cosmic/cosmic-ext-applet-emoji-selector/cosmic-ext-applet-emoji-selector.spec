@@ -8,7 +8,7 @@ License:        MPL-2.0 AND (Apache-2.0 OR MIT) AND (Apache-2.0 OR BSL-1.0) AND 
 Summary:        Emoji Selector for COSMIC™️ DE
 URL:            https://github.com/YkdWaWEzVmphR1Z1/cosmic-ext-applet-emoji-selector
 Source0:        %{url}/archive/refs/tags/v%{version}.tar.gz
-BuildRequires:  cargo-rpm-macros
+BuildRequires:  terra-cargo-rpm-macros
 BuildRequires:  rust-xkbcommon-devel
 Requires:       cosmic-osd
 Packager:       Owen Zimmerman <owen@fyralabs.com>

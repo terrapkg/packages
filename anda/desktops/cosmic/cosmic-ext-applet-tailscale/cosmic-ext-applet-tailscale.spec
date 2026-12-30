@@ -8,7 +8,8 @@ License:        %{sourcelicense} AND (BSD-3-Clause OR MIT OR Apache-2.0) AND Apa
 Summary:        COSMIC applet for Tailscale
 URL:            https://github.com/cosmic-utils/gui-scale-applet
 Source0:        %{url}/archive/refs/tags/%{version}.tar.gz
-BuildRequires:  cargo-rpm-macros
+BuildRequires:  terra-cargo-rpm-macros
+BuildRequires:  terra-desktop-files-rpm-macros
 BuildRequires:  rust-xkbcommon-devel
 BuildRequires:  systemd-devel
 BuildRequires:  desktop-file-utils

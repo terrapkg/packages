@@ -9,8 +9,7 @@ Source0:        %{url}/archive/%{name}-%{version}.tar.gz
 
 Packager:       Olivia <git@olivia.sh>
 
-BuildRequires:  cargo
-BuildRequires:  cargo-rpm-macros
+BuildRequires:  terra-cargo-rpm-macros
 Requires:       niri
 
 %description
@@ -32,8 +31,7 @@ install -Dm 755 target/rpm/nirius %{buildroot}%{_bindir}/nirius
 install -Dm 755 target/rpm/niriusd %{buildroot}%{_bindir}/niriusd
 
 %files
-%license LICENSE 
-%license LICENSE.dependencies
+%license LICENSE LICENSE.dependencies
 %doc README.md
 %{_bindir}/nirius
 %{_bindir}/niriusd

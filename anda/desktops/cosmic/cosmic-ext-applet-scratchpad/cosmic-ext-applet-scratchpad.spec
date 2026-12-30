@@ -9,8 +9,7 @@ Summary:        Minimalist quick notes and scratchpad applet for the COSMIC Desk
 URL:            https://github.com/Hasmolam/cosmic-ext-applet-scratchpad
 Source0:        %{url}/archive/refs/tags/v%{version}.tar.gz
 Source1:        %{appid}.metainfo.xml
-BuildRequires:  cargo-rpm-macros
-BuildRequires:  anda-srpm-macros
+BuildRequires:  terra-cargo-rpm-macros
 BuildRequires:  pkgconfig(xkbcommon)
 BuildRequires:  terra-appstream-helper
 Packager:       Leo Douglas <douglarek@gmail.com>

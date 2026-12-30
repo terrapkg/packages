@@ -9,8 +9,7 @@ Summary:        COSMIC desktop calendar applet with Google Calendar, CalDAV sync
 URL:            https://github.com/Hasmolam/cosmic-ext-applet-calendar
 Source0:        %{url}/archive/refs/tags/v%{version}.tar.gz
 Source1:        %{appid}.metainfo.xml
-BuildRequires:  cargo-rpm-macros
-BuildRequires:  anda-srpm-macros
+BuildRequires:  terra-cargo-rpm-macros
 BuildRequires:  pkgconfig(xkbcommon)
 BuildRequires:  terra-appstream-helper
 Requires:       cosmic-osd

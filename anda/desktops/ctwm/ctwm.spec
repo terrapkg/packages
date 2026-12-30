@@ -3,7 +3,7 @@ Summary: Lightweight window manager with virtual workspaces
 Version: 4.1.0
 Release: 2%?dist
 URL: https://ctwm.org
-BuildRequires: libjpeg-turbo-devel libX11-devel libXext-devel libXmu-devel libXpm-devel libXt-devel libXrandr-devel cmake gcc m4 desktop-file-utils
+BuildRequires: libjpeg-turbo-devel libX11-devel libXext-devel libXmu-devel libXpm-devel libXt-devel libXrandr-devel cmake gcc m4 terra-desktop-files-rpm-macros
 Source0: https://www.ctwm.org/dist/%{name}-%{version}.tar.xz
 Source1: %{name}.desktop
 License: MIT
@@ -16,8 +16,10 @@ CTWM is a window manager based on TWM (with virtual workspaces added).
 %prep
 %setup -q
 
-%build
+%conf
 %cmake
+
+%build
 %cmake_build
 
 %install
@@ -25,7 +27,7 @@ CTWM is a window manager based on TWM (with virtual workspaces added).
 install -Dm644 %{SOURCE1} %{buildroot}%{_datadir}/xsessions/%{name}.desktop
 
 %check
-desktop-file-validate %{buildroot}%{_datadir}/xsessions/%{name}.desktop
+%desktop_file_validate %{buildroot}%{_datadir}/xsessions/%{name}.desktop
 
 %files
 %doc README.md CHANGES.md

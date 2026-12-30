@@ -14,7 +14,7 @@ License:        %{sourcelicense} AND (BSD-3-Clause OR MIT OR Apache-2.0) AND (Ap
 URL:            https://github.com/cosmic-utils/cosmic-ext-applet-ollama
 Source0:        %{url}/archive/%{commit}.tar.gz
 
-BuildRequires:  cargo-rpm-macros
+BuildRequires:  terra-cargo-rpm-macros
 BuildRequires:  /usr/bin/just
 BuildRequires:  pkgconfig(xkbcommon)
 BuildRequires:  pkgconfig(openssl)

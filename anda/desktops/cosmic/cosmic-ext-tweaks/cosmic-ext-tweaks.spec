@@ -8,7 +8,7 @@ License:        (ISC AND (Apache-2.0 OR ISC)) AND (BSD-3-Clause OR MIT OR Apache
 Summary:        A tweaking tool for the COSMIC desktop
 URL:            https://github.com/cosmic-utils/tweaks
 Source0:        %{url}/archive/refs/tags/%{version}.tar.gz
-BuildRequires:  cargo-rpm-macros
+BuildRequires:  terra-cargo-rpm-macros
 BuildRequires:  pkgconfig(xkbcommon)
 Requires:       cosmic-osd
 Requires:       hicolor-icon-theme

@@ -11,7 +11,8 @@ Packager:       Olivia <git@olivia.sh>
 
 BuildArch:      noarch
 
-BuildRequires:  bun-bin glib2-devel
+BuildRequires:  glib2-devel
+BuildRequires:  terra-bun-rpm-macros
 Requires:       gnome-shell >= 48~
 Requires:       vicinae
 Recommends:     gnome-extensions-app

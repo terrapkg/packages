@@ -9,7 +9,7 @@ License:        %{sourcelicense} AND (BSD-3-Clause OR MIT OR Apache-2.0) AND ((M
 Summary:        COSMIC Image Viewer
 URL:            https://github.com/pop-os/cosmic-viewer
 Source0:        %{url}/archive/refs/tags/epoch-%{version}.tar.gz
-BuildRequires:  cargo-rpm-macros
+BuildRequires:  terra-cargo-rpm-macros
 BuildRequires:  pkgconfig(xkbcommon)
 BuildRequires:  cmake
 BuildRequires:  gcc-c++

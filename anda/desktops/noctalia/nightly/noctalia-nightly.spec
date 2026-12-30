@@ -19,7 +19,6 @@ BuildRequires:  meson
 BuildRequires:  cmake
 BuildRequires:  gcc-c++
 BuildRequires:  git
-BuildRequires:  desktop-file-utils
 BuildRequires:  pipewire-devel
 BuildRequires:  sdbus-cpp-devel
 BuildRequires:  tomlplusplus-devel
@@ -56,6 +55,7 @@ BuildRequires:  pkgconfig(libsodium)
 BuildRequires:  pkgconfig(libjxl)
 BuildRequires:  pkgconfig(libical)
 BuildRequires:  pkgconfig(sndfile)
+BuildRequires:  terra-desktop-files-rpm-macros
 
 Provides:       PolicyKit-authentication-agent = %{evr}
 

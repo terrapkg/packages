@@ -4,7 +4,7 @@ Release:	1%{?dist}
 Summary:	Basic desktop shell using QtWidgets
 Provides:	liquidshell = %version
 
-License:	GPL-3.0
+License:	GPL-3.0-or-later
 URL:		https://invent.kde.org/system/liquidshell
 Source0:	https://download.kde.org/stable/liquidshell/liquidshell-%version.tar.xz
 
@@ -46,8 +46,10 @@ liquidshell is a basic Desktop Shell implemented using QtWidgets.
 %prep
 %autosetup -n liquidshell-%version
 
-%build
+%conf
 %cmake_kf5 -DWITH_PACKAGEKIT=true
+
+%build
 %cmake_build
 
 %install

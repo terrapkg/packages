@@ -8,7 +8,7 @@ License:        ((MIT OR Apache-2.0) AND Unicode-3.0) AND (0BSD OR MIT OR Apache
 Summary:        COSMIC panel applet showing application icons on workspaces
 URL:            https://github.com/crocodile/cosmic-ext-applet-workspace-icons
 Source0:        %{url}/archive/refs/tags/v%{version}.tar.gz
-BuildRequires:  cargo-rpm-macros
+BuildRequires:  terra-cargo-rpm-macros
 BuildRequires:  pkgconfig(xkbcommon)
 Requires:       cosmic-osd
 Packager:       Olivia <git@olivia.sh>
@@ -43,4 +43,3 @@ monitor without opening the workspace overview.
 %changelog
 * Sun Aug 02 00:04:46 -0500 Olivia <git@olivia.sh> - 1.2.0-1
 - Initial package
-

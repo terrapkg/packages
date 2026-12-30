@@ -7,8 +7,7 @@ License:                %{sourcelicense} AND (Apache-2.0 OR MIT) AND (Apache-2.0
 URL:                    https://github.com/otaviosoaresp/niri-shot
 Source0:                %{url}/archive/refs/tags/v%{version}.tar.gz
 BuildSystem:            terra_cargo
-BuildRequires:          cargo-rpm-macros
-BuildRequires:          cargo4rpm
+BuildRequires:          terra-cargo-rpm-macros
 BuildRequires:          pkgconfig(cairo)
 BuildRequires:          pkgconfig(cairo-gobject)
 BuildRequires:          pkgconfig(glib-2.0)
