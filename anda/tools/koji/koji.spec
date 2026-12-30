@@ -24,13 +24,12 @@ Packager:       Owen Zimmerman <owen@fyralabs.com>
 %{summary}.
 
 %install -a
-%{__ln_s}f %{diffname} %{buildroot}%{_bindir}/%{crate}
+mv %{buildroot}%{_bindir}/%{crate} %{buildroot}%{_bindir}/%{diffname}
 
 %files
 %license LICENSE LICENSE.dependencies
 %doc CHANGELOG.md README.md
 %{_bindir}/%{diffname}
-%{_bindir}/%{crate}
 
 %changelog
 * Tue Dec 29 2026 Owen Zimmerman <owen@fyralabs.com> - 3.4.0-2
