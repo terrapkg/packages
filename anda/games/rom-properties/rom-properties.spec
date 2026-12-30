@@ -171,6 +171,10 @@ full-text search integration for ROM and disc image metadata.
 %{_datadir}/localsearch3/extract-rules/14-rp-rom-images.rule
 %{_datadir}/localsearch3/extract-rules/14-rp-save-files.rule
 %{_datadir}/localsearch3/extract-rules/14-rp-textures.rule
+%{_datadir}/localsearch3/extract-rules/14-rp-animation-files.rule
+%{_datadir}/localsearch3/extract-rules/14-rp-archives.rule
+%{_datadir}/localsearch3/extract-rules/14-rp-resource-files.rule
+
 
 %package thumbnailer-dbus
 Summary:        D-Bus thumbnailer service for rom-properties
