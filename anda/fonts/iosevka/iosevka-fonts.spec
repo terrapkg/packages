@@ -67,6 +67,7 @@ BuildRequires:  unzip
 %else
 BuildRequires:  bun-bin
 BuildRequires:  ttfautohint
+BuildRequires:  terra-bun-rpm-macros
 %endif
 
 %fontpkg -a
