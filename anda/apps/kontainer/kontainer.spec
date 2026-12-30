@@ -21,6 +21,7 @@ BuildRequires:  kf6-kio-devel
 BuildRequires:  kf6-kirigami-addons-devel
 BuildRequires:  kf6-kirigami-addons
 BuildRequires:  kf6-rpm-macros
+BuildRequires:  terra-kf6-rpm-macros
 
 Requires: kf6-kirigami-addons
 Requires: kf6-qqc2-desktop-style
