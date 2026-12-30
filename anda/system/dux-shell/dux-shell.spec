@@ -129,6 +129,9 @@ pkill -USR1 -x dms || :
 %{_datadir}/icons/hicolor/scalable/apps/duxlogo.svg
 
 %changelog
+* Wed Dec 30 2026 madonuko <mado@fyralabs.com> - 2.2.2-1
+- rename from DankMaterialShell to dux-shell
+
 * Sat Mar 28 2026 Its-J <jonah@fyralabs.com> - 1.4.4-1
 - Port to Terra
 
