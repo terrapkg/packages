@@ -31,7 +31,6 @@ body:
         - frawhide
         - f45
         - f44
-        - f43
         - el10
       default: 1
   - type: textarea

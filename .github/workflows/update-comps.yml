@@ -12,7 +12,6 @@ on:
       - frawhide
       - f45
       - f44
-      - f43
       - el10
     paths:
       - comps.xml
@@ -29,7 +28,6 @@ jobs:
           - frawhide
           - f45
           - f44
-          - f43
           - el10
       fail-fast: false
     container:
