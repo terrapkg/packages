@@ -50,7 +50,7 @@
       <packagereq type="default">terra-caching-rpm-macros</packagereq>
       <packagereq type="default">terra-cargo-rpm-macros</packagereq>
       <packagereq type="default">terra-cargo-srpm-macros</packagereq>
-      <packagereq type="default">terra-desktop-files-rpm-macros</packagereq>
+      <packagereq type="default">terra-desktop-file-rpm-macros</packagereq>
       <packagereq type="default">terra-go-task-rpm-macros</packagereq>
       <packagereq type="default">terra-holyc-rpm-macros</packagereq>
       <packagereq type="default">terra-kf6-rpm-macros</packagereq>

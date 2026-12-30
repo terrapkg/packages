@@ -91,12 +91,12 @@ Requires:       rust-srpm-macros
 %description -n terra-cargo-srpm-macros
 Terra-specific SRPM macros for building packages with Cargo.
 
-%package -n     terra-desktop-files-rpm-macros
+%package -n     terra-desktop-file-rpm-macros
 Summary:        Terra-specific RPM macros for working with desktop files
 Requires:       %{name} = %{?epoch:%{epoch}:}%{version}-%{release}
 Requires:       desktop-file-utils
 
-%description -n terra-desktop-files-rpm-macros
+%description -n terra-desktop-file-rpm-macros
 Terra-specific RPM macros for working with desktop files.
 
 %package -n     terra-go-task-rpm-macros
@@ -223,7 +223,7 @@ Summary:        Terra-specific RPM macros for packaging Electron applications
 Requires:       %{name} = %{?epoch:%{epoch}:}%{version}-%{release}
 Requires:       terra-electron-srpm-macros = %{?epoch:%{epoch}:}%{version}-%{release}
 Requires:       terra-npm-rpm-macros = %{?epoch:%{epoch}:}%{version}-%{release}
-Requires:       terra-desktop-files-rpm-macros = %{?epoch:%{epoch}:}%{version}-%{release}
+Requires:       terra-desktop-file-rpm-macros = %{?epoch:%{epoch}:}%{version}-%{release}
 Requires:       terra-webapp-rpm-macros = %{?epoch:%{epoch}:}%{version}-%{release}
 
 %description -n terra-electron-rpm-macros
@@ -355,7 +355,7 @@ install -Dpm755 *.sh -t %{buildroot}%{_libexecdir}/terra-srpm-macros
 %{_rpmmacrodir}/macros.aaa-cargo_extra-srpm
 %{_rpmmacrodir}/macros.cargo_extra-srpm
 
-%files -n terra-desktop-files-rpm-macros
+%files -n terra-desktop-file-rpm-macros
 %{_rpmmacrodir}/macros.desktop-files
 
 %files -n terra-go-task-rpm-macros
