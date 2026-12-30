@@ -16,7 +16,7 @@ URL:           https://github.com/Milkshiift/%{git_name}
 Source0:       %{url}/archive/%{commit}/%{git_name}-%{commit}.tar.gz
 BuildRequires: bun-bin
 BuildRequires: terra-bun-rpm-macros
-BuildRequires: terra-desktop-files-rpm-macros
+BuildRequires: terra-desktop-file-rpm-macros
 BuildRequires: terra-electron-rpm-macros
 Packager:      Gilver E. <roachy@fyralabs.com>
 

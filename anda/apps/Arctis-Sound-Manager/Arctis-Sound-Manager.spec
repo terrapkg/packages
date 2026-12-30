@@ -21,7 +21,7 @@ BuildRequires:  python3-uv-build
 BuildRequires:  systemd-rpm-macros
 BuildRequires:  python3-ruamel-yaml
 BuildRequires:  desktop-file-utils
-BuildRequires:  terra-desktop-files-rpm-macros
+BuildRequires:  terra-desktop-file-rpm-macros
 
 # ── Runtime dependencies ─────────────────────────────────────────────────────
 # Kept in sync with the upstream spec at

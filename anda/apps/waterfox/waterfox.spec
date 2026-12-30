@@ -49,7 +49,7 @@ Source6:        %{appid}.metainfo.xml
 
 ExclusiveArch:  x86_64 aarch64
 
-BuildRequires:  terra-desktop-files-rpm-macros
+BuildRequires:  terra-desktop-file-rpm-macros
 BuildRequires:  terra-appstream-helper
 BuildRequires:  desktop-file-utils
 BuildRequires:  libappstream-glib

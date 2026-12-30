@@ -9,7 +9,7 @@ URL:            https://github.com/saber-notes/saber
 
 Packager:       Adil Hanney <adilhanney@disroot.org>
 
-BuildRequires:  terra-desktop-files-rpm-macros
+BuildRequires:  terra-desktop-file-rpm-macros
 BuildRequires:  terra-appstream-helper
 BuildRequires:  desktop-file-utils
 BuildRequires:  clang

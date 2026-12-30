@@ -15,7 +15,7 @@ Source0:        https://github.com/mountain-loop/yaak/archive/refs/tags/v%{versi
 Source1:        app.yaak.Yaak.desktop
 
 BuildRequires:  %{tauri_buildrequires -a}
-BuildRequires:  terra-desktop-files-rpm-macros
+BuildRequires:  terra-desktop-file-rpm-macros
 BuildRequires:  terra-tauri-rpm-macros
 BuildRequires:  nodejs
 BuildRequires:  nodejs-npm

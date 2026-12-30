@@ -50,7 +50,7 @@ BuildRequires:  gperf
 # genbrk, genccode and gencmn
 BuildRequires:  icu
 BuildRequires:  terra-appstream-helper
-BuildRequires:  terra-desktop-files-rpm-macros
+BuildRequires:  terra-desktop-file-rpm-macros
 BuildRequires:  libtool
 BuildRequires:  lld
 BuildRequires:  make

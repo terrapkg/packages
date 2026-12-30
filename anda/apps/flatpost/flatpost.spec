@@ -13,7 +13,7 @@ BuildArch:      noarch
 BuildRequires:  python3-devel
 BuildRequires:  make
 BuildRequires:  desktop-file-utils
-BuildRequires:  terra-desktop-files-rpm-macros
+BuildRequires:  terra-desktop-file-rpm-macros
 
 Provides:	nobara-updater
 

@@ -29,7 +29,7 @@ BuildRequires:  vulkan-devel
 BuildRequires:  cmake(VulkanHeaders)
 BuildRequires:  glslc
 BuildRequires:  terra-bun-rpm-macros
-BuildRequires:  terra-desktop-files-rpm-macros
+BuildRequires:  terra-desktop-file-rpm-macros
 BuildRequires:  terra-tauri-rpm-macros
 
 %description

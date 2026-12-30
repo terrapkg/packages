@@ -9,7 +9,7 @@ License:        MIT AND MPL-2.0 AND Unicode-3.0 AND (Unlicense OR MIT) AND Apach
 BuildRequires:  cargo
 BuildRequires:  gcc-c++
 BuildRequires:  terra-cargo-rpm-macros
-BuildRequires:  terra-desktop-files-rpm-macros
+BuildRequires:  terra-desktop-file-rpm-macros
 BuildRequires:  cargo-rpm-macros
 BuildRequires:  desktop-file-utils
 BuildRequires:  SDL2-devel

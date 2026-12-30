@@ -14,7 +14,7 @@ Packager:       Mizuki Nguyen <acertaindrizzle@proton.me>
 
 BuildRequires:  desktop-file-utils
 BuildRequires:  libubsan
-BuildRequires:  terra-desktop-files-rpm-macros
+BuildRequires:  terra-desktop-file-rpm-macros
 BuildRequires:  cmake(Qt6Core)
 BuildRequires:  cmake(Qt6Gui)
 BuildRequires:  cmake(Qt6Network)

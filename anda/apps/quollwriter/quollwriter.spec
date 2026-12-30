@@ -14,7 +14,7 @@ Source1:        %{appid}.metainfo.xml
 Source2:        %{appid}.desktop
 Source3:        quollwriter.sh
 License:        Apache-2.0
-BuildRequires:  terra-desktop-files-rpm-macros
+BuildRequires:  terra-desktop-file-rpm-macros
 BuildRequires:  desktop-file-utils
 BuildRequires:  gradle
 BuildRequires:  java-25-openjdk-devel

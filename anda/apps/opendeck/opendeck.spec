@@ -27,7 +27,7 @@ BuildRequires:  deno
 # so it replaces the default. Drop this once openssl-sys supports OpenSSL 4.
 BuildRequires:  openssl3-devel
 BuildRequires:  terra-deno-rpm-macros
-BuildRequires:  terra-desktop-files-rpm-macros
+BuildRequires:  terra-desktop-file-rpm-macros
 BuildRequires:  terra-tauri-rpm-macros
 BuildRequires:  terra-appstream-helper
 # Detected from src-tauri/Cargo.lock

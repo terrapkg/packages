@@ -45,7 +45,7 @@ BuildRequires: desktop-file-utils
 BuildRequires: appstream-data
 BuildRequires: libappstream-glib
 BuildRequires: terra-cargo-rpm-macros
-BuildRequires: terra-desktop-files-rpm-macros
+BuildRequires: terra-desktop-file-rpm-macros
 Recommends: nethogs
 Requires:   lm_sensors
 

@@ -28,7 +28,7 @@ BuildRequires:  cmake %tauri_buildrequires
 BuildRequires:  rust-std-static-wasm32-unknown-unknown
 BuildRequires:  clang-devel
 BuildRequires:  terra-appstream-helper
-BuildRequires:  terra-desktop-files-rpm-macros
+BuildRequires:  terra-desktop-file-rpm-macros
 BuildRequires:  terra-tauri-rpm-macros
 
 %description

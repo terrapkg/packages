@@ -11,7 +11,7 @@ BuildRequires:  python3-devel
 BuildRequires:  python3dist(wheel)
 BuildRequires:  python3dist(setuptools)
 BuildRequires:  python3dist(pip)
-BuildRequires:  terra-desktop-files-rpm-macros
+BuildRequires:  terra-desktop-file-rpm-macros
 BuildRequires:  desktop-file-utils
 
 Requires:       gtk3

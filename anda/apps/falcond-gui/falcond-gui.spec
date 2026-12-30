@@ -10,7 +10,7 @@ License:        (Apache-2.0 OR MIT) AND (Apache-2.0 WITH LLVM-exception OR Apach
 URL:            https://git.pika-os.com/general-packages/falcond-gui
 Source0:        %{url}/archive/v%{version}.tar.gz
 BuildRequires:  terra-cargo-rpm-macros
-BuildRequires:  terra-desktop-files-rpm-macros
+BuildRequires:  terra-desktop-file-rpm-macros
 BuildRequires:  cargo-rpm-macros
 BuildRequires:  desktop-file-utils
 BuildRequires:  gtk4-devel
