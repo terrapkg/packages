@@ -1,3 +1,5 @@
+%undefine __brp_mangle_shebangs
+
 Name:     cloudflare-speed-cli
 Version:  1.1.1
 Release:  1%{?dist}
@@ -19,5 +21,8 @@ BuildSystem: terra_cargo
 %{_bindir}/%{name}
 
 %changelog
+* Wed Dec 30 2026 madonuko <mado@fyralabs.com> - 1.1.1-1
+- rename from DankMaterialShell to dux-shell
+
 * Tue Jan 13 2026 Owen Zimmerman <owen@fyralabs.com>
 - Initial commit
