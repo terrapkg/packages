@@ -17,6 +17,7 @@ BuildRequires:  pkgconfig(openssl)
 BuildRequires:  pkgconfig(libgit2)
 BuildRequires:  pkgconfig(sqlcipher)
 BuildRequires:  pkgconfig(sqlite3)
+BuildRequires:  perl(FindBin)
 BuildRequires:  cargo4rpm
 Packager:       Owen Zimmerman <owen@fyralabs.com>
 
