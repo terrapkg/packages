@@ -1,5 +1,5 @@
-%global commit 4fc8e5d785ce569e10ce43a338edc3988ab330e3
-%global commit_date 20261230
+%global commit 318ba86986f7d3f50374d10cd69e7e058eefa46e
+%global commit_date 20261229
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 
 Name:			fuck-data-brokers
