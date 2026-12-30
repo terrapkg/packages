@@ -14,6 +14,9 @@ BuildSystem:    terra_cargo
 BuildRequires:  perl-interpreter
 BuildRequires:  cargo-rpm-macros
 BuildRequires:  pkgconfig(openssl)
+BuildRequires:  pkgconfig(libgit2)
+BuildRequires:  pkgconfig(sqlcipher)
+BuildRequires:  pkgconfig(sqlite3)
 BuildRequires:  cargo4rpm
 Packager:       Owen Zimmerman <owen@fyralabs.com>
 
