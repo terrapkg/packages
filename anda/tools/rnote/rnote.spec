@@ -16,6 +16,7 @@ BuildRequires:  pkgconfig(glib-2.0) >= 2.66
 BuildRequires:  pkgconfig(gtk4) >= 4.7
 BuildRequires:  pkgconfig(libadwaita-1) >= 1.2
 BuildRequires:  pkgconfig(poppler-glib) >= 22.07
+BuildRequires:  pkgconfig(appstream)
 
 %description
 Rnote is an open-source vector-based drawing app for sketching, handwritten
