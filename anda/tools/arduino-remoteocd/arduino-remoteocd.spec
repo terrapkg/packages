@@ -1,7 +1,7 @@
 %global goipath github.com/arduino/remoteocd
 
-%global commit ff2ea9f14a387d50805a127b9ee77a9d195786d4
-%global commit_date 20261228
+%global commit 31263b7f3baf298c7a8912e60bd6f85d5b76b953
+%global commit_date 20261230
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 
 Version:        0^%commit_date.%shortcommit
