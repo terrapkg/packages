@@ -23,7 +23,6 @@ Source3:    https://github.com/randy408/libspng/archive/%{submodule_modules_spng
 
 BuildRequires: cmake
 BuildRequires: cmake-extras
-BuildRequires: anda-srpm-macros
 BuildRequires: clang
 BuildRequires: cef
 BuildRequires: cef-devel

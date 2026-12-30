@@ -13,7 +13,8 @@ Release:       1%{?dist}
 Summary:       A games launcher for GOG, Amazon, and Epic Games
 License:       GPL-3.0-only AND MIT AND BSD-3-Clause
 URL:           https://heroicgameslauncher.com
-BuildRequires: anda-srpm-macros
+BuildRequires: terra-electron-rpm-macros
+BuildRequires: terra-pnpm-rpm-macros
 BuildRequires: pnpm
 BuildRequires: openjpeg-tools
 Requires:      alsa-lib
@@ -39,6 +40,8 @@ Heroic is a Free and Open Source Epic, GOG, and Amazon Prime Games launcher for 
 
 %prep
 %git_clone https://github.com/%{org_name}/%{git_name} v%{version}
+
+%pnpm_prep
 
 %build
 %pnpm_build -r download-helper-binaries -v

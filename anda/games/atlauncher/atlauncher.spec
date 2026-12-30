@@ -14,7 +14,7 @@ Source1:        https://services.gradle.org/distributions/gradle-8.12.1-bin.zip
 
 BuildRequires:  unzip
 BuildRequires:  temurin-17-jdk
-BuildRequires:  anda-srpm-macros
+BuildRequires:  terra-desktop-file-rpm-macros
 BuildRequires:  desktop-file-utils
 BuildRequires:  terra-appstream-helper
 BuildRequires:  appstream

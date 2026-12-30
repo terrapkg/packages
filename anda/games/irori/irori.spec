@@ -15,7 +15,7 @@ Packager:       Edward Borges <eduardo8242@gmail.com>
 
 ExclusiveArch:  x86_64 aarch64
 
-BuildRequires:  anda-srpm-macros
+BuildRequires:  terra-cargo-rpm-macros
 BuildRequires:  cargo-rpm-macros >= 24
 BuildRequires:  cargo >= 1.95
 BuildRequires:  rust >= 1.95
