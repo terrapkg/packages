@@ -95,6 +95,7 @@ Terra-specific SRPM macros for building packages with Cargo.
 Summary:        Terra-specific RPM macros for working with desktop files
 Requires:       %{name} = %{?epoch:%{epoch}:}%{version}-%{release}
 Requires:       desktop-file-utils
+Supplements:    (%{name} and desktop-file-utils)
 
 %description -n terra-desktop-file-rpm-macros
 Terra-specific RPM macros for working with desktop files.
