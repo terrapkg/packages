@@ -8,7 +8,7 @@ BuildArch:      noarch
 
 
 License:        MIT
-BuildRequires:  terra-desktop-files-rpm-macros
+BuildRequires:  terra-desktop-file-rpm-macros
 BuildRequires:  meson
 BuildRequires:  python-rpm-macros
 BuildRequires:  python3

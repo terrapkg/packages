@@ -14,7 +14,7 @@ URL:            https://github.com/cosmic-utils/cosmic-ext-applet-weather
 Source0:        %{url}/archive/%{commit}.tar.gz
 
 BuildRequires:  terra-cargo-rpm-macros
-BuildRequires:  terra-desktop-files-rpm-macros
+BuildRequires:  terra-desktop-file-rpm-macros
 BuildRequires:  desktop-file-utils
 BuildRequires:  pkgconfig(xkbcommon)
 Requires:       cosmic-osd

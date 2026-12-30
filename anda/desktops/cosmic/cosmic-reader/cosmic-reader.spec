@@ -13,7 +13,7 @@ Summary:        WIP COSMIC PDF reader
 URL:            https://github.com/pop-os/cosmic-reader
 Source0:        %{url}/archive/%{commit}/server-%{commit}.tar.gz
 BuildRequires:  terra-cargo-rpm-macros
-BuildRequires:  terra-desktop-files-rpm-macros
+BuildRequires:  terra-desktop-file-rpm-macros
 BuildRequires:  gcc-c++
 BuildRequires:  clang-libs
 BuildRequires:  clang-devel

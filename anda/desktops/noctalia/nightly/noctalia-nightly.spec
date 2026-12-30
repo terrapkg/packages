@@ -55,7 +55,7 @@ BuildRequires:  pkgconfig(libsodium)
 BuildRequires:  pkgconfig(libjxl)
 BuildRequires:  pkgconfig(libical)
 BuildRequires:  pkgconfig(sndfile)
-BuildRequires:  terra-desktop-files-rpm-macros
+BuildRequires:  terra-desktop-file-rpm-macros
 
 Provides:       PolicyKit-authentication-agent = %{evr}
 
