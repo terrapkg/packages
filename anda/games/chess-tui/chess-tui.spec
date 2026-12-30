@@ -13,7 +13,9 @@ URL:            https://crates.io/crates/chess-tui
 Source:         %{terra_crates_source}
 BuildSystem:    terra_cargo
 BuildRequires:  cargo-rpm-macros
+BuildRequires:  cmake
 BuildRequires:  pkgconfig(openssl)
+BuildRequires:  pkgconfig(alsa)
 Obsoletes:      rust-chess-tui-devel < %{evr}
 Obsoletes:      rust-chess-tui+default-devel < %{evr}
 Obsoletes:      rust-chess-tui+chess-tui-devel < %{evr}
