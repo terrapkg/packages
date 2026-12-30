@@ -1,5 +1,5 @@
 project pkg {
 	rpm {
-		spec = "rust-typeracer.spec"
+		spec = "typeracer.spec"
 	}
 }
