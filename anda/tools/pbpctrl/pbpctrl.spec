@@ -20,7 +20,7 @@ BuildRequires:  protobuf-devel
 Command-line utility for controlling Google Pixel Buds Pro.
 
 %prep
-%autosetup -n pbpctrl-%{version}
+%autosetup -C
 %cargo_prep_online
 
 %build
