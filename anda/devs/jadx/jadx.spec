@@ -33,6 +33,7 @@ BuildRequires:	desktop-file-utils
 BuildRequires:	jq
 BuildRequires:	gradle
 BuildRequires:	rpl
+BuildRequires:  terra-desktop-files-rpm-macros
 Requires:	java-25-openjdk
 ExclusiveArch:	x86_64 aarch64
 Packager:	ArrØw <heyaitsarrow@icloud.com>

@@ -31,6 +31,8 @@ BuildRequires:	pnpm%{pnpm_major}
 BuildRequires:  nodejs24
 BuildRequires:  pkgconfig(libsecret-1)
 BuildRequires:  desktop-file-utils
+BuildRequires:  terra-electron-rpm-macros
+BuildRequires:  terra-pnpm-rpm-macros
 # Electron runtime libs: upstream runs the packaged binary during the build
 BuildRequires:  alsa-lib
 BuildRequires:  at-spi2-atk

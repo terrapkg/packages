@@ -9,7 +9,7 @@ Summary:        Open source API client for exploring and testing APIs
 License:        MIT AND %{electron_license}
 URL:            https://www.usebruno.com
 Source0:        https://github.com/usebruno/%{name}/archive/refs/tags/v%{version}.tar.gz
-
+BuildRequires:  terra-electron-rpm-macros
 # Electron dlopens this for safeStorage, so it is not picked up automatically
 Requires:       libsecret
 

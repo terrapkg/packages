@@ -37,6 +37,7 @@ Requires:       glibc
 Requires:       libsecret
 
 BuildRequires:  desktop-file-utils
+BuildRequires:  terra-desktop-files-macros
 
 %description
 Android Studio is the official IDE for Android development, and includes everything you need to build Android apps.
