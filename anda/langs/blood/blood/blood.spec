@@ -11,7 +11,7 @@
 %endif
 
 Name:           blood
-Version:        0.0.26
+Version:        0.0.27
 Release:        1%{?dist}
 Summary:        A stupidly fast language for building anything
 
