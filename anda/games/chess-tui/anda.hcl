@@ -1,5 +1,5 @@
 project pkg {
   rpm {
-    spec = "rust-chess-tui.spec"
+    spec = "chess-tui.spec"
   }
 }
