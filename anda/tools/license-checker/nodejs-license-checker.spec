@@ -4,7 +4,7 @@
 %bcond test 0
 
 Name:          nodejs-license-checker
-Version:       6.0.0
+Version:       1.0.0
 Release:       1%{?dist}
 %if %{defined fedora} && 0%{?fedora} <= 46
 Epoch:         1
