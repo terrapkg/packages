@@ -70,8 +70,10 @@ Obsoletes:      %{_style} <= %{version}
 %prep
 %forgeautosetup -p1
  
+%conf
+%cmake_kf5 -DQT_MAJOR_VERSION=%{_qt_major_version} -DWITH_DECORATIONS=OFF rpmbuild -DCMAKE_POLICY_VERSION_MINIMUM=3.5
+
 %build
-%cmake_kf5 -DQT_MAJOR_VERSION=%{_qt_major_version} -DWITH_DECORATIONS=OFF
 %cmake_build
  
 %install
