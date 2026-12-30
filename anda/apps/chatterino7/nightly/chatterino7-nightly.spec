@@ -18,15 +18,14 @@ Source0:        %{url}/archive/%{commit}/chatterino7-%{commit}.tar.gz
 
 Packager:       ammix <maxim@ammix.dev>
 
-BuildRequires:  terra-desktop-files-rpm-macros
 BuildRequires:  terra-appstream-helper
+BuildRequires:  terra-desktop-files-rpm-macros
 BuildRequires:  gcc-c++
 BuildRequires:  git-core
 BuildRequires:  cmake
 BuildRequires:  ninja-build
 BuildRequires:  desktop-file-utils
 BuildRequires:  boost-devel
-BuildRequires:  terra-desktop-files-rpm-macros
 BuildRequires:  cmake(Qt6Concurrent)
 BuildRequires:  cmake(Qt6Core)
 BuildRequires:  cmake(Qt6Gui)
