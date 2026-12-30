@@ -13,7 +13,7 @@ License:        AGPL-3.0-or-later AND %electron_license
 Source0:        https://github.com/fluxerapp/fluxer/archive/refs/tags/fluxer-desktop-canary@%{version}.tar.gz
 BuildRequires:  rust-packaging nodejs nodejs-npm nodejs-packaging pnpm
 BuildRequires:  terra-cargo-rpm-macros
-BuildRequires:  terra-desktop-files-rpm-macros
+BuildRequires:  terra-electron-rpm-macros
 BuildRequires:  terra-pnpm-rpm-macros
 BuildRequires:  xorg-x11-proto-devel
 BuildRequires:  pkgconfig(openssl)

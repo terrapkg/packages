@@ -15,6 +15,8 @@ Source0:		%url/archive/refs/tags/v%version.tar.gz
 Requires:		fuse mpv
 Packager:		madonuko <mado@fyralabs.com>
 BuildRequires:	jq libxcrypt-compat pnpm
+BuildRequires:  terra-electron-rpm-macros
+BuildRequires:  terra-pnpm-rpm-macros
 
 %description
 %summary.
