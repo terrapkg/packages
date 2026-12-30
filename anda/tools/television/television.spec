@@ -13,7 +13,7 @@ URL:            https://crates.io/crates/television
 Source:         %{terra_crates_source}
 BuildSystem:    terra_cargo
 BuildRequires:  cargo-rpm-macros
-BuildRequires:  /usr/bin/zig
+BuildRequires:  zig >= 0.17.1
 Obsoletes:      rust-television-devel < %{evr}
 Obsoletes:      rust-television+default-devel < %{evr}
 
