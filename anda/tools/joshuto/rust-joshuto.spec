@@ -12,7 +12,7 @@ URL:            https://crates.io/crates/joshuto
 Source:         %{terra_crates_source}
 BuildSystem:    terra_cargo
 BuildRequires:  cargo-rpm-macros
-BuildRequires:  cargo4rpm
+BuildRequires:  pkgconfig(libgit2)
 
 %description
 Terminal file manager inspired by ranger.
