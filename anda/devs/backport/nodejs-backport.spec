@@ -24,7 +24,7 @@ Packager:      Gilver E. <roachy@fyralabs.com>
 A simple CLI tool that automates the process of backporting commits on a GitHub repo.
 
 %prep
-%npm_prep
+%node_module_prep
 %if %{with test}
 %fetch_node_tests /src/test/ /tests/
 %endif
@@ -33,10 +33,10 @@ A simple CLI tool that automates the process of backporting commits on a GitHub 
 # Empty build section, because RPM reasons
 
 %install
-%npm_install
+%node_module_install
 
-%npm_license_summary
-%npm_license -o LICENSE.modules
+%node_module_license_summary
+%node_module_license -o LICENSE.modules
 
 %if %{with test}
 %check

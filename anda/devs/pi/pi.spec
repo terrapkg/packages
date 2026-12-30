@@ -14,6 +14,7 @@ ExclusiveArch:  x86_64 aarch64
 BuildRequires:  nodejs-packaging
 BuildRequires:  nodejs-npm
 BuildRequires:  nodejs-license-checker
+BuildRequires:  terra-nodejs-rpm-macros
 
 Requires:       fd-find
 Requires:       ripgrep
@@ -24,15 +25,15 @@ Packager:       June Fish <june@fyralabs.com>
 %summary.
 
 %prep
-%npm_prep
+%node_module_prep
 
 %build
 
 %install
-%npm_install -s pi
+%node_module_install -s pi
 ln -sf %{nodejs_sitelib}/%{npm_name}/dist/cli.js %{buildroot}%{_bindir}/pi
 
-%npm_license -o LICENSE.modules
+%node_module_license -o LICENSE.modules
 cp %{SOURCE1} LICENSE
 
 %files
