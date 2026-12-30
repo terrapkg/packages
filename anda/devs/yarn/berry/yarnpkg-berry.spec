@@ -11,6 +11,7 @@ Patch0:        setup-ts-cache.patch
 BuildRequires: anda-srpm-macros
 BuildRequires: nodejs
 BuildRequires: nodejs-packaging
+BuildRequires: terra-yarn-rpm-macros
 %if %{with bootstrap}
 BuildRequires: yarnpkg
 %else

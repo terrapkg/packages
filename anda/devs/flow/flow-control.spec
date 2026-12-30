@@ -6,7 +6,7 @@ Summary:        A programmer's text editor
 License:        MIT
 URL:            https://github.com/neurocyte/flow
 BuildRequires:  zig
-BuildRequires:  anda-srpm-macros
+BuildRequires:  terra-zig-rpm-macros
 Provides:       flow = %epoch:%version-%release
 Obsoletes:      flow-control-nightly < 20250212.9999999
 
@@ -17,7 +17,7 @@ Obsoletes:      flow-control-nightly < 20250212.9999999
 %git_clone %url v%version
 
 %build
-zig build -Doptimize=ReleaseFast --release=fast
+%zig_build_target -r fast
 
 %install
 install -Dpm755 zig-out/bin/flow %buildroot%_bindir/flow

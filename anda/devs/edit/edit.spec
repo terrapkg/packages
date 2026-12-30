@@ -15,11 +15,11 @@ License:       MIT AND (MIT OR Apache-2.0)
 URL:           https://github.com/microsoft/edit
 Source0:       %{url}/archive/refs/tags/v%{version}.tar.gz
 Source1:       %{appid}.metainfo.xml
-BuildRequires: anda-srpm-macros
 BuildRequires: cargo-rpm-macros
 %if %{with rust_nightly}
 BuildRequires: rustup
 %endif
+BuildRequires: terra-cargo-rpm-macros
 Packager:      Gilver E. <roachy@fyralabs.com>
 
 %description %_description
@@ -35,13 +35,13 @@ Packager:      Gilver E. <roachy@fyralabs.com>
 %cargo_build
 
 %install
-%crate_install_bin
+%terra_cargo_install
 pushd crates/edit
 %{cargo_license_online} > ../../LICENSE.dependencies
 popd
-install -Dm644 assets/edit.svg %{buildroot}%{_iconsdir}/hicolor/scalable/apps/%{appid}.svg
+install -Dm644 assets/edit.svg %{buildroot}%{_scalableiconsdir}/apps/%{appid}.svg
 
-sed -i "s|^Icon=edit$|Icon=%{appid}|g" assets/%{appid}.desktop
+sed -i 's|^Icon=edit$|Icon=%{appid}|g' assets/%{appid}.desktop
 install -Dm644 assets/%{appid}.desktop %{buildroot}%{_datadir}/applications/%{appid}.desktop
 %terra_appstream -o %{SOURCE1}
 
@@ -53,7 +53,7 @@ install -Dm644 assets/%{appid}.desktop %{buildroot}%{_datadir}/applications/%{ap
 %license LICENSE.dependencies
 %{_bindir}/%{name}
 %{_metainfodir}/%{appid}.metainfo.xml
-%{_iconsdir}/hicolor/scalable/apps/%{appid}.svg
+%{_scalableiconsdir}/apps/%{appid}.svg
 %{_datadir}/applications/%{appid}.desktop
 
 %changelog

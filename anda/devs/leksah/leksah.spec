@@ -28,7 +28,7 @@ Patch0:         gtk-4.24-file-dialog.patch
 
 BuildRequires:  desktop-file-utils
 BuildRequires:  terra-appstream-helper
-BuildRequires:  anda-srpm-macros
+BuildRequires:  terra-cabal-rpm-macros
 BuildRequires:  %{cabal_buildrequires}
 BuildRequires:  pkgconfig(atk)
 BuildRequires:  pkgconfig(cairo-gobject)

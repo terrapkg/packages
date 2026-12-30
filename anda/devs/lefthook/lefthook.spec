@@ -22,7 +22,6 @@ URL:            %{gourl}
 Source:         %{gosource}
 Packager:       Cypress Reed <cypress@fyralabs.com>
 
-BuildRequires:  anda-srpm-macros
 BuildRequires:  git-core
 
 Requires:       git-core

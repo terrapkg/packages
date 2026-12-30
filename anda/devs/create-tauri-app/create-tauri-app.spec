@@ -8,8 +8,8 @@ SourceLicense:  Apache-2.0 OR MIT
 License:        Apache-2.0 AND (Apache-2.0 OR BSL-1.0 OR MIT) AND (Apache-2.0 OR MIT) AND (Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT) AND (BSD-2-Clause OR Apache-2.0 OR MIT) AND MIT AND (MIT OR Apache-2.0) AND (Unlicense OR MIT) AND Zlib
 URL:            https://v2.tauri.app/start/create-project
 Source:         %{terra_crates_source}
-BuildRequires:  anda-srpm-macros
 BuildRequires:  cargo-rpm-macros
+BuildRequires:  terra-cargo-rpm-macros
 Suggests:       tauri
 Packager:       Gilver E. <roachy@fyralabs.com>
 
