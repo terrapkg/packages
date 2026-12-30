@@ -13,7 +13,7 @@ Packager:       madonuko <mado@fyralabs.com>
 
 BuildRequires:  cargo-rpm-macros
 BuildRequires:  pkgconfig(openssl)
-Provides:       typst-cli
+Provides:       typst-cli = %{evr}
 
 %description
 A new markup-based typesetting system that is powerful and easy to
@@ -24,9 +24,6 @@ learn.
 %prep
 %autosetup -C
 %cargo_prep_online
-pushd crates/typst-cli
-%cargo_prep_online
-popd
 
 %build
 pushd crates/typst-cli
@@ -65,4 +62,4 @@ install -Dm644    $_artifacts/%crate.bash           %buildroot%bash_completions_
 
 %changelog
 * Wed Dec 30 2026 Owen Zimmerman <owen@fyralabs.com> - 0.15.1-2
-- Switch to terra_cargo BuildSystem
+- Clean up spec
