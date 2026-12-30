@@ -1,5 +1,5 @@
 project pkg {
 	rpm {
-		spec = "rust-game-2048.spec"
+		spec = "game-2048.spec"
 	}
 }
