@@ -53,10 +53,7 @@ Useful for verifying against a list of licenses that you want to allow / disallo
 %endif
 
 %files
-%license LICENSE
-%license LICENSE.modules
-%doc CHANGELOG.md
-%doc README.md
-%doc SECURITY.md
+%license LICENSE LICENSE.modules
+%doc CHANGELOG.md README.md
 %{_bindir}/license-checker
 %{nodejs_sitelib}/%{npm_name}
