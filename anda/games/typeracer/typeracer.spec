@@ -21,6 +21,7 @@ BuildRequires:  perl(File::Compare)
 BuildRequires:  perl(File::Copy)
 BuildRequires:  perl(FindBin)
 BuildRequires:  perl(IPC::Cmd)
+BuildRequires:  perl(Time::Piece)
 BuildRequires:  perl(lib)
 BuildRequires:  cargo4rpm
 Packager:       Owen Zimmerman <owen@fyralabs.com>
