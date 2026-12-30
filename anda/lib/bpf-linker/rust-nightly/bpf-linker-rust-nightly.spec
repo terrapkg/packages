@@ -11,7 +11,7 @@ Source0:        %{url}/archive/refs/tags/v%{version}.tar.gz
 SourceLicense:  MIT OR Apache-2.0
 License:        (Apache-2.0 OR MIT) AND MIT AND (MIT OR Apache-2.0)
 
-BuildRequires:  cargo-rpm-macros
+BuildRequires:  terra-cargo-rpm-macros
 BuildRequires:  rustup
 BuildRequires:  llvm-devel
 BuildRequires:  clang-devel
