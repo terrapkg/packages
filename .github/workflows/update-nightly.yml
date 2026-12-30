@@ -83,7 +83,7 @@ jobs:
             msg="bump(nightly): $(anda run andax/ci/update_commit_message.rhai)"
             git add anda
             git commit -S -m "$msg"
-            for branch in f45 f44 f43 el10; do
+            for branch in f45 f44 el10; do
               git checkout "$branch"
               if git apply "$patch"; then
                 git add anda
