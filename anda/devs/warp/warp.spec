@@ -15,6 +15,7 @@ BuildRequires:  gcc
 BuildRequires:  gcc-c++
 BuildRequires:  cargo-rpm-macros
 BuildRequires:  protobuf-devel
+BuildRequires:  terra-cargo-rpm-macros
 Packager:       Owen Zimmerman <owen@fyralabs.com>
 
 %description

@@ -10,6 +10,7 @@ Source0:        https://github.com/wasm-bindgen/wasm-pack/archive/refs/tags/v%{v
 BuildRequires:  cargo-rpm-macros
 BuildRequires:  clang
 BuildRequires:  cmake
+BuildRequires:  terra-cargo-rpm-macros
 
 Packager:       Cypress Reed <cypress@fyralabs.com>
 

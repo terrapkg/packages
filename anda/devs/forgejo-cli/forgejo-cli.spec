@@ -9,6 +9,7 @@ License:       ((Apache-2.0 OR MIT) AND BSD-3-Clause) AND ((MIT OR Apache-2.0) A
 URL:           https://codeberg.org/forgejo-contrib/forgejo-cli
 Source0:       %{terra_crates_source}
 BuildRequires: cargo-rpm-macros
+BuildRequires: terra-cargo-rpm-macros
 BuildRequires: pkgconfig(openssl)
 Packager:      Gilver E. <roachy@fyralabs.com>
 
