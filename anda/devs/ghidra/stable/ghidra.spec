@@ -69,7 +69,7 @@ BuildRequires:  python3-devel
 BuildRequires:  python-wheel0.37-wheel
 BuildRequires:  python-setuptools-wheel
 BuildRequires:  ImageMagick
-BuildRequires:  terra-desktop-files-rpm-macros
+BuildRequires:  terra-desktop-file-rpm-macros
 
 ExclusiveArch:  x86_64 aarch64
 

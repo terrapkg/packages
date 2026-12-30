@@ -29,7 +29,7 @@ BuildRequires: gettext-envsubst
 BuildRequires: libxkbcommon-x11-devel
 BuildRequires: openssl-devel
 BuildRequires: terra-cargo-rpm-macros
-BuildRequires: terra-desktop-files-rpm-macros
+BuildRequires: terra-desktop-file-rpm-macros
 Packager:      Gilver E. <roachy@fyralabs.com>
 
 %description
