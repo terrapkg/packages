@@ -1,1 +1,1 @@
-rpm.version(npm("license-checker-rseidelsohn"));
+rpm.version(npm("@lizenz/checker"));
