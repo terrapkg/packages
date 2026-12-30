@@ -1,5 +1,5 @@
 project pkg {
 	rpm {
-		spec = "rust-starship.spec"
+		spec = "starship.spec"
 	}
 }
