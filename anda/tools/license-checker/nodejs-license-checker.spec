@@ -11,7 +11,7 @@ Epoch:         1
 %endif
 Summary:       Collects license information from a project's installed dependency tree
 SourceLicense: BSD-3-Clause
-License:       Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND CC0-1.0 AND CC-BY-3.0 AND ISC AND (MIT AND CC-BY-3.0) AND MIT
+License:       Apache-2.0 AND BlueOak-1.0.0 AND BSD-2-Clause AND BSD-3-Clause AND CC0-1.0 AND CC-BY-3.0 AND ISC AND MIT AND (MIT AND CC-BY-3.0)
 URL:           https://github.com/lizenz-tooling/checker
 BuildRequires: anda-srpm-macros >= 0.2.25
 BuildRequires: nodejs-devel
