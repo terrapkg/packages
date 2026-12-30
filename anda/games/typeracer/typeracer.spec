@@ -11,7 +11,7 @@ URL:            https://crates.io/crates/typeracer
 Source0:        %{terra_crates_source}
 Source1:        https://gitlab.com/ttyperacer/terminal-typeracer/-/raw/master/LICENSE
 BuildSystem:    terra_cargo
-BuildRequires:  perl
+BuildRequires:  perl-interpreter
 BuildRequires:  cargo-rpm-macros
 BuildRequires:  pkgconfig(openssl)
 BuildRequires:  cargo4rpm
