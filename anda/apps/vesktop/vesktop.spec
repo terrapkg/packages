@@ -21,6 +21,7 @@ Requires:   xdg-utils
 BuildRequires:	pnpm
 # for buildLibVesktop
 BuildRequires:  curl pkgconf-pkg-config glib2-devel python3
+BuildRequires:  terra-pnpm-rpm-macros
 Recommends:	arrpc
 
 %description
