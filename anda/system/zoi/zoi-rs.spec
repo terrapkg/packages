@@ -41,11 +41,12 @@ operating systems.
 cp %{S:1} .
 
 %build
+%cargo_build
 %cargo_license_summary_online
 %{cargo_license_online} > LICENSE.dependencies
 
 %install
-%cargo_install
+%terra_cargo_install
 
 # skip powershell
 "%buildroot%_bindir/zoi" generate-completions bash | install -Dm644 /dev/stdin %buildroot%bash_completions_dir/zoi
