@@ -3,7 +3,6 @@ project pkg {
 	rpm {
 		spec = "extest.spec"
 	}
-
 	labels {
 		mock = 1
 	}
