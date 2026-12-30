@@ -1,7 +1,7 @@
 %global crate skim
 
 Name:                   %{crate}
-Version:                5.9.0
+Version:                6.0.0
 Release:                1%{?dist}
 Summary:                Fuzzy Finder in rust
 SourceLicense:          MIT
