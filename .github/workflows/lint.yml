@@ -1,0 +1,127 @@
+name: Lint specs
+
+on:
+  pull_request:
+    branches: ["frawhide"]
+    paths:
+      - "**/*.spec"
+      - ".rpmspecfmt.toml"
+  workflow_dispatch:
+    inputs:
+      paths:
+        description: "Pathspecs to check, space separated. Leave empty to check the .spec files of the last commit."
+        type: string
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rpmspecfmt-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Check spec formatting
+    runs-on: arc-runner-set
+    container:
+      image: ghcr.io/terrapkg/builder:frawhide
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Set up git repository
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+
+      - name: Manifest
+        id: specs
+        env:
+          BASE_REF: ${{ github.base_ref }}
+          PATHS: ${{ inputs.paths }}
+        run: |
+          list="$RUNNER_TEMP/rpmspecfmt-format.z"
+          .github/scripts/changed-specs.sh "$list"
+          mapfile -d '' -t specs < "$list"
+          echo "files=${#specs[@]}" >> "$GITHUB_OUTPUT"
+
+      - name: Show the formatting diff
+        if: steps.specs.outputs.files != '0'
+        run: |
+          set -euo pipefail
+          mapfile -d '' -t specs < "$RUNNER_TEMP/rpmspecfmt-format.z"
+          diff_file="$RUNNER_TEMP/rpmspecfmt.diff"
+          log_file="$RUNNER_TEMP/rpmspecfmt.log"
+          rc=0
+          rpmspecfmt -v --diff "${specs[@]}" > "$diff_file" 2> "$log_file" || rc=$?
+          if [ "$rc" -gt 1 ]; then
+            echo "::error::rpmspecfmt exited with $rc"
+            cat "$log_file"
+            exit "$rc"
+          fi
+          [ ! -s $diff_file ] && exit 0
+          {
+            echo "### rpmspecfmt formatting"
+            echo ""
+            echo "The changed spec files are not formatted with `rpmspecfmt`."
+            # echo ""
+            # echo '```diff'
+            # head -n 400 "$diff_file"
+            # echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  lint:
+    name: rpmspecfmt
+    runs-on: arc-runner-set
+    container:
+      image: ghcr.io/terrapkg/builder:frawhide
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read
+      security-events: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Set up git repository
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+
+      - name: Manifest
+        id: specs
+        env:
+          BASE_REF: ${{ github.base_ref }}
+          PATHS: ${{ inputs.paths }}
+        run: |
+          list="$RUNNER_TEMP/rpmspecfmt-lint.z"
+          .github/scripts/changed-specs.sh "$list"
+          mapfile -d '' -t specs < "$list"
+          printf 'files=%s\n' "${#specs[@]}" >> "$GITHUB_OUTPUT"
+
+      - name: Lint
+        id: lint
+        if: steps.specs.outputs.files != '0'
+        run: |
+          set -euo pipefail
+          mapfile -d '' -t specs < "$RUNNER_TEMP/rpmspecfmt-lint.z"
+          sarif="$RUNNER_TEMP/rpmspecfmt.sarif"
+          rc=0
+          rpmspecfmt --lint --diagnostic-format sarif "${specs[@]}" > "$sarif" || rc=$?
+          if [ "$rc" -gt 1 ]; then
+            echo "::error::rpmspecfmt exited with $rc"
+            exit "$rc"
+          fi
+
+      - name: Upload to code scanning
+        if: always()
+        uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4
+        with:
+          sarif_file: ${{ runner.temp }}/rpmspecfmt.sarif
+          category: rpmspecfmt
