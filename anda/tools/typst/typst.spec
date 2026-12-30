@@ -1,3 +1,5 @@
+%global crate typst
+
 Name:           typst
 Version:        0.15.1
 Release:        2%{?dist}
@@ -11,29 +13,23 @@ Packager:       madonuko <mado@fyralabs.com>
 
 BuildRequires:  cargo-rpm-macros
 BuildRequires:  pkgconfig(openssl)
+Provides:       typst-cli
 
 %description
 A new markup-based typesetting system that is powerful and easy to
 learn.
 
-%package     -n %crate
-Summary:        %{summary}
-License:
-Provides:       %crate-cli = %version-%release
-
-%description -n %crate %{_description}
-
-%pkg_completion -Bfzn %crate
+%pkg_completion -Bfzn typst
 
 %prep
-%autosetup -n %{crate}-%{version} -p1
+%autosetup -C
 %cargo_prep_online
-pushd crates/%{crate}-cli
+pushd crates/typst-cli
 %cargo_prep_online
 popd
 
 %build
-pushd crates/%{crate}-cli
+pushd crates/typst-cli
 %{cargo_license_summary_online}
 %{cargo_license_online} > ../../LICENSE.dependencies
 popd
