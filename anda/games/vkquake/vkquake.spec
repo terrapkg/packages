@@ -25,6 +25,7 @@ BuildRequires:  pkgconfig(vorbis)
 BuildRequires:  pkgconfig(vorbisfile)
 BuildRequires:  pkgconfig(opus)
 BuildRequires:  pkgconfig(opusfile)
+BuildRequires:  pkgconfig(libcurl)
 BuildRequires:  desktop-file-utils
 
 Requires:       hicolor-icon-theme
