@@ -13,6 +13,7 @@ Source1:        https://github.com/davidlattimore/wild/archive/refs/tags/%versio
 BuildSystem:    terra_cargo
 BuildRequires:  cargo-rpm-macros
 BuildRequires:  gcc-c++
+BuildRequires:  pkgconfig(libzstd)
 
 %description
 A very fast linker for Linux.
