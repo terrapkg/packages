@@ -13,7 +13,7 @@
 
 Name:           terra-mangohud
 Version:        0.8.4
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        Vulkan and OpenGL overlay for monitoring FPS, temperatures, CPU/GPU load
 Packager:       Kyle Gospodnetich <me@kylegospodneti.ch>
 
@@ -65,6 +65,7 @@ Suggests:       %{name}-mangoplot
 Suggests:       goverlay
 
 Provides:       mangohud = %{evr}
+Provides:       mangohud%{?_isa} = %{evr}
 Provides:       bundled(imgui) = %{imgui_ver}
 Provides:       bundled(implot) = %{implot_ver}
 Provides:       bundled(vulkan-headers) = %{vulkan_headers_ver}
