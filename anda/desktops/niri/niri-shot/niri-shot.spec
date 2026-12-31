@@ -1,6 +1,6 @@
 Name:                   niri-shot
 Version:                0.2.0
-Release:                1%{?dist}
+Release:                2%{?dist}
 Summary:                Screenshot tool for Niri Wayland compositor with annotation support
 SourceLicense:          MIT
 License:                %{sourcelicense} AND (Apache-2.0 OR MIT) AND (Apache-2.0 OR BSL-1.0) AND ((MIT OR Apache-2.0) AND Unicode-3.0) AND (Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT) AND MPL-2.0 AND (Unlicense OR MIT)
@@ -15,6 +15,8 @@ BuildRequires:          pkgconfig(glib-2.0)
 BuildRequires:          pkgconfig(graphene-gobject-1.0)
 BuildRequires:          pkgconfig(gtk4)
 BuildRequires:          pkgconfig(pango)
+Requires:               slurp
+Requires:               grim
 Packager:               Owen Zimmerman <owen@fyralabs.com>
 
 %description
