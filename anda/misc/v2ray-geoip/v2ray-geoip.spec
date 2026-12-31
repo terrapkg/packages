@@ -1,7 +1,7 @@
-%global commit  dcb3001639b418c8cacbfb9a8b9422db12839cb7
+%global commit  bd11b354751ae8b63d3d1b4f9a5d9b8a64da997f
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global ver 202611080027
-%global commit_date 20261108
+%global ver 202612300344
+%global commit_date 20261231
 
 %global year %{gsub %commit_date %%d%%d%%d%%d$ %{quote:}}
 %global month %{gsub %commit_date %%d%%d%%d%%d(%%d%%d)%%d%%d %%1}
