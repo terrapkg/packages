@@ -41,7 +41,7 @@ Release:        0.%{release}.%{gitdate}.git%{shortcommit}%{?dist}
 Release:        %{release}%{?dist}
 %endif
 Summary:        Yet Another VST bridge, run Windows VST2 plugins under Linux
-License:        GPLv3
+License:        GPL-3.0-or-later
 Packager:       Cappy Ishihara <cappy@fyralabs.com>
 URL:            https://github.com/robbert-vdh/yabridge
 %if %{beta_or_rc}
@@ -71,7 +71,6 @@ BuildRequires:  gcc-c++
 BuildRequires:  boost
 BuildRequires:  boost-devel
 BuildRequires:  boost-filesystem
-BuildRequires:  boost-system
 BuildRequires:  dbus-devel
 BuildRequires:  git-core
 BuildRequires:  glibc-devel
@@ -81,17 +80,17 @@ BuildRequires:  rust
 BuildRequires:  /usr/bin/winegcc
 BuildRequires: (wine-devel or wine-staging-devel or wine-stable-devel or wine-dev-devel)
 BuildRequires:  xcb-util-wm-devel
+BuildRequires:  libatomic
 %if %{with_32bit}
 #BuildRequires:  asio-devel(x86-32)
-BuildRequires:  boost(x86-32)
 BuildRequires:  boost-devel(x86-32)
 BuildRequires:  boost-filesystem(x86-32)
 BuildRequires:  boost-iostreams(x86-32)
-BuildRequires:  boost-system(x86-32)
 BuildRequires:  dbus-devel(x86-32)
 BuildRequires:  glibc-devel(x86-32)
 BuildRequires:  libstdc++-devel(x86-32)
 BuildRequires:  libxcb-devel(x86-32)
+BuildRequires:  libatomic(x86-32)
 # We need shell32 and ole32, for some reason terra wine just doesn't have it
 %dnl BuildRequires:  (wine-devel(x86-32) or wine-staging-devel(x86-32) or wine-stable-devel(x86-32) or wine-dev-devel(x86-32))
 BuildRequires:  wine-devel(x86-32)
@@ -218,7 +217,7 @@ install -D -m 0755 %{_vpath_builddir}/libyabridge-clap*.so %{buildroot}%{_libdir
 
 # install tool
 pushd tools/yabridgectl
-%cargo_install
+%terra_cargo_install
 #install -D -m 0755 tools/yabridgectl/target/release/yabridgectl %{buildroot}%{_bindir}/
 popd
 
