@@ -65,9 +65,7 @@ Suggests:       %{name}-mangoplot
 Suggests:       goverlay
 
 Provides:       mangohud = %{evr}
-Provides:       mangohud(aarch-64) = %{evr}
-Provides:       mangohud(x86-32) = %{evr}
-Provides:       mangohud(x86-64) = %{evr}
+Provides:       mangohud%{?_isa} = %{evr}
 Provides:       bundled(imgui) = %{imgui_ver}
 Provides:       bundled(implot) = %{implot_ver}
 Provides:       bundled(vulkan-headers) = %{vulkan_headers_ver}
