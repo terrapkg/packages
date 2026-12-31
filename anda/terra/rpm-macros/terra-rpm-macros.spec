@@ -10,7 +10,7 @@ Requires:       git-core
 Requires:       terra-srpm-macros = %{?epoch:%{epoch}:}%{version}-%{release}
 Obsoletes:      fyra-srpm-macros < 0.1.1-1
 Provides:       fyra-srpm-macros = %{?epoch:%{epoch}:}%{version}-%{release}
-Obsoletes:      anda-srpm-macros < 0.4.18-2
+Obsoletes:      anda-srpm-macros < 0.4.19-2
 Provides:       anda-srpm-macros = %{?epoch:%{epoch}:}%{version}-%{release}
 Suggests:       lld
 BuildArch:      noarch
