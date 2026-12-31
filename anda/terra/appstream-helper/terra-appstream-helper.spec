@@ -1,6 +1,6 @@
 Name:           terra-appstream-helper
 Version:        0.1.10
-Release:        4%?dist
+Release:        5%?dist
 Summary:        Scripts and RPM macros to help with AppStream metadata generation for Terra
 License:        GPL-3.0-or-Later
 URL:            https://github.com/terrapkg/appstream-helper
@@ -34,13 +34,11 @@ Python files needed for %{name}.
 %install
 %pyproject_install
 %pyproject_save_files -l terra_appstream_helper
-install -Dpm644 terra-appstream.macros %buildroot%_rpmmacrodir/macros.terra-appstream
 
 %files
 %license LICENSE
 %doc README.md
 %{_bindir}/terra-appstream-helper
-%{_rpmmacrodir}/macros.terra-appstream
 
 %files -n python3-%{name} -f %{pyproject_files}
 
