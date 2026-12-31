@@ -27,7 +27,7 @@ Source4:        https://github.com/leksah/ffcabal/archive/%{submodule_vendor_ffc
 Patch0:         gtk-4.24-file-dialog.patch
 
 BuildRequires:  desktop-file-utils
-BuildRequires:  terra-appstream-helper
+BuildRequires:  terra-appstream-rpm-macros
 BuildRequires:  terra-cabal-rpm-macros
 BuildRequires:  terra-desktop-file-rpm-macros
 BuildRequires:  %{cabal_buildrequires}

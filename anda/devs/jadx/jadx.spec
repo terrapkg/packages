@@ -28,7 +28,7 @@ Source0:	https://github.com/skylot/jadx/archive/refs/tags/v%{version}.tar.gz
 Source1:	%{appid}.metainfo.xml
 License:	Apache-2.0
 BuildRequires:	java-25-openjdk-devel
-BuildRequires:	terra-appstream-helper
+BuildRequires:	terra-appstream-rpm-macros
 BuildRequires:	desktop-file-utils
 BuildRequires:	jq
 BuildRequires:	gradle

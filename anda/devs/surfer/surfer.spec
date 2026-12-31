@@ -21,7 +21,7 @@ BuildRequires:  pkgconfig(wayland-client)
 BuildRequires:  cmake
 BuildRequires:  appstream
 BuildRequires:  desktop-file-utils
-BuildRequires:  terra-appstream-helper
+BuildRequires:  terra-appstream-rpm-macros
 BuildRequires:  terra-cargo-rpm-macros
 BuildRequires:  terra-desktop-file-rpm-macros
 
