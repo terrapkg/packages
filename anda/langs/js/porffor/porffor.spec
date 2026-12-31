@@ -1,6 +1,6 @@
 %global toolchain clang
-%global commit c92aaa644412fcc3c1e74d694ddac947fd11b3ea
-%global commit_date 20261229
+%global commit 1379360f5d1713fb6ce3442556681170ec6a3a16
+%global commit_date 20261231
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 
 Name:           porffor-nightly
