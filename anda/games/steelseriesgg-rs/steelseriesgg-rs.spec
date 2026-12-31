@@ -11,6 +11,8 @@ BuildRequires:  cargo-rpm-macros
 
 # GUI
 BuildRequires:  desktop-file-utils
+BuildRequires:  terra-cargo-rpm-macros
+BuildRequires:  terra-desktop-file-rpm-macros
 BuildRequires:  pkgconfig(glib-2.0)
 BuildRequires:  pkgconfig(gdk-3.0)
 BuildRequires:  pkgconfig(javascriptcoregtk-4.1)

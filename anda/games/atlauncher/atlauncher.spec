@@ -17,6 +17,7 @@ BuildRequires:  temurin-17-jdk
 BuildRequires:  terra-desktop-file-rpm-macros
 BuildRequires:  desktop-file-utils
 BuildRequires:  terra-appstream-helper
+BuildRequires:  terra-desktop-file-rpm-macros
 BuildRequires:  appstream
 
 Requires:       java >= 1.8.0

@@ -32,6 +32,8 @@ BuildRequires:  pkgconfig(xcb)
 BuildRequires:  pkgconfig(xkbcommon)
 BuildRequires:  pkgconfig(xkbcommon-x11)
 BuildRequires:  desktop-file-utils
+BuildRequires:  terra-cargo-rpm-macros
+BuildRequires:  terra-desktop-file-rpm-macros
 
 # Runtime dlopen and icon-theme dependencies not captured by ELF DT_NEEDED.
 Requires:       hicolor-icon-theme

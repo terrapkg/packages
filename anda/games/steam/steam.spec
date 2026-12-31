@@ -38,6 +38,7 @@ BuildRequires:  desktop-file-utils
 BuildRequires:  libappstream-glib
 BuildRequires:  make
 BuildRequires:  systemd
+BuildRequires:  terra-desktop-file-rpm-macros
 
 # Required for the basic runtime
 Requires:       glibc(x86-32)
