@@ -1,8 +1,8 @@
 %global __urlhelper_localopts --user-agent rpmdev-spectool
 
 Name:           falcond
-Version:        2.0.14
-Release:        2%{?dist}
+Version:        2.0.15
+Release:        1%{?dist}
 Summary:        Advanced Linux Gaming Performance Daemon
 License:        MIT
 URL:            https://git.pika-os.com/general-packages/falcond
