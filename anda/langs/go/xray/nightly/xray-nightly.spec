@@ -1,7 +1,7 @@
-%global commit  cfae0322b45a1b31e774499cd3acfdd1a45d5978
+%global commit  b1ed35bdafa1625a8764fe8df95009fc66df0841
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global ver v26.12.22
-%global commit_date 20261228
+%global ver v26.12.31
+%global commit_date 20261231
 
 %global goipath         github.com/XTLS/Xray-core
 Version:                %{ver}^%{commit_date}git.%{shortcommit}
