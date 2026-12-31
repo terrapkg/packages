@@ -9,14 +9,14 @@
 # GLIBCXX_ASSERTIONS is known to break RPCS3
 %global build_cflags %(echo "%{__build_flags_lang_c}" | sed 's|-Wp,-D_GLIBCXX_ASSERTIONS ||g')
 %global build_cxxflags %(echo "%{__build_flags_lang_cxx}" | sed 's|-Wp,-D_GLIBCXX_ASSERTIONS ||g')
-%global commit 65976c40778f776e060801c4484dc9296f597380
-%global ver 0.0.44-20810
+%global commit 726ef09504caf7c6f39311bfaccc845e7862b69b
+%global ver 0.0.44-20816
 # Submodule sources
 %global submodule_3rdparty_7zip_7zip                         c1cca6e5e2f62b5db537c5ab7c2d918e6718cc9b
 %global submodule_3rdparty_FAudio                            fc207d37223bc93d8e00e0db6f679b289d08e8e3
 %global submodule_3rdparty_GPUOpen_VulkanMemoryAllocator     0f1a757da579831283413295cc7f3b47eb521c77
 %global submodule_3rdparty_OpenAL_openal_soft                96c394c825beb5984264530106f1298083713b32
-%global submodule_3rdparty_OpenXR_OpenXR_SDK                 24a1f2b92d212501a2b1b8d30ffd53abf55fcfa8
+%global submodule_3rdparty_OpenXR_OpenXR_SDK                 955db1688a7e783c24a3a6bf48f9ebef203715b9
 %global submodule_3rdparty_SoundTouch_soundtouch             a0fba77b6f9cfbdb71f8bbec58b6ac4e5e3b1097
 %global submodule_3rdparty_asmjit_asmjit                     416f7356967c1f66784dc1580fe157f9406d8bff
 %global submodule_3rdparty_cubeb_cubeb                       484857522c73318c06f18ba0a3e17525fa98c608
