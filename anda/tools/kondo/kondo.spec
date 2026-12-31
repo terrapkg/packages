@@ -1,8 +1,8 @@
 %global crate kondo
 
 Name:           kondo
-Version:        0.9.0
-Release:        2%?dist
+Version:        0.9
+Release:        1%{?dist}
 Summary:        Filesystem cleaning tool for projects
 
 SourceLicense:  MIT
