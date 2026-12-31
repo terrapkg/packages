@@ -7,7 +7,7 @@ URL:            https://github.com/terrapkg/appstream-helper
 Source:         %{url}/archive/refs/tags/v%version.tar.gz
 BuildArch:      noarch
 Requires:       python3-%{name} = %{evr}
-BuildRequires:  anda-srpm-macros python3-devel python3-installer pyproject-rpm-macros python3dist(pip) python3dist(setuptools) python3dist(wheel)
+BuildRequires:  python3-devel python3-installer pyproject-rpm-macros python3dist(pip) python3dist(setuptools) python3dist(wheel)
 
 Packager:       Terra Packaging Team <terra@fyralabs.com>
 
@@ -28,10 +28,8 @@ Python files needed for %{name}.
 %generate_buildrequires
 %pyproject_buildrequires
 
-
 %build
 %pyproject_wheel
-
 
 %install
 %pyproject_install
@@ -44,11 +42,7 @@ install -Dpm644 terra-appstream.macros %buildroot%_rpmmacrodir/macros.terra-apps
 %{_bindir}/terra-appstream-helper
 %{_rpmmacrodir}/macros.terra-appstream
 
-
-
 %files -n python3-%{name} -f %{pyproject_files}
-
-
 
 %changelog
 %autochangelog

@@ -8,9 +8,7 @@ Packager: kiritanya <kiritanya@proton.me>
 
 Source0: %{url}/archive/refs/tags/v%{version}.tar.gz
 
-BuildRequires: anda-srpm-macros
-BuildRequires: cargo
-BuildRequires: cargo-rpm-macros
+BuildRequires: terra-cargo-rpm-macros
 
 SourceLicense: AGPL-3.0-or-later
 

@@ -1,13 +1,13 @@
 Name:           terra-cli-tools
 Version:        0.3.13
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Helpful scripts for contributing to Terra
 License:        AGPL-3.0-or-later
 URL:            https://github.com/terrapkg/cli-tools
 Source0:        %{url}/archive/refs/tags/v%{version}.tar.gz
 Requires:       bash
 BuildArch:      noarch
-Packager:       Its-J <jonah@fyralabs.com>
+Packager:       Terra Packaging Team <terra@fyralabs.com>
 Recommends:     podman
 Recommends:     /usr/bin/tar
 Recommends:     /usr/bin/which
