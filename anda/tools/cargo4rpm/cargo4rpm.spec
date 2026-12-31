@@ -106,6 +106,30 @@ fi \
 %global __rustc %{_cargo_home}/bin/rustc \
 %global __rustdoc %{_cargo_home}/bin/rustdoc}}
 
+%{!?install_cargo_bins:%global install_cargo_bins %{shrink:\
+    find target/rpm\
+    -maxdepth 1 -type f -executable ! -name '*.so' ! -name 'xtask'\
+    -exec %{__install} -Dpvm755 -t %{buildroot}%{_bindir} {} +\
+}}
+
+%{!?install_cargo_devel_libs:%global install_cargo_devel_libs %{shrink:\
+    find target/rpm\
+    -maxdepth 1 -type f -executable -name '*.so'\
+    -exec %{__install} -Dpvm755 -t %{buildroot}%{_libdir} {} +\
+}}
+
+%{!?install_cargo_static_libs:%global install_cargo_static_libs %{shrink:\
+    find target/rpm\
+    -maxdepth 1 -type f -name '*.a'\
+    -exec %{__install} -Dpvm644 -t %{buildroot}%{_libdir} {} +\
+}
+
+%{!?terra_cargo_install%global terra_cargo_install %{quote:\
+%[%{cargo_install_bin} ? "%install_cargo_bins" : ""] \
+%[%{cargo_install_lib} ? "%install_cargo_devel_libs" : ""] \
+%[%{cargo_install_static} ? "%install_cargo_static_libs" : ""] \
+}}
+
 Name:          cargo4rpm
 Version:       0.1.1
 Release:       1%{?dist}
