@@ -1,5 +1,5 @@
 Name:           rom-properties
-Version:        3.0
+Version:        3.0.1
 Release:        1%{?dist}
 Summary:        File browser extension for managing video game ROM and disc images
 License:        GPL-2.0-only
