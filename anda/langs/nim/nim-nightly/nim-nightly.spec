@@ -1,13 +1,13 @@
 %global csrc_commit 561b417c65791cd8356b5f73620914ceff845d10
-%global commit 83d1d23c73b52cb960157a567d005e0a53ba36f1
+%global commit 9d9a3b6ce22655ea46c71422eed16701c728a866
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 %global ver 2.4.5
-%global commit_date 20261229
+%global commit_date 20261231
 %global debug_package %nil
 
 Name:			nim-nightly
 Version:		%ver^%commit_date.%shortcommit
-Release:		2%{?dist}
+Release:		1%{?dist}
 Summary:		Imperative, multi-paradigm, compiled programming language
 License:		MIT and BSD-3-Clause
 URL:			https://nim-lang.org

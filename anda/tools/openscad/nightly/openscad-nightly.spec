@@ -1,5 +1,5 @@
-%global commit bd541accf03c87ddc921231bbce3b419ee81da99
-%global commit_date 20261229
+%global commit 78125ac2d2a348050b6b25f85d32cfefb2ddcc23
+%global commit_date 20261231
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 %global latest_stable_version 2021.01
 
