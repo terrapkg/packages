@@ -22,7 +22,7 @@ BuildRequires:  openssl-devel
 BuildRequires:  desktop-file-utils
 BuildRequires:  terra-npm-rpm-macros
 BuildRequires:  terra-tauri-rpm-macros
-BuildRequires:  terra-appstream-helper
+BuildRequires:  terra-appstream-rpm-macros
 
 Provides:       NeoHtop
 

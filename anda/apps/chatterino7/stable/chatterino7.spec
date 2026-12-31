@@ -14,7 +14,7 @@ Source0:        %{url}/archive/v%{version}/chatterino7-%{version}.tar.gz
 Packager:       ammix <maxim@ammix.dev>
 
 BuildRequires:  terra-desktop-file-rpm-macros
-BuildRequires:  terra-appstream-helper
+BuildRequires:  terra-appstream-rpm-macros
 BuildRequires:  gcc-c++
 BuildRequires:  git-core
 BuildRequires:  cmake

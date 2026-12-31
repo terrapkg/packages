@@ -44,7 +44,7 @@ ExclusiveArch:  x86_64 aarch64
 BuildRequires:  desktop-file-utils
 BuildRequires:  patchelf
 BuildRequires:  terra-desktop-file-rpm-macros
-BuildRequires:  terra-appstream-helper
+BuildRequires:  terra-appstream-rpm-macros
 
 Requires:       libayatana-appindicator-gtk3
 Requires:       xdg-user-dirs

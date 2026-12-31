@@ -42,7 +42,7 @@ Source5:        librewolf.metainfo.xml
 ExclusiveArch:  x86_64 aarch64
 
 BuildRequires:  terra-desktop-file-rpm-macros
-BuildRequires:  terra-appstream-helper
+BuildRequires:  terra-appstream-rpm-macros
 BuildRequires:  desktop-file-utils
 BuildRequires:  libappstream-glib
 

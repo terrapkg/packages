@@ -28,7 +28,7 @@ BuildRequires:  rust-std-static-wasm32-unknown-unknown
 BuildRequires:  perl
 BuildRequires:  cmake
 BuildRequires:  wasm-pack
-BuildRequires:  terra-appstream-helper
+BuildRequires:  terra-appstream-rpm-macros
 BuildRequires:  appstream
 
 Packager:       Cypress Reed <cypress@fyralabs.com>

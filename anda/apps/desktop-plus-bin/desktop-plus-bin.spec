@@ -26,7 +26,7 @@ ExclusiveArch:  x86_64 aarch64
 
 BuildRequires:  terra-rpm-macros
 BuildRequires:  cpio
-BuildRequires:  terra-appstream-helper
+BuildRequires:  terra-appstream-rpm-macros
 Recommends:     (gnome-keyring or kf6-kwallet)
 
 %description

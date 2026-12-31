@@ -29,7 +29,7 @@ BuildRequires:  openssl3-devel
 BuildRequires:  terra-deno-rpm-macros
 BuildRequires:  terra-desktop-file-rpm-macros
 BuildRequires:  terra-tauri-rpm-macros
-BuildRequires:  terra-appstream-helper
+BuildRequires:  terra-appstream-rpm-macros
 # Detected from src-tauri/Cargo.lock
 BuildRequires:  glib2-devel
 BuildRequires:  gtk3-devel

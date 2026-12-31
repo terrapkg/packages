@@ -12,7 +12,7 @@ Source0:        https://github.com/Boof2015/astra/archive/refs/tags/%ver.tar.gz
 Packager:       madonuko <mado@fyralabs.com>
 BuildRequires:  nodejs-npm nodejs-packaging
 BuildRequires:  alsa-lib-devel
-BuildRequires:  terra-appstream-helper
+BuildRequires:  terra-appstream-rpm-macros
 BuildRequires:  terra-electron-rpm-macros
 BuildRequires:  terra-nodejs-rpm-macros
 

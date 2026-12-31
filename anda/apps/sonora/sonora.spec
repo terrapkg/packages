@@ -28,7 +28,7 @@ BuildRequires:          pkgconfig(xkbcommon-x11)
 BuildRequires:          cargo4rpm
 BuildRequires:          gcc-c++
 BuildRequires:          desktop-file-utils
-BuildRequires:          terra-appstream-helper
+BuildRequires:          terra-appstream-rpm-macros
 Packager:               Owen Zimmerman <owen@fyralabs.com>
 
 %description

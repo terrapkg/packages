@@ -21,7 +21,7 @@ BuildRequires:  terra-tauri-rpm-macros
 BuildRequires:  terra-desktop-file-rpm-macros
 BuildRequires:  %{tauri_buildrequires -a}
 BuildRequires:  desktop-file-utils
-BuildRequires:  terra-appstream-helper
+BuildRequires:  terra-appstream-rpm-macros
 BuildRequires:  appstream
 Recommends:     podman
 

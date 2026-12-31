@@ -38,7 +38,7 @@ BuildRequires:  qt6-qtbase-private-devel
 BuildRequires:  qt6-qtserialport-devel
 BuildRequires:  qt6-qttools-devel
 BuildRequires:  terra-wine-staging
-BuildRequires:  terra-appstream-helper
+BuildRequires:  terra-appstream-rpm-macros
 BuildRequires:  terra-desktop-file-rpm-macros
 BuildRequires:  wine-staging-devel
 

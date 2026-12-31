@@ -37,7 +37,7 @@ BuildRequires:  python3
 BuildRequires:  python3-jinja2
 BuildRequires:  SDL2-devel
 BuildRequires:  sqlite-devel
-BuildRequires:  terra-appstream-helper
+BuildRequires:  terra-appstream-rpm-macros
 BuildRequires:  zlib-ng-devel
 
 Requires:       gtk3

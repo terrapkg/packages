@@ -49,7 +49,7 @@ BuildRequires:  git-core
 BuildRequires:  gperf
 # genbrk, genccode and gencmn
 BuildRequires:  icu
-BuildRequires:  terra-appstream-helper
+BuildRequires:  terra-appstream-rpm-macros
 BuildRequires:  terra-desktop-file-rpm-macros
 BuildRequires:  libtool
 BuildRequires:  lld

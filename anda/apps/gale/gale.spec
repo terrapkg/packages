@@ -17,7 +17,7 @@ Source1:        gale.desktop
 BuildRequires:  pnpm
 BuildRequires:  %{tauri_buildrequires -at}
 BuildRequires:  desktop-file-utils
-BuildRequires:  terra-appstream-helper
+BuildRequires:  terra-appstream-rpm-macros
 BuildRequires:  terra-desktop-file-rpm-macros
 BuildRequires:  terra-pnpm-rpm-macros
 BuildRequires:  terra-tauri-rpm-macros

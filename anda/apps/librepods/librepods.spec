@@ -22,7 +22,7 @@ BuildRequires:  qt6-qtmultimedia-devel
 BuildRequires:  qt6-qtdeclarative-devel
 BuildRequires:  openssl-devel
 BuildRequires:  terra-rpm-macros
-BuildRequires:  terra-appstream-helper
+BuildRequires:  terra-appstream-rpm-macros
 
 Requires: glibc
 Requires: openssl

@@ -12,7 +12,7 @@ License:        %{sourcelicense} AND Unlicense AND (Apache-2.0 OR ISC OR MIT) AN
 
 BuildRequires:  cargo-rpm-macros
 BuildRequires:  terra-cargo-rpm-macros
-BuildRequires:  terra-appstream-helper
+BuildRequires:  terra-appstream-rpm-macros
 BuildRequires:  gettext
 BuildRequires:  clang
 BuildRequires:  pkgconfig(cairo)

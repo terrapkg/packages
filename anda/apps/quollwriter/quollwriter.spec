@@ -19,7 +19,7 @@ BuildRequires:  desktop-file-utils
 BuildRequires:  gradle
 BuildRequires:  java-25-openjdk-devel
 BuildRequires:  openjfx
-BuildRequires:  terra-appstream-helper
+BuildRequires:  terra-appstream-rpm-macros
 BuildRequires:  appstream
 Requires:       java-25-openjdk
 Requires:       openjfx

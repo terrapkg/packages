@@ -28,7 +28,7 @@ BuildRequires:  libusb1-devel
 BuildRequires:  systemd-devel
 BuildRequires:  libudev-devel
 BuildRequires:  systemd-rpm-macros
-BuildRequires:  terra-appstream-helper
+BuildRequires:  terra-appstream-rpm-macros
 BuildRequires:  cargo-rpm-macros
 BuildRequires:  terra-cargo-rpm-macros
 BuildRequires:  terra-kf6-rpm-macros

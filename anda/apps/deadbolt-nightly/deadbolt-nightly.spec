@@ -28,7 +28,7 @@ BuildRequires: desktop-file-utils
 BuildRequires: gcc
 BuildRequires: pkgconfig(xkbcommon)
 BuildRequires: pkgconfig(wayland-client)
-BuildRequires: terra-appstream-helper
+BuildRequires: terra-appstream-rpm-macros
 Requires:      hicolor-icon-theme
 Provides:      deadbolt = %{evr}
 Conflicts:     deadbolt

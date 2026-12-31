@@ -59,7 +59,7 @@ BuildRequires:  git-core
 BuildRequires:  libappstream-glib
 BuildRequires:  ninja-build
 BuildRequires:  swig
-BuildRequires:  terra-appstream-helper
+BuildRequires:  terra-appstream-rpm-macros
 
 BuildRequires:  boost-devel
 BuildRequires:  Coin4-devel
