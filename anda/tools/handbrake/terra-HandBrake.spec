@@ -49,7 +49,7 @@ Patch4:         %pkg-x265-link.patch
 BuildRequires:  a52dec-devel >= 0.7.4
 BuildRequires:  cmake
 BuildRequires:  dbus-glib-devel
-BuildRequires:  desktop-file-utils
+BuildRequires:  terra-desktop-file-rpm-macros
 %if 0%{?tag:1}
 BuildRequires:  gnupg2
 %endif
@@ -212,7 +212,7 @@ install -Dpm644 gtk/src/%desktop_id.svg \
 %find_lang ghb
 
 %check
-desktop-file-validate %buildroot%_datadir/applications/%desktop_id.desktop
+%desktop_file_validate %buildroot%_datadir/applications/%desktop_id.desktop
 
 %files gui
 %license COPYING
@@ -222,7 +222,6 @@ desktop-file-validate %buildroot%_datadir/applications/%desktop_id.desktop
 %_datadir/applications/%desktop_id.desktop
 %_datadir/icons/hicolor/scalable/apps/%desktop_id.svg
 %_datadir/locale/*/LC_MESSAGES/ghb.mo
-
 
 %files
 %license COPYING

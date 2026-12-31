@@ -14,7 +14,7 @@ License:        ((MIT OR Apache-2.0) AND Unicode-3.0) AND (Apache-2.0 OR BSL-1.0
 URL:            https://crates.io/crates/gitoxide
 Source:         %{terra_crates_source}
 BuildSystem:    terra_cargo
-BuildRequires:  cargo-rpm-macros
+BuildRequires:  terra-cargo-rpm-macros
 BuildRequires:  cmake
 BuildRequires:  pkgconfig(openssl)
 BuildRequires:  pkgconfig(libcurl)

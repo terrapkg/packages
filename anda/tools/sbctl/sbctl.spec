@@ -25,7 +25,6 @@ Recommends:     systemd-udev
 BuildRequires:  asciidoc
 BuildRequires:  git
 BuildRequires:  go-rpm-macros
-BuildRequires:  anda-srpm-macros
 BuildRequires:  pkgconfig(libpcsclite)
 
 %description
@@ -43,7 +42,7 @@ sed -i '/go build/d' Makefile
 %build
 export GOPATH=%{_builddir}/go
 %global gomodulesmode GO111MODULE=on
-%gobuild -o sbctl ./cmd/sbctl   
+%gobuild -o sbctl ./cmd/sbctl
 %make_build
 
 

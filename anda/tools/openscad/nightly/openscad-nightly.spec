@@ -22,7 +22,7 @@ BuildRequires:  ImageMagick
 BuildRequires:  bison >= 2.4
 BuildRequires:  boost-devel >= 1.35
 BuildRequires:  cairo-devel
-BuildRequires:  desktop-file-utils
+BuildRequires:  terra-desktop-file-rpm-macros
 BuildRequires:  double-conversion-devel
 BuildRequires:  eigen3-devel
 BuildRequires:  flex >= 2.5.35

@@ -13,7 +13,7 @@ BuildRequires:  meson
 BuildRequires:  clang
 BuildRequires:  ninja-build
 BuildRequires:  qt6-qtbase-devel
-BuildRequires:  desktop-file-utils
+BuildRequires:  terra-desktop-file-rpm-macros
 BuildRequires:  libappstream-glib
 
 Packager:       Cypress Reed <cypress@fyralabs.com>

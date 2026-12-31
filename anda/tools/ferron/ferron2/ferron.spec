@@ -13,8 +13,7 @@ Source1:        ferron.sysusers
 BuildRequires:  cmake
 BuildRequires:  clang
 BuildRequires:  perl-devel
-BuildRequires:  cargo-rpm-macros
-BuildRequires:  anda-srpm-macros
+BuildRequires:  terra-cargo-rpm-macros
 BuildRequires:  systemd-rpm-macros
 
 Requires:       ca-certificates

@@ -19,7 +19,6 @@ Packager:       Owen Zimmerman <owen@fyralabs.com>
 
 URL:            %{gourl}
 Source:         %{gosource}
-BuildRequires:  anda-srpm-macros
 
 %description %{common_description}
 
@@ -43,4 +42,3 @@ install -Dm755 %{gobuilddir}/bin/arduino-cli -t %buildroot%{_bindir}
 %changelog
 * Thu Dec 5 2024 Owen Zimmerman <owen@fyralabs.com>
 - Package arduino-cli
-

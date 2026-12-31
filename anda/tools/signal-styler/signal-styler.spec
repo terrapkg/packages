@@ -8,10 +8,7 @@ SourceLicense:	GPL-3.0-only
 License:		GPL-3.0-only AND MIT AND PSF-2.0 AND BlueOak-1.0.0
 URL:			https://github.com/m-obeid/signal-styler
 Recommends:     signal-desktop
-Requires:		nodejs
-BuildRequires:	anda-srpm-macros
-BuildRequires:	nodejs-npm
-BuildRequires:	nodejs-packaging
+Requires:		terra-nodejs-rpm-macros
 BuildRequires:	nodejs-license-checker
 BuildArch:		noarch
 
@@ -21,13 +18,13 @@ Packager:       Its-J <jonah@fyralabs.com>
 %{summary}.
 
 %prep
-%npm_prep
+%node_module_prep
 
 %build
 
 %install
-%npm_license -o LICENSE.modules
-%npm_install
+%node_module_license -o LICENSE.modules
+%node_module_install
 %{__ln_s} -f %{nodejs_sitelib}/%{npm_name}/index.js %{buildroot}%{_bindir}/%{npm_name}
 
 %files

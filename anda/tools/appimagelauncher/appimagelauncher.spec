@@ -37,7 +37,7 @@ BuildRequires:  libqtxdg-devel
 %autosetup -n appimagelauncher-%{git_shortcommit}.source -p1
 
 
-%build
+%conf
 %cmake -DBUILD_SHARED_LIBS:BOOL=OFF \
  -DUSE_SYSTEM_LIBARCHIVE=ON \
  -DUSE_SYSTEM_LIBCURL=ON \
@@ -47,8 +47,8 @@ BuildRequires:  libqtxdg-devel
  -DUSE_SYSTEM_XDGUTILS=ON \
  -DUSE_SYSTEM_LIBAPPIMAGE=ON
 
+%build
 %cmake_build
-
 
 %install
 %cmake_install
@@ -61,7 +61,6 @@ echo "Installing AppImageLauncher as interpreter for AppImages"
 modprobe -v binfmt_misc
 
 (set -x; systemctl restart systemd-binfmt)
-
 
 %postun
 

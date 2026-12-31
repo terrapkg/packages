@@ -11,21 +11,24 @@ Requires:       qrencode-libs
 Packager:       june-fish <git@june.fish>
 
 %description
-Virtual Smart Card emulates a smart card and makes it accessible through PC/SC. The vpcd is a smart card reader driver for PCSC-Lite and the windows smart card service. It allows smart card applications to access the vpicc through the PC/SC API.
- 
+Virtual Smart Card emulates a smart card and makes it accessible
+through PC/SC. The vpcd is a smart card reader driver for PCSC-Lite
+and the windows smart card service. It allows smart card
+applications to access the vpicc through the PC/SC API.
+
 %prep
 %autosetup
 
 %conf
 autoreconf --verbose --install
 %configure prefix=NONE pythondir=%{python3_sitelib} bindir=%{_bindir}
- 
+
 %build
 %make_build
- 
+
 %install
 %make_install prefix=NONE pythondir=%{python3_sitelib} bindir=%{_bindir}
- 
+
 %files
 %{_bindir}/vicc
 %{_mandir}/man1/vicc.1.gz
@@ -37,7 +40,7 @@ autoreconf --verbose --install
 %{_bindir}/vpcd-config
 %doc docs
 %license COPYING
- 
+
 %changelog
 * Wed Jun 25 2025 june-fish <git@june.fish>
 - Initial Package

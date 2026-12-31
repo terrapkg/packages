@@ -4,7 +4,7 @@ Version:        0.13.1
 %gometa
 
 Name:           surge
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Blazing fast TUI download manager built in Go for power users
 
 License:        MIT
@@ -14,7 +14,6 @@ Source0:        %{url}/archive/refs/tags/v%{version}.tar.gz
 Packager:       Owen Zimmerman <owen@fyralabs.com>
 
 BuildRequires:  golang gcc go-rpm-macros
-Requires:       glibc
 
 %description
 %{summary}.

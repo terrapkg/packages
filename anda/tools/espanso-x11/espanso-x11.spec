@@ -7,7 +7,7 @@ URL:			https://espanso.org
 Source0:		https://github.com/espanso/espanso/archive/refs/tags/v%version.tar.gz
 Requires:		libxkbcommon dbus libnotify wxGTK xdotool xclip libxcb
 Conflicts:		espanso-wayland
-BuildRequires:	anda-srpm-macros cargo-rpm-macros gcc gcc-c++
+BuildRequires:	terra-cargo-rpm-macros gcc gcc-c++
 BuildRequires:	pkgconfig(x11)
 BuildRequires:	pkgconfig(xtst)
 BuildRequires:	pkgconfig(xkbcommon)
@@ -22,15 +22,16 @@ else.
 
 This package includes the X11 version of espanso.
 
-
 %prep
 %autosetup -n espanso-%version
-cd espanso
+pushd espanso
 %cargo_prep_online
+popd
 
 %build
-cd espanso
+pushd espanso
 %cargo_build -n -f vendored-tls,"default" -- --package={espanso,espanso-clipboard,espanso-config,espanso-detect,espanso-engine,espanso-info,espanso-inject,espanso-ipc,espanso-kvs,espanso-mac-utils,espanso-match,espanso-modulo,espanso-package,espanso-render,espanso-ui}
+popd
 
 %install
 mkdir -p %buildroot%_bindir

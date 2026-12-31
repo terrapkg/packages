@@ -12,8 +12,6 @@ URL:           https://github.com/zyedidia/micro
 Source0:       https://raw.githubusercontent.com/terrapkg/pkg-micro-default-editor/%{commit}/micro-default-editor.csh
 Source1:       https://raw.githubusercontent.com/terrapkg/pkg-micro-default-editor/%{commit}/micro-default-editor.sh
 Source2:       https://raw.githubusercontent.com/terrapkg/pkg-micro-default-editor/%{commit}/micro-default-editor.fish
-# For EVR macro
-BuildRequires: anda-srpm-macros
 Requires:      default-editor
 Requires:      micro
 # All default editor packages MUST provide this
@@ -26,7 +24,6 @@ This package ensures the EDITOR shell variable
 is set in common shells to Micro.
 
 %build
-# Nothing
 
 %install
 install -Dpm644 %{SOURCE0} -t %{buildroot}%{_sysconfdir}/profile.d/

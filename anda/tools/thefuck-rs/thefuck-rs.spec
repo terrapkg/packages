@@ -7,7 +7,7 @@ License:        (Apache-2.0 OR MIT) AND MIT AND (Apache-2.0 WITH LLVM-exception 
 URL:            https://github.com/dianyo/thefuck-rs
 Source0:        %{url}/archive/refs/tags/v%{version}.tar.gz
 BuildSystem:    terra_cargo
-BuildRequires:  cargo-rpm-macros
+BuildRequires:  terra-cargo-rpm-macros
 Packager:       Owen Zimmerman <owen@fyralabs.com>
 
 %description

@@ -9,7 +9,7 @@ License:        (0BSD OR MIT OR Apache-2.0) AND (Apache-2.0 OR BSL-1.0) AND (Apa
 URL:            https://crates.io/crates/bottom
 Source:         %{terra_crates_source}
 BuildSystem:    terra_cargo
-BuildRequires:  cargo-rpm-macros
+BuildRequires:  terra-cargo-rpm-macros
 Obsoletes:      rust-bottom-devel < %{evr}
 Obsoletes:      rust-bottom+default-devel < %{evr}
 Obsoletes:      rust-bottom+battery-devel < %{evr}

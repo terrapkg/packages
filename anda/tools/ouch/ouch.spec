@@ -13,7 +13,7 @@ License:        (0BSD OR MIT OR Apache-2.0) AND Apache-2.0 AND (Apache-2.0 OR MI
 URL:            https://crates.io/crates/ouch
 Source:         %{terra_crates_source}
 BuildSystem:    terra_cargo
-BuildRequires:  cargo-rpm-macros
+BuildRequires:  terra-cargo-rpm-macros
 BuildRequires:  gcc-c++
 BuildRequires:  clang-devel
 

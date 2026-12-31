@@ -13,7 +13,7 @@ URL:            https://crates.io/crates/kanata
 Source:         %{terra_crates_source}
 Packager:       madonuko <mado@fyralabs.com>
 
-BuildRequires:  cargo-rpm-macros >= 24
+BuildRequires:  terra-cargo-rpm-macros
 BuildRequires:  pkgconfig(libudev)
 
 %global _description %{expand:

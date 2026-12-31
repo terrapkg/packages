@@ -127,7 +127,6 @@ Source57:  https://github.com/horsicq/signatures/archive/%{submodule_dep_signatu
 Source58:  https://github.com/horsicq/yara_widget/archive/%{submodule_dep_yara_widget}.tar.gz
 # end submodules
 Patch0:        metainfo.patch
-BuildRequires: anda-srpm-macros
 BuildRequires: cmake
 BuildRequires: cmake-rpm-macros
 BuildRequires: gcc

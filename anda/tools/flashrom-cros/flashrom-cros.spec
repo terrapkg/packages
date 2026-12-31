@@ -10,7 +10,7 @@ Summary:        Simple program for reading/writing flash chips content (Chromium
 License:        GPL-2.0-only
 URL:            https://chromium.googlesource.com/chromiumos/third_party/flashrom
 Source0:        %url/+archive/%commit.tar.gz
-BuildRequires:  gcc gnupg2 libusb1-devel meson pciutils-devel python3-sphinx systemd zlib-devel dmidecode
+BuildRequires:  gcc gnupg2 libusb1-devel meson pciutils-devel python3-sphinx systemd pkgconfig(zlib) dmidecode
 Requires:       dmidecode udev
 Conflicts:      flashrom
 Packager:       WeirdTreeThing <bradyn127@protonmail.com>
@@ -30,10 +30,12 @@ Conflicts:  flashrom-devel
 Files for development with %{name}.
 
 %prep
-%setup -c
+%autosetup -C
+
+%conf
+%meson -Dtests=disabled -Ddocumentation=disabled -Duse_internal_dmi=false
 
 %build
-%meson -Dtests=disabled -Ddocumentation=disabled -Duse_internal_dmi=false
 %meson_build
 
 %install

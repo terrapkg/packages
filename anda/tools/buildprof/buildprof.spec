@@ -5,7 +5,7 @@ Summary:        Records every process and file access in a build and shows it as
 URL:            https://buildprof.lalitm.com
 Source0:        https://github.com/LalitMaganti/%{name}/archive/refs/tags/v%{version}.tar.gz
 License:        (Apache-2.0 OR MIT) AND MIT AND Apache-2.0 AND (Unlicense OR MIT)
-BuildRequires:  cargo rust-srpm-macros anda-srpm-macros cargo-rpm-macros
+BuildRequires:  terra-cargo-rpm-macros
 
 Packager:       julian45 <julian@julian45.net>
 

@@ -1,4 +1,4 @@
-# tavro is what the cabal macros in anda-srpm-macros use for licenses,
+# tavro is what the cabal macros in terra-cabal-rpm-macros use for licenses,
 # so it brings its own copy of the bits it needs instead of depending on them
 %global ghc_version 9.12
 %global __ghc ghc-%{ghc_version}
@@ -41,6 +41,7 @@ Packager:       Cypress Reed <cypress@fyralabs.com>
 BuildRequires:  cabal-install
 BuildRequires:  ghc%{ghc_version}
 BuildRequires:  help2man
+BuildRequires:  terra-cabal-rpm-macros
 
 %description
 tavro tells which SPDX licenses a file is, or has in it, by matching it

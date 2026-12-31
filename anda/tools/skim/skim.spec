@@ -9,7 +9,7 @@ License:                ((MIT OR Apache-2.0) AND Unicode-3.0) AND (0BSD OR Apach
 URL:                    https://crates.io/crates/skim
 Source0:                %{terra_crates_source}
 BuildSystem:            terra_cargo
-BuildRequires:          cargo-rpm-macros
+BuildRequires:          terra-cargo-rpm-macros
 BuildRequires:          pkgconfig(openssl)
 BuildRequires:          cargo4rpm
 Packager:               Owen Zimmerman <owen@fyralabs.com>

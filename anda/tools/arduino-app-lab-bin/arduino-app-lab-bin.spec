@@ -18,9 +18,10 @@ ExclusiveArch:  x86_64
 
 Requires:       android-tools
 
-BuildRequires:  terra-appstream-helper desktop-file-utils
+BuildRequires:  terra-gui-packaging
 
-Suggests:       arduino-flasher-cli arduino-app-cli
+Suggests:       arduino-flasher-cli
+Suggests:       arduino-app-cli
 
 Packager:       Jaiden Riordan <jade@fyralabs.com>
 
@@ -46,7 +47,7 @@ cp arduino-app-lab-%{version}/LICENSE -t .
 %terra_appstream -o %{SOURCE3}
 
 %check
-desktop-file-validate %{buildroot}%{_appsdir}/%{appid}.desktop
+%desktop_file_validate %{buildroot}%{_appsdir}/%{appid}.desktop
 
 %files
 %license LICENSE

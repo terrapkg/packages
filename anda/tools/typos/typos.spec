@@ -12,7 +12,7 @@ Source0:        %{terra_crates_source}
 Source1:        https://raw.githubusercontent.com/crate-ci/%{name}/refs/tags/v%{version}/LICENSE-MIT
 Source2:        https://raw.githubusercontent.com/crate-ci/%{name}/refs/tags/v%{version}/LICENSE-APACHE
 
-BuildRequires:  cargo-rpm-macros >= 24
+BuildRequires:  terra-cargo-rpm-macros
 
 Packager:       Olivia <git@olivia.sh>
 

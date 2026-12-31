@@ -18,7 +18,7 @@ BuildRequires:  gcc gcc-c++ libtool
 BuildRequires:  golang
 BuildRequires:  unzip
 BuildRequires:  zlib-ng-compat-devel
-BuildRequires:  zstd libzstd-devel
+BuildRequires:  pkgconfig(zstd)
 
 %global _description %{expand:
 A special build of curl that can impersonate Chrome, Edge and Safari. curl-impersonate is able to perform TLS and HTTP handshakes that are identical to that of a real browser.
@@ -60,7 +60,7 @@ This package contains the object files necessary to develop %{name}.
 %{__make} chrome-checkbuild
 
 %install
-%{__make} DESTDIR=%{buildroot} chrome-install 
+%{__make} DESTDIR=%{buildroot} chrome-install
 
 %files
 %license LICENSE

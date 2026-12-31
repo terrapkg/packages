@@ -11,7 +11,7 @@ License:        ((MIT OR Apache-2.0) AND NCSA) AND (0BSD OR MIT OR Apache-2.0) A
 URL:            https://crates.io/crates/joshuto
 Source:         %{terra_crates_source}
 BuildSystem:    terra_cargo
-BuildRequires:  cargo-rpm-macros
+BuildRequires:  terra-cargo-rpm-macros
 BuildRequires:  pkgconfig(libgit2)
 
 %description
