@@ -1,5 +1,3 @@
-%bcond check 1
-
 %global __brp_mangle_shebangs_exclude_from ^/usr/src/.*$
 %global crate television
 
