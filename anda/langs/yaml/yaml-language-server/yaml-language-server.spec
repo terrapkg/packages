@@ -9,8 +9,7 @@ License:        MIT AND BSD-3-Clause AND ISC
 SourceLicense:  MIT
 URL:            https://github.com/redhat-developer/yaml-language-server
 Packager:       madonuko <mado@fyralabs.com>
-BuildRequires:  nodejs-packaging
-BuildRequires:  nodejs-npm
+BuildRequires:  terra-npm-rpm-macros
 BuildRequires:  nodejs-license-checker
 
 %description

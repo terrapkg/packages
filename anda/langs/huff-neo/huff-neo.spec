@@ -7,7 +7,7 @@ License:        (%{sourcelicense}) AND 0BSD AND Apache-2.0 AND BlueOak-1.0.0 AND
 URL:            https://huff-neo.rs/
 Source:         https://github.com/cakevm/huff-neo/archive/refs/tags/v%{version}.tar.gz
 BuildSystem:    terra_cargo
-BuildRequires:  cargo-rpm-macros
+BuildRequires:  terra-cargo-rpm-macros
 BuildRequires:  cargo4rpm
 BuildRequires:  cmake
 BuildRequires:  pkgconfig(libgit2)

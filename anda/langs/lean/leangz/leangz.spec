@@ -7,7 +7,7 @@ License:        %{sourcelicense} AND (Apache-2.0 OR MIT) AND (Apache-2.0 OR BSL-
 URL:            https://github.com/digama0/leangz
 Source:         %{url}/archive/refs/tags/v%{version}.tar.gz
 BuildSystem:    terra_cargo
-BuildRequires:  cargo-rpm-macros
+BuildRequires:  terra-cargo-rpm-macros
 BuildRequires:  cargo4rpm
 BuildRequires:  pkgconfig(libzstd)
 Packager:       Owen Zimmerman <owen@fyralabs.com>

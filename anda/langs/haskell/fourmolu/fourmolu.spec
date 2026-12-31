@@ -12,7 +12,7 @@ Source1:        cabal.project.freeze
 BuildSystem:    terra_cabal
 BuildOption(prep): -f %{SOURCE1}
 
-BuildRequires:  anda-srpm-macros
+BuildRequires:  terra-cabal-rpm-macros
 BuildRequires:  help2man
 BuildRequires:  %{cabal_buildrequires}
 

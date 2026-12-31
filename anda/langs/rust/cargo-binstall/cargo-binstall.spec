@@ -11,7 +11,7 @@ License:        Apache-2.0 WITH LLVM-exception AND (ISC AND (Apache-2.0 OR ISC))
 URL:            https://crates.io/crates/cargo-binstall
 Source:         %{terra_crates_source}
 BuildSystem:    terra_cargo
-BuildRequires:  cargo-rpm-macros
+BuildRequires:  terra-cargo-rpm-macros
 BuildRequires:  cmake
 BuildRequires:  pkgconfig(openssl)
 BuildRequires:  pkgconfig(libzstd)

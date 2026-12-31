@@ -7,7 +7,7 @@ License:	((MIT OR Apache-2.0) AND Unicode-3.0) AND (0BSD OR MIT OR Apache-2.0) A
 URL:            https://github.com/leanprover/elan
 Source:         %{url}/archive/refs/tags/v%{version}.tar.gz
 BuildSystem:    terra_cargo
-BuildRequires:  cargo-rpm-macros
+BuildRequires:  terra-cargo-rpm-macros
 BuildRequires:	cargo4rpm
 BuildRequires:	perl
 BuildRequires:	pkgconfig(libcurl)
@@ -25,5 +25,5 @@ Packager:       Owen Zimmerman <owen@fyralabs.com>
 %{_bindir}/elan-init
 
 %changelog
-* Thu Dec 10 2026 Owen Zimmerman <owen@fyralabs.com> - 4.5.0-1 
+* Thu Dec 10 2026 Owen Zimmerman <owen@fyralabs.com> - 4.5.0-1
 - Initial commit

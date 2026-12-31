@@ -13,7 +13,7 @@ Source:  %{forgesource}
 BuildRequires: fdupes
 BuildRequires: meson
 BuildRequires: vala
-BuildRequires: desktop-file-utils
+BuildRequires: terra-desktop-file-rpm-macros
 BuildRequires: libappstream-glib
 BuildRequires: pkgconfig(gtk+-3.0)
 BuildRequires: pkgconfig(gmodule-2.0)

@@ -6,8 +6,7 @@ License:        MIT
 URL:            https://github.com/nim-lang/atlas
 Source0:		%{url}/archive/refs/tags/%{version}.tar.gz
 BuildSystem:    nimble
-BuildRequires:  nimble
-BuildRequires:  nim
+BuildRequires:  terra-nim-rpm-macros
 
 %description
 %{summary}.

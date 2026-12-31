@@ -14,7 +14,7 @@ BuildSystem:    terra_cabal
 BuildOption(prep): -f %{SOURCE1}
 
 BuildRequires:  gcc-c++
-BuildRequires:  anda-srpm-macros
+BuildRequires:  terra-cabal-rpm-macros
 BuildRequires:  %{cabal_buildrequires}
 BuildRequires:  zlib-ng-compat-devel
 

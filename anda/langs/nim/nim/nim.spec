@@ -14,7 +14,7 @@ Source2:		nimgrep.1
 Source3:		nimble.1
 Source4:		nimsuggest.1
 BuildRequires:	gcc git-core gcc-c++ nodejs openssl-devel pkgconfig(bash-completion) gc-devel pcre2-devel
-BuildRequires:  redhat-rpm-config anda-srpm-macros
+BuildRequires:  redhat-rpm-config terra-nim-rpm-macros
 Requires:		gcc
 Recommends:		nim-tools nimble
 

@@ -28,7 +28,7 @@ Source8:        https://github.com/guzba/zippy/archive/%{submodule_vendor_zippy}
 Source9:        https://github.com/status-im/BearSSL/archive/%{submodule_vendor_bearssl_bearssl_csources}.tar.gz
 Source10:       nimble.1
 # We use `nim` to get `nimble`… to build `nimble`
-BuildRequires:  nim
+BuildRequires:  terra-nim-rpm-macros
 BuildRequires:  %{name} <= %{evr}
 BuildRequires:  git-core
 

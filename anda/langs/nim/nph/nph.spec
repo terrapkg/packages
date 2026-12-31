@@ -8,11 +8,11 @@ License:        MIT
 URL:            https://github.com/arnetheduck/nph
 Source0:        %url/archive/refs/tags/v%version.tar.gz
 Packager:       madonuko <mado@fyralabs.com>
-BuildRequires:  anda-srpm-macros
-BuildRequires:  nim
+BuildRequires:  terra-nim-rpm-macros
 
 %description
-nph is an opinionated source code formatter for the Nim language, aiming to take the drudgery of manual formatting out of your coding day.
+nph is an opinionated source code formatter for the Nim language,
+aiming to take the drudgery of manual formatting out of your coding day.
 
 %prep
 %autosetup
