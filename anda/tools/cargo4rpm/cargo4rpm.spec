@@ -122,7 +122,7 @@ fi \
     find target/rpm\
     -maxdepth 1 -type f -name '*.a'\
     -exec %{__install} -Dpvm644 -t %{buildroot}%{_libdir} {} +\
-}
+}}
 
 %{!?terra_cargo_install%global terra_cargo_install %{quote:\
 %[%{cargo_install_bin} ? "%install_cargo_bins" : ""] \
