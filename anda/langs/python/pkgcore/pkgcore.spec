@@ -2,7 +2,7 @@
 %global _desc A framework for package management.
 
 Name:			python-%{pypi_name}
-Version:		0.12.51
+Version:		0.12.52
 Release:		1%{?dist}
 Summary:		A framework for package management
 License:		BSD-3-Clause
