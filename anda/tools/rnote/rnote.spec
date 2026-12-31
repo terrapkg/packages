@@ -1,4 +1,5 @@
 %global rustflags_debuginfo 1
+%undefine __brp_mangle_shebangs
 
 Name:           rnote
 Version:        0.14.2
