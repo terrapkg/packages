@@ -3,7 +3,7 @@
 
 Name:           rust-topgrade
 # renovate: datasource=github-releases depName=topgrade-rs/topgrade
-Version:        18.0.0
+Version:        18.1.0
 Release:        1%{?dist}
 Summary:        Upgrade all the things
 
