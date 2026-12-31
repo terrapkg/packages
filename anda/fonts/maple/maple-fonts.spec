@@ -1,11 +1,11 @@
 %define debug_package %nil
 %define _ttfontsdir %{_datadir}/fonts/maple
-%global upstream_ver v7.9
+%global upstream_ver v8.0
 %define sanitized_ver %(echo "$( sed 's/^.//;s/-/~/' <<< "%{upstream_ver}" )")
 
 Name:           maple-fonts
 Version:        %{sanitized_ver}
-Release:        1%?dist
+Release:        1%{?dist}
 Summary:        Open source monospace & nerd font with round corner and ligatures
 License:        OFL-1.1
 URL:            https://github.com/subframe7536/Maple-font
