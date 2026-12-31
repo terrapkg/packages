@@ -326,14 +326,14 @@ Requires:       terra-tauri-srpm-macros = %{?epoch:%{epoch}:}%{version}-%{releas
 A metapackage that pulls in all Terra SRPM macros for build environments.
 
 %package -n     terra-gui-packaging
-Summary:        A metapackage that pulls in macros useful for packaging GUI applications
+Summary:        Macros and tools useful for packaging GUI applications
 Requires:       %{name} = %{?epoch:%{epoch}:}%{version}-%{release}
 Requires:       terra-appstream-helper
 Requires:       terra-appstream-rpm-macros
 Requires:       terra-desktop-file-rpm-macros
 
 %description -n terra-gui-packaging
-A metapackage that pulls in macros useful for packaging most GUI applications.
+A metapackage that pulls in macros and tools useful for packaging most GUI applications.
 
 %prep
 %autosetup
