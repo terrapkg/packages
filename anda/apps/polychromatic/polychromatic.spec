@@ -1,5 +1,5 @@
 Name:           polychromatic
-Version:        0.9.8
+Version:        0.9.9
 Release:        1%{?dist}
 Summary:        RGB lighting management software for OpenRazer
 
