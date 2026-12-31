@@ -12,6 +12,7 @@ Obsoletes:      fyra-srpm-macros < 0.1.1-1
 Provides:       fyra-srpm-macros = %{?epoch:%{epoch}:}%{version}-%{release}
 Obsoletes:      anda-srpm-macros < 0.4.18-2
 Provides:       anda-srpm-macros = %{?epoch:%{epoch}:}%{version}-%{release}
+Suggests:       lld
 BuildArch:      noarch
 
 Packager:       Terra Packaging Team <terra@fyralabs.com>
@@ -26,6 +27,14 @@ Requires:       %{name} = %{?epoch:%{epoch}:}%{version}-%{release}
 
 %description -n terra-srpm-macros
 Terra-specific SRPM macros.
+
+%package -n     terra-appstream-rpm-macros
+Summary:        Terra-specific RPM macros for creating or modifying appstream files
+Requires:       %{name} = %{?epoch:%{epoch}:}%{version}-%{release}
+Requires:       terra-appstream-helper
+
+%description -n terra-appstream-rpm-macros
+Terra-specific RPM macros for creating or modifying appstream matainfo.
 
 %package -n     terra-assembly-rpm-macros
 Summary:        Terra-specific RPM macros for building Assembly packages
@@ -74,6 +83,7 @@ Requires:       terra-cargo-srpm-macros = %{?epoch:%{epoch}:}%{version}-%{releas
 Requires:       cargo-rpm-macros
 Requires:       cargo4rpm
 Requires:       grep
+Requires:       lld
 Requires:       sed
 Requires:       toml-cli
 # Suggest but don't hard require Rustup.
@@ -315,6 +325,16 @@ Requires:       terra-tauri-srpm-macros = %{?epoch:%{epoch}:}%{version}-%{releas
 %description -n terra-srpm-macros-all
 A metapackage that pulls in all Terra SRPM macros for build environments.
 
+%package -n     terra-gui-packaging
+Summary:        A metapackage that pulls in macros useful for packaging GUI applications
+Requires:       %{name} = %{?epoch:%{epoch}:}%{version}-%{release}
+Requires:       terra-appstream-helper
+Requires:       terra-appstream-rpm-macros
+Requires:       terra-desktop-file-rpm-macros
+
+%description -n terra-gui-packaging
+A metapackage that pulls in macros useful for packaging most GUI applications.
+
 %prep
 %autosetup
 
@@ -337,6 +357,9 @@ install -Dpm755 *.sh -t %{buildroot}%{_libexecdir}/terra-srpm-macros
 
 %files -n terra-assembly-rpm-macros
 %{_rpmmacrodir}/macros.asm
+
+%files -n terra-appstream-rpm-macros
+%{_rpmmacrodir}/macros.terra-appstream
 
 %files -n terra-cabal-rpm-macros
 %{_rpmmacrodir}/macros.cabal
@@ -423,6 +446,9 @@ install -Dpm755 *.sh -t %{buildroot}%{_libexecdir}/terra-srpm-macros
 # End JS macros files.
 
 %files -n terra-srpm-macros-all
+# Empty for package creation.
+
+%files -n terra-gui-packaging
 # Empty for package creation.
 
 %changelog
