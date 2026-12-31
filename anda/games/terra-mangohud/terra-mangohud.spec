@@ -13,7 +13,7 @@
 
 Name:           terra-mangohud
 Version:        0.8.4
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        Vulkan and OpenGL overlay for monitoring FPS, temperatures, CPU/GPU load
 Packager:       Kyle Gospodnetich <me@kylegospodneti.ch>
 
@@ -59,7 +59,7 @@ BuildRequires:  libcmocka-devel
 Requires:       hicolor-icon-theme
 Requires:       vulkan-loader%{?_isa}
 
-Recommends:     (mangohud(x86-32) if glibc(x86-32))
+Recommends:     (terra-mangohud(x86-32) if glibc(x86-32))
 
 Suggests:       %{name}-mangoplot
 Suggests:       goverlay
