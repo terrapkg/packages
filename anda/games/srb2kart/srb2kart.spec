@@ -29,7 +29,7 @@ BuildRequires:  libcurl-devel
 BuildRequires:  unzip
 BuildRequires:  cmake
 BuildRequires:  desktop-file-utils
-BuildRequires:  terra-appstream-helper
+BuildRequires:  terra-appstream-rpm-macros
 BuildRequires:  terra-desktop-file-rpm-macros
 
 Requires:       %{name}-data = %{evr}

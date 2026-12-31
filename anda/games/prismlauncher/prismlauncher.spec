@@ -32,7 +32,7 @@ BuildRequires:    gcc-c++
 # https://fedoraproject.org/wiki/Changes/ThirdPartyLegacyJdks
 # https://adoptium.net/installation/linux/#_centosrhelfedora_instructions
 BuildRequires:    temurin-17-jdk
-BuildRequires:    terra-appstream-helper
+BuildRequires:    terra-appstream-rpm-macros
 BuildRequires:    desktop-file-utils
 BuildRequires:    libappstream-glib
 BuildRequires:    cmake(Qt%{qt_version}Concurrent) >= %{min_qt_version}

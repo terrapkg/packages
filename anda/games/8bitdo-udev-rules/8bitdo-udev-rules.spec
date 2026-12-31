@@ -11,7 +11,7 @@ Source0:        71-8bitdo.rules
 Source1:        com.8bitdo.Udev.metainfo.xml
 BuildArch:      noarch
 BuildRequires:  systemd
-BuildRequires:  terra-appstream-helper
+BuildRequires:  terra-appstream-rpm-macros
 Requires:       systemd-udev
 
 %global udev_order 71

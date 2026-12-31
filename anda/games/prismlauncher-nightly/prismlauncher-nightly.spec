@@ -31,14 +31,14 @@ Source2:          nightly.xml
 BuildRequires:    cmake >= 3.15
 BuildRequires:    extra-cmake-modules
 BuildRequires:    gcc-c++
-BuildRequires:    terra-appstream-helper
+BuildRequires:    terra-appstream-rpm-macros
 # JDKs less than the most recent release & LTS are no longer in the default
 # Fedora repositories
 # Make sure you have Adoptium's repositories enabled
 # https://fedoraproject.org/wiki/Changes/ThirdPartyLegacyJdks
 # https://adoptium.net/installation/linux/#_centosrhelfedora_instructions
 BuildRequires:    temurin-17-jdk
-BuildRequires:    terra-appstream-helper
+BuildRequires:    terra-appstream-rpm-macros
 BuildRequires:    desktop-file-utils
 BuildRequires:    libappstream-glib
 BuildRequires:    tomlplusplus-devel
