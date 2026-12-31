@@ -1,8 +1,8 @@
 %undefine dist
 
 Name:           terra-gpg-keys
-Version:        %{?fedora:%{fedora}}%{?rhel:%{rhel}}
-Release:        6%{?dist}
+Version:        %{?fedora}%{?rhel}
+Release:        7%{?dist}
 Summary:        GPG keys for Terra
 Requires:       filesystem >= 3.18-6
 
@@ -69,23 +69,18 @@ Packager:       Terra Packaging Team <terra@fyralabs.com>
 %description
 GPG keys for Terra, used for verifying RPM package signatures.
 
-%package -n     terra-mock-gpg-keys
-Summary:        Terra GPG keys for Mock
-
-%description -n terra-mock-gpg-keys
-Terra GPG key copies for use in Mock.
-
 %prep
 
 %build
 
 %install
-install -d -m 755 $RPM_BUILD_ROOT%{_sysconfdir}/pki/rpm-gpg
-install -m 644 %{_sourcedir}/RPM-GPG-KEY* $RPM_BUILD_ROOT%{_sysconfdir}/pki/rpm-gpg/
+install -Dm644 %{_sourcedir}/RPM-GPG-KEY* -t %{buildroot}%{_datadir}/pki/rpm-gpg
 
 %files
-%{_sysconfdir}/pki/rpm-gpg/RPM-GPG-KEY-*
+%{_datadir}/pki/rpm-gpg/RPM-GPG-KEY-*
 
 %changelog
+* Thu Dec 31 2026 Gilver E. <roachy@fyralabs.com>
+- Move keys to /usr/share/pki/rpm-gpg
 * Wed Jul 22 2026 Owen Zimmerman <owen@fyralabs.com>
 - Add Terra 45 keys
