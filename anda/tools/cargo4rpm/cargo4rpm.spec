@@ -8,7 +8,6 @@
 %dnl %endif
 
 %{?terra_rustflags:%global build_rustflags %{terra_rustflags}}
-%{!?rhel:%{-u:%global __cargo_common_opts %{__cargo_common_opts} --locked}%{!?-u:%global __cargo_common_opts %{__cargo_common_opts} --frozen}}
 %{!?with_vendored_rust:%global __cargo /usr/bin/env CARGO_HOME=%{_cargo_home} RUSTC_BOOTSTRAP=1 RUSTFLAGS='%{build_rustflags}' /usr/bin/cargo}
 
 %{!?cargo_fetch:%global cargo_fetch %{shrink: \
@@ -24,6 +23,7 @@
 }}
 
 %{!?cargo_prep_online:%define cargo_prep_online(u) %{quote:\
+%{!?rhel:%{-u:%global __cargo_common_opts %{__cargo_common_opts} --locked}%{!?-u:%global __cargo_common_opts %{__cargo_common_opts} --frozen}}\
 (\
 set -eu \
 %{__mkdir} -p target/rpm\
