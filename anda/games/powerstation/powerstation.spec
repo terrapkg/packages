@@ -15,6 +15,7 @@ BuildRequires:  rust-packaging
 BuildRequires:  pciutils-devel
 BuildRequires:  systemd-devel
 BuildRequires:  clang cmake
+BuildRequires:  terra-cargo-rpm-macros
 Requires:       dbus
 Requires:       zlib-ng-compat
 

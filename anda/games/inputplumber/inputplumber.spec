@@ -13,6 +13,7 @@ Patch0:         make-install-dont-build.patch
 Patch1:         gpd_fixup.patch
 BuildRequires:  libevdev-devel libiio-devel git make cargo libudev-devel llvm-devel clang-devel
 BuildRequires:  rust-packaging cargo-rpm-macros rpm_macro(cargo_prep_online) systemd-rpm-macros
+BuildRequires:  terra-cargo-rpm-macros
 Requires:       libevdev libiio
 Recommends:     steam gamescope-session linuxconsoletools
 Packager:       madonuko <mado@fyralabs.com>

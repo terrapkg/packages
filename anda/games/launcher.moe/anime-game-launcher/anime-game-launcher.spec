@@ -37,6 +37,7 @@ BuildRequires: gcc clang-devel
 BuildRequires: rust-packaging
 BuildRequires: desktop-file-utils
 BuildRequires: terra-cargo-rpm-macros
+BuildRequires: terra-desktop-file-rpm-macros
 BuildRequires: cargo-rpm-macros
 BuildRequires: protobuf-devel
 BuildRequires: protobuf-compiler

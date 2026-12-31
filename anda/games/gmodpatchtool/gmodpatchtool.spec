@@ -20,9 +20,9 @@ URL:           https://solsticegamestudios.com/fixmedia
 Source0:       https://github.com/solsticegamestudios/%{git_name}/archive/refs/tags/%{version}.tar.gz
 # Update dependencies to fix an issue with aws-lc-rs compiling when PIE is set in CFLAGS/LDFLAGS
 Patch0:        https://github.com/solsticegamestudios/GModPatchTool/commit/4ed5aaae4441a46c665fcb83187f3a39516de37b.patch
-BuildRequires: terra-cargo-rpm-macros
 BuildRequires: cargo-rpm-macros
 BuildRequires: git-lfs
+BuildRequires: terra-cargo-rpm-macros
 Provides:      %{git_name}
 Packager:      Gilver E. <roachy@fyralabs.com>
 
