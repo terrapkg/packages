@@ -1,4 +1,4 @@
-%global commit      2be80d74a684428bcbef545742d5fac5df7ef5aa
+%global commit      489b134cb2d349d5be976e678e8c827f492a3b75
 %global shortcommit %{sub %{commit} 1 7}
 %global commit_date 20261231
 
