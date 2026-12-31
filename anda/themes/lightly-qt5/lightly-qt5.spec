@@ -102,4 +102,3 @@ rm -rf %{buildroot}%{_libdir}/cmake/%{style}
  
 %changelog
 %autochangelog 
-%autochangelog
