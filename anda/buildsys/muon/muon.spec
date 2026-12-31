@@ -58,7 +58,7 @@ An implementation of the meson build system in c99 with minimal dependencies.
 %{_mandir}/man3/meson-reference.3.*
 
 %changelog
-* Sun Aug 09 2026 Owen Zimmerman <owen@fyralabs.com> - VERSION-RELEASE
+* Sun Aug 09 2026 Owen Zimmerman <owen@fyralabs.com> - 0.6.0-1
 - Update for 0.6.0 by removing the multilingual patch
 
 * Mon Apr 20 2026 Owen Zimmerman <owen@fyralabs.com>
