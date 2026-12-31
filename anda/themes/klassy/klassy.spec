@@ -23,6 +23,7 @@ BuildRequires:  gettext
 BuildRequires:  kf5-rpm-macros
 BuildRequires:  kf5-filesystem
 
+BuildRequires:  terra-kf6-rpm-macros
 BuildRequires:  kf6-rpm-macros
 BuildRequires:  kf6-filesystem
 
@@ -105,12 +106,12 @@ popd
 %files -f %{name}_style_config.lang -f %{name}_kwin_deco.lang
 %license LICENSES/*.txt
 
-%{_bindir}/%{name}-settings
+%{_kf6_bindir}/%{name}-settings
 
-%{_libdir}/cmake/Klassy/
+%{_kf6_libdir}/cmake/Klassy/
 
-%{_libdir}/libklassycommon5.so.*
-%{_libdir}/libklassycommon6.so.*
+%{_kf6_libdir}/libklassycommon5.so.*
+%{_kf6_libdir}/libklassycommon6.so.*
 
 %{_kf5_qtplugindir}/styles/klassy5.so
 %{_kf6_qtplugindir}/styles/klassy6.so
@@ -120,9 +121,9 @@ popd
 %{_kf6_qtplugindir}/org.kde.kdecoration3.kcm/kcm_klassydecoration.so
 %{_kf6_qtplugindir}/org.kde.kdecoration3.kcm/klassydecoration/presets/*
 
-%{_kf6_datadir}/applications/kcm_klassydecoration.desktop
-%{_kf6_datadir}/applications/klassystyleconfig.desktop
-%{_kf6_datadir}/applications/klassy-settings.desktop
+%{_kf6_appsdir}/kcm_klassydecoration.desktop
+%{_kf6_appsdir}/klassystyleconfig.desktop
+%{_kf6_appsdir}/klassy-settings.desktop
 
 %{_kf6_datadir}/color-schemes/Klassy*.colors
 %{_kf6_datadir}/color-schemes/OpalFruits*.colors
@@ -138,9 +139,9 @@ popd
 %{_kf6_datadir}/plasma/layout-templates/org.kde.klassy.*
 %{_kf6_datadir}/plasma/look-and-feel/org.kde.klassy*
 
-%{_datadir}/config.kcfg/klassy.kcfg
-%{_datadir}/plasma/desktoptheme/klassy-dark/*
-%{_datadir}/plasma/desktoptheme/klassy-light/*
+%{_kf6_datadir}/config.kcfg/klassy.kcfg
+%{_kf6_datadir}/plasma/desktoptheme/klassy-dark/*
+%{_kf6_datadir}/plasma/desktoptheme/klassy-light/*
 
 %changelog
 %autochangelog

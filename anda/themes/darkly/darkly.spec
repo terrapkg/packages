@@ -9,6 +9,7 @@ Packager:       Owen Zimmerman <owen@fyralabs.com>
 
 BuildRequires:  gcc-c++
 BuildRequires:  cmake
+BuildRequires:  terra-kf6-rpm-macros
 BuildRequires:  extra-cmake-modules
 BuildRequires:  qt6-qtbase-devel
 BuildRequires:  qt6-qttools-devel
@@ -58,18 +59,18 @@ Requires:       kf6-plasma
 %find_lang darkly_kwin_deco
 %find_lang darkly_style_config
 
-%files -f darkly_kwin_deco.lang -f darkly_style_config.lang 
+%files -f darkly_kwin_deco.lang -f darkly_style_config.lang
 %doc README.md
 %license COPYING
-%{_bindir}/darkly-settings6
-%{_appsdir}/darklystyleconfig.desktop
-%{_appsdir}/kcm_darklydecoration.desktop
-%{_datadir}/color-schemes/Darkly.colors
+%{_kf6_bindir}/darkly-settings6
+%{_kf6_appsdir}/darklystyleconfig.desktop
+%{_kf6_appsdir}/kcm_darklydecoration.desktop
+%{_kf6_datadir}/color-schemes/Darkly.colors
 %{_scalableiconsdir}/darkly-settings.svgz
-%{_datadir}/kservices6/darklydecorationconfig.desktop
-%{_datadir}/kstyle/themes/darkly.themerc
-%{_datadir}/plasma/desktoptheme/darkly/*
-%{_libdir}/cmake/Darkly/
+%{_kf6_datadir}/kservices6/darklydecorationconfig.desktop
+%{_kf6_datadir}/kstyle/themes/darkly.themerc
+%{_kf6_datadir}/plasma/desktoptheme/darkly/*
+%{_kf6_libdir}/cmake/Darkly/
 %{_qt6_plugindir}/kstyle_config/darklystyleconfig.so
 %{_qt6_plugindir}/org.kde.kdecoration3/org.kde.darkly.so
 %{_qt6_plugindir}/org.kde.kdecoration3.kcm/kcm_darklydecoration.so
