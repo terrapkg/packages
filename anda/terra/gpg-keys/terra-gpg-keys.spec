@@ -1,8 +1,8 @@
 %undefine dist
 
 Name:           terra-gpg-keys
-Version:        %{?fedora:%{fedora}}%{?rhel:%{rhel}}
-Release:        1%{?dist}
+Version:        %{?fedora}%{?rhel}
+Release:        2%{?dist}
 Summary:        GPG keys for Terra
 Requires:       filesystem >= 3.18-6
 
@@ -74,12 +74,13 @@ GPG keys for Terra, used for verifying RPM package signatures.
 %build
 
 %install
-install -d -m 755 $RPM_BUILD_ROOT%{_sysconfdir}/pki/rpm-gpg
-install -m 644 %{_sourcedir}/RPM-GPG-KEY* $RPM_BUILD_ROOT%{_sysconfdir}/pki/rpm-gpg/
+install -Dm644 %{_sourcedir}/RPM-GPG-KEY* -t %{buildroot}%{_datadir}/pki/rpm-gpg
 
 %files
-%{_sysconfdir}/pki/rpm-gpg/RPM-GPG-KEY-*
+%{_datadir}/pki/rpm-gpg/RPM-GPG-KEY-*
 
 %changelog
+* Thu Dec 31 2026 Gilver E. <roachy@fyralabs.com>
+- Move keys to /usr/share/pki/rpm-gpg
 * Wed Jul 22 2026 Owen Zimmerman <owen@fyralabs.com>
 - Add Terra 45 keys
