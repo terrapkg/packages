@@ -27,9 +27,7 @@ diff. It can also report newly introduced DRC and ERC violations.
 %autosetup
 
 %build
-%__bun install --frozen-lockfile --production --ignore-scripts
-%__bun scripts/embed-viewer.mjs
-%__bun build --compile src/index.ts --outfile dist/%{name}
+%bun_build -c -r build:bun
 
 %install
 install -Dpm755 dist/%{name} -t %{buildroot}%{_bindir}
