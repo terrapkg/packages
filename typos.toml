@@ -11,6 +11,8 @@ extend-exclude = [
   "anda/fonts/sipa/SIPA-LICENSE",
   "anda/lib/mesa*/Mesa-MLAA-License-Clarification-Email.txt",
   "*.[1-9]",
+  # Cabal freeze files
+  "*.project.freeze",
 ]
 
 [default.extend-words]
