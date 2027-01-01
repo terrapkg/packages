@@ -41,7 +41,6 @@ Packager:       Cypress Reed <cypress@fyralabs.com>
 BuildRequires:  cabal-install
 BuildRequires:  ghc%{ghc_version}
 BuildRequires:  help2man
-BuildRequires:  terra-cabal-rpm-macros
 
 %description
 tavro tells which SPDX licenses a file is, or has in it, by matching it
