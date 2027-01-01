@@ -5,7 +5,7 @@
 %global _pkg_extra_ldflags -fPIE
 
 Name:           mise
-Version:        2026.12.23
+Version:        2027.1.0
 Release:        1%{?dist}
 Summary:        Front-end to your dev env
 
