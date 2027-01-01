@@ -1,13 +1,13 @@
-%global goipath github.com/AvengeMedia/%{name}/core
+%global goipath github.com/duxlabs-dev/dux-shell/core
 
-Name:           DankMaterialShell
+Name:           dux-shell
 Version:        2.2.2
 Release:        1%{?dist}
 Summary:        Desktop shell for Wayland compositors built on QuickShell
 
 License:        Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND GPL-3.0-only AND ISC AND MIT AND MPL-2.0
-URL:            https://danklinux.com/
-Source0:        https://github.com/AvengeMedia/%{name}/archive/v%{version}/%{name}-%{version}.tar.gz
+URL:            https://duxlabs.dev
+Source0:        https://github.com/duxlabs-dev/dux-shell/archive/v%{version}/%{name}-%{version}.tar.gz
 
 BuildRequires:  go-rpm-macros
 BuildRequires:  go-vendor-tools
@@ -36,6 +36,10 @@ Recommends:     NetworkManager
 Recommends:     ppd-service
 Suggests:       tuned-ppd
 
+# Renamed from DankMaterialShell
+Provides:       DankMaterialShell = %evr
+Obsoletes:      DankMaterialShell < %evr
+
 # Replace and provide the package names from avengemedia/dms
 Obsoletes:      dms < %{evr}
 Provides:       dms = %{evr}
@@ -45,7 +49,7 @@ Provides:       dms-cli = %{evr}
 Packager:       Its-J <jonah@fyralabs.com>
 
 %description
-DankMaterialShell is a complete desktop shell for Wayland compositors.
+Dux Modular Shell (DMS) is a complete desktop shell for Wayland compositors.
 It replaces a variety of tools used to stitch together to make a desktop.
 
 dms features notifications, an app launcher, wallpaper customization, and is
@@ -56,7 +60,7 @@ process monitoring, notification center, clipboard history, dock, control center
 lock screen, and comprehensive plugin system.
 
 %prep
-%autosetup -C
+%autosetup
 %goprep
 
 %build
@@ -78,7 +82,7 @@ popd
 install -Dm644 assets/systemd/dms.service %{buildroot}%{_userunitdir}/dms.service
 
 install -Dm644 assets/dms-open.desktop %{buildroot}%{_datadir}/applications/dms-open.desktop
-install -Dm644 assets/danklogo.svg %{buildroot}%{_datadir}/icons/hicolor/scalable/apps/danklogo.svg
+install -Dm644 assets/duxlogo.svg %{buildroot}%{_datadir}/icons/hicolor/scalable/apps/duxlogo.svg
 
 mkdir -p %{buildroot}%{_datadir}/quickshell/dms
 cp -a quickshell/* %{buildroot}%{_datadir}/quickshell/dms/
@@ -122,9 +126,12 @@ pkill -USR1 -x dms || :
 %{_datadir}/quickshell/dms/
 %{_userunitdir}/dms.service
 %{_datadir}/applications/dms-open.desktop
-%{_datadir}/icons/hicolor/scalable/apps/danklogo.svg
+%{_datadir}/icons/hicolor/scalable/apps/duxlogo.svg
 
 %changelog
+* Wed Dec 30 2026 madonuko <mado@fyralabs.com> - 2.2.2-1
+- rename from DankMaterialShell to dux-shell
+
 * Sat Mar 28 2026 Its-J <jonah@fyralabs.com> - 1.4.4-1
 - Port to Terra
 

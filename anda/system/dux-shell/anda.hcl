@@ -1,6 +1,6 @@
 project pkg {
 	rpm {
-		spec = "dank-material-shell.spec"
+		spec = "dux-shell.spec"
 	}
   labels {
     subrepo = "extras"
