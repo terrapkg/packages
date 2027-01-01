@@ -1,9 +1,9 @@
 %global submodule_app_modules_zotero_libreoffice_integration 2e78b1010ad49b4dde70ec9f0094b34a7b6f8965
 %global submodule_chrome_content_zotero_locale_csl           1d8cae8dcf374f0afc637d4b2085ccba99efde97
 %global submodule_chrome_content_zotero_xpcom_translate      c7d9c18facb341d10505295e8c0fb662871dbe77
-%global submodule_chrome_content_zotero_xpcom_utilities      0cb70fd48b6849cf23ddab866b5c2bd315bc274a
+%global submodule_chrome_content_zotero_xpcom_utilities      a02744135054c96f9a104433e742dc37375d848c
 %global submodule_document_worker                            a8bab24c82a41435f125a17a4865951b74518117
-%global submodule_note_editor                                a17b7c5fdb78309fc5ffa2408f148cbe7cfdff8e
+%global submodule_note_editor                                4b57920b16d1477f71b395dd89c1a47f71f888eb
 %global submodule_reader                                     bd8fdb86dc88fbce38fc4496195f0b67a6643470
 %global submodule_resource_SingleFile                        0bca0227851348ef9bbaec780e88deb32b1cc03d
 %global submodule_resource_schema_global                     d090a8bb9967e135e8c2951002abd13a14275ca8
@@ -22,7 +22,7 @@
 %endif
 
 Name:           zotero
-Version:        11.0.0
+Version:        11.0.1
 Release:        1%{?dist}
 Summary:        Collect, organize, cite, and share your research sources
 URL:            https://www.zotero.org/
