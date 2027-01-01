@@ -9,22 +9,21 @@ License:        MIT AND BSD-3-Clause AND ISC
 SourceLicense:  MIT
 URL:            https://github.com/redhat-developer/yaml-language-server
 Packager:       madonuko <mado@fyralabs.com>
-BuildRequires:  nodejs-packaging
-BuildRequires:  nodejs-npm
+BuildRequires:  terra-nodejs-rpm-macros
 BuildRequires:  nodejs-license-checker
 
 %description
 Provides YAML language features over the Language Server Protocol (LSP), including validation, completion, hover, formatting, document symbols, and schema-based intelligence.
 
 %prep
-%npm_prep
+%node_module_prep
 
 %build
-%npm_license_summary
-%npm_license -o LICENSE.modules
+%node_module_license_summary
+%node_module_license -o LICENSE.modules
 
 %install
-%npm_install
+%node_module_install
 
 %files
 %doc README.md

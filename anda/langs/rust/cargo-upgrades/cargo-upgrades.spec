@@ -11,7 +11,7 @@ URL:                    https://crates.io/crates/cargo-upgrades
 Source0:                %{terra_crates_source}
 Source1:                https://www.gnu.org/licenses/gpl-3.0.txt
 BuildSystem:            terra_cargo
-BuildRequires:          cargo-rpm-macros
+BuildRequires:          terra-cargo-rpm-macros
 BuildRequires:          pkgconfig(openssl)
 # Temporary
 BuildRequires:          cargo4rpm

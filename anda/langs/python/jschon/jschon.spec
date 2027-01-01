@@ -10,7 +10,6 @@ URL:			https://github.com/marksparkza/jschon
 Source0:		%url/archive/refs/tags/v%{version}.tar.gz
 BuildArch:      noarch
 
-BuildRequires:  python3
 BuildRequires:  python3-devel
 BuildRequires:  python3-build
 BuildRequires:  python3-wheel

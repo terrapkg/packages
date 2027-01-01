@@ -8,8 +8,7 @@ SourceLicense:  MIT OR Apache-2.0
 License:        (Apache-2.0 AND ISC) AND (Apache-2.0 OR ISC OR MIT) AND (Apache-2.0 OR MIT) AND (Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT) AND Apache-2.0 AND (BSD-2-Clause OR Apache-2.0 OR MIT) AND BSD-3-Clause AND CDLA-Permissive-2.0 AND ISC AND (MIT OR Apache-2.0 OR LGPL-2.1-or-later) AND (MIT OR Apache-2.0 OR Zlib) AND (MIT OR Apache-2.0) AND MIT AND Unicode-3.0 AND (Unlicense OR MIT) AND (Zlib OR Apache-2.0 OR MIT) AND Zlib
 URL:            https://github.com/EmbarkStudios/cargo-about
 Source0:        %{crates_source}
-BuildRequires:  anda-srpm-macros
-BuildRequires:  cargo-rpm-macros
+BuildRequires:  terra-cargo-rpm-macros
 Packager:       Gilver E. <roachy@fyralabs.com>
 
 %description

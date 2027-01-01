@@ -28,7 +28,7 @@ Source4:        xray.tmpfiles
 Requires:       v2ray-geoip v2ray-domain-list-community
 
 BuildRequires:  golang >= 1.26
-BuildRequires:  go-rpm-macros go-srpm-macros anda-srpm-macros
+BuildRequires:  go-rpm-macros go-srpm-macros
 
 %description
 %summary.

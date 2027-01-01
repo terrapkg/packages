@@ -9,7 +9,7 @@ Source0:        https://hackage.haskell.org/package/%{name}-%{version}/%{name}-%
 Source1:        cabal.project.freeze
 BuildSystem:    terra_cabal
 BuildOption(prep): -f %{SOURCE1}
-BuildRequires:  anda-srpm-macros
+BuildRequires:  terra-cabal-rpm-macros
 BuildRequires:  %{cabal_buildrequires}
 
 Provides:       clash = %{evr}

@@ -22,7 +22,6 @@ BuildRequires:  systemd-rpm-macros
 BuildRequires:  go
 BuildRequires:  go-rpm-macros
 BuildRequires:  go-srpm-macros
-BuildRequires:  anda-srpm-macros
 
 %description
 Yggdrasil is a proof-of-concept to explore a wholly different approach to

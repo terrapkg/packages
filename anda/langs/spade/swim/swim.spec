@@ -14,7 +14,8 @@ Source2:        %{appid}.metainfo.xml
 # make swim see the system-wide swim:// handler, not just ~/.local/share/applications
 Patch0:         swim-system-links.patch
 BuildSystem:    terra_cargo
-BuildRequires:  cargo-rpm-macros
+BuildRequires:  terra-cargo-rpm-macros
+BuildRequires:  terra-gui-packaging
 BuildRequires:  cargo4rpm
 BuildRequires:  appstream
 BuildRequires:  desktop-file-utils

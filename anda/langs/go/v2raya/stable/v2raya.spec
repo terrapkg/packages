@@ -19,7 +19,7 @@ Conflicts:      v2raya-nightly
 
 Requires:       v2ray-geoip v2ray-domain-list-community
 
-BuildRequires:  go go-rpm-macros go-srpm-macros anda-srpm-macros nodejs (yarnpkg-berry or yarnpkg) desktop-file-utils
+BuildRequires:  go go-rpm-macros go-srpm-macros nodejs (yarnpkg-berry or yarnpkg) terra-desktop-file-rpm-macros
 BuildRequires:  systemd-rpm-macros
 
 %description

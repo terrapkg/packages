@@ -12,7 +12,7 @@ Summary:		Imperative, multi-paradigm, compiled programming language
 License:		MIT and BSD-3-Clause
 URL:			https://nim-lang.org
 Source0:		https://github.com/nim-lang/Nim/archive/%commit.tar.gz
-BuildRequires:	gcc git gcc-c++ nodejs openssl-devel pkgconfig(bash-completion) gc-devel help2man
+BuildRequires:	gcc git gcc-c++ nodejs openssl-devel pkgconfig(bash-completion) gc-devel help2man terra-nim-rpm-macros
 Requires:		redhat-rpm-config gcc
 Conflicts:		choosenim
 # somehow wrong name and never noticed

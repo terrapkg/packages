@@ -7,7 +7,7 @@ License:        %{sourcelicense}
 URL:            https://www.uiua.org/
 Source:         https://github.com/uiua-lang/uiua/archive/refs/tags/%{version}.tar.gz
 BuildSystem:    terra_cargo
-BuildRequires:  cargo-rpm-macros
+BuildRequires:  terra-cabal-rpm-macros
 BuildRequires:  cargo4rpm
 BuildRequires:  clang-libs
 BuildRequires:  pkgconfig(alsa)

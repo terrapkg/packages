@@ -8,7 +8,7 @@ Source0:		%url/archive/refs/tags/v%version.tar.gz
 Requires:       %_bindir/chroot
 Requires:       %_bindir/mount
 BuildSystem:    nimble
-BuildRequires:  nim
+BuildRequires:  terra-nim-rpm-macros
 Provides:       dive = %{evr}
 
 %description

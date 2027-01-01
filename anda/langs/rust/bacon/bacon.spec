@@ -12,7 +12,7 @@ License:        %{sourcelicense} AND ((MIT OR Apache-2.0) AND Unicode-3.0) AND (
 URL:            https://crates.io/crates/bacon
 Source:         %{terra_crates_source}
 BuildSystem:    terra_cargo
-BuildRequires:  cargo-rpm-macros
+BuildRequires:  terra-cargo-rpm-macros
 BuildRequires:  alsa-lib-devel
 Obsoletes:      rust-bacon < %{evr}
 Obsoletes:      rust-bacon-devel < %{evr}

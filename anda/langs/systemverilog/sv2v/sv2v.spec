@@ -15,7 +15,7 @@ Source1:        cabal.project.freeze
 BuildSystem:    terra_cabal
 BuildOption(prep): -f %{SOURCE1}
 
-BuildRequires:  anda-srpm-macros
+BuildRequires:  terra-cabal-rpm-macros
 BuildRequires:  %{cabal_buildrequires}
 
 Packager:       Cypress Reed <cypress@fyralabs.com>

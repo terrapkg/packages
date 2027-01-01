@@ -20,7 +20,7 @@ Patch0:         fix-protun-dbus-startup-race.patch
 BuildRequires:  python3-devel
 BuildRequires:  python3-pip
 BuildRequires:  python3-setuptools
-BuildRequires:  cargo-rpm-macros
+BuildRequires:  terra-cargo-rpm-macros
 BuildRequires:  systemd-rpm-macros
 BuildRequires:  pkgconfig(libmnl)
 BuildRequires:  pkgconfig(libnftnl)
