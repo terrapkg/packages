@@ -14,14 +14,14 @@ License:        %{sourcelicense} AND (BSD-3-Clause OR MIT OR Apache-2.0) AND ((M
 URL:            https://codeberg.org/wfx/noctua
 Source0:        %{url}/archive/%{commit}.tar.gz
 
-BuildRequires:  cargo-rpm-macros
+BuildRequires:  terra-cargo-rpm-macros
+BuildRequires:  terra-desktop-file-rpm-macros
 BuildRequires:  gcc-c++
 BuildRequires:  pkgconfig(xkbcommon)
 BuildRequires:  pkgconfig(glib-2.0)
 BuildRequires:  pkgconfig(cairo)
 BuildRequires:  pkgconfig(cairo-gobject)
 BuildRequires:  poppler-glib-devel
-BuildRequires:  desktop-file-utils
 Provides:       noctua
 
 Packager:       Owen Zimmerman <owen@fyralabs.com>

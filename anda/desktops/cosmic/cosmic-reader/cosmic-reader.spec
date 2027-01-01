@@ -12,11 +12,11 @@ License:        %{sourcelicense} AND (BSD-3-Clause OR MIT OR Apache-2.0) AND Apa
 Summary:        WIP COSMIC PDF reader
 URL:            https://github.com/pop-os/cosmic-reader
 Source0:        %{url}/archive/%{commit}/server-%{commit}.tar.gz
-BuildRequires:  cargo-rpm-macros
+BuildRequires:  terra-cargo-rpm-macros
+BuildRequires:  terra-desktop-file-rpm-macros
 BuildRequires:  gcc-c++
 BuildRequires:  clang-libs
 BuildRequires:  clang-devel
-BuildRequires:  desktop-file-utils
 BuildRequires:  pkgconfig(xkbcommon)
 BuildRequires:  pkgconfig(gumbo)
 BuildRequires:  pkgconfig(jbig2dec)

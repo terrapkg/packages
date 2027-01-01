@@ -9,7 +9,7 @@ Summary:        Clipboard manager for COSMIC
 URL:            https://github.com/cosmic-utils/clipboard-manager
 Source0:        %{url}/archive/refs/tags/%{version}.tar.gz
 Source1:        io.github.cosmic_utils.cosmic-ext-applet-clipboard-manager.metainfo.xml
-BuildRequires:  cargo-rpm-macros
+BuildRequires:  terra-cargo-rpm-macros
 BuildRequires:  rust-xkbcommon-devel
 BuildRequires:  terra-appstream-helper
 Requires:       cosmic-osd

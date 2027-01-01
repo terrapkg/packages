@@ -13,8 +13,8 @@ License:        %{sourcelicense} AND (ISC AND (Apache-2.0 OR ISC)) AND (BSD-3-Cl
 URL:            https://github.com/cosmic-utils/cosmic-ext-applet-weather
 Source0:        %{url}/archive/%{commit}.tar.gz
 
-BuildRequires:  anda-srpm-macros
-BuildRequires:  cargo-rpm-macros
+BuildRequires:  terra-cargo-rpm-macros
+BuildRequires:  terra-desktop-file-rpm-macros
 BuildRequires:  desktop-file-utils
 BuildRequires:  pkgconfig(xkbcommon)
 Requires:       cosmic-osd

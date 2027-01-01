@@ -17,7 +17,6 @@ Source0:    https://github.com/noctalia-dev/umbriel/archive/%{commit}.tar.gz
 
 BuildRequires:  meson
 BuildRequires:  gcc-c++
-BuildRequires:  anda-srpm-macros
 BuildRequires:  systemd-rpm-macros
 BuildRequires:  pkgconfig(wlroots-0.20) >= 0.20.1
 BuildRequires:  pkgconfig(wayland-server) >= 1.24

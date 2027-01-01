@@ -9,6 +9,7 @@ URL:            https://github.com/isene/tile
 Source:         %{url}/archive/refs/tags/v%{version}.tar.gz
 BuildRequires:  nasm
 BuildRequires:  gcc
+BuildRequires:  terra-assembly-rpm-macros
 Packager:       Owen Zimmerman <owen@fyralabs.com>
 ExclusiveArch:  x86_64
 

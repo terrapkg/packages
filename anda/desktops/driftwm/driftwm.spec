@@ -7,7 +7,7 @@ URL:            https://github.com/malbiruk/driftwm
 Source0:        %{url}/archive/refs/tags/v%{version}.tar.gz
 Packager:       Owen Zimmerman <owen@fyralabs.com>
 
-BuildRequires:  cargo-rpm-macros
+BuildRequires:  terra-cargo-rpm-macros
 BuildRequires:  pkgconfig(libudev)
 BuildRequires:  pkgconfig(libseat)
 BuildRequires:  pkgconfig(libdisplay-info)
@@ -28,7 +28,7 @@ BuildRequires:  mesa-libgbm-devel
 %{cargo_license_online} > LICENSE.dependencies
 
 %install
-export PREFIX=/usr
+export PREFIX=%{_prefix}
 %make_install
 
 %post

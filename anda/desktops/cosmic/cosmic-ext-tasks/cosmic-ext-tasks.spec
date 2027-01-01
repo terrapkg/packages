@@ -8,7 +8,7 @@ License:        (BSD-3-Clause OR MIT OR Apache-2.0) AND Apache-2.0 AND MIT AND (
 Summary:        A simple task management application for the COSMIC desktop
 URL:            https://github.com/cosmic-utils/tasks
 Source0:        %{url}/archive/refs/tags/%{version}.tar.gz
-BuildRequires:  cargo-rpm-macros
+BuildRequires:  terra-cargo-rpm-macros
 BuildRequires:  pkgconfig(xkbcommon)
 BuildRequires:  pkgconfig(openssl)
 Requires:       cosmic-osd

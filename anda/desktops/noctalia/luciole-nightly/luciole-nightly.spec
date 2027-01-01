@@ -19,7 +19,6 @@ Source1:    %{appid}.metainfo.xml
 
 BuildRequires:  gcc-c++
 BuildRequires:  meson
-BuildRequires:  anda-srpm-macros
 BuildRequires:  pkgconfig(wayland-client)
 BuildRequires:  pkgconfig(wayland-protocols)
 BuildRequires:  pkgconfig(opengl)

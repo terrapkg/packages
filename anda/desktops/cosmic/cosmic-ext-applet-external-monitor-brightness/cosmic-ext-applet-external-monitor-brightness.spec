@@ -11,7 +11,7 @@ Source0:        %{url}/archive/refs/tags/%{version}.tar.gz
 # Not in release
 Source1:        %{url}/raw/master/res/icons/display-symbolic.svg
 Source2:        %{url}/raw/master/res/metainfo.xml
-BuildRequires:  cargo-rpm-macros
+BuildRequires:  terra-cargo-rpm-macros
 BuildRequires:  rust-xkbcommon-devel
 BuildRequires:  systemd-devel
 Requires:       cosmic-osd

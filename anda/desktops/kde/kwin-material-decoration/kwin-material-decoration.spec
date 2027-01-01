@@ -29,6 +29,7 @@ BuildRequires:  cmake(KWin)
 BuildRequires:  pkgconfig(epoxy)
 BuildRequires:  pkgconfig(libdrm)
 BuildRequires:  cmake(kf6kcmutils)
+BuildRequires:  terra-kf6-rpm-macros
 
 Requires:       kwin
 
@@ -55,7 +56,7 @@ Requires:       kwin
 %doc README.md
 %{_qt6_plugindir}/org.kde.kdecoration3/materialdecoration.so
 %{_qt6_plugindir}/org.kde.kdecoration3.kcm/materialdecoration_kcm.so
-%{_appsdir}/materialdecoration_kcm.desktop
+%{_kf6_appsdir}/materialdecoration_kcm.desktop
 %{_metainfodir}/materialdecoration_kcm.json
 %{_datadir}/kwin/scripts/material-tiling/contents/code/main.js
 %{_datadir}/kwin/scripts/material-tiling/metadata.json

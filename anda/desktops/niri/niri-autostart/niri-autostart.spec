@@ -8,7 +8,7 @@ URL:            https://github.com/partanskiy/niri-autostart
 Source0:        %{url}/archive/refs/tags/v%{version}.tar.gz
 Packager:       Its-J <jonah@fyralabs.com>
 
-BuildRequires:  cargo-rpm-macros
+BuildRequires:  terra-cargo-rpm-macros
 Requires:       niri
 
 %description

@@ -25,6 +25,7 @@ BuildRequires:  pkgconfig(gtk+-2.0)
 BuildRequires:  pkgconfig(libei-1.0)
 BuildRequires:  pkgconfig(liblightdm-gobject-1)
 BuildRequires:  systemd-rpm-macros
+BuildRequires:  terra-kf6-rpm-macros
 Requires: lightdm
 Requires: plasma-workspace
 Requires: polkit
@@ -76,7 +77,7 @@ mkdir -p %buildroot%_sharedstatedir/%name
 %_bindir/%name
 %_libexecdir/lightdm-kde-greeter-rootimage
 %_libexecdir/lightdm-kde-greeter-wifikeeper
-%_datadir/applications/kcm_lightdm.desktop
+%_kf6_appsdir/kcm_lightdm.desktop
 %_datadir/dbus-1/system-services/org.kde.kcontrol.kcmlightdm.service
 %_datadir/dbus-1/system.d/org.kde.kcontrol.kcmlightdm.conf
 %_datadir/polkit-1/actions/org.kde.kcontrol.kcmlightdm.policy

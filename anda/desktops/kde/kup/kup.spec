@@ -31,6 +31,7 @@ BuildRequires:	cmake(KF%{_qt_major_version}Crash)
 BuildRequires:	pkgconfig(libgit2)
 BuildRequires:	cmake(Plasma)
 BuildRequires:	cmake(Plasma5Support)
+BuildRequires:  terra-kf6-rpm-macros
 
 %description
 Kup is created for helping people to keep up-to-date backups of their personal files. Connecting a USB hard drive is the primary supported way to store files, but saving files to a server over a network connection is also possible for advanced users.
@@ -44,13 +45,15 @@ There are two types of backup schemes supported, one which keeps the backup fold
 %autosetup -n %name-%ver-%commit
 mv LICENSES/* .
 
-%build
+%conf
 %cmake_kf6 \
    -DQT_MAJOR_VERSION=%{_qt_major_version} \
    -DCMAKE_INSTALL_PREFIX=%{_prefix} \
    -DCMAKE_BUILD_TYPE=Release \
    -DBUILD_TESTING=OFF \
-   -DKDE_INSTALL_USE_QT_SYS_PATHS=ON 
+   -DKDE_INSTALL_USE_QT_SYS_PATHS=ON
+
+%build
 %cmake_build
 
 %install
@@ -68,7 +71,7 @@ mv LICENSES/* .
 %_kf6_plugindir/kio/kio_bup.so
 %_qt6_plugindir/plasma/kcms/systemsettings_qwidgets/kcm_kup.so
 %_qt6_plugindir/plasma5support/dataengine/plasma_engine_kup.so
-%_datadir/applications/kcm_kup.desktop
+%_kf6_appsdir/kcm_kup.desktop
 %_iconsdir/hicolor/scalable/apps/kup.svg
 %_datadir/knotifications6/kupdaemon.notifyrc
 %_metainfodir/org.kde.kup.appdata.xml

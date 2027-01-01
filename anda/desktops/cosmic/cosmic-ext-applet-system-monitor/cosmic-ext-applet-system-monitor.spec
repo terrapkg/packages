@@ -8,7 +8,7 @@ License:        %{sourcelicense} AND (BSD-3-Clause OR MIT OR Apache-2.0) AND Apa
 Summary:        A highly configurable resource monitor applet for the COSMIC DE
 URL:            https://github.com/D-Brox/cosmic-ext-applet-system-monitor
 Source0:        %{url}/archive/refs/tags/v%{version}.tar.gz
-BuildRequires:  cargo-rpm-macros
+BuildRequires:  terra-cargo-rpm-macros
 BuildRequires:  rust-xkbcommon-devel
 BuildRequires:  systemd-devel
 Requires:       cosmic-osd

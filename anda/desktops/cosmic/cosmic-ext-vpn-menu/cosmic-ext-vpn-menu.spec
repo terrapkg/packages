@@ -12,7 +12,7 @@ License:        (BSD-3-Clause OR MIT OR Apache-2.0) AND Apache-2.0 AND MIT AND (
 Summary:        A COSMIC™ panel applet for managing VPN connections via NetworkManager
 URL:            https://github.com/takilazy/cosmic-ext-vpn-menu
 Source0:        %{url}/archive/%{commit}/server-%{commit}.tar.gz
-BuildRequires:  cargo-rpm-macros
+BuildRequires:  terra-cargo-rpm-macros
 BuildRequires:  pkgconfig(xkbcommon)
 Packager:       Owen Zimmerman <owen@fyralabs.com>
 

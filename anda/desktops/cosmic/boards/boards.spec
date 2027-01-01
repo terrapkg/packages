@@ -15,7 +15,7 @@ License:        %{sourcelicense} AND (BSD-3-Clause OR MIT OR Apache-2.0) AND Apa
 URL:            https://github.com/cosmic-utils/boards
 Source0:        %{url}/archive/%{commit}.tar.gz
 
-BuildRequires:  cargo-rpm-macros
+BuildRequires:  terra-cargo-rpm-macros
 BuildRequires:  pkgconfig(xkbcommon)
 BuildRequires:  desktop-file-utils
 

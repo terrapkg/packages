@@ -7,7 +7,8 @@ Summary:        Captive Network Assistant automatically opens to help you get co
 License:        GPL-3.0-only
 URL:            https://github.com/elementary/capnet-assist
 Source0:        %url/archive/refs/tags/%version.tar.gz
-BuildRequires:  meson gettext vala desktop-file-utils
+BuildRequires:  meson gettext vala
+BuildRequires:  terra-desktop-file-rpm-macros
 BuildRequires:  pkgconfig(gcr-4)
 BuildRequires:  pkgconfig(gio-2.0)
 BuildRequires:  pkgconfig(glib-2.0)
@@ -23,8 +24,10 @@ Log into captive portals—like Wi-Fi networks at coffee shops, airports, and tr
 %prep
 %autosetup
 
-%build
+%conf
 %meson
+
+%build
 %meson_build
 
 %install

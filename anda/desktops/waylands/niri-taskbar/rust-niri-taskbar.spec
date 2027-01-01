@@ -15,7 +15,7 @@ Source:         https://static.crates.io/crates/%{crate}/%{crate}-%{crate_versio
 # Automatically generated patch to strip dependencies and normalize metadata
 Patch:          niri-taskbar-fix-metadata-auto.diff
 
-BuildRequires:  cargo-rpm-macros >= 24
+BuildRequires:  terra-cargo-rpm-macros
 BuildRequires:  pkgconfig(cairo-gobject)
 BuildRequires:  pkgconfig(cairo)
 BuildRequires:  pkgconfig(gdk-pixbuf-2.0)
@@ -36,10 +36,8 @@ License:        ((MIT OR Apache-2.0) AND Unicode-3.0) AND (Apache-2.0 OR BSL-1.0
 %description -n waybar-%{crate} %{_description}
 
 %files       -n waybar-%{crate}
-%license LICENSE
-%license LICENSE.dependencies
-%doc README.md
-%doc USAGE
+%license LICENSE LICENSE.dependencies
+%doc README.md USAGE
 %_libdir/waybar/libniri_taskbar.so
 
 %prep

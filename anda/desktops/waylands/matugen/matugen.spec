@@ -15,7 +15,7 @@ Source2:        https://raw.githubusercontent.com/InioX/matugen/refs/tags/v%vers
 Source3:        https://raw.githubusercontent.com/InioX/matugen/refs/tags/v%version/LICENSE
 
 BuildSystem:    terra_cargo
-BuildRequires:  cargo-rpm-macros
+BuildRequires:  terra-cargo-rpm-macros
 
 Packager:       sadlerm <sad_lerm@hotmail.com>, Owen Zimmerman <owen@fyralabs.com>
 

@@ -13,11 +13,8 @@ BuildArch:      noarch
 
 Source0:        %{url}/archive/refs/tags/%{version}/%{extension}-%{version}.tar.gz
 
-BuildRequires:  anda-srpm-macros
 BuildRequires:  gettext
-BuildRequires:  nodejs
-BuildRequires:  nodejs-npm
-BuildRequires:  nodejs-packaging
+BuildRequires:  terra-npm-rpm-macros
 BuildRequires:  make
 
 Requires:       gnome-shell >= 48

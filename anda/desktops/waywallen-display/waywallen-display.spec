@@ -10,8 +10,7 @@ License:         MIT
 URL:             https://github.com/waywallen/waywallen-display
 Source0:         %{url}/archive/refs/tags/v%{version}.tar.gz
 
-BuildRequires:   cargo-rpm-macros
-BuildRequires:   anda-srpm-macros
+BuildRequires:   terra-cargo-rpm-macros
 BuildRequires:   cmake >= 3.16
 BuildRequires:   ninja-build
 BuildRequires:   gcc-c++
