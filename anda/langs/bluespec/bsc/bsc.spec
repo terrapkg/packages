@@ -88,7 +88,7 @@ done
 %{_datadir}/bsc/*
 
 %changelog
-* Fri Jan 01 2027 Owen-sz <your.github.mail@is.private> - 2026.07.1-4
+* Fri Jan 01 2027 Owen Zimmerman <owen@fyralabs.com> - 2026.07.1-4
 - Add Provides: bluespec
 
 * Sat Dec 12 2026 Owen Zimmerman <owen@fyralabs.com>
