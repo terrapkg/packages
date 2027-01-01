@@ -9,8 +9,8 @@ Summary:		Script that sends opt-out and deletion requests to data brokers on you
 # The contents of src/fuck_data_brokers/data is a public record
 # published by the State of California and is not covered by MIT.
 License:		MIT AND LicenseRef-Fedora-Public-Domain
-URL:			https://github.com/gary23w/f-ck_data_brokers
-Source0:		%{url}/archive/%{commit}/f-ck_data_brokers-%{commit}.tar.gz
+URL:			https://databrokers.dev/
+Source0:		https://github.com/gary23w/f-ck_data_brokers/archive/%{commit}/f-ck_data_brokers-%{commit}.tar.gz
 BuildArch:      noarch
 
 BuildRequires:  python3-devel
