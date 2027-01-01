@@ -2,7 +2,7 @@
 
 Name:           lowfi
 Version:        2.0.7
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        Extremely simple lofi player
 
 SourceLicense:  MIT
@@ -28,4 +28,4 @@ BuildRequires:  pkgconfig(openssl)
 
 %changelog
 * Mon Dec 28 2026 Owen Zimmerman <owen@fyralabs.com> - 2.0.7-2
-- Switch to terra_cargo BuidSystem
+- Switch to terra_cargo BuildSystem
