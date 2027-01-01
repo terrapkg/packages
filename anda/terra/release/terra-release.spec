@@ -2,7 +2,7 @@
 
 Name:           terra-release
 Version:        %{?fedora:%{fedora}}%{?rhel:%{rhel}}
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Release package for Terra
 
 License:        GPL-3.0-or-later
@@ -119,6 +119,9 @@ install -Dpm644 -t %{buildroot}%{_sysconfdir}/yum.repos.d %{SOURCE4}
 %endif
 
 %changelog
+* Thu Dec 31 2026 Echo Nar <echo@lethedata.com>
+- Update gpg key path
+
 * Sun Oct 04 2026 Owen Zimmerman <owen@fyralabs.com> - 45-5
 - Drop %%config(noreplace)
 - Add repo file comment
