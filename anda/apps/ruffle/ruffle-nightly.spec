@@ -1,4 +1,4 @@
-%global ver 2026-12-31
+%global ver 2027-01-01
 %global goodver %(echo %ver | sed 's/-//g')
 %global __brp_mangle_shebangs %{nil}
 
