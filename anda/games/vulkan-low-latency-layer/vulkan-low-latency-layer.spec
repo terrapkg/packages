@@ -1,12 +1,15 @@
 Name:           vulkan-low-latency-layer
 Version:        0.2.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Vulkan layer for hardware agnostic input latency reduction
 Packager:       Kyle Gospodnetich <me@kylegospodneti.ch>
 
 License:        MIT
 URL:            https://github.com/Korthos-Software/low_latency_layer
 Source0:        %{url}/archive/refs/tags/v%{version}.tar.gz
+
+# https://github.com/Korthos-Software/low_latency_layer/issues/39
+Patch0:         oynqr.patch
 
 BuildRequires:  cmake
 BuildRequires:  gcc-c++
