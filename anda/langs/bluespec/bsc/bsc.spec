@@ -6,7 +6,7 @@
 
 Name:           bsc
 Version:        2026.07.1
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        Bluespec Compiler (BSC)
 License:        BSD-3-Clause AND BSD-2-Clause AND MIT AND LGPL-2.0-or-later AND BSL-1.0
 URL:            https://github.com/B-Lang-org/bsc
@@ -33,6 +33,8 @@ BuildRequires:  iverilog
 
 Provides:       bundled(stp)
 Provides:       bundled(yices) = 2.6
+
+Provides:       bluespec
 
 Requires:       gcc-c++
 
@@ -86,6 +88,9 @@ done
 %{_datadir}/bsc/*
 
 %changelog
+* Fri Jan 01 2027 Owen Zimmerman <owen@fyralabs.com> - 2026.07.1-4
+- Add Provides: bluespec
+
 * Sat Dec 12 2026 Owen Zimmerman <owen@fyralabs.com>
 - Switch to submodule sources
 
