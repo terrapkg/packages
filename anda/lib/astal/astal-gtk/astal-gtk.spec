@@ -1,6 +1,6 @@
-%global commit c1d07137bddac97ddbbfd05a3f7aadd61436c5bc
+%global commit 3f6cb326d16fb69c3aaf39897722b659f311f9bd
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global commit_date 20261128
+%global commit_date 20270101
 
 Name:			astal
 Version:		0^%{commit_date}git.%{shortcommit}
