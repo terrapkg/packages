@@ -2,7 +2,7 @@
 
 Name:           terra-gpg-keys
 Version:        %{?fedora}%{?rhel}
-Release:        2%{?dist}
+Release:        9%{?dist}
 Summary:        GPG keys for Terra
 Requires:       filesystem >= 3.18-6
 
