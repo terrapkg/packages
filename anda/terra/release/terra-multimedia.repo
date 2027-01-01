@@ -7,7 +7,7 @@ metalink=https://tetsudou.fyralabs.com/metalink?repo=terra$releasever-multimedia
 metadata_expire=6h
 type=rpm
 gpgcheck=1
-gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-terra$releasever-multimedia
+gpgkey=file:///usr/share/pki/rpm-gpg/RPM-GPG-KEY-terra$releasever-multimedia
 # Terra currently uses a CDN based on the origin repo, so this is safe
 repo_gpgcheck=0
 enabled=1
@@ -22,7 +22,7 @@ metalink=https://tetsudou.fyralabs.com/metalink?repo=terra$releasever-multimedia
 metadata_expire=6h
 type=rpm
 gpgcheck=1
-gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-terra$releasever-multimedia-source
+gpgkey=file:///usr/share/pki/rpm-gpg/RPM-GPG-KEY-terra$releasever-multimedia-source
 # Terra currently uses a CDN based on the origin repo, so this is safe
 repo_gpgcheck=0
 enabled=0
