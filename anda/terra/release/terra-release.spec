@@ -1,8 +1,8 @@
 %global dist %{nil}
 
 Name:           terra-release
-Version:        %{?fedora:%{fedora}}%{?rhel:%{rhel}}
-Release:        6%{?dist}
+Version:        %{?fedora}%{?rhel}
+Release:        7%{?dist}
 Summary:        Release package for Terra
 
 License:        GPL-3.0-or-later
