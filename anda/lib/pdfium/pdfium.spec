@@ -42,7 +42,7 @@ BuildRequires:  pkgconfig(libjpeg)
 BuildRequires:  pkgconfig(libopenjp2)
 BuildRequires:  pkgconfig(libpng)
 BuildRequires:  pkgconfig(zlib)
-BuildRequires:  anda-srpm-macros
+BuildRequires:  terra-srpm-macros
 
 Provides:       bundled(abseil-cpp)
 Provides:       bundled(agg) = 2.3

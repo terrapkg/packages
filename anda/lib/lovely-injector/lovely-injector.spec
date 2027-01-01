@@ -22,7 +22,7 @@ BuildRequires:  cmake
 BuildRequires:  gcc-c++
 Packager:       Cappy Ishihara <cappy@cappuchino.xyz>
 
-BuildRequires:  anda-srpm-macros cargo-rpm-macros >= 24
+BuildRequires:  terra-cargo-rpm-macros
 %if %{with rust_nightly}
 BuildRequires: rustup
 %endif
