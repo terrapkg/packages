@@ -20,7 +20,7 @@ Summary:        The power of curl, the ease of use of httpie
 License:        MIT
 URL:            %{gourl}
 Source:         %{gosource}
-
+%dnl BuildRequires:  golang(golang.org/x/term)
 Requires:       curl
 
 %description %{common_description}
@@ -29,9 +29,6 @@ Requires:       curl
 
 %prep
 %goprep
-
-%generate_buildrequires
-%go_generate_buildrequires
 
 %build
 %gobuild -o %{gobuilddir}/bin/curlie %{goipath}
