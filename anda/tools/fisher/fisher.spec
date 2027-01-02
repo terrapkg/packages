@@ -1,5 +1,5 @@
 Name:           fisher
-Version:        5.0.0
+Version:        5.1.0
 Release:        1%{?dist}
 Summary:        A plugin manager for the fish shell
 
