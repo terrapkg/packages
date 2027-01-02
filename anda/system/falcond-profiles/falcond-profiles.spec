@@ -1,6 +1,6 @@
-%global commit 3651054a59e95c9c90017411e3c1a80d271aeae5
+%global commit 7170ff3e6cb9b2b32c3f1d8b0ef8a46f294de3cf
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global commit_date 20261231
+%global commit_date 20270102
 
 Name:           falcond-profiles
 Version:        0^%{commit_date}git.%{shortcommit}
