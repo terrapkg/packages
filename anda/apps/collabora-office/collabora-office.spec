@@ -1,41 +1,27 @@
 %global appid com.collaboraoffice.Office
-# Desktop releases are tagged coda-<version>-<tagrel> upstream. This is the
-# same tag the Flathub manifest pins.
-%global tagrel 1
-%global srctag coda-%{version}-%{tagrel}
+%global ver 26.04.6.4
+%global tagrel 2
+%global srctag coda-%{ver}-%{tagrel}
 %global lodir %{_libdir}/collaboraoffice
 
-# The engine is a full LibreOffice-based build. Its debuginfo is several GB and
-# debugedit takes hours on the merged library, so skip it.
 %global debug_package %{nil}
 %global _lto_cflags %{nil}
 %global __brp_mangle_shebangs %{nil}
 
 %global _pkg_extra_ldflags -fuse-ld=lld
 
-# The engine bundles its own private libraries under %%{lodir}/program. Keep
-# them out of the public provides, and drop the requires they satisfy. The
-# list of names is written in %%install, so this macro stays lazy (%%define,
-# not %%global) and is only read when the dependency generators run.
 %global __provides_exclude_from ^%{lodir}/.*$
 %define __requires_exclude %(cat %{_builddir}/%{name}-requires-exclude 2>/dev/null)
 
 Name:           collabora-office
-Version:        26.04.6.4
+Version:        %{ver}^%{tagrel}
 Release:        1%{?dist}
 Summary:        Office suite based on Collabora Online and LibreOffice technology
-# Collabora Online and the Qt app are MPL-2.0. The engine is LibreOffice-based
-# (MPL-2.0, with older code under LGPL-3.0-or-later). The bundled third-party
-# libraries are listed in CODA-THIRDPARTYLICENSES.html and LICENSE.html.
 License:        MPL-2.0 AND LGPL-3.0-or-later AND Apache-2.0 AND BSD-3-Clause AND MIT
 URL:            https://www.collaboraoffice.com
 Source0:        https://github.com/CollaboraOnline/online.mirror/archive/refs/tags/%{srctag}.tar.gz
-# Online UI theme and branding assets, as shipped by the Flathub build.
-Source1:        https://www.collaboraoffice.com/downloads/collabora-office-brand/collabora-office-brand-%{version}.tar.gz
-# OpenSSL 4 returns const X509_NAME pointers from X509_get_subject_name and
-# X509_get_issuer_name.
 Patch0:         openssl4-const-x509-name.patch
-Packager:       Cypress Reed <cypress@fyralabs.com>
+
 ExclusiveArch:  x86_64 aarch64
 
 BuildRequires:  autoconf
@@ -117,6 +103,8 @@ Recommends:     google-carlito-fonts
 Recommends:     google-crosextra-caladea-fonts
 Recommends:     liberation-fonts
 
+Packager:       Cypress Reed <cypress@fyralabs.com>
+
 %description
 Collabora Office is a desktop office suite built on Collabora Online and
 LibreOffice technology. It edits text documents, spreadsheets, presentations,
@@ -125,19 +113,12 @@ Online interface running in a Qt WebEngine window.
 
 %prep
 %autosetup -p1 -n online.mirror-%{srctag}
-mkdir -p brand
-tar -xzf %{SOURCE1} -C brand --strip-components=1
 
-# Translations live in their own repo, tagged alongside the app. There is no
-# tarball for them.
 git clone --depth=1 --branch=%{srctag} \
     https://gerrit.collaboraoffice.com/translations engine/translations
 
 %conf
 pushd engine
-# Like Fedora's libreoffice.spec, drop the flags the engine sets itself.
-# configure probes the compiler without CFLAGS, so the hardened-ld spec
-# would force PIE onto non-PIE objects; --enable-hardening-flags covers it.
 for i in $CFLAGS; do
     case "$i" in
         -pipe|-Wall|-Werror*|-fexceptions) continue;;
@@ -152,9 +133,8 @@ LDFLAGS="$(echo "$LDFLAGS" | sed 's/-specs=[^ ]*redhat-hardened-ld[^ ]*//g')" \
     --with-parallelism=%{_smp_build_ncpus} \
     --enable-symbols=no \
     --without-package-format
-# The engine's gbuild runs its own jobs (--with-parallelism), so plain make.
-make
-make distro-pack-install
+%__make
+%__make distro-pack-install
 popd
 
 autoreconf -vfi
@@ -170,8 +150,6 @@ autoreconf -vfi
     --with-app-name="Collabora Office" \
     --with-info-url=https://collaboraoffice.com/
 
-# npm 12 dropped npm-shrinkwrap.json support for "npm ci". configure
-# generates the shrinkwrap, so give npm the lockfile name it wants.
 cp browser/npm-shrinkwrap.json browser/package-lock.json
 
 %build
@@ -187,11 +165,6 @@ cp -a engine/inst/lib/collaboraoffice/. %{buildroot}%{lodir}/
 python3 scripts/insert-coda-license.py \
     %{buildroot}%{lodir}/LICENSE.html CODA-THIRDPARTYLICENSES.html
 
-cp -a brand/online-theme %{buildroot}%{lodir}/share/theme_definitions/online/
-cp -a brand/branding* brand/images brand/welcome \
-    %{buildroot}%{_datadir}/coolwsd/browser/dist/
-
-# Every library the engine ships for itself, as a requires filter.
 find %{buildroot}%{lodir} \( -name '*.so' -o -name '*.so.*' \) -printf '%%f\n' | sort -u \
     | sed 's/\./\\./g; s/$/.*/' | paste -sd'|' \
     | sed 's/^/^(/; s/$/)$/' > %{_builddir}/%{name}-requires-exclude
@@ -211,5 +184,8 @@ find %{buildroot}%{lodir} \( -name '*.so' -o -name '*.so.*' \) -printf '%%f\n' |
 %{_iconsdir}/hicolor/*/apps/%{appid}.startcenter.*
 
 %changelog
+* Fri Jan 01 2027 Cypress Reed <cypress@fyralabs.com> - 26.04.6.4^2-1
+- Remove separate brand source, get version from git tags, remove unnecessary comments, update versioning.
+
 * Wed Oct 28 2026 Cypress Reed <cypress@fyralabs.com> - 26.04.4.3-1
 - Initial package
