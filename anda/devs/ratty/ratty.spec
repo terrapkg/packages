@@ -15,6 +15,8 @@ BuildRequires:  pkgconfig(fontconfig)
 BuildRequires:  wayland-devel
 BuildRequires:  ImageMagick
 BuildRequires:  desktop-file-utils
+BuildRequires:  terra-cargo-rpm-macros
+BuildRequires:  terra-desktop-file-rpm-macros
 Requires:       hicolor-icon-theme
 Packager:       Owen Zimmerman <owen@fyralabs.com>
 

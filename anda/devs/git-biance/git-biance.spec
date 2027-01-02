@@ -11,6 +11,7 @@ Source:         %{terra_crates_source}
 
 Packager:       xiaoshihou <xiaoshihou@tutamail.com>
 BuildRequires:  cargo-rpm-macros
+BuildRequires:  terra-cargo-rpm-macros
 
 %description
 biance（鞭策，biān cè，spur）is a small rust

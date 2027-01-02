@@ -9,7 +9,7 @@ License:        %{sourcelicense} AND (ISC AND (Apache-2.0 OR ISC)) AND (Apache-2
 URL:            https://github.com/nspawn/nspawn
 Source0:        %{url}/archive/refs/tags/%{version}.tar.gz
 
-BuildRequires:  cargo-rpm-macros rust systemd-rpm-macros
+BuildRequires:  cargo-rpm-macros rust systemd-rpm-macros terra-cargo-rpm-macros
 Requires:       systemd-container systemd iproute nftables
 Recommends:     (%{name}-selinux if selinux-policy-%{selinuxtype}) polkit
 

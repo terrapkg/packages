@@ -55,7 +55,7 @@ Patch2:         0003-protoc-dep-compat.patch
 
 ExclusiveArch:  x86_64 aarch64
 
-BuildRequires:  anda-srpm-macros
+BuildRequires:  terra-cargo-rpm-macros
 BuildRequires:  cargo
 BuildRequires:  cargo-rpm-macros
 BuildRequires:  gcc

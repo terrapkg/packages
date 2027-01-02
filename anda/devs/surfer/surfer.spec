@@ -15,14 +15,15 @@ Source1:        https://github.com/jkarns275/f128/archive/%{submodule_f128}.tar.
 Source2:        https://github.com/ics-jku/instruction-decoder/archive/%{submodule_instruction_decoder}.tar.gz
 
 BuildSystem:    terra_cargo
-BuildRequires:  cargo4rpm
 BuildRequires:  cargo-rpm-macros
 BuildRequires:  pkgconfig(libzstd)
 BuildRequires:  pkgconfig(wayland-client)
 BuildRequires:  cmake
 BuildRequires:  appstream
 BuildRequires:  desktop-file-utils
-BuildRequires:  terra-appstream-helper
+BuildRequires:  terra-appstream-rpm-macros
+BuildRequires:  terra-cargo-rpm-macros
+BuildRequires:  terra-desktop-file-rpm-macros
 
 Packager:       Cypress Reed <cypress@fyralabs.com>
 

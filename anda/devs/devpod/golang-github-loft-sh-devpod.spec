@@ -20,7 +20,8 @@ Name:           devpod
 Release:        3%?dist
 Summary:        Spin up dev environments in any infra
 Provides:       golang-github-loft-sh-devpod
-BuildRequires:  anda-srpm-macros
+BuildRequires:  terra-cargo-rpm-macros
+BuildRequires:  terra-yarn-rpm-macros
 BuildRequires:  yarnpkg rust-packaging
 Recommends:     devpod-desktop
 

@@ -36,7 +36,7 @@ Source1:		%{appid}.metainfo.xml
 Packager:		Caio Bruno <cbrunofb@gmail.com>
 Obsoletes:  opencode <= 1.18.18-1
 
-BuildRequires:	bun-bin gcc-c++ make python3 python-unversioned-command nodejs-npm
+BuildRequires:	bun-bin gcc-c++ make python3 python-unversioned-command nodejs-npm terra-appstream-rpm-macros terra-bun-rpm-macros
 
 %description
 opencode is an open source AI coding agent that helps you write code in your

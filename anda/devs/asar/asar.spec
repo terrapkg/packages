@@ -14,7 +14,7 @@ License:        MIT
 URL:            https://github.com/electron/asar
 Source0:        %{url}/archive/refs/tags/v%{version}.tar.gz
 Requires:       /usr/bin/node
-BuildRequires:  nodejs-npm
+BuildRequires:  terra-nodejs-rpm-macros
 BuildArch:      noarch
 
 %description

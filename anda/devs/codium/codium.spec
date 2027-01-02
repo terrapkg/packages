@@ -15,6 +15,7 @@ Source2:		    https://raw.githubusercontent.com/VSCodium/vscodium/%{version}/LIC
 Requires:		    at-spi2-atk cairo expat gtk3 xrandr mesa-libgbm nspr nss nss-util xdg-utils
 Provides:       vscodium = %{evr}
 BuildRequires:	rpm_macro(fdupes)
+BuildRequires:  terra-electron-rpm-macros
 
 %description
 VSCodium is a new choice of tool that combines the simplicity of a code editor

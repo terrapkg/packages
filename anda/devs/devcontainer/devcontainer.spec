@@ -13,19 +13,20 @@ Packager:       madonuko <mado@fyralabs.com>
 BuildRequires:  nodejs-packaging
 BuildRequires:  nodejs-npm
 BuildRequires:  nodejs-license-checker
+BuildRequires:  terra-nodejs-rpm-macros
 
 %description
 %summary.
 
 %prep
-%npm_prep
+%node_module_prep
 
 %build
-%npm_license_summary
-%npm_license -o LICENSE.modules
+%node_module_license_summary
+%node_module_license -o LICENSE.modules
 
 %install
-%npm_install -s devcontainer
+%node_module_install -s devcontainer
 
 %files
 %doc README.md
