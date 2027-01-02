@@ -19,7 +19,6 @@ BuildRequires:  gcc
 BuildRequires:  gcc-c++
 BuildRequires:  xz-libs
 BuildRequires:  xz-devel
-BuildRequires:  libyaml
 BuildRequires:  libyaml-devel
 
 Packager:       Owen Zimmerman <owen@fyralabs.com>

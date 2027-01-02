@@ -6,21 +6,19 @@ SourceLicense: EUPL-1.2
 License:       (0BSD OR MIT OR Apache-2.0) AND Apache-2.0 AND (Apache-2.0 OR MIT) AND ((Apache-2.0 OR MIT) AND BSD-3-Clause) AND (Apache-2.0 OR MIT) AND (Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT) AND BSD-3-Clause AND (CC0-1.0 OR Apache-2.0 OR Apache-2.0 WITH LLVM-exception) AND (CC0-1.0 OR MIT-0 OR Apache-2.0) AND EUPL-1.2 AND ISC AND MIT AND (MIT OR Apache-2.0) AND ((MIT OR Apache-2.0) AND Unicode-3.0) AND MPL-2.0-or-later AND Unicode-3.0 AND (Unlicense OR MIT) AND Zlib AND (Zlib OR Apache-2.0 OR MIT)
 URL:           https://codeberg.org/GildedRoach/cargo4rpm
 Source0:       https://codeberg.org/GildedRoach/cargo4rpm/archive/v%{version}.tar.gz
-BuildRequires: anda-srpm-macros
-BuildRequires: cargo
-BuildRequires: cargo-rpm-macros
+BuildRequires: terra-cargo-rpm-macros
 %if %["%{toolchain}" == "clang"]
-BuildRequires:  clang
+BuildRequires: clang
 %else
-BuildRequires:  gcc
+BuildRequires: gcc
 %endif
 %if %{defined rhel} && 0%{?rhel} <= 10
-BuildRequires:  rustup
+BuildRequires: rustup
 %endif
-BuildRequires:  pkgconfig(libcurl)
-BuildRequires:  pkgconfig(libgit2)
-BuildRequires:  pkgconfig(openssl)
-Packager:       Gilver E. <roachy@fyralabs.com>
+BuildRequires: pkgconfig(libcurl)
+BuildRequires: pkgconfig(libgit2)
+BuildRequires: pkgconfig(openssl)
+Packager:      Gilver E. <roachy@fyralabs.com>
 
 %description
 %{name} is a cargo2rpm-like tool that works with Cargo instead of against it.

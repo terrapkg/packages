@@ -9,8 +9,7 @@ License:        ((Apache-2.0 OR MIT) AND BSD-3-Clause) AND (0BSD OR MIT OR Apach
 URL:            https://crates.io/crates/starship
 Source:         %{terra_crates_source}
 BuildSystem:    terra_cargo
-BuildRequires:  cargo-rpm-macros >= 24
-BuildRequires:  anda-srpm-macros
+BuildRequires:  terra-cargo-rpm-macros
 BuildRequires:  cmake
 BuildRequires:  git-core
 

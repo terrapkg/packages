@@ -11,7 +11,7 @@ URL:            https://crates.io/crates/kondo
 Source0:        %{terra_crates_source}
 Source1:        https://raw.githubusercontent.com/tbillington/kondo/master/LICENSE
 BuildSystem:    terra_cargo
-BuildRequires:  cargo-rpm-macros
+BuildRequires:  terra-cargo-rpm-macros
 
 %description
 Filesystem cleaning tool that recursively searches directories for known

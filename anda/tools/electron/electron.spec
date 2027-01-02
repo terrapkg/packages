@@ -8,7 +8,6 @@ URL:			https://electronjs.org/
 Source0:		https://github.com/electron/electron/releases/download/v%{version}/chromedriver-v%{version}-linux-%{_electron_cpu}.zip
 Source1:		https://github.com/electron/electron/releases/download/v%{version}/electron-v%{version}-linux-%{_electron_cpu}.zip
 Source2:		https://raw.githubusercontent.com/electron/electron/v%version/README.md
-BuildRequires:  anda-srpm-macros >= 0.2.26
 
 %description
 The Electron framework lets you write cross-platform desktop applications using
@@ -36,14 +35,12 @@ ln -nfs %_libdir/%name/%name %buildroot%_bindir/%name
 mkdir -p %buildroot%_docdir/%name/
 install -Dm644 %SOURCE2 %buildroot%_docdir/%name/
 
-
 %files
 %doc README.md
 %license LICENSE
 %license LICENSES.chromium.html
 %_libdir/%name
 %_bindir/%name
-
 
 %changelog
 * Fri Feb 10 2023 madonuko <mado@fyralabs.com> - 20.3.12-1

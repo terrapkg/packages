@@ -7,7 +7,7 @@ URL:			https://espanso.org
 Source0:		https://github.com/espanso/espanso/archive/refs/tags/v%version.tar.gz
 Requires:		libxkbcommon dbus libnotify wxGTK wl-clipboard
 Conflicts:		espanso-x11
-BuildRequires:	cargo-rpm-macros
+BuildRequires:	terra-cargo-rpm-macros
 BuildRequires:	gcc
 BuildRequires:	gcc-c++
 BuildRequires:	pkgconfig(x11)

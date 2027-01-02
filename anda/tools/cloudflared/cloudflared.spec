@@ -21,7 +21,6 @@ URL:            https://github.com/cloudflare/cloudflared
 Source0:        %{url}/archive/refs/tags/%{version}.tar.gz
 Source1:        cloudflared.service
 
-BuildRequires:  anda-srpm-macros
 BuildRequires:  systemd-rpm-macros
 
 Packager:       Cypress Reed <cypress@fyralabs.com>

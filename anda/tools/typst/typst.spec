@@ -11,7 +11,7 @@ URL:            https://typst.app
 Source:         https://github.com/typst/typst/archive/refs/tags/v%version.tar.gz
 Packager:       madonuko <mado@fyralabs.com>
 
-BuildRequires:  cargo-rpm-macros
+BuildRequires:  terra-cargo-rpm-macros
 BuildRequires:  pkgconfig(openssl)
 Provides:       typst-cli = %{evr}
 

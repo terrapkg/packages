@@ -27,7 +27,9 @@ BuildRequires:  gcc
 BuildRequires:  go-rpm-macros
 BuildRequires:  tauri
 BuildRequires:  %{tauri_buildrequires}
-BuildRequires:  pnpm
+BuildRequires:  terra-pnpm-rpm-macros
+BuildRequires:  terra-tauri-rpm-macros
+BuildRequires:  terra-gui-packaging
 
 %description
 %{summary}.

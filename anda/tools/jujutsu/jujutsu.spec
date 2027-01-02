@@ -10,8 +10,7 @@ Summary:        Git-compatible DVCS that is both simple and powerful
 License:        Apache-2.0 AND CC-BY-4.0
 URL:            https://www.jj-vcs.dev/latest/
 Source0:        https://github.com/jj-vcs/jj/archive/refs/tags/v%version.tar.gz
-BuildRequires:  cargo >= 1.89
-BuildRequires:  git-core cargo-rpm-macros binutils gcc
+BuildRequires:  git-core terra-cargo-rpm-macros binutils gcc
 BuildRequires:  gnupg
 BuildRequires:  gpgme
 BuildRequires:  openssh
@@ -44,18 +43,11 @@ BuildArch:      noarch
 %description    doc
 Documentations for %{name}.
 
-%package        nushell-completion
-Summary:        nushell completion for %name
-Requires:       %name = %evr
-
-%description    nushell-completion
-nushell command line completion support for %name.
-
 %prep
 %autosetup -n jj-%version
 %cargo_prep_online
 
-%pkg_completion -bezf %{binary_name}
+%pkg_completion -befNz %{binary_name}
 
 %build
 %cargo_build
@@ -102,9 +94,6 @@ rm -rf %{buildroot}%{_pkgdocdir}/images
 %{_scalableiconsdir}/jj-logo.svg
 %{_hicolordir}/96x96/apps/jj-logo.png
 %{_bindir}/%{binary_name}
-
-%files nushell-completion
-%{nushell_completions_dir}/completions-%{binary_name}.nu
 
 %files doc
 %license LICENSE

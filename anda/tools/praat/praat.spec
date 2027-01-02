@@ -14,11 +14,10 @@ License:          GPL-3.0-or-later AND LGPL-2.1-or-later AND MIT AND GPL-2.0-or-
 Requires:         gtk3 pulseaudio-libs alsa-lib pipewire-jack-audio-connection-kit
 BuildRequires:    gcc g++ gtk3-devel pulseaudio-libs-devel alsa-lib-devel pipewire-jack-audio-connection-kit-devel
 # to install desktop file
-BuildRequires:    desktop-file-utils
+BuildRequires:    terra-gui-packaging
 # to generate the icon files
 BuildRequires:    libicns-utils
 # to generate the appstream metadata
-BuildRequires:    terra-appstream-helper
 
 Summary:          Praat: Doing Phonetics By Computer
 
@@ -39,7 +38,7 @@ Packager:         june-fish <june@fyralabs.com>
 
 %install
 install -pDm755 praat %{buildroot}%{_bindir}/praat
-%__desktop_file_install main/praat.desktop
+%desktop_file_install main/praat.desktop
 
 # https://build.opensuse.org/projects/openSUSE:Factory/packages/praat/files/praat.spec?expand=1
 icns2png -x -d32 main/Praat.icns

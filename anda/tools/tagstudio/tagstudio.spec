@@ -1,6 +1,6 @@
 Name:           tagstudio
 Version:        9.6.4
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        User-focused photo and file management system
 License:        GPL-3.0-only
 URL:            https://github.com/TagStudioDev/TagStudio
@@ -10,7 +10,7 @@ BuildRequires:  python3-devel
 BuildRequires:  python3-hatchling
 BuildRequires:  python3-pip
 BuildRequires:  python3-wheel
-BuildRequires:  desktop-file-utils
+BuildRequires:  terra-desktop-file-rpm-macros
 BuildRequires:  hicolor-icon-theme
 
 # TagStudio's media preview and playback support uses these external tools.

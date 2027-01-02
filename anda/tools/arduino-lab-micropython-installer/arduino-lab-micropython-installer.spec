@@ -9,8 +9,8 @@ Source0:        %url/archive/refs/tags/v%version.tar.gz
 Source1:        micropython-installer.desktop
 Packager:       Owen Zimmerman <owen@fyralabs.com>
 Requires:       libdrm libxcb
-BuildRequires:  anda-srpm-macros
-BuildRequires:  desktop-file-utils
+BuildRequires:  terra-desktop-file-rpm-macros
+BuildRequires:  terra-electron-rpm-macros
 BuildRequires:  pnpm
 BuildRequires:  python3dist(distlib)
 BuildRequires:  python3-distutils-extra
@@ -32,7 +32,7 @@ and Windows and is built using the Electron framework.
 install -Dm644 %{SOURCE1} %{buildroot}%{_appsdir}/micropython-installer.desktop
 
 %check
-desktop-file-validate %{buildroot}%{_datadir}/applications/micropython-installer.desktop
+%desktop_file_validate %{buildroot}%{_datadir}/applications/micropython-installer.desktop
 
 %files
 %doc README.md

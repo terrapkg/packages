@@ -14,7 +14,6 @@ URL:            https://github.com/mwh/dragon
 Source0:        %{url}/archive/%{commit}/dragon-%{commit}.tar.gz
 Packager:       Utkarsh Verma <hi@utkarshverma.com>
 
-BuildRequires:  anda-srpm-macros
 BuildRequires:  bash
 BuildRequires:  gcc
 BuildRequires:  make

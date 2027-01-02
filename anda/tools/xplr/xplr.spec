@@ -12,7 +12,7 @@ License:        Apache-2.0 AND (Apache-2.0 OR BSL-1.0) AND (Apache-2.0 OR MIT) A
 URL:            https://crates.io/crates/xplr
 Source:         %{terra_crates_source}
 BuildSystem:    terra_cargo
-BuildRequires:  cargo-rpm-macros
+BuildRequires:  terra-cargo-rpm-macros
 Packager:       Owen Zimmerman <owen@fyralabs.com>
 
 %description

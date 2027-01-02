@@ -12,8 +12,7 @@ Source1:        https://raw.githubusercontent.com/tbillington/kondo/master/LICEN
 BuildSystem:    terra_cargo
 BuildRequires:  pkgconfig(glib-2.0) pkgconfig(cairo) pkgconfig(cairo-gobject) pkgconfig(gdk-pixbuf-2.0) >= 2.30 pkgconfig(pango) >= 1.36 pkgconfig(atk) >= 2.14
 BuildRequires:  pkgconfig(gdk-3.0) >= 3.22
-BuildRequires:  cargo-rpm-macros
-BuildRequires:  cargo4rpm
+BuildRequires:  terra-cargo-rpm-macros
 
 %description
 Filesystem cleaning tool that recursively searches directories for known

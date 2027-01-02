@@ -14,7 +14,7 @@ URL:            https://crates.io/crates/tectonic
 Source:         %{terra_crates_source}
 BuildSystem:    terra_cargo
 BuildRequires:  cmake
-BuildRequires:  cargo-rpm-macros
+BuildRequires:  terra-cargo-rpm-macros
 BuildRequires:  pkgconfig(fontconfig) g++ libicu-devel freetype-devel openssl-devel graphite2-devel cargo4rpm pkgconfig(libcurl)
 Obsoletes:      rust-tectonic-devel < %{evr}
 Obsoletes:      rust-tectonic+default-devel < %{evr}

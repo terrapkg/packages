@@ -13,7 +13,6 @@ URL:            https://flashprog.org
 
 Packager:       sadlerm <lerm@chromebooks.lol>
 
-BuildRequires:  anda-srpm-macros
 BuildRequires:  make
 BuildRequires:  gcc
 BuildRequires:  doxygen
@@ -39,7 +38,6 @@ Summary:        Development headers for flashprog
 
 %description devel
 %{common_description}
-
 
 %prep
 %git_clone https://review.sourcearcade.org/flashprog v%{version}
@@ -68,4 +66,3 @@ Summary:        Development headers for flashprog
 %changelog
 * Thu Feb 27 2025 sadlerm <lerm@chromebook.lol>
 - Initial package
-

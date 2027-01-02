@@ -8,8 +8,7 @@ URL:            https://github.com/containers/youki
 Source0:        https://github.com/containers/youki/archive/refs/tags/v%{version}.tar.gz
 
 BuildRequires:  pkg-config
-BuildRequires:  rust-packaging
-BuildRequires:  anda-srpm-macros
+BuildRequires:  terra-cargo-rpm-macros
 BuildRequires:  systemd-devel
 BuildRequires:  git-core
 BuildRequires:  dbus-devel

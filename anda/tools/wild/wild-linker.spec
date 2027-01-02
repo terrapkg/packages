@@ -11,7 +11,7 @@ URL:            https://crates.io/crates/wild-linker
 Source:         %{terra_crates_source}
 Source1:        https://github.com/davidlattimore/wild/archive/refs/tags/%version.tar.gz
 BuildSystem:    terra_cargo
-BuildRequires:  cargo-rpm-macros
+BuildRequires:  terra-cargo-rpm-macros
 BuildRequires:  gcc-c++
 BuildRequires:  pkgconfig(libzstd)
 

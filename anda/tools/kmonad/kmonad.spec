@@ -13,9 +13,8 @@ BuildSystem:    terra_cabal
 BuildOption(prep): -f %{SOURCE1}
 
 BuildRequires:  gcc-c++
-BuildRequires:  anda-srpm-macros
+BuildRequires:  terra-cabal-rpm-macros
 BuildRequires:  %{cabal_buildrequires}
-
 BuildRequires:  systemd-rpm-macros
 
 Packager:       sadlerm <sad_lerm@hotmail.com>
@@ -24,7 +23,6 @@ Packager:       sadlerm <sad_lerm@hotmail.com>
 The Onion of Keyboard Management Tools, available on GNU/Linux, Windows, and MacOS!
 
 %install -a
-%{cabal_license_online} > LICENSE.dependencies
 install -Dm644 startup/kmonad@.service -t %{buildroot}%{_unitdir}
 
 %files

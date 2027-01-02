@@ -11,7 +11,7 @@ Source:         %{terra_crates_source}
 Source1:        https://raw.githubusercontent.com/jdx/usage/refs/tags/v%version/LICENSE
 Packager:       madonuko <mado@fyralabs.com>
 BuildSystem:    terra_cargo
-BuildRequires:  cargo-rpm-macros
+BuildRequires:  terra-cargo-rpm-macros
 Obsoletes:      rust-usage-cli-devel < %{evr}
 Obsoletes:      rust-usage-cli+default-devel < %{evr}
 

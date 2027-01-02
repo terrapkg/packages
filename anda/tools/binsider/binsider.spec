@@ -6,10 +6,8 @@ License:       Apache-2.0 OR MIT
 URL:           https://github.com/orhun/binsider
 Source0:       %url/archive/refs/tags/v%{version}.tar.gz
 
-BuildRequires: anda-srpm-macros
-BuildRequires: cargo-rpm-macros
+BuildRequires: terra-cargo-rpm-macros
 BuildRequires: gcc
-BuildRequires: cargo
 
 Packager:      Owen Zimmerman <owen@fyralabs.com>
 

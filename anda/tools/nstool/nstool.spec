@@ -14,7 +14,6 @@ URL:            https://github.com/jakcron/nstool
 Packager:       sadlerm <lerm@chromebooks.lol>
 
 BuildRequires:  make gcc gcc-c++
-BuildRequires:  anda-srpm-macros
 
 %description
 General purpose reading/extraction tool for Nintendo Switch file formats.
@@ -33,4 +32,3 @@ install -Dm755 bin/%{name} %{buildroot}%{_bindir}/%{name}
 %license LICENSE
 %doc README.md SWITCH_KEYS.md
 %{_bindir}/%{name}
-

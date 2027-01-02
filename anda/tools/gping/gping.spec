@@ -15,20 +15,20 @@ URL:            https://crates.io/crates/gping
 Source:         %{terra_crates_source}
 Source1:        https://github.com/orf/gping/blob/gping-v%version/LICENSE
 BuildSystem:    terra_cargo
-BuildRequires:  cargo-rpm-macros
+BuildRequires:  terra-cargo-rpm-macros
 
 Packager:       Owen Zimmerman <owen@fyralabs.com>
 
 %description
 %{summary}.
 
+%install -a
+cp %{S:1} .
+
 %files
 %license LICENSE LICENSE.dependencies
 %doc readme.md
 %{_bindir}/gping
-
-%install -a
-cp %{S:1} .
 
 %changelog
 * Mon Dec 28 2026 Owen Zimmerman <owen@fyralabs.com> - 1.21.0-2

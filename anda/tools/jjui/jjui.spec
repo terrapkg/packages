@@ -22,8 +22,6 @@ URL:            %{gourl}
 Source:         %{gosource}
 Packager:       ammix <maxim@ammix.dev>
 
-BuildRequires:  anda-srpm-macros
-
 Requires:       jujutsu
 
 %description %{common_description}

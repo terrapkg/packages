@@ -9,7 +9,7 @@ Source0:        https://github.com/ataraxy-labs/weave/archive/refs/tags/v%versio
 Packager:       madonuko <mado@fyralabs.com>
 Provides:       weave-driver = %evr
 
-BuildRequires:  rust-packaging
+BuildRequires:  terra-cargo-rpm-macros
 BuildRequires:  pkgconfig(openssl)
 
 %description

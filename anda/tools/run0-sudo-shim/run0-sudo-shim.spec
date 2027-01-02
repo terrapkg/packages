@@ -7,16 +7,19 @@ License:		(Apache-2.0 OR MIT) AND BSD-3-Clause AND MIT
 URL:			https://github.com/LordGrimmauld/run0-sudo-shim
 Source0:		%url/archive/refs/tags/%version.tar.gz
 Packager:		madonuko <mado@fyralabs.com>
-BuildRequires:	rpm_macro(cargo_install) rust-packaging
+BuildRequires:	terra-cargo-rpm-macros
 Conflicts:		sudo
 Provides:		sudo = %evr
 
 %description
-run0-sudo-shim attempts to imitate sudo as close as possible, while actually using run0 in the back.
+run0-sudo-shim attempts to imitate sudo as close as
+possible, while actually using run0 in the back.
 
-run0 does not rely on SUID binaries, which makes it a more secure option. It is also included in any systemd-based linux installation.
+run0 does not rely on SUID binaries, which makes it a more
+secure option. It is also included in any systemd-based linux installation.
 
-However, many programs just expect sudo to exist, so a shim is necessary to make those programs work.
+However, many programs just expect sudo to exist, so
+a shim is necessary to make those programs work.
 
 %prep
 %autosetup
@@ -28,7 +31,7 @@ However, many programs just expect sudo to exist, so a shim is necessary to make
 
 %install
 %cargo_install
-ln -s %_bindir/run0-sudo-shim %buildroot%_bindir/sudo
+%{__ln_s} %_bindir/run0-sudo-shim %buildroot%_bindir/sudo
 
 %files
 %doc README.md

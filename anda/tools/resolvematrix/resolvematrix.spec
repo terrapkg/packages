@@ -10,7 +10,7 @@ URL:            https://forgejo.ellis.link/continuwuation/resolvematrix
 Source0:        https://forgejo.ellis.link/continuwuation/resolvematrix/archive/v%{version}.tar.gz
 SourceLicense:  MPL-2.0-no-copyleft-exception
 License:        (ISC AND (Apache-2.0 OR ISC)) AND (Apache-2.0 OR ISC OR MIT) AND (Apache-2.0 OR MIT) AND (Zlib OR Apache-2.0 OR MIT) AND CDLA-Permissive-2.0 AND Zlib AND (ISC AND (Apache-2.0 OR ISC) AND Apache-2.0 AND MIT AND BSD-3-Clause AND (Apache-2.0 OR ISC OR MIT) AND (Apache-2.0 OR ISC OR MIT-0)) AND MIT AND (MIT OR Apache-2.0 OR BSD-1-Clause) AND ((MIT OR Apache-2.0) AND Unicode-3.0) AND (Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT) AND Apache-2.0 AND MPL-2.0 AND Unicode-3.0 AND ISC AND ((MIT OR Apache-2.0) AND Apache-2.0) AND BSD-3-Clause AND (MIT OR Apache-2.0 OR LGPL-2.1-or-later) AND (Unlicense OR MIT)
-BuildRequires:  cargo rust-srpm-macros anda-srpm-macros cargo-rpm-macros
+BuildRequires:  terra-cargo-rpm-macros
 
 Packager:       julian45 <julian@julian45.net>
 

@@ -13,7 +13,7 @@ Source1:		https://raw.githubusercontent.com/antangelo/xdvdfs/v%version/LICENSE
 Packager:		madonuko <mado@fyralabs.com>
 
 BuildSystem:    terra_cargo
-BuildRequires:  cargo-rpm-macros
+BuildRequires:  terra-cargo-rpm-macros
 Provides:       xdvdfs = %{evr}
 Obsoletes:      xdvdfs < %{evr}
 

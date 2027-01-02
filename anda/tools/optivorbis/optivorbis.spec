@@ -7,7 +7,7 @@ License:       (%{sourcelicense}) AND (Apache-2.0 OR MIT) AND (MIT OR Apache-2.0
 URL:           https://github.com/OptiVorbis/OptiVorbis
 Source0:       %url/archive/refs/tags/v%{version}.tar.gz
 
-BuildRequires: cargo-rpm-macros
+BuildRequires: terra-cargo-rpm-macros
 
 Provides:      OptiVorbis
 

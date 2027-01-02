@@ -7,7 +7,6 @@ URL:            https://github.com/kotaronowwell/codecheck-sarif
 Source0:        https://github.com/kotaronowwell/codecheck-sarif/archive/refs/tags/v%{version}.tar.gz
 BuildArch:      noarch
 
-BuildRequires:  anda-srpm-macros
 BuildRequires:  python3-devel
 BuildRequires:  python3-pip
 BuildRequires:  python3-wheel

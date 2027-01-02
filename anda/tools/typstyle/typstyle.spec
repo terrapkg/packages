@@ -14,7 +14,7 @@ Source:         %{terra_crates_source}
 Source1:        https://raw.githubusercontent.com/typstyle-rs/typstyle/v%{version}/LICENSE
 Packager:       Olivia <git@olivia.sh>, Owen Zimmerman <owen@fyralabs.com>
 BuildSystem:    terra_cargo
-BuildRequires:  cargo-rpm-macros
+BuildRequires:  terra-cargo-rpm-macros
 
 %description
 %{summary}.

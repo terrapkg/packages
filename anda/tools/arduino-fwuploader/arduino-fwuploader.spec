@@ -19,7 +19,8 @@ Packager:       Owen Zimmerman <owen@fyralabs.com>
 
 URL:            %{gourl}
 Source:         %{url}/archive/%{version}.tar.gz
-BuildRequires:  anda-srpm-macros python3-devel go-task
+BuildRequires:  python3-devel
+BuildRequires:  go-task
 
 %description
 %{common_description}
@@ -38,7 +39,7 @@ install -Dm755 %{gobuilddir}/bin/arduino-fwuploader -t %buildroot%{_bindir}
 
 %files
 %license LICENSE.txt
-%doc README.md 
+%doc README.md
 %{_bindir}/arduino-fwuploader
 
 %changelog

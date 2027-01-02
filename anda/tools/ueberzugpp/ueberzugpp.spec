@@ -2,13 +2,13 @@ Name:       ueberzugpp
 Version:    2.9.11
 Release:    1%{?dist}
 License:    GPL-3.0-or-later
-Summary:    Drop in replacement for ueberzug written in C++ 
+Summary:    Drop in replacement for ueberzug written in C++
 URL:        https://github.com/jstkdng/%{name}
 Source:     %{url}/archive/v%{version}.tar.gz
 Packager:   Olivia <git@olivia.sh>
 
 BuildRequires:  cmake
-BuildRequires:  gcc-c++ 
+BuildRequires:  gcc-c++
 BuildRequires:  pkgconfig(vips)
 BuildRequires:  pkgconfig(libsixel)
 BuildRequires:  pkgconfig(chafa)
