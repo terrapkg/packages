@@ -1,1 +1,1 @@
-rpm.version(gh_tag("sksat/kicadiff"));
+rpm.version(npm("kicadiff"));
