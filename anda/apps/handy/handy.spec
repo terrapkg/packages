@@ -6,7 +6,7 @@
 %global appid com.pais.handy
 
 Name:           handy
-Version:        0.10.3
+Version:        0.10.4
 Release:        1%{?dist}
 Summary:        A free, open source, and extensible speech-to-text application that works completely offline
 SourceLicense:  MIT
