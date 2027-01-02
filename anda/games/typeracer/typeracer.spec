@@ -13,6 +13,7 @@ Source1:        https://gitlab.com/ttyperacer/terminal-typeracer/-/raw/master/LI
 BuildSystem:    terra_cargo
 BuildRequires:  perl-interpreter
 BuildRequires:  cargo-rpm-macros
+BuildRequires:  terra-cargo-rpm-macros
 BuildRequires:  pkgconfig(openssl)
 BuildRequires:  pkgconfig(libgit2)
 BuildRequires:  pkgconfig(sqlcipher)
@@ -23,7 +24,6 @@ BuildRequires:  perl(FindBin)
 BuildRequires:  perl(IPC::Cmd)
 BuildRequires:  perl(Time::Piece)
 BuildRequires:  perl(lib)
-BuildRequires:  cargo4rpm
 Packager:       Owen Zimmerman <owen@fyralabs.com>
 
 %description

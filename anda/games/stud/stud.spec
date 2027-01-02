@@ -14,7 +14,6 @@ Packager:       CatPieLeaf <catpieleaf@proton.me>
 
 ExclusiveArch:  x86_64
 
-BuildRequires:  anda-srpm-macros
 BuildRequires:  zstd
 
 Requires:       hicolor-icon-theme

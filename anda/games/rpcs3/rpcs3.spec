@@ -78,7 +78,6 @@ Source25:       https://github.com/wolfSSL/wolfssl/archive/%{submodule_3rdparty_
 Source26:       https://github.com/RPCS3/yaml-cpp/archive/%{submodule_3rdparty_yaml_cpp_yaml_cpp}.tar.gz
 Source27:       https://github.com/madler/zlib/archive/%{submodule_3rdparty_zlib_zlib}.tar.gz
 Source28:       https://github.com/facebook/zstd/archive/%{submodule_3rdparty_zstd_zstd}.tar.gz
-BuildRequires:  anda-srpm-macros
 # Looking at the CMakeLists.txt, this is the intended compiler and there are no fixes for GCC on aarch64
 BuildRequires:  clang%{?llvm_major}
 BuildRequires:  cmake
@@ -90,6 +89,7 @@ BuildRequires:  llvm%{?llvm_major}-devel
 BuildRequires:  lld%{?llvm_major}
 BuildRequires:  openal-soft
 BuildRequires:  qt6-qtbase-private-devel
+BuildRequires:  terra-rpm-macros
 BuildRequires:  vulkan-devel
 BuildRequires:  vulkan-validation-layers
 BuildRequires:  cmake(FAudio)

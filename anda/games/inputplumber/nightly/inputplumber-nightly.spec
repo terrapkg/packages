@@ -19,7 +19,8 @@ Patch1:         gpd_fixup.patch
 # https://github.com/ShadowBlip/InputPlumber/pull/784
 Patch2:         evdev-capability-translations.patch
 BuildRequires:  libevdev-devel libiio-devel git make cargo libudev-devel llvm-devel clang-devel
-BuildRequires:  rust-packaging cargo-rpm-macros rpm_macro(cargo_prep_online) systemd-rpm-macros
+BuildRequires:  rust-packaging cargo-rpm-macros systemd-rpm-macros
+BuildRequires:  terra-cargo-rpm-macros
 Requires:       libevdev libiio
 Recommends:     steam gamescope-session linuxconsoletools
 Packager:       madonuko <mado@fyralabs.com>

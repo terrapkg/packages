@@ -18,7 +18,7 @@ URL:            https://github.com/shanefagan/bpfrag
 Source0:        %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
 Packager:       Kyle Gospodnetich <me@kylegospodneti.ch>
 
-BuildRequires:  anda-srpm-macros
+BuildRequires:  terra-cargo-rpm-macros
 BuildRequires:  cargo >= 1.85
 BuildRequires:  cargo-rpm-macros
 BuildRequires:  rust >= 1.85

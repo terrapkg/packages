@@ -16,6 +16,8 @@ BuildRequires:  pkgconfig(libsoup-3.0)
 BuildRequires:  pkgconfig(javascriptcoregtk-4.1)
 BuildRequires:	pkgconfig(webkit2gtk-4.1)
 BuildRequires:	desktop-file-utils
+BuildRequires:  terra-cargo-rpm-macros
+BuildRequires:  terra-desktop-file-rpm-macros
 Packager:       Emmett Zimmerman <miniipadfun@icloud.com>
 
 %description
