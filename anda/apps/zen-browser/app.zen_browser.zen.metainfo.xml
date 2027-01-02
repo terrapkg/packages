@@ -23,7 +23,7 @@
   <launchable type="desktop-id">app.zen_browser.zen.desktop</launchable>
 
   <!-- The package installs the icons in the hicolor theme. Without this
-       element, terra-appstream-helper puts a generic stock icon in place.
+       element, terra-appstream-rpm-macros puts a generic stock icon in place.
        Note: a stock icon must have a name from the freedesktop icon list.
        appstream-util refuses an application name there. -->
   <icon type="local">/usr/share/icons/hicolor/128x128/apps/app.zen_browser.zen.png</icon>

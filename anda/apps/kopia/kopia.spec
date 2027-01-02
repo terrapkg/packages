@@ -17,7 +17,8 @@ ExclusiveArch:  %{golang_arches_future}
 Packager:       Olivia <git@olivia.sh>
 
 BuildRequires:  go-rpm-macros
-BuildRequires:  terra-appstream-helper
+BuildRequires:  terra-appstream-rpm-macros
+BuildRequires:  terra-electron-rpm-macros
 
 %global gui_name %{name}-ui
 

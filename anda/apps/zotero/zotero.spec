@@ -59,7 +59,9 @@ BuildRequires:  nodejs-npm
 BuildRequires:  nodejs-packaging
 BuildRequires:  desktop-file-utils
 BuildRequires:  appstream
-BuildRequires:  terra-appstream-helper
+BuildRequires:  terra-appstream-rpm-macros
+BuildRequires:  terra-desktop-file-rpm-macros
+BuildRequires:  terra-npm-rpm-macros
 BuildRequires:  openssl
 BuildRequires:  python3
 BuildRequires:  perl

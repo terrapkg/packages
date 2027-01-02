@@ -26,6 +26,8 @@ BuildRequires:  kf6-kconfig-devel
 BuildRequires:  kf6-kirigami-devel
 BuildRequires:  kf6-qqc2-desktop-style
 BuildRequires:  kf6-rpm-macros
+BuildRequires:  terra-desktop-file-rpm-macros
+BuildRequires:  terra-kf6-rpm-macros
 
 # QML modules are loaded at runtime and are not detected automatically
 Requires:       kf6-kirigami

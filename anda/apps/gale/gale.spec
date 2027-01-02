@@ -15,9 +15,12 @@ Source0:        %{url}/archive/refs/tags/%{version}/%{name}-%{version}.tar.gz
 Source1:        gale.desktop
 
 BuildRequires:  pnpm
-BuildRequires:  tauri %{tauri_buildrequires -a}
+BuildRequires:  %{tauri_buildrequires -at}
 BuildRequires:  desktop-file-utils
-BuildRequires:  terra-appstream-helper
+BuildRequires:  terra-appstream-rpm-macros
+BuildRequires:  terra-desktop-file-rpm-macros
+BuildRequires:  terra-pnpm-rpm-macros
+BuildRequires:  terra-tauri-rpm-macros
 BuildRequires:  ImageMagick
 
 %description
@@ -28,7 +31,7 @@ A powerful mod manager for Thunderstore, built with Svelte and Tauri.
 %tauri_prep
 
 %build
-%{__pnpm} install --frozen-lockfile
+%pnpm_prep
 %tauri_build
 
 %install

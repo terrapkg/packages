@@ -18,6 +18,7 @@ BuildRequires:  alsa-lib-devel
 BuildRequires:  cargo-rpm-macros
 BuildRequires:  desktop-file-utils
 BuildRequires:  openssl-devel
+BuildRequires:  terra-desktop-file-rpm-macros
 BuildRequires:  pkgconfig(xcb)
 BuildRequires:  pkgconfig(libzstd)
 BuildRequires:  pkgconfig(sqlcipher)

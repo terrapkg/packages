@@ -17,7 +17,7 @@ Source1:        handy.desktop
 Source2:        %appid.metainfo.xml
 Packager:       madonuko <mado@fyrlabs.com>
 Provides:       bundled(ggml) = %{ggml_ver}
-BuildRequires:  bun-bin %tauri_buildrequires
+BuildRequires:  %tauri_buildrequires
 BuildRequires:  cmake
 BuildRequires:  cmake(SPIRV-Headers)
 BuildRequires:  pkgconfig(gtk-layer-shell-0)
@@ -28,6 +28,9 @@ BuildRequires:  vulkan-headers
 BuildRequires:  vulkan-devel
 BuildRequires:  cmake(VulkanHeaders)
 BuildRequires:  glslc
+BuildRequires:  terra-bun-rpm-macros
+BuildRequires:  terra-desktop-file-rpm-macros
+BuildRequires:  terra-tauri-rpm-macros
 
 %description
 Handy is a cross-platform desktop application that provides simple, privacy-focused speech transcription. Press a shortcut, speak, and have your words appear in any text field. This happens on your own computer without sending any information to the cloud.
@@ -43,7 +46,7 @@ Handy is a cross-platform desktop application that provides simple, privacy-focu
 %bun_build
 
 %install
-%tauri_install_bin
+%tauri_install
 install -Dm755 -t %{buildroot}%{_prefix}/lib/Handy src-tauri/transcribe-libs/*
 cp -pr src-tauri/resources %{buildroot}%{_prefix}/lib/Handy/
 install -Dm644 src-tauri/icons/icon.png %{buildroot}%{_hicolordir}/apps/512x512/handy.png

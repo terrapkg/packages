@@ -7,6 +7,7 @@ Source0:        https://dl-ptb.discordapp.net/apps/linux/%{version}/%{name}-%{ve
 Source1:        https://discord.com/terms#/terms.html
 License:        Proprietary
 Requires:       zenity
+BuildRequires:  terra-desktop-file-rpm-macros
 Group:          Applications/Internet
 ExclusiveArch:  x86_64
 

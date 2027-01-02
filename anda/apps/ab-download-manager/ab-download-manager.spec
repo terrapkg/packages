@@ -23,7 +23,8 @@ BuildRequires:  java-25-openjdk-devel
 BuildRequires:  java-25-openjdk-jmods
 
 BuildRequires:  desktop-file-utils
-BuildRequires:  terra-appstream-helper
+BuildRequires:  terra-appstream-rpm-macros
+BuildRequires:  terra-desktop-file-rpm-macros
 BuildRequires:  appstream
 
 Provides:       bundled(libfreetype)

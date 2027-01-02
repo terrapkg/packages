@@ -15,7 +15,8 @@ Source0:        https://github.com/mountain-loop/yaak/archive/refs/tags/v%{versi
 Source1:        app.yaak.Yaak.desktop
 
 BuildRequires:  %{tauri_buildrequires -a}
-BuildRequires:  anda-srpm-macros
+BuildRequires:  terra-desktop-file-rpm-macros
+BuildRequires:  terra-tauri-rpm-macros
 BuildRequires:  nodejs
 BuildRequires:  nodejs-npm
 BuildRequires:  nodejs-packaging
@@ -27,7 +28,7 @@ BuildRequires:  rust-std-static-wasm32-unknown-unknown
 BuildRequires:  perl
 BuildRequires:  cmake
 BuildRequires:  wasm-pack
-BuildRequires:  terra-appstream-helper
+BuildRequires:  terra-appstream-rpm-macros
 BuildRequires:  appstream
 
 Packager:       Cypress Reed <cypress@fyralabs.com>

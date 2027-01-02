@@ -17,6 +17,7 @@ BuildRequires:  golang
 BuildRequires:  /usr/bin/zip
 BuildRequires:  nodejs24-bin
 BuildRequires:  systemd-devel
+BuildRequires:  terra-electron-rpm-macros
 BuildRequires:  pkgconfig(alsa)
 
 Requires:       freerdp

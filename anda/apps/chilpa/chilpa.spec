@@ -10,7 +10,8 @@ URL:            https://chilpa.app
 Source0:        https://github.com/vicrodh/chilpa/archive/refs/tags/v%{version}.tar.gz
 Packager:       XOKIX <80292506+XOKIX@users.noreply.github.com>
 
-BuildRequires: anda-srpm-macros
+BuildRequires: terra-cargo-rpm-macros
+BuildRequires: terra-desktop-file-rpm-macros
 BuildRequires: cargo-rpm-macros
 BuildRequires: cargo >= 1.96
 BuildRequires: rust >= 1.96

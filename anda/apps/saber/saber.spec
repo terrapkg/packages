@@ -9,8 +9,8 @@ URL:            https://github.com/saber-notes/saber
 
 Packager:       Adil Hanney <adilhanney@disroot.org>
 
-BuildRequires:  anda-srpm-macros
-BuildRequires:  terra-appstream-helper
+BuildRequires:  terra-desktop-file-rpm-macros
+BuildRequires:  terra-appstream-rpm-macros
 BuildRequires:  desktop-file-utils
 BuildRequires:  clang
 BuildRequires:  cmake

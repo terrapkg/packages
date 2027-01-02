@@ -13,6 +13,7 @@ Source1:        com.fyralabs.moonshot.metainfo.xml
 BuildRequires:  golang
 BuildRequires:  bun-bin
 BuildRequires:  %{wails3_buildrequires -e}
+BuildRequires:  terra-wails-rpm-macros
 BuildRequires:  pkgconfig(gio-unix-2.0)
 BuildRequires:  pkgconfig(libsoup-3.0)
 

@@ -24,9 +24,9 @@ Packager:       Caio Bruno <cbrunofb@gmail.com>
 
 ExclusiveArch:  x86_64 aarch64
 
-BuildRequires:  anda-srpm-macros
+BuildRequires:  terra-rpm-macros
 BuildRequires:  cpio
-BuildRequires:  terra-appstream-helper
+BuildRequires:  terra-appstream-rpm-macros
 Recommends:     (gnome-keyring or kf6-kwallet)
 
 %description

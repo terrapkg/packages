@@ -13,6 +13,7 @@ BuildRequires:	rustc
 BuildRequires:	fontconfig-devel
 BuildRequires:  clang-devel
 BuildRequires:  libxkbcommon-x11-devel
+BuildRequires:  terra-cargo-rpm-macros
 
 Provides:	openlogi
 

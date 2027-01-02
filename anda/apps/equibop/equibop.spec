@@ -14,6 +14,8 @@ Source0:        https://github.com/Equicord/Equibop/archive/refs/tags/v%{version
 BuildRequires:  bun-bin
 BuildRequires:  desktop-file-utils
 BuildRequires:  jq
+BuildRequires:  terra-bun-rpm-macros
+BuildRequires:  terra-electron-rpm-macros
 BuildRequires:  pkgconfig(glib-2.0)
 BuildRequires:  pkgconfig(gio-2.0)
 

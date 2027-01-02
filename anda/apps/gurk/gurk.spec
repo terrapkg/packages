@@ -10,6 +10,7 @@ Source:         %url/archive/refs/tags/v%version.tar.gz
 
 BuildRequires:  cargo-rpm-macros >= 24
 BuildRequires:  glibc-devel perl openssl-devel protobuf-devel
+BuildRequires:  terra-cargo-rpm-macros
 Requires:       glibc libgcc sqlcipher
 Provides:       gurk-rs
 

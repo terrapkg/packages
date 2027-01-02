@@ -21,14 +21,14 @@ Source0:       https://github.com/anomalyco/deadbolt/archive/%{commit}/deadbolt-
 Source1:       %{appid}.desktop
 Source2:       %{appid}.metainfo.xml
 BuildSystem:   terra_cargo
-BuildRequires: cargo4rpm
-BuildRequires: anda-srpm-macros
+BuildRequires: terra-cargo-rpm-macros
+BuildRequires: terra-desktop-file-rpm-macros
 BuildRequires: cargo-rpm-macros
 BuildRequires: desktop-file-utils
 BuildRequires: gcc
 BuildRequires: pkgconfig(xkbcommon)
 BuildRequires: pkgconfig(wayland-client)
-BuildRequires: terra-appstream-helper
+BuildRequires: terra-appstream-rpm-macros
 Requires:      hicolor-icon-theme
 Provides:      deadbolt = %{evr}
 Conflicts:     deadbolt

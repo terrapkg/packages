@@ -14,6 +14,7 @@ BuildRequires:  meson
 BuildRequires:  gettext
 BuildRequires:  python3-devel
 BuildRequires:  desktop-file-utils
+BuildRequires:  terra-desktop-file-rpm-macros
 
 Requires:       python3-colorama
 Requires:       python3-colour

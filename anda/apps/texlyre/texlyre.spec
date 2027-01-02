@@ -19,6 +19,7 @@ BuildRequires:  nodejs-packaging
 BuildRequires:  nodejs-license-checker
 BuildRequires:  python3
 BuildRequires:  xsel
+BuildRequires:  terra-nodejs-rpm-macros
 Requires:       python3
 Requires:       xsel
 BuildArch:      noarch

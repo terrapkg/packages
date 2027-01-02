@@ -9,7 +9,9 @@ Summary:       A privacy-minded Legcord fork.
 Group:         Applications/Internet
 URL:           https://github.com/Milkshiift/%{git_name}
 Source0:       %{url}/archive/refs/tags/v%{version}.tar.gz
-BuildRequires: anda-srpm-macros >= 0.3.0
+BuildRequires: terra-bun-rpm-macros
+BuildRequires: terra-desktop-file-rpm-macros
+BuildRequires: terra-electron-rpm-macros
 BuildRequires: bun-bin
 Packager:      Gilver E. <roachy@fyralabs.com>
 
@@ -23,6 +25,8 @@ A highly configurable and privacy minded Discord client.
 %ifarch %{arm64} armv7hl armv7l
 sed -i '/\"x64\",/d' electron-builder.ts
 %endif
+
+%bun_prep
 
 %build
 %bun_build
