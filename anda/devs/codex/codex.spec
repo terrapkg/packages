@@ -1,8 +1,11 @@
 %global __brp_mangle_shebangs_exclude_from ^/usr/src/.*$
 
+%global v8_version 152.2.0
+%global v8_target ptrcomp_sandbox_release_%{_target_cpu}-unknown-linux-gnu
+
 Name:           codex
 Version:        0.180.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Lightweight coding agent that runs in your terminal
 
 SourceLicense:  Apache-2.0
@@ -10,7 +13,13 @@ License:        (ISC AND (Apache-2.0 OR ISC)) AND (Apache-2.0 OR BSD-3-Clause) A
 
 URL:            https://github.com/openai/codex
 Source0:        %{url}/archive/refs/tags/rust-v%{version}.tar.gz
+%global v8_url %{url}/releases/download/rusty-v8-v%{v8_version}
+Source1:        %{v8_url}/librusty_v8_ptrcomp_sandbox_release_x86_64-unknown-linux-gnu.a.gz
+Source2:        %{v8_url}/src_binding_ptrcomp_sandbox_release_x86_64-unknown-linux-gnu.rs
+Source3:        %{v8_url}/librusty_v8_ptrcomp_sandbox_release_aarch64-unknown-linux-gnu.a.gz
+Source4:        %{v8_url}/src_binding_ptrcomp_sandbox_release_aarch64-unknown-linux-gnu.rs
 
+ExclusiveArch:  x86_64 aarch64
 Packager:       Jaiden Riordan <jade@fyralabs.com>
 
 BuildRequires:  anda-srpm-macros cargo-rpm-macros gcc gcc-c++ pkgconfig(openssl) pkgconfig(dbus-1)
@@ -23,18 +32,18 @@ Recommends:     ripgrep git
 
 %prep
 %autosetup -n codex-rust-v%{version}
-# Use the V8 archive and bindings pinned by this Codex release.
-CODEX_REPO_ROOT="$PWD" PYTHONPATH="$PWD/scripts" python3 - <<'PY' > v8-env.sh
-from pathlib import Path
-from shlex import quote
-
-from codex_package.targets import TARGET_SPECS
-from codex_package.v8 import resolve_codex_v8_cargo_env
-
-target = TARGET_SPECS["%{_target_cpu}-unknown-linux-gnu"]
-for key, value in resolve_codex_v8_cargo_env(target, cache_root=Path.cwd() / "v8-cache").items():
-    print(f"export {key}={quote(value)}")
-PY
+# Check the selected sources against the V8 version pinned by Codex.
+v8_version=$(python3 .github/scripts/rusty_v8_bazel.py resolved-v8-crate-version)
+test "$v8_version" = "%{v8_version}"
+%ifarch x86_64
+cp %{SOURCE1} %{SOURCE2} .
+%else
+cp %{SOURCE3} %{SOURCE4} .
+%endif
+checksums="third_party/v8/rusty_v8_$(echo "$v8_version" | tr . _).sha256"
+for file in librusty_v8_%{v8_target}.a.gz src_binding_%{v8_target}.rs; do
+    grep -F "  $file" "$checksums" | sha256sum --check -
+done
 cd codex-rs
 sed -i 's/^version = "0\.0\.0"$/version = "%{version}"/' Cargo.lock
 # this disables the daemon and agents functionality, see upstream #51961
@@ -46,7 +55,8 @@ EOF
 %cargo_prep_online
 
 %build
-. ./v8-env.sh
+export RUSTY_V8_ARCHIVE="$PWD/librusty_v8_%{v8_target}.a.gz"
+export RUSTY_V8_SRC_BINDING_PATH="$PWD/src_binding_%{v8_target}.rs"
 cd codex-rs
 export CODEX_SKIP_BWRAP_BUILD=1
 # we had to do this for zed too
