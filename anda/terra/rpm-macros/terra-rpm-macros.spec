@@ -82,10 +82,14 @@ Requires:       %{name} = %{?epoch:%{epoch}:}%{version}-%{release}
 Requires:       terra-cargo-srpm-macros = %{?epoch:%{epoch}:}%{version}-%{release}
 Requires:       cargo-rpm-macros
 Requires:       cargo4rpm
+# Depend on any Clang version
+Requires:       clang(major)
 Requires:       grep
 Requires:       lld
 Requires:       sed
 Requires:       toml-cli
+# Default to Fedora's current default Clang
+Recommends:     clang
 # Suggest but don't hard require Rustup.
 Suggests:       rustup
 Supplements:    (%{name} and cargo-rpm-macros)
