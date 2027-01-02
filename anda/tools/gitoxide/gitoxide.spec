@@ -4,8 +4,8 @@
 %global crate gitoxide
 
 Name:           rust-gitoxide
-Version:        0.62.0
-Release:        2%{?dist}
+Version:        0.63.0
+Release:        1%{?dist}
 Summary:        Command-line application for interacting with git repositories
 
 SourceLicense:  MIT OR Apache-2.0
